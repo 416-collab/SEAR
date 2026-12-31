@@ -1,0 +1,82 @@
+{
+  "audio": {
+    "train": {
+      "shape": [
+        1368,
+        400,
+        33
+      ],
+      "length_min": 34,
+      "length_max": 400,
+      "length_median": 147.0,
+      "zero_length_count": 0,
+      "length_above_capacity": 0,
+      "constant_feature_dimensions": 0,
+      "feature_std_min": 0.07850396633148193,
+      "feature_std_max": 126.44384002685547,
+      "feature_std_median": 9.385628700256348,
+      "zero_frame_fraction": 0.0,
+      "padding_frames": 329942,
+      "nonzero_padding_frames": 0
+    },
+    "valid": {
+      "shape": [
+        456,
+        400,
+        33
+      ],
+      "length_min": 37,
+      "length_max": 400,
+      "length_median": 141.0,
+      "zero_length_count": 0,
+      "length_above_capacity": 0,
+      "constant_feature_dimensions": 0,
+      "feature_std_min": 0.07644875347614288,
+      "feature_std_max": 127.3480224609375,
+      "feature_std_median": 9.628103256225586,
+      "zero_frame_fraction": 0.0,
+      "padding_frames": 111832,
+      "nonzero_padding_frames": 0
+    }
+  },
+  "vision": {
+    "train": {
+      "shape": [
+        1368,
+        55,
+        709
+      ],
+      "length_min": 1,
+      "length_max": 55,
+      "length_median": 21.0,
+      "zero_length_count": 0,
+      "length_above_capacity": 0,
+      "constant_feature_dimensions": 0,
+      "feature_std_min": 0.10018596798181534,
+      "feature_std_max": 4121843.75,
+      "feature_std_median": 19.942529678344727,
+      "zero_frame_fraction": 0.0,
+      "padding_frames": 44901,
+      "nonzero_padding_frames": 0
+    },
+    "valid": {
+      "shape": [
+        456,
+        55,
+        709
+      ],
+      "length_min": 2,
+      "length_max": 55,
+      "length_median": 20.0,
+      "zero_length_count": 0,
+      "length_above_capacity": 0,
+      "constant_feature_dimensions": 0,
+      "feature_std_min": 0.09856440871953964,
+      "feature_std_max": 5057037.0,
+      "feature_std_median": 21.679317474365234,
+      "zero_frame_fraction": 0.0,
+      "padding_frames": 15265,
+      "nonzero_padding_frames": 0
+    }
+  }
+}

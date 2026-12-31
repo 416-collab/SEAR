@@ -1,0 +1,39 @@
+{
+  "dataset": "mosi",
+  "seed": 42,
+  "best_epoch": 45,
+  "best_val_mae": 0.9363484500041109,
+  "validation": {
+    "mae": 0.9363484500041109,
+    "corr": 0.6745357701698448,
+    "acc2_nonzero": 0.7916666666666666,
+    "f1_nonzero": 0.7911851672499688,
+    "acc2_all": 0.7729257641921398,
+    "f1_all": 0.7736594161754433,
+    "acc7": 0.34934497816593885
+  },
+  "test": {
+    "mae": 0.9803534105186603,
+    "corr": 0.6451862199164514,
+    "acc2_nonzero": 0.774390243902439,
+    "f1_nonzero": 0.7754402836566523,
+    "acc2_all": 0.7638483965014577,
+    "f1_all": 0.7642124877453206,
+    "acc7": 0.32653061224489793
+  },
+  "model": {
+    "text_dim": 768,
+    "audio_dim": 5,
+    "vision_dim": 20,
+    "hidden_dim": 128,
+    "fusion_dim": 256,
+    "dropout": 0.3
+  },
+  "training": {
+    "batch_size": 32,
+    "epochs_requested": 50,
+    "patience": 8,
+    "learning_rate": 5e-05,
+    "weight_decay": 0.0001
+  }
+}

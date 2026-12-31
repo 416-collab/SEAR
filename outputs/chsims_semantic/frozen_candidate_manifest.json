@@ -1,0 +1,12 @@
+{
+  "dataset": "CH-SIMS",
+  "semantic_candidate_protocol": "frozen_v3",
+  "design_scope": "train_only",
+  "jieba_version": "0.42.1",
+  "candidate_rules_frozen": true,
+  "no_further_lexical_tuning": true,
+  "files": {
+    "scripts/chsims_semantic_utils_frozen_v3.py": "b2a57c2e6adc98612681041b9c83a5872871ade80d9d17f7da8bbeede8c22a57",
+    "scripts/audit_chsims_semantic_candidates.py": "e55f6e5b86e0cbc77c44c1b84620bb2908783c2ed478c35f75bcb5070f2336c1"
+  }
+}

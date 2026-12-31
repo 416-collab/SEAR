@@ -1,0 +1,926 @@
+PROTOCOL AND SOURCE INTEGRITY: PASS
+===== FROZEN MODEL REVIEW =====
+PINNED COMMIT: PASS
+EXACT FILES: 6
+LINE ENDINGS ONLY: 67
+TOTAL VERIFIED: 73
+ACTUAL CONTENT CHANGES: 0
+PINNED REPOSITORY: PASS
+ORIGINAL A/V FUNCTIONS: VERIFIED
+A/V FUNCTION HASH: 5c4aec1c2f74a1545f8e2b1a6abfb53af7d596ad8d85d7e964b1899f60c37f7a
+MMSA NAMESPACE SETUP: PASS
+--- /home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/trains/multiTask/SELF_MM.py
++++ controlled_trainer
+@@ -106,10 +106,10 @@
+                 'valid': [],
+                 'test': []
+             }
+-        min_or_max = 'min' if self.args.KeyEval in ['Loss'] else 'max'
++        min_or_max = 'min' if self.args.KeyEval in ['Loss', 'MAE'] else 'max'
+         best_valid = 1e8 if min_or_max == 'min' else 0
+         # loop util earlystop
+-        while True: 
++        while epochs < self.args.max_epochs: 
+             epochs += 1
+             # train
+             y_pred = {'M': [], 'T': [], 'A': [], 'V': []}
+@@ -150,6 +150,8 @@
+                         loss += self.weighted_loss(outputs[m], self.label_map[self.name_map[m]][indexes], \
+                                                     indexes=indexes, mode=self.name_map[m])
+                     # backward
++                    if not torch.isfinite(loss).item():
++                        raise FloatingPointError('Nonfinite loss')
+                     loss.backward()
+                     train_loss += loss.item()
+                     # update features
+@@ -168,8 +170,8 @@
+                         # update
+                         optimizer.step()
+                         left_epochs = self.args.update_epochs
+-                if not left_epochs:
+-                    # update
++                if left_epochs != self.args.update_epochs:
++                    # flush incomplete group
+                     optimizer.step()
+             train_loss = train_loss / len(dataloader['train'])
+             
+
+--- /home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/trains/singleTask/ALMT.py
++++ controlled_trainer
+@@ -28,10 +28,10 @@
+                 'valid': [],
+                 'test': []
+             }
+-        min_or_max = 'min' if self.args.KeyEval in ['Loss'] else 'max'
++        min_or_max = 'min' if self.args.KeyEval in ['Loss', 'MAE'] else 'max'
+         best_valid = 1e8 if min_or_max == 'min' else 0
+ 
+-        while True: 
++        while epochs < self.args.max_epochs: 
+             epochs += 1
+             y_pred, y_true = [], []
+             model.train()
+@@ -48,6 +48,8 @@
+                     outputs = model(text,audio,vision)
+                     logits = outputs
+                     loss += self.criterion(logits, labels)
++                    if not torch.isfinite(loss).item():
++                        raise FloatingPointError('Nonfinite loss')
+                     loss.backward()
+                     optimizer.step()
+                     logits = logits.detach().cpu()
+
+VERIFIED INFERENCE FUNCTIONS: REUSED
+RANKING AND COALITION UNIT TESTS: PASS
+VERIFIED FUNCTIONS: REUSED
+SEMANTIC PILOT RECORDS: REUSED
+TAIL PRESERVATION UNIT TEST: PASS
+DETERMINISTIC SELECTION UNIT TEST: PASS
+
+DATASET: sims valid 456
+READING CACHE: /home/insuper/CSER-Net/outputs/chsims_semantic/qvr/seed_1.pt
+READING CACHE: /home/insuper/CSER-Net/outputs/chsims_semantic/qvr/seed_42.pt
+READING CACHE: /home/insuper/CSER-Net/outputs/chsims_semantic/qvr/seed_2026.pt
+COHORT: {"dataset": "sims", "validation_samples": 456, "aligned_samples": 374, "ranking_samples": 231, "coalition_eligible": 231, "excluded": {"no_nodes": 81, "invalid_node_alignment": 1}}
+
+JOB: b0 sims 1 DONE: 0 PENDING: 2
+GPU 0 FREE MEMORY: 18308 MiB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:   5%|▍         | 9/199 [00:00<00:02, 65.38it/s]Loading weights:   8%|▊         | 16/199 [00:00<00:04, 43.83it/s]Loading weights:  11%|█         | 21/199 [00:00<00:04, 38.49it/s]Loading weights:  13%|█▎        | 25/199 [00:00<00:05, 31.80it/s]Loading weights:  15%|█▍        | 29/199 [00:00<00:07, 22.92it/s]Loading weights:  19%|█▉        | 38/199 [00:01<00:04, 34.71it/s]Loading weights:  22%|██▏       | 43/199 [00:01<00:04, 35.19it/s]Loading weights:  27%|██▋       | 54/199 [00:01<00:02, 49.40it/s]Loading weights:  30%|███       | 60/199 [00:01<00:03, 38.92it/s]Loading weights:  35%|███▍      | 69/199 [00:01<00:02, 46.01it/s]Loading weights:  42%|████▏     | 83/199 [00:01<00:01, 65.43it/s]Loading weights:  46%|████▌     | 91/199 [00:01<00:01, 63.95it/s]Loading weights:  50%|████▉     | 99/199 [00:02<00:02, 45.51it/s]Loading weights:  53%|█████▎    | 106/199 [00:02<00:02, 37.85it/s]Loading weights:  56%|█████▌    | 111/199 [00:02<00:02, 39.49it/s]Loading weights:  59%|█████▉    | 117/199 [00:02<00:01, 43.23it/s]Loading weights:  62%|██████▏   | 123/199 [00:03<00:02, 31.12it/s]Loading weights:  66%|██████▋   | 132/199 [00:03<00:01, 39.15it/s]Loading weights:  69%|██████▉   | 138/199 [00:03<00:01, 32.95it/s]Loading weights:  72%|███████▏  | 144/199 [00:03<00:01, 35.95it/s]Loading weights:  75%|███████▌  | 150/199 [00:03<00:01, 38.90it/s]Loading weights:  79%|███████▉  | 158/199 [00:04<00:01, 30.91it/s]Loading weights:  83%|████████▎ | 165/199 [00:04<00:00, 35.09it/s]Loading weights:  88%|████████▊ | 176/199 [00:04<00:00, 47.74it/s]Loading weights:  93%|█████████▎| 186/199 [00:04<00:00, 47.06it/s]Loading weights:  96%|█████████▋| 192/199 [00:04<00:00, 45.10it/s]Loading weights: 100%|██████████| 199/199 [00:04<00:00, 42.27it/s]
+text points: 64 residual: 0.06897032 converged: False
+text points: 128 residual: 0.03639997 converged: False
+text points: 256 residual: 0.14444749 converged: False
+text points: 512 residual: 0.05141135 converged: False
+audio points: 64 residual: 3e-08 converged: False
+audio points: 128 residual: 1e-08 converged: True
+vision points: 64 residual: 1.017e-05 converged: False
+vision points: 128 residual: 5e-08 converged: True
+REFERENCE PASS: video_0038$_$0028 BASE SEC: 10.31 IG SEC: 14.33
+text points: 64 residual: 0.15880644 converged: False
+text points: 128 residual: 0.04820074 converged: False
+text points: 256 residual: 0.03511711 converged: False
+text points: 512 residual: 0.03310052 converged: False
+audio points: 64 residual: 0.00022402 converged: False
+audio points: 128 residual: 0.00035201 converged: True
+vision points: 64 residual: 0.00058767 converged: False
+vision points: 128 residual: 1.333e-05 converged: True
+REFERENCE PASS: video_0036$_$0009 BASE SEC: 0.3 IG SEC: 21.47
+PROGRESS: b0 sims 1 2/2 ROUGH REMAINING HOURS: 0.0
+JOBS COMPLETE: 1 /27
+
+JOB: b0 sims 42 DONE: 0 PENDING: 2
+GPU 0 FREE MEMORY: 17488 MiB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4230.70it/s]
+text points: 64 residual: 0.10118802 converged: False
+text points: 128 residual: 0.17761518 converged: False
+text points: 256 residual: 0.00444271 converged: True
+audio points: 64 residual: 1.1e-06 converged: False
+audio points: 128 residual: 1e-08 converged: True
+vision points: 64 residual: 1.6e-07 converged: False
+vision points: 128 residual: 0.0 converged: True
+REFERENCE PASS: video_0038$_$0028 BASE SEC: 0.23 IG SEC: 8.73
+text points: 64 residual: 0.0969154 converged: False
+text points: 128 residual: 0.11660455 converged: False
+text points: 256 residual: 0.04020853 converged: True
+audio points: 64 residual: 6.179e-05 converged: False
+audio points: 128 residual: 0.0007282 converged: False
+audio points: 256 residual: 0.00015061 converged: False
+audio points: 512 residual: 2.8e-07 converged: True
+vision points: 64 residual: 1.31e-06 converged: False
+vision points: 128 residual: 3e-08 converged: True
+REFERENCE PASS: video_0036$_$0009 BASE SEC: 0.28 IG SEC: 33.7
+PROGRESS: b0 sims 42 2/2 ROUGH REMAINING HOURS: 0.0
+JOBS COMPLETE: 2 /27
+
+JOB: b0 sims 2026 DONE: 0 PENDING: 2
+GPU 0 FREE MEMORY: 17488 MiB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3302.05it/s]
+text points: 64 residual: 0.0172159 converged: False
+text points: 128 residual: 0.03304316 converged: False
+text points: 256 residual: 0.03091341 converged: False
+text points: 512 residual: 0.01429641 converged: False
+audio points: 64 residual: 1.8e-07 converged: False
+audio points: 128 residual: 1e-08 converged: True
+vision points: 64 residual: 3.46e-06 converged: False
+vision points: 128 residual: 1e-08 converged: True
+REFERENCE PASS: video_0038$_$0028 BASE SEC: 0.23 IG SEC: 16.03
+text points: 64 residual: 0.14667466 converged: False
+text points: 128 residual: 0.01240129 converged: False
+text points: 256 residual: 0.05257651 converged: False
+text points: 512 residual: 0.00909966 converged: True
+audio points: 64 residual: 8.02e-06 converged: False
+audio points: 128 residual: 3.9e-07 converged: True
+vision points: 64 residual: 8.1e-07 converged: False
+vision points: 128 residual: 2e-08 converged: True
+REFERENCE PASS: video_0036$_$0009 BASE SEC: 0.29 IG SEC: 22.26
+PROGRESS: b0 sims 2026 2/2 ROUGH REMAINING HOURS: 0.0
+JOBS COMPLETE: 3 /27
+
+JOB: self_mm sims 1 DONE: 0 PENDING: 2
+GPU 0 FREE MEMORY: 17488 MiB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4291.10it/s]
+text points: 64 residual: 0.30115109 converged: False
+text points: 128 residual: 0.00302775 converged: False
+text points: 256 residual: 0.00949759 converged: False
+text points: 512 residual: 0.04838784 converged: False
+audio points: 64 residual: 1e-08 converged: False
+audio points: 128 residual: 1e-08 converged: True
+vision points: 64 residual: 3.24e-06 converged: False
+vision points: 128 residual: 1.1e-06 converged: True
+REFERENCE PASS: video_0038$_$0028 BASE SEC: 0.23 IG SEC: 14.42
+text points: 64 residual: 0.09207725 converged: False
+text points: 128 residual: 0.02708674 converged: True
+audio points: 64 residual: 3e-08 converged: False
+audio points: 128 residual: 3e-08 converged: True
+vision points: 64 residual: 6e-08 converged: False
+vision points: 128 residual: 5e-08 converged: True
+REFERENCE PASS: video_0036$_$0009 BASE SEC: 0.24 IG SEC: 7.81
+PROGRESS: self_mm sims 1 2/2 ROUGH REMAINING HOURS: 0.0
+JOBS COMPLETE: 4 /27
+
+JOB: self_mm sims 42 DONE: 0 PENDING: 2
+GPU 0 FREE MEMORY: 17488 MiB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4318.03it/s]
+text points: 64 residual: 0.08736686 converged: False
+text points: 128 residual: 0.06368517 converged: False
+text points: 256 residual: 0.02516172 converged: False
+text points: 512 residual: 0.02164303 converged: False
+audio points: 64 residual: 1e-08 converged: False
+audio points: 128 residual: 1e-08 converged: True
+vision points: 64 residual: 4.207e-05 converged: False
+vision points: 128 residual: 1.894e-05 converged: True
+REFERENCE PASS: video_0038$_$0028 BASE SEC: 0.21 IG SEC: 13.96
+text points: 64 residual: 0.01575016 converged: False
+text points: 128 residual: 0.03828478 converged: True
+audio points: 64 residual: 3e-08 converged: False
+audio points: 128 residual: 3e-08 converged: True
+vision points: 64 residual: 9e-08 converged: False
+vision points: 128 residual: 9e-08 converged: True
+REFERENCE PASS: video_0036$_$0009 BASE SEC: 0.25 IG SEC: 7.8
+PROGRESS: self_mm sims 42 2/2 ROUGH REMAINING HOURS: 0.0
+JOBS COMPLETE: 5 /27
+
+JOB: self_mm sims 2026 DONE: 0 PENDING: 2
+GPU 0 FREE MEMORY: 17488 MiB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4499.65it/s]
+text points: 64 residual: 0.16430851 converged: False
+text points: 128 residual: 0.00995166 converged: False
+text points: 256 residual: 0.0042113 converged: True
+audio points: 64 residual: 3e-08 converged: False
+audio points: 128 residual: 3e-08 converged: True
+vision points: 64 residual: 2e-08 converged: False
+vision points: 128 residual: 1e-08 converged: True
+REFERENCE PASS: video_0038$_$0028 BASE SEC: 0.21 IG SEC: 7.88
+text points: 64 residual: 0.02329205 converged: False
+text points: 128 residual: 0.04674932 converged: False
+text points: 256 residual: 0.00515347 converged: True
+audio points: 64 residual: 2e-08 converged: False
+audio points: 128 residual: 2e-08 converged: True
+vision points: 64 residual: 1.3e-07 converged: False
+vision points: 128 residual: 1.6e-07 converged: True
+REFERENCE PASS: video_0036$_$0009 BASE SEC: 0.25 IG SEC: 10.35
+PROGRESS: self_mm sims 2026 2/2 ROUGH REMAINING HOURS: 0.0
+JOBS COMPLETE: 6 /27
+
+JOB: almt sims 1 DONE: 0 PENDING: 2
+GPU 0 FREE MEMORY: 17488 MiB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5835.69it/s]
+text points: 64 residual: 0.1734279 converged: False
+text points: 128 residual: 0.08307805 converged: False
+text points: 256 residual: 0.00818082 converged: False
+text points: 512 residual: 0.00712077 converged: True
+audio points: 64 residual: 2.6e-07 converged: False
+audio points: 128 residual: 2.6e-07 converged: True
+vision points: 64 residual: 1e-08 converged: False
+vision points: 128 residual: 1e-08 converged: True
+REFERENCE PASS: video_0038$_$0028 BASE SEC: 0.48 IG SEC: 17.07
+text points: 64 residual: 0.06921748 converged: False
+text points: 128 residual: 0.02851396 converged: False
+text points: 256 residual: 0.0080597 converged: False
+text points: 512 residual: 0.00626106 converged: True
+audio points: 64 residual: 8e-08 converged: False
+audio points: 128 residual: 8e-08 converged: True
+vision points: 64 residual: 1.7e-07 converged: False
+vision points: 128 residual: 1.8e-07 converged: True
+REFERENCE PASS: video_0036$_$0009 BASE SEC: 0.3 IG SEC: 17.34
+PROGRESS: almt sims 1 2/2 ROUGH REMAINING HOURS: 0.0
+JOBS COMPLETE: 7 /27
+
+JOB: almt sims 42 DONE: 0 PENDING: 2
+GPU 0 FREE MEMORY: 17488 MiB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4118.27it/s]
+text points: 64 residual: 0.31417485 converged: False
+text points: 128 residual: 0.75556394 converged: False
+text points: 256 residual: 0.09998474 converged: False
+text points: 512 residual: 0.11833881 converged: False
+audio points: 64 residual: 9e-08 converged: False
+audio points: 128 residual: 9e-08 converged: True
+vision points: 64 residual: 1.6e-07 converged: False
+vision points: 128 residual: 1.6e-07 converged: True
+REFERENCE PASS: video_0038$_$0028 BASE SEC: 0.34 IG SEC: 18.05
+text points: 64 residual: 0.49183415 converged: False
+text points: 128 residual: 0.46208442 converged: False
+text points: 256 residual: 0.29717113 converged: False
+text points: 512 residual: 0.0371731 converged: True
+audio points: 64 residual: 5e-08 converged: False
+audio points: 128 residual: 5e-08 converged: True
+vision points: 64 residual: 2.6e-07 converged: False
+vision points: 128 residual: 2.6e-07 converged: True
+REFERENCE PASS: video_0036$_$0009 BASE SEC: 0.3 IG SEC: 17.62
+PROGRESS: almt sims 42 2/2 ROUGH REMAINING HOURS: 0.0
+JOBS COMPLETE: 8 /27
+
+JOB: almt sims 2026 DONE: 0 PENDING: 2
+GPU 0 FREE MEMORY: 17488 MiB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5244.36it/s]
+text points: 64 residual: 0.03513536 converged: False
+text points: 128 residual: 0.05474415 converged: False
+text points: 256 residual: 0.00949923 converged: True
+audio points: 64 residual: 7e-08 converged: False
+audio points: 128 residual: 7e-08 converged: True
+vision points: 64 residual: 2e-08 converged: False
+vision points: 128 residual: 2e-08 converged: True
+REFERENCE PASS: video_0038$_$0028 BASE SEC: 0.33 IG SEC: 11.46
+text points: 64 residual: 0.17841385 converged: False
+text points: 128 residual: 0.02039617 converged: False
+text points: 256 residual: 0.01931058 converged: True
+audio points: 64 residual: 1.4e-07 converged: False
+audio points: 128 residual: 1.4e-07 converged: True
+vision points: 64 residual: 0.0 converged: False
+vision points: 128 residual: 0.0 converged: True
+REFERENCE PASS: video_0036$_$0009 BASE SEC: 0.33 IG SEC: 10.97
+PROGRESS: almt sims 2026 2/2 ROUGH REMAINING HOURS: 0.0
+JOBS COMPLETE: 9 /27
+
+DATASET: mosi valid 229
+READING CACHE: /home/insuper/CSER-Net/data/evidence/mosi_robust_evidence.pt
+COHORT: {"dataset": "mosi", "validation_samples": 229, "aligned_samples": 212, "ranking_samples": 141, "coalition_eligible": 138, "excluded": {"no_nodes": 17}}
+
+JOB: b0 mosi 1 DONE: 0 PENDING: 2
+GPU 0 FREE MEMORY: 17488 MiB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  11%|█         | 22/199 [00:00<00:00, 177.97it/s]Loading weights:  20%|██        | 40/199 [00:00<00:03, 41.56it/s] Loading weights:  25%|██▍       | 49/199 [00:00<00:03, 46.79it/s]Loading weights:  29%|██▊       | 57/199 [00:01<00:04, 28.56it/s]Loading weights:  32%|███▏      | 63/199 [00:01<00:04, 29.48it/s]Loading weights:  34%|███▍      | 68/199 [00:02<00:06, 20.05it/s]Loading weights:  41%|████      | 82/199 [00:02<00:03, 30.17it/s]Loading weights:  45%|████▌     | 90/199 [00:02<00:03, 33.40it/s]Loading weights:  48%|████▊     | 95/199 [00:02<00:02, 35.65it/s]Loading weights:  51%|█████▏    | 102/199 [00:03<00:03, 30.44it/s]Loading weights:  54%|█████▍    | 107/199 [00:03<00:03, 28.96it/s]Loading weights:  56%|█████▋    | 112/199 [00:03<00:02, 31.52it/s]Loading weights:  61%|██████    | 121/199 [00:03<00:02, 33.85it/s]Loading weights:  64%|██████▍   | 127/199 [00:03<00:02, 33.55it/s]Loading weights:  68%|██████▊   | 135/199 [00:03<00:01, 39.78it/s]Loading weights:  75%|███████▌  | 150/199 [00:04<00:01, 40.16it/s]Loading weights:  79%|███████▉  | 157/199 [00:04<00:01, 39.09it/s]Loading weights:  81%|████████▏ | 162/199 [00:04<00:00, 37.77it/s]Loading weights:  86%|████████▋ | 172/199 [00:04<00:00, 45.75it/s]Loading weights:  89%|████████▉ | 178/199 [00:04<00:00, 42.80it/s]Loading weights:  93%|█████████▎| 185/199 [00:05<00:00, 36.26it/s]Loading weights:  95%|█████████▍| 189/199 [00:05<00:00, 33.44it/s]Loading weights: 100%|██████████| 199/199 [00:05<00:00, 37.02it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+text points: 64 residual: 0.40817476 converged: False
+text points: 128 residual: 0.0009671 converged: True
+audio points: 64 residual: 1e-08 converged: False
+audio points: 128 residual: 1e-08 converged: True
+vision points: 64 residual: 3e-08 converged: False
+vision points: 128 residual: 3e-08 converged: True
+REFERENCE PASS: WKA5OygbEKI$_$21 BASE SEC: 0.19 IG SEC: 5.68
+text points: 64 residual: 1.06847163 converged: False
+text points: 128 residual: 0.17393779 converged: False
+text points: 256 residual: 0.05859959 converged: False
+text points: 512 residual: 0.02156558 converged: True
+audio points: 64 residual: 2e-08 converged: False
+audio points: 128 residual: 2e-08 converged: True
+vision points: 64 residual: 0.0 converged: False
+vision points: 128 residual: 0.0 converged: True
+REFERENCE PASS: c5xsKMxpXnc$_$8 BASE SEC: 0.19 IG SEC: 12.28
+PROGRESS: b0 mosi 1 2/2 ROUGH REMAINING HOURS: 0.0
+JOBS COMPLETE: 10 /27
+
+JOB: b0 mosi 42 DONE: 0 PENDING: 2
+GPU 0 FREE MEMORY: 17488 MiB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5756.44it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+text points: 64 residual: 0.14294027 converged: False
+text points: 128 residual: 0.04146252 converged: True
+audio points: 64 residual: 5e-08 converged: False
+audio points: 128 residual: 5e-08 converged: True
+vision points: 64 residual: 6e-08 converged: False
+vision points: 128 residual: 6e-08 converged: True
+REFERENCE PASS: WKA5OygbEKI$_$21 BASE SEC: 0.21 IG SEC: 4.98
+text points: 64 residual: 0.55029189 converged: False
+text points: 128 residual: 0.52907671 converged: False
+text points: 256 residual: 0.11218018 converged: False
+text points: 512 residual: 0.00427948 converged: True
+audio points: 64 residual: 3e-08 converged: False
+audio points: 128 residual: 3e-08 converged: True
+vision points: 64 residual: 1e-08 converged: False
+vision points: 128 residual: 1e-08 converged: True
+REFERENCE PASS: c5xsKMxpXnc$_$8 BASE SEC: 0.21 IG SEC: 13.59
+PROGRESS: b0 mosi 42 2/2 ROUGH REMAINING HOURS: 0.0
+JOBS COMPLETE: 11 /27
+
+JOB: b0 mosi 2026 DONE: 0 PENDING: 2
+GPU 0 FREE MEMORY: 17488 MiB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4069.40it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+text points: 64 residual: 0.02965737 converged: False
+text points: 128 residual: 0.05604582 converged: True
+audio points: 64 residual: 3e-08 converged: False
+audio points: 128 residual: 3e-08 converged: True
+vision points: 64 residual: 1.2e-07 converged: False
+vision points: 128 residual: 1.2e-07 converged: True
+REFERENCE PASS: WKA5OygbEKI$_$21 BASE SEC: 0.2 IG SEC: 6.24
+text points: 64 residual: 0.52913098 converged: False
+text points: 128 residual: 0.08074227 converged: False
+text points: 256 residual: 0.02566498 converged: True
+audio points: 64 residual: 3e-08 converged: False
+audio points: 128 residual: 3e-08 converged: True
+vision points: 64 residual: 1e-07 converged: False
+vision points: 128 residual: 1e-07 converged: True
+REFERENCE PASS: c5xsKMxpXnc$_$8 BASE SEC: 0.2 IG SEC: 8.09
+PROGRESS: b0 mosi 2026 2/2 ROUGH REMAINING HOURS: 0.0
+JOBS COMPLETE: 12 /27
+
+JOB: self_mm mosi 1 DONE: 0 PENDING: 2
+GPU 0 FREE MEMORY: 17488 MiB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4427.59it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+text points: 64 residual: 0.51926015 converged: False
+text points: 128 residual: 0.56204833 converged: False
+text points: 256 residual: 0.02252891 converged: True
+audio points: 64 residual: 3e-08 converged: False
+audio points: 128 residual: 3e-08 converged: True
+vision points: 64 residual: 2.405e-05 converged: False
+vision points: 128 residual: 9.06e-06 converged: True
+REFERENCE PASS: WKA5OygbEKI$_$21 BASE SEC: 0.16 IG SEC: 5.52
+text points: 64 residual: 0.69905005 converged: False
+text points: 128 residual: 0.39630278 converged: False
+text points: 256 residual: 0.13256467 converged: False
+text points: 512 residual: 0.0170809 converged: True
+audio points: 64 residual: 3e-08 converged: False
+audio points: 128 residual: 3e-08 converged: True
+vision points: 64 residual: 1.1e-07 converged: False
+vision points: 128 residual: 1.1e-07 converged: True
+REFERENCE PASS: c5xsKMxpXnc$_$8 BASE SEC: 0.18 IG SEC: 10.0
+PROGRESS: self_mm mosi 1 2/2 ROUGH REMAINING HOURS: 0.0
+JOBS COMPLETE: 13 /27
+
+JOB: self_mm mosi 42 DONE: 0 PENDING: 2
+GPU 0 FREE MEMORY: 17488 MiB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4375.50it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+text points: 64 residual: 0.33622193 converged: False
+text points: 128 residual: 0.01480652 converged: True
+audio points: 64 residual: 1.1e-07 converged: False
+audio points: 128 residual: 1.1e-07 converged: True
+vision points: 64 residual: 1.7e-07 converged: False
+vision points: 128 residual: 1.7e-07 converged: True
+REFERENCE PASS: WKA5OygbEKI$_$21 BASE SEC: 0.17 IG SEC: 3.41
+text points: 64 residual: 0.94750997 converged: False
+text points: 128 residual: 0.10503177 converged: False
+text points: 256 residual: 0.12639978 converged: False
+text points: 512 residual: 0.05348648 converged: False
+audio points: 64 residual: 5e-08 converged: False
+audio points: 128 residual: 5e-08 converged: True
+vision points: 64 residual: 1e-07 converged: False
+vision points: 128 residual: 1e-07 converged: True
+REFERENCE PASS: c5xsKMxpXnc$_$8 BASE SEC: 0.17 IG SEC: 9.62
+PROGRESS: self_mm mosi 42 2/2 ROUGH REMAINING HOURS: 0.0
+JOBS COMPLETE: 14 /27
+
+JOB: self_mm mosi 2026 DONE: 0 PENDING: 2
+GPU 0 FREE MEMORY: 17488 MiB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4563.46it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+text points: 64 residual: 0.05942527 converged: False
+text points: 128 residual: 0.00490573 converged: True
+audio points: 64 residual: 2e-07 converged: False
+audio points: 128 residual: 2e-07 converged: True
+vision points: 64 residual: 1.735e-05 converged: False
+vision points: 128 residual: 1.166e-05 converged: True
+REFERENCE PASS: WKA5OygbEKI$_$21 BASE SEC: 0.19 IG SEC: 4.09
+text points: 64 residual: 0.29679739 converged: False
+text points: 128 residual: 0.02177179 converged: True
+audio points: 64 residual: 4.18e-06 converged: False
+audio points: 128 residual: 2.74e-06 converged: True
+vision points: 64 residual: 9.9e-07 converged: False
+vision points: 128 residual: 1e-08 converged: True
+REFERENCE PASS: c5xsKMxpXnc$_$8 BASE SEC: 0.19 IG SEC: 4.4
+PROGRESS: self_mm mosi 2026 2/2 ROUGH REMAINING HOURS: 0.0
+JOBS COMPLETE: 15 /27
+
+JOB: almt mosi 1 DONE: 0 PENDING: 2
+GPU 0 FREE MEMORY: 17488 MiB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4687.56it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+text points: 64 residual: 0.84952014 converged: False
+text points: 128 residual: 0.1292686 converged: True
+audio points: 64 residual: 5e-08 converged: False
+audio points: 128 residual: 5e-08 converged: True
+vision points: 64 residual: 2e-08 converged: False
+vision points: 128 residual: 2e-08 converged: True
+REFERENCE PASS: WKA5OygbEKI$_$21 BASE SEC: 0.28 IG SEC: 5.87
+text points: 64 residual: 0.42703269 converged: False
+text points: 128 residual: 0.1644711 converged: False
+text points: 256 residual: 0.04928523 converged: False
+text points: 512 residual: 0.00020697 converged: True
+audio points: 64 residual: 6e-08 converged: False
+audio points: 128 residual: 6e-08 converged: True
+vision points: 64 residual: 1.1e-07 converged: False
+vision points: 128 residual: 1.1e-07 converged: True
+REFERENCE PASS: c5xsKMxpXnc$_$8 BASE SEC: 0.26 IG SEC: 15.52
+PROGRESS: almt mosi 1 2/2 ROUGH REMAINING HOURS: 0.0
+JOBS COMPLETE: 16 /27
+
+JOB: almt mosi 42 DONE: 0 PENDING: 2
+GPU 0 FREE MEMORY: 17488 MiB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4217.66it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+text points: 64 residual: 0.31344893 converged: False
+text points: 128 residual: 0.08651305 converged: True
+audio points: 64 residual: 0.0 converged: False
+audio points: 128 residual: 0.0 converged: True
+vision points: 64 residual: 2.3e-07 converged: False
+vision points: 128 residual: 2.3e-07 converged: True
+REFERENCE PASS: WKA5OygbEKI$_$21 BASE SEC: 0.31 IG SEC: 6.16
+text points: 64 residual: 0.16763668 converged: False
+text points: 128 residual: 0.03239633 converged: False
+text points: 256 residual: 0.00158637 converged: True
+audio points: 64 residual: 2.7e-07 converged: False
+audio points: 128 residual: 2.7e-07 converged: True
+vision points: 64 residual: 2e-08 converged: False
+vision points: 128 residual: 2e-08 converged: True
+REFERENCE PASS: c5xsKMxpXnc$_$8 BASE SEC: 0.26 IG SEC: 8.96
+PROGRESS: almt mosi 42 2/2 ROUGH REMAINING HOURS: 0.0
+JOBS COMPLETE: 17 /27
+
+JOB: almt mosi 2026 DONE: 0 PENDING: 2
+GPU 0 FREE MEMORY: 17488 MiB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4225.73it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+text points: 64 residual: 0.54763014 converged: False
+text points: 128 residual: 0.07624129 converged: True
+audio points: 64 residual: 2.8e-07 converged: False
+audio points: 128 residual: 2.8e-07 converged: True
+vision points: 64 residual: 1.6e-07 converged: False
+vision points: 128 residual: 1.6e-07 converged: True
+REFERENCE PASS: WKA5OygbEKI$_$21 BASE SEC: 0.25 IG SEC: 5.66
+text points: 64 residual: 1.03106741 converged: False
+text points: 128 residual: 0.20556678 converged: False
+text points: 256 residual: 0.01411714 converged: True
+audio points: 64 residual: 1e-08 converged: False
+audio points: 128 residual: 1e-08 converged: True
+vision points: 64 residual: 1e-08 converged: False
+vision points: 128 residual: 1e-08 converged: True
+REFERENCE PASS: c5xsKMxpXnc$_$8 BASE SEC: 0.25 IG SEC: 9.15
+PROGRESS: almt mosi 2026 2/2 ROUGH REMAINING HOURS: 0.0
+JOBS COMPLETE: 18 /27
+
+DATASET: mosei valid 1871
+READING CACHE: /home/insuper/CSER-Net/data/evidence/mosei/seed_1/robust.pt
+READING CACHE: /home/insuper/CSER-Net/data/evidence/mosei/seed_42/robust.pt
+READING CACHE: /home/insuper/CSER-Net/data/evidence/mosei/seed_2026/robust.pt
+COHORT: {"dataset": "mosei", "validation_samples": 1871, "aligned_samples": 1791, "ranking_samples": 1596, "coalition_eligible": 1460, "excluded": {"no_nodes": 80}}
+
+JOB: b0 mosei 1 DONE: 0 PENDING: 2
+GPU 0 FREE MEMORY: 17488 MiB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4633.61it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+text points: 64 residual: 0.13568715 converged: False
+text points: 128 residual: 0.15113233 converged: False
+text points: 256 residual: 0.14036236 converged: False
+text points: 512 residual: 0.03068669 converged: True
+audio points: 64 residual: 3e-08 converged: False
+audio points: 128 residual: 2e-08 converged: True
+vision points: 64 residual: 1e-08 converged: False
+vision points: 128 residual: 2e-08 converged: True
+REFERENCE PASS: --qXJuDtHPw$_$5 BASE SEC: 0.41 IG SEC: 23.67
+text points: 64 residual: 0.00648875 converged: False
+text points: 128 residual: 0.0053527 converged: True
+audio points: 64 residual: 0.0 converged: False
+audio points: 128 residual: 0.0 converged: True
+vision points: 64 residual: 1e-08 converged: False
+vision points: 128 residual: 1e-08 converged: True
+REFERENCE PASS: zk2jTlAtvSU$_$5 BASE SEC: 0.84 IG SEC: 18.88
+PROGRESS: b0 mosei 1 2/2 ROUGH REMAINING HOURS: 0.0
+JOBS COMPLETE: 19 /27
+
+JOB: b0 mosei 42 DONE: 0 PENDING: 2
+GPU 0 FREE MEMORY: 17488 MiB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3466.99it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+text points: 64 residual: 0.12262571 converged: False
+text points: 128 residual: 0.09798963 converged: False
+text points: 256 residual: 0.04474816 converged: True
+audio points: 64 residual: 5.041e-05 converged: False
+audio points: 128 residual: 1.63e-06 converged: True
+vision points: 64 residual: 4e-08 converged: False
+vision points: 128 residual: 4e-08 converged: True
+REFERENCE PASS: --qXJuDtHPw$_$5 BASE SEC: 0.41 IG SEC: 17.24
+text points: 64 residual: 0.00398981 converged: False
+text points: 128 residual: 0.00162936 converged: True
+audio points: 64 residual: 0.00113423 converged: False
+audio points: 128 residual: 0.00015743 converged: True
+vision points: 64 residual: 0.0 converged: False
+vision points: 128 residual: 0.0 converged: True
+REFERENCE PASS: zk2jTlAtvSU$_$5 BASE SEC: 0.96 IG SEC: 20.52
+PROGRESS: b0 mosei 42 2/2 ROUGH REMAINING HOURS: 0.0
+JOBS COMPLETE: 20 /27
+
+JOB: b0 mosei 2026 DONE: 0 PENDING: 2
+GPU 0 FREE MEMORY: 17488 MiB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4285.48it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+text points: 64 residual: 0.37347758 converged: False
+text points: 128 residual: 0.07942927 converged: True
+audio points: 64 residual: 4e-08 converged: False
+audio points: 128 residual: 4e-08 converged: True
+vision points: 64 residual: 8e-08 converged: False
+vision points: 128 residual: 8e-08 converged: True
+REFERENCE PASS: --qXJuDtHPw$_$5 BASE SEC: 0.4 IG SEC: 12.01
+text points: 64 residual: 0.00690717 converged: False
+text points: 128 residual: 0.00128195 converged: True
+audio points: 64 residual: 2e-08 converged: False
+audio points: 128 residual: 1e-08 converged: True
+vision points: 64 residual: 1e-08 converged: False
+vision points: 128 residual: 1e-08 converged: True
+REFERENCE PASS: zk2jTlAtvSU$_$5 BASE SEC: 0.84 IG SEC: 19.27
+PROGRESS: b0 mosei 2026 2/2 ROUGH REMAINING HOURS: 0.0
+JOBS COMPLETE: 21 /27
+
+JOB: self_mm mosei 1 DONE: 0 PENDING: 2
+GPU 0 FREE MEMORY: 17488 MiB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4700.60it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+text points: 64 residual: 0.33257611 converged: False
+text points: 128 residual: 0.02871812 converged: True
+audio points: 64 residual: 3e-08 converged: False
+audio points: 128 residual: 5e-08 converged: True
+vision points: 64 residual: 3e-08 converged: False
+vision points: 128 residual: 3e-08 converged: True
+REFERENCE PASS: --qXJuDtHPw$_$5 BASE SEC: 0.28 IG SEC: 7.81
+text points: 64 residual: 0.038621 converged: False
+text points: 128 residual: 0.11074454 converged: False
+text points: 256 residual: 0.01938662 converged: True
+audio points: 64 residual: 2.64e-06 converged: False
+audio points: 128 residual: 3.55e-06 converged: True
+vision points: 64 residual: 4.09e-06 converged: False
+vision points: 128 residual: 2.7e-06 converged: True
+REFERENCE PASS: zk2jTlAtvSU$_$5 BASE SEC: 0.59 IG SEC: 14.81
+PROGRESS: self_mm mosei 1 2/2 ROUGH REMAINING HOURS: 0.0
+JOBS COMPLETE: 22 /27
+
+JOB: self_mm mosei 42 DONE: 0 PENDING: 2
+GPU 0 FREE MEMORY: 17488 MiB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4366.94it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+text points: 64 residual: 0.46359936 converged: False
+text points: 128 residual: 0.11314817 converged: True
+audio points: 64 residual: 1.6e-07 converged: False
+audio points: 128 residual: 1.1e-07 converged: True
+vision points: 64 residual: 8e-08 converged: False
+vision points: 128 residual: 8e-08 converged: True
+REFERENCE PASS: --qXJuDtHPw$_$5 BASE SEC: 0.32 IG SEC: 7.77
+text points: 64 residual: 0.01371682 converged: False
+text points: 128 residual: 0.00159415 converged: True
+audio points: 64 residual: 7.7e-07 converged: False
+audio points: 128 residual: 2.09e-06 converged: True
+vision points: 64 residual: 1.51e-06 converged: False
+vision points: 128 residual: 5.802e-05 converged: True
+REFERENCE PASS: zk2jTlAtvSU$_$5 BASE SEC: 0.59 IG SEC: 11.38
+PROGRESS: self_mm mosei 42 2/2 ROUGH REMAINING HOURS: 0.0
+JOBS COMPLETE: 23 /27
+
+JOB: self_mm mosei 2026 DONE: 0 PENDING: 2
+GPU 0 FREE MEMORY: 17488 MiB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6246.10it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+text points: 64 residual: 0.71080866 converged: False
+text points: 128 residual: 0.16480714 converged: False
+text points: 256 residual: 0.03957017 converged: True
+audio points: 64 residual: 3e-08 converged: False
+audio points: 128 residual: 6e-08 converged: True
+vision points: 64 residual: 7e-08 converged: False
+vision points: 128 residual: 7e-08 converged: True
+REFERENCE PASS: --qXJuDtHPw$_$5 BASE SEC: 0.28 IG SEC: 10.12
+text points: 64 residual: 0.02514081 converged: False
+text points: 128 residual: 0.01727983 converged: True
+audio points: 64 residual: 1.046e-05 converged: False
+audio points: 128 residual: 1.739e-05 converged: True
+vision points: 64 residual: 3.328e-05 converged: False
+vision points: 128 residual: 6.09e-06 converged: True
+REFERENCE PASS: zk2jTlAtvSU$_$5 BASE SEC: 0.61 IG SEC: 11.52
+PROGRESS: self_mm mosei 2026 2/2 ROUGH REMAINING HOURS: 0.0
+JOBS COMPLETE: 24 /27
+
+JOB: almt mosei 1 DONE: 0 PENDING: 2
+GPU 0 FREE MEMORY: 17488 MiB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4420.55it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+text points: 64 residual: 0.08531067 converged: False
+text points: 128 residual: 0.33110017 converged: False
+text points: 256 residual: 0.04601281 converged: True
+audio points: 64 residual: 9e-08 converged: False
+audio points: 128 residual: 9e-08 converged: True
+vision points: 64 residual: 1.9e-07 converged: False
+vision points: 128 residual: 1.9e-07 converged: True
+REFERENCE PASS: --qXJuDtHPw$_$5 BASE SEC: 0.37 IG SEC: 10.72
+text points: 64 residual: 0.00792298 converged: False
+text points: 128 residual: 0.00050634 converged: True
+audio points: 64 residual: 2e-08 converged: False
+audio points: 128 residual: 3e-08 converged: True
+vision points: 64 residual: 3e-08 converged: False
+vision points: 128 residual: 2e-08 converged: True
+REFERENCE PASS: zk2jTlAtvSU$_$5 BASE SEC: 0.64 IG SEC: 7.47
+PROGRESS: almt mosei 1 2/2 ROUGH REMAINING HOURS: 0.0
+JOBS COMPLETE: 25 /27
+
+JOB: almt mosei 42 DONE: 0 PENDING: 2
+GPU 0 FREE MEMORY: 17488 MiB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4155.90it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+text points: 64 residual: 1.23854304 converged: False
+text points: 128 residual: 0.25458893 converged: False
+text points: 256 residual: 0.00259452 converged: True
+audio points: 64 residual: 8e-08 converged: False
+audio points: 128 residual: 8e-08 converged: True
+vision points: 64 residual: 8e-08 converged: False
+vision points: 128 residual: 8e-08 converged: True
+REFERENCE PASS: --qXJuDtHPw$_$5 BASE SEC: 0.4 IG SEC: 10.81
+text points: 64 residual: 0.01555577 converged: False
+text points: 128 residual: 0.00820807 converged: True
+audio points: 64 residual: 1.3e-07 converged: False
+audio points: 128 residual: 1.3e-07 converged: True
+vision points: 64 residual: 1.1e-07 converged: False
+vision points: 128 residual: 1.1e-07 converged: True
+REFERENCE PASS: zk2jTlAtvSU$_$5 BASE SEC: 0.62 IG SEC: 7.45
+PROGRESS: almt mosei 42 2/2 ROUGH REMAINING HOURS: 0.0
+JOBS COMPLETE: 26 /27
+
+JOB: almt mosei 2026 DONE: 0 PENDING: 2
+GPU 0 FREE MEMORY: 17488 MiB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4538.94it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+text points: 64 residual: 0.42087558 converged: False
+text points: 128 residual: 0.06898626 converged: True
+audio points: 64 residual: 0.0 converged: False
+audio points: 128 residual: 1e-08 converged: True
+vision points: 64 residual: 1.9e-07 converged: False
+vision points: 128 residual: 1.9e-07 converged: True
+REFERENCE PASS: --qXJuDtHPw$_$5 BASE SEC: 0.41 IG SEC: 6.35
+text points: 64 residual: 0.01576293 converged: False
+text points: 128 residual: 0.02004356 converged: False
+text points: 256 residual: 0.0033145 converged: True
+audio points: 64 residual: 1.1e-07 converged: False
+audio points: 128 residual: 1e-07 converged: True
+vision points: 64 residual: 3.5e-07 converged: False
+vision points: 128 residual: 3.5e-07 converged: True
+REFERENCE PASS: zk2jTlAtvSU$_$5 BASE SEC: 0.65 IG SEC: 10.17
+PROGRESS: almt mosei 2026 2/2 ROUGH REMAINING HOURS: 0.0
+JOBS COMPLETE: 27 /27
+VALIDATION TIMINGS: {"sims": {"records": 18, "mean_base_seconds": 0.8389787160687976, "mean_three_modality_ig_seconds": 15.069506003624863}, "mosi": {"records": 18, "mean_base_seconds": 0.21476837827099693, "mean_three_modality_ig_seconds": 7.7350827099548445}, "mosei": {"records": 18, "mean_base_seconds": 0.5338610408620702, "mean_three_modality_ig_seconds": 12.664248621505168}}
+FULL RUNNER VERIFICATION: PASS
+EXECUTABLE PROTOCOL: LOCKED
+54/54 VALIDATION RECORDS: PASS
+NO TEST EVALUATION
+NO TRAINING
+NO DATASET MODIFICATION
+NO CHECKPOINT MODIFICATION

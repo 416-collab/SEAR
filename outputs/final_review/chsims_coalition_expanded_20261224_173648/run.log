@@ -1,0 +1,248 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5159.08it/s]
+
+===== SEED 1 =====
+seed=1 samples=1/221 | verification passed
+seed=1 samples=50/221 | verification passed
+seed=1 samples=100/221 | verification passed
+seed=1 samples=150/221 | verification passed
+seed=1 samples=200/221 | verification passed
+seed=1 reused=203 new=18 total=221
+{
+  "samples": 221,
+  "reused": 203,
+  "computed": 18,
+  "metrics": {
+    "a_concordance": 0.7803887738670346,
+    "a_top1": 0.7608695652173914,
+    "S_concordance": 0.7171267540832759,
+    "S_top1": 0.6948470209339775,
+    "occlusion_concordance": 0.7267080745341614,
+    "occlusion_top1": 0.6570048309178744,
+    "IG_concordance": 0.6008741660915574,
+    "IG_top1": 0.5314009661835749,
+    "SHAP_exact_concordance": 0.6650793650793652,
+    "SHAP_exact_top1": 0.6256038647342995,
+    "LIME_exhaustive_concordance": 0.708281573498965,
+    "LIME_exhaustive_top1": 0.6618357487922706
+  },
+  "a_vs_baselines": {
+    "SHAP_exact_concordance": {
+      "n": 207,
+      "mean_difference": 0.11530940878766967,
+      "ci95": [
+        0.05885783298826777,
+        0.16965752242926158
+      ]
+    },
+    "SHAP_exact_top1": {
+      "n": 207,
+      "mean_difference": 0.13526570048309178,
+      "ci95": [
+        0.06763285024154589,
+        0.2028985507246377
+      ]
+    },
+    "LIME_exhaustive_concordance": {
+      "n": 207,
+      "mean_difference": 0.07210720036806995,
+      "ci95": [
+        0.027164711295146086,
+        0.11828962502875547
+      ]
+    },
+    "LIME_exhaustive_top1": {
+      "n": 207,
+      "mean_difference": 0.09903381642512077,
+      "ci95": [
+        0.043478260869565216,
+        0.1570048309178744
+      ]
+    },
+    "occlusion_concordance": {
+      "n": 207,
+      "mean_difference": 0.05368069933287325,
+      "ci95": [
+        0.01186939268461008,
+        0.0952041637911203
+      ]
+    },
+    "occlusion_top1": {
+      "n": 207,
+      "mean_difference": 0.10386473429951691,
+      "ci95": [
+        0.05314009661835749,
+        0.15942028985507245
+      ]
+    }
+  }
+}
+
+===== SEED 42 =====
+seed=42 samples=1/221 | verification passed
+seed=42 samples=50/221 | verification passed
+seed=42 samples=100/221 | verification passed
+seed=42 samples=150/221 | verification passed
+seed=42 samples=200/221 | verification passed
+seed=42 reused=205 new=16 total=221
+{
+  "samples": 221,
+  "reused": 205,
+  "computed": 16,
+  "metrics": {
+    "a_concordance": 0.7684638278388278,
+    "a_top1": 0.7548076923076923,
+    "S_concordance": 0.7075892857142858,
+    "S_top1": 0.686698717948718,
+    "occlusion_concordance": 0.7172847985347985,
+    "occlusion_top1": 0.6442307692307693,
+    "IG_concordance": 0.602312271062271,
+    "IG_top1": 0.5384615384615384,
+    "SHAP_exact_concordance": 0.6660485347985349,
+    "SHAP_exact_top1": 0.6225961538461539,
+    "LIME_exhaustive_concordance": 0.699908424908425,
+    "LIME_exhaustive_top1": 0.6490384615384616
+  },
+  "a_vs_baselines": {
+    "SHAP_exact_concordance": {
+      "n": 208,
+      "mean_difference": 0.10241529304029307,
+      "ci95": [
+        0.04570369734432236,
+        0.15690390338827837
+      ]
+    },
+    "SHAP_exact_top1": {
+      "n": 208,
+      "mean_difference": 0.13221153846153846,
+      "ci95": [
+        0.06490384615384616,
+        0.19951923076923078
+      ]
+    },
+    "LIME_exhaustive_concordance": {
+      "n": 208,
+      "mean_difference": 0.06855540293040294,
+      "ci95": [
+        0.021920501373626382,
+        0.11553628663003661
+      ]
+    },
+    "LIME_exhaustive_top1": {
+      "n": 208,
+      "mean_difference": 0.10576923076923077,
+      "ci95": [
+        0.04807692307692308,
+        0.16346153846153846
+      ]
+    },
+    "occlusion_concordance": {
+      "n": 208,
+      "mean_difference": 0.051179029304029316,
+      "ci95": [
+        0.006512133699633708,
+        0.09650869963369962
+      ]
+    },
+    "occlusion_top1": {
+      "n": 208,
+      "mean_difference": 0.11057692307692307,
+      "ci95": [
+        0.057692307692307696,
+        0.16826923076923078
+      ]
+    }
+  }
+}
+
+===== SEED 2026 =====
+seed=2026 samples=1/221 | verification passed
+seed=2026 samples=50/221 | verification passed
+seed=2026 samples=100/221 | verification passed
+seed=2026 samples=150/221 | verification passed
+seed=2026 samples=200/221 | verification passed
+seed=2026 reused=203 new=18 total=221
+{
+  "samples": 221,
+  "reused": 203,
+  "computed": 18,
+  "metrics": {
+    "a_concordance": 0.7756010171058715,
+    "a_top1": 0.7576860841423947,
+    "S_concordance": 0.7041840036985667,
+    "S_top1": 0.6808252427184466,
+    "occlusion_concordance": 0.7346856218215441,
+    "occlusion_top1": 0.6678802588996763,
+    "IG_concordance": 0.6079981507165974,
+    "IG_top1": 0.5388349514563107,
+    "SHAP_exact_concordance": 0.6725150254276469,
+    "SHAP_exact_top1": 0.6278317152103559,
+    "LIME_exhaustive_concordance": 0.7235321312991215,
+    "LIME_exhaustive_top1": 0.6788025889967637
+  },
+  "a_vs_baselines": {
+    "SHAP_exact_concordance": {
+      "n": 206,
+      "mean_difference": 0.1030859916782247,
+      "ci95": [
+        0.049271844660194186,
+        0.15933050161812293
+      ]
+    },
+    "SHAP_exact_top1": {
+      "n": 206,
+      "mean_difference": 0.12985436893203883,
+      "ci95": [
+        0.06310679611650485,
+        0.19902912621359223
+      ]
+    },
+    "LIME_exhaustive_concordance": {
+      "n": 206,
+      "mean_difference": 0.05206888580674989,
+      "ci95": [
+        0.006931345353675454,
+        0.09822295423023573
+      ]
+    },
+    "LIME_exhaustive_top1": {
+      "n": 206,
+      "mean_difference": 0.07888349514563107,
+      "ci95": [
+        0.023058252427184466,
+        0.13470873786407767
+      ]
+    },
+    "occlusion_concordance": {
+      "n": 206,
+      "mean_difference": 0.040915395284327326,
+      "ci95": [
+        -0.0013063453536754418,
+        0.08307963476652797
+      ]
+    },
+    "occlusion_top1": {
+      "n": 206,
+      "mean_difference": 0.08980582524271845,
+      "ci95": [
+        0.03640776699029126,
+        0.1407766990291262
+      ]
+    }
+  }
+}
+
+===== FINAL AGGREGATE =====
+a_concordance                  0.7748 +/- 0.0060
+a_top1                         0.7578 +/- 0.0030
+S_concordance                  0.7096 +/- 0.0067
+S_top1                         0.6875 +/- 0.0070
+occlusion_concordance          0.7262 +/- 0.0087
+occlusion_top1                 0.6564 +/- 0.0118
+IG_concordance                 0.6037 +/- 0.0038
+IG_top1                        0.5362 +/- 0.0042
+SHAP_exact_concordance         0.6679 +/- 0.0040
+SHAP_exact_top1                0.6253 +/- 0.0026
+LIME_exhaustive_concordance    0.7106 +/- 0.0120
+LIME_exhaustive_top1           0.6632 +/- 0.0149
+SAVED: /home/insuper/CSER-Net/outputs/final_review/chsims_coalition_expanded_20261224_173648
+NO PREDICTOR RETRAINING PERFORMED

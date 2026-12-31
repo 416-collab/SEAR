@@ -1,0 +1,315 @@
+===== FROZEN MODEL REVIEW =====
+PINNED COMMIT: PASS
+EXACT FILES: 6
+LINE ENDINGS ONLY: 67
+TOTAL VERIFIED: 73
+ACTUAL CONTENT CHANGES: 0
+PINNED REPOSITORY: PASS
+ORIGINAL A/V FUNCTIONS: VERIFIED
+A/V FUNCTION HASH: 5c4aec1c2f74a1545f8e2b1a6abfb53af7d596ad8d85d7e964b1899f60c37f7a
+MMSA NAMESPACE SETUP: PASS
+--- /home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/trains/multiTask/SELF_MM.py
++++ controlled_trainer
+@@ -106,10 +106,10 @@
+                 'valid': [],
+                 'test': []
+             }
+-        min_or_max = 'min' if self.args.KeyEval in ['Loss'] else 'max'
++        min_or_max = 'min' if self.args.KeyEval in ['Loss', 'MAE'] else 'max'
+         best_valid = 1e8 if min_or_max == 'min' else 0
+         # loop util earlystop
+-        while True: 
++        while epochs < self.args.max_epochs: 
+             epochs += 1
+             # train
+             y_pred = {'M': [], 'T': [], 'A': [], 'V': []}
+@@ -150,6 +150,8 @@
+                         loss += self.weighted_loss(outputs[m], self.label_map[self.name_map[m]][indexes], \
+                                                     indexes=indexes, mode=self.name_map[m])
+                     # backward
++                    if not torch.isfinite(loss).item():
++                        raise FloatingPointError('Nonfinite loss')
+                     loss.backward()
+                     train_loss += loss.item()
+                     # update features
+@@ -168,8 +170,8 @@
+                         # update
+                         optimizer.step()
+                         left_epochs = self.args.update_epochs
+-                if not left_epochs:
+-                    # update
++                if left_epochs != self.args.update_epochs:
++                    # flush incomplete group
+                     optimizer.step()
+             train_loss = train_loss / len(dataloader['train'])
+             
+
+--- /home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/trains/singleTask/ALMT.py
++++ controlled_trainer
+@@ -28,10 +28,10 @@
+                 'valid': [],
+                 'test': []
+             }
+-        min_or_max = 'min' if self.args.KeyEval in ['Loss'] else 'max'
++        min_or_max = 'min' if self.args.KeyEval in ['Loss', 'MAE'] else 'max'
+         best_valid = 1e8 if min_or_max == 'min' else 0
+ 
+-        while True: 
++        while epochs < self.args.max_epochs: 
+             epochs += 1
+             y_pred, y_true = [], []
+             model.train()
+@@ -48,6 +48,8 @@
+                     outputs = model(text,audio,vision)
+                     logits = outputs
+                     loss += self.criterion(logits, labels)
++                    if not torch.isfinite(loss).item():
++                        raise FloatingPointError('Nonfinite loss')
+                     loss.backward()
+                     optimizer.step()
+                     logits = logits.detach().cpu()
+
+
+===== LOADING VALIDATION: sims =====
+Dataset: /home/insuper/CSER_DATA/processed/CHSIMS/unaligned_39.pkl
+VALIDATION SAMPLES: 456
+FIXED SMOKE INDICES: [0, 151, 303, 455]
+
+CHECKPOINT: b0 sims 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3629.17it/s]
+PASS: b0 sims 1 A: 16 V: 16 T: 4
+VERIFIED: 1 /27
+
+CHECKPOINT: b0 sims 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4725.91it/s]
+PASS: b0 sims 42 A: 16 V: 16 T: 4
+VERIFIED: 2 /27
+
+CHECKPOINT: b0 sims 2026
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5126.72it/s]
+PASS: b0 sims 2026 A: 16 V: 16 T: 4
+VERIFIED: 3 /27
+
+CHECKPOINT: self_mm sims 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4522.32it/s]
+PASS: self_mm sims 1 A: 16 V: 16 T: 4
+VERIFIED: 4 /27
+
+CHECKPOINT: self_mm sims 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4868.11it/s]
+PASS: self_mm sims 42 A: 16 V: 16 T: 4
+VERIFIED: 5 /27
+
+CHECKPOINT: self_mm sims 2026
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5044.49it/s]
+PASS: self_mm sims 2026 A: 16 V: 16 T: 4
+VERIFIED: 6 /27
+
+CHECKPOINT: almt sims 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4696.18it/s]
+PASS: almt sims 1 A: 16 V: 16 T: 4
+VERIFIED: 7 /27
+
+CHECKPOINT: almt sims 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5231.25it/s]
+PASS: almt sims 42 A: 16 V: 16 T: 4
+VERIFIED: 8 /27
+
+CHECKPOINT: almt sims 2026
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5235.02it/s]
+PASS: almt sims 2026 A: 16 V: 16 T: 4
+VERIFIED: 9 /27
+
+===== LOADING VALIDATION: mosi =====
+Dataset: /home/insuper/CSER_DATA/processed/MOSI/unaligned_50.pkl
+VALIDATION SAMPLES: 229
+FIXED SMOKE INDICES: [0, 76, 152, 228]
+
+CHECKPOINT: b0 mosi 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4953.54it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+PASS: b0 mosi 1 A: 16 V: 16 T: 4
+VERIFIED: 10 /27
+
+CHECKPOINT: b0 mosi 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4156.27it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+PASS: b0 mosi 42 A: 16 V: 16 T: 4
+VERIFIED: 11 /27
+
+CHECKPOINT: b0 mosi 2026
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3630.47it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+PASS: b0 mosi 2026 A: 16 V: 16 T: 4
+VERIFIED: 12 /27
+
+CHECKPOINT: self_mm mosi 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4452.65it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+PASS: self_mm mosi 1 A: 16 V: 16 T: 4
+VERIFIED: 13 /27
+
+CHECKPOINT: self_mm mosi 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4124.66it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+PASS: self_mm mosi 42 A: 16 V: 16 T: 4
+VERIFIED: 14 /27
+
+CHECKPOINT: self_mm mosi 2026
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4944.09it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+PASS: self_mm mosi 2026 A: 16 V: 16 T: 4
+VERIFIED: 15 /27
+
+CHECKPOINT: almt mosi 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4776.43it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+PASS: almt mosi 1 A: 16 V: 16 T: 4
+VERIFIED: 16 /27
+
+CHECKPOINT: almt mosi 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4668.08it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+PASS: almt mosi 42 A: 16 V: 16 T: 4
+VERIFIED: 17 /27
+
+CHECKPOINT: almt mosi 2026
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4564.64it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+PASS: almt mosi 2026 A: 16 V: 16 T: 4
+VERIFIED: 18 /27
+
+===== LOADING VALIDATION: mosei =====
+Dataset: /home/insuper/CSER_DATA/processed/MOSEI/unaligned_50.pkl
+VALIDATION SAMPLES: 1871
+FIXED SMOKE INDICES: [0, 623, 1246, 1870]
+
+CHECKPOINT: b0 mosei 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5658.45it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Traceback (most recent call last):
+  File "/home/insuper/CSER-Net/outputs/cross_arch_audit/validation_smoke_fixed_20261227_231130/smoke.py", line 531, in <module>
+    vision = av_smoke(
+  File "/home/insuper/CSER-Net/outputs/cross_arch_audit/validation_smoke_fixed_20261227_231130/smoke.py", line 339, in av_smoke
+    assert not torch.count_nonzero(
+AssertionError: Nonzero original padding: 80855$_$2 vision

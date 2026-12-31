@@ -1,0 +1,14 @@
+{
+  "best_epoch": 2,
+  "validation": {
+    "mae": 0.4236510501543403,
+    "corr": 0.596286639364983,
+    "acc2": 0.7609649122807017,
+    "f1": 0.7616726710833289,
+    "audio_aux_mae": 0.6257174354814515,
+    "vision_aux_mae": 0.7124814051611904
+  },
+  "old_B0_seed42_validation_mae": 0.4278007155843896,
+  "mae_improvement_vs_old_B0": 0.0041496654300492986,
+  "test_evaluated": false
+}

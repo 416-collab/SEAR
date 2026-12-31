@@ -1,0 +1,54 @@
+{
+  "dataset": "CH-SIMS",
+  "analysis": "effective early-stopping completion audit for five B0 checkpoints",
+  "nominal_epoch_ceiling_uniform": false,
+  "optimization_settings_uniform_except_seed_gpu_epochs": true,
+  "all_runs_completed_patience_window_after_final_best_epoch": true,
+  "retraining_required_due_to_epoch_ceiling": false,
+  "seeds": {
+    "1": {
+      "best_epoch": 2,
+      "patience": 5,
+      "max_epochs": 20,
+      "latest_epoch_needed_for_early_stop": 7,
+      "ceiling_truncated": false,
+      "best_val_mae": 0.42717428886731923
+    },
+    "12": {
+      "best_epoch": 2,
+      "patience": 5,
+      "max_epochs": 20,
+      "latest_epoch_needed_for_early_stop": 7,
+      "ceiling_truncated": false,
+      "best_val_mae": 0.4148529088533108
+    },
+    "42": {
+      "best_epoch": 2,
+      "patience": 5,
+      "max_epochs": 20,
+      "latest_epoch_needed_for_early_stop": 7,
+      "ceiling_truncated": false,
+      "best_val_mae": 0.4278007155843896
+    },
+    "111": {
+      "best_epoch": 21,
+      "patience": 5,
+      "max_epochs": 40,
+      "latest_epoch_needed_for_early_stop": 26,
+      "ceiling_truncated": false,
+      "best_val_mae": 0.41757226720699436
+    },
+    "2026": {
+      "best_epoch": 13,
+      "patience": 5,
+      "max_epochs": 20,
+      "latest_epoch_needed_for_early_stop": 18,
+      "ceiling_truncated": false,
+      "best_val_mae": 0.419106646898415
+    }
+  },
+  "interpretation": "Maximum epoch ceiling differed for seed 111, but no run was ceiling-truncated. All selected checkpoints had sufficient budget to complete the same validation-MAE early-stopping rule with patience 5."
+}
+
+SAVED: /home/insuper/CSER-Net/outputs/final_review/b0_effective_training_protocol.json
+FINAL: NO B0 RETRAINING REQUIRED

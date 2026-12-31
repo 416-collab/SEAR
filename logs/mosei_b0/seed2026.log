@@ -1,0 +1,44 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4923.01it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+epoch=001 train_loss=0.280970 val_mae=0.527755 val_corr=0.740162 val_acc2=0.851878
+epoch=002 train_loss=0.188583 val_mae=0.528731 val_corr=0.759887 val_acc2=0.862309
+epoch=003 train_loss=0.134290 val_mae=0.515519 val_corr=0.752808 val_acc2=0.851182
+epoch=004 train_loss=0.093515 val_mae=0.540585 val_corr=0.735208 val_acc2=0.829624
+epoch=005 train_loss=0.068383 val_mae=0.556386 val_corr=0.742533 val_acc2=0.828929
+epoch=006 train_loss=0.053405 val_mae=0.538139 val_corr=0.751200 val_acc2=0.847705
+epoch=007 train_loss=0.045128 val_mae=0.539049 val_corr=0.751606 val_acc2=0.853964
+epoch=008 train_loss=0.037268 val_mae=0.552363 val_corr=0.749274 val_acc2=0.850487
+
+BEST EPOCH: 3
+VALIDATION: {
+  "mae": 0.5155190674519392,
+  "corr": 0.7528082083892157,
+  "acc2_nonzero": 0.8511821974965229,
+  "f1_nonzero": 0.8506201410263311,
+  "acc2_all": 0.8198824158204169,
+  "f1_all": 0.8248201687407836,
+  "acc7": 0.5456974879743453
+}
+TEST: {
+  "mae": 0.5331396771473744,
+  "corr": 0.7658684498256695,
+  "acc2_nonzero": 0.8522289488167308,
+  "f1_nonzero": 0.8518688129411546,
+  "acc2_all": 0.8158403090792016,
+  "f1_all": 0.8205512889997636,
+  "acc7": 0.5481863060742649
+}
+DELTA SCALE: 0.11571640521287918
+OUTPUT: /home/insuper/CSER-Net/outputs/baseline_bert/mosei/seed_2026

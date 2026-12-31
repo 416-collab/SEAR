@@ -1,0 +1,39 @@
+{
+  "test_samples": 4659,
+  "fold_validation_gains": [
+    0.004045862251796151,
+    0.011444915708737846,
+    -0.00021827417354380874,
+    0.0005550577605411,
+    0.005050773077053594
+  ],
+  "fold_test_gains": [
+    0.0029992710224873154,
+    0.010350619163703945,
+    0.0007097586491857655,
+    0.0011460194526107248,
+    0.004162253143448202
+  ],
+  "test_fold_wins": 5,
+  "mean_member_mae_gain": 0.0038735842862871904,
+  "ensemble_mae_gain": -0.0012283466405222931,
+  "ensemble_interaction_penalty": 0.0051019309268094835,
+  "validation_test_gain_correlation": 0.98927017901954,
+  "sample_level_member_bootstrap": {
+    "replicates": 20000,
+    "ci95": [
+      0.0020358092794265288,
+      0.005722311941904209
+    ],
+    "probability_gain_gt_zero": 0.99995,
+    "fraction_samples_positive_mean_gain": 0.5299420476497102
+  },
+  "correction_consistency": {
+    "mean_pairwise_correlation": 0.4743729263138311,
+    "min_pairwise_correlation": 0.25644875233447606,
+    "max_pairwise_correlation": 0.7347081910129077,
+    "all_5_same_direction_fraction": 0.060313371968233526,
+    "at_least_4_of_5_same_direction_fraction": 0.4211204121056021
+  },
+  "decision": "MEMBER_LEVEL_SUPPORT_ENSEMBLE_UNSTABLE"
+}

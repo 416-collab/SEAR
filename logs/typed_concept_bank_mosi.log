@@ -1,0 +1,35 @@
+TRAIN UTTERANCES: 1284
+CONTENT PHRASES: 245
+APPRAISAL PHRASES: 86
+
+CONTENT K:
+K=6 silhouette=0.073171 min_cluster=38
+K=8 silhouette=0.080530 min_cluster=17
+K=10 silhouette=0.080939 min_cluster=15
+
+APPRAISAL K:
+K=3 silhouette=0.069713 min_cluster=27
+K=4 silhouette=0.069843 min_cluster=10
+K=5 silhouette=0.079356 min_cluster=11
+
+SELECTED CONTENT K: 10
+SELECTED APPRAISAL K: 5
+TOTAL CONCEPTS: 15
+
+0 content [n=18] sent=0.047 able | able ; cowboys ; flaw ; kind ; spectacle ; sort ; sense
+1 content [n=32] sent=0.019 shes | shes ; hes ; weve ; werent ; therere ; point ; place
+2 content [n=24] sent=0.195 friend | friend ; parent ; mother ; character ; family ; face ; voice
+3 content [n=15] sent=1.130 great movie | great movie ; good movie ; great job ; good job ; huge fan ; good time ; good actor
+4 content [n=20] sent=-0.578 emotion | emotion ; sad ; disappointment ; doubt ; waste ; sick ; care
+5 content [n=33] sent=0.172 animated movie | animated movie ; story ; stand movie ; action movie ; fun entertaining movie ; movie ; comic
+6 content [n=35] sent=0.229 totally | totally ; definitely ; cinema ; impressive ; hell ; silly ; adorable
+7 content [n=19] sent=0.096 definatelly | definatelly ; rodrigez ; teriffic ; definately ; performance ; tron legacy ; original
+8 content [n=21] sent=0.240 sam flynn | sam flynn ; zach snyder ; kristen ; helen hunt ; daniel craig ; theater ; matt damon
+9 content [n=28] sent=-0.181 screening | screening ; wooden ; visual ; potentially ; 3d ; ill ; lip
+10 appraisal [n=24] sent=0.432 low | low ; weak ; light ; black ; nice ; bad ; core
+11 appraisal [n=19] sent=0.325 appreciate | appreciate ; favorite ; huge ; entertaining ; happens ; worth ; hysterical
+12 appraisal [n=14] sent=1.008 awesome | awesome ; great ; acting ; original ; animated ; excellent ; incredible
+13 appraisal [n=11] sent=-0.185 disappointed | disappointed ; surprised ; scared ; impressed ; excited ; worried ; bored
+14 appraisal [n=18] sent=0.986 gorgeous | gorgeous ; strange ; crazy ; amazing ; intense ; aliens ; cute
+
+OUTPUT: data/concepts/mosi_typed/typed_concept_bank.json

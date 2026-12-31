@@ -1,0 +1,51 @@
+{
+  "protocol": "five_fold_video_grouped_crossfit_calibration_ensemble",
+  "architecture_changed": false,
+  "test_samples": 4659,
+  "baseline_ensemble": {
+    "mae": 0.5162007325680407,
+    "corr": 0.7851208585063509,
+    "acc2_nonzero": 0.8599339570720969,
+    "f1_nonzero": 0.8601510118927274,
+    "acc2_all": 0.8214209057737712,
+    "f1_all": 0.8266157487247147,
+    "acc7": 0.5522644344279889
+  },
+  "vision_ensemble": {
+    "mae": 0.517429079208563,
+    "corr": 0.786088673270861,
+    "acc2_nonzero": 0.8626857457347276,
+    "f1_nonzero": 0.8618578106015861,
+    "acc2_all": 0.8319381841596909,
+    "f1_all": 0.8352616866289312,
+    "acc7": 0.5466838377334192
+  },
+  "ensemble_mae_gain": -0.0012283466405222931,
+  "fold_validation_gains": [
+    0.004045862251796151,
+    0.011444915708737846,
+    -0.00021827417354380874,
+    0.0005550577605411,
+    0.005050773077053594
+  ],
+  "fold_test_gains": [
+    0.0029992710224873154,
+    0.010350619163703945,
+    0.0007097586491857655,
+    0.0011460194526107248,
+    0.004162253143448202
+  ],
+  "validation_wins": 4,
+  "test_wins": 5,
+  "mean_fold_test_gain": 0.0038735842862871904,
+  "std_fold_test_gain": 0.0038810158715055798,
+  "paired_sample_bootstrap": {
+    "replicates": 10000,
+    "mae_gain_ci95": [
+      -0.003181660751159795,
+      0.0007240935695385804
+    ],
+    "probability_gain_gt_zero": 0.1078
+  },
+  "decision": "CROSSFIT_FAIL"
+}

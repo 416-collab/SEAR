@@ -1,0 +1,173 @@
+{
+  "protocol": "frozen_seed42_vision_core_context_selector_only",
+  "test_evaluated": false,
+  "seeds": [
+    1,
+    42,
+    2026
+  ],
+  "mean_gain": -2.6336875154446087e-05,
+  "std_gain": 4.74208642234886e-06,
+  "wins": 0,
+  "meaningful_wins_ge_0_001": 0,
+  "keep_context_in_predictive_path": false,
+  "best_seed": 1,
+  "results": [
+    {
+      "seed": 1,
+      "best_epoch": 1,
+      "all": {
+        "mae": 0.651727916209198,
+        "corr": 0.8210291246255289,
+        "acc2_nonzero": 0.875,
+        "reference_mae": 0.6517068520513685,
+        "reference_corr": 0.8210396649458909,
+        "base_mae": 0.6546648118205727,
+        "mean_conditioned_vision_weight": 0.2712387336523772,
+        "mean_reference_vision_weight": 0.2661169144003672,
+        "mean_abs_weight_change": 0.005121819252009996,
+        "mean_abs_context_adjustment": 0.48220496458778217
+      },
+      "semantic_only": {
+        "mae": 0.6517264984922247,
+        "corr": 0.8210303178175639,
+        "acc2_nonzero": 0.875,
+        "reference_mae": 0.6517068520513685,
+        "reference_corr": 0.8210396649458909,
+        "base_mae": 0.6546648118205727,
+        "mean_conditioned_vision_weight": 0.27132680341926724,
+        "mean_reference_vision_weight": 0.2661169144003672,
+        "mean_abs_weight_change": 0.005209889018900009,
+        "mean_abs_context_adjustment": 0.4903788371377637
+      },
+      "recent_only": {
+        "mae": 0.6516949878720868,
+        "corr": 0.8210530179956259,
+        "acc2_nonzero": 0.875,
+        "reference_mae": 0.6517068520513685,
+        "reference_corr": 0.8210396649458909,
+        "base_mae": 0.6546648118205727,
+        "mean_conditioned_vision_weight": 0.2703349145869501,
+        "mean_reference_vision_weight": 0.2661169144003672,
+        "mean_abs_weight_change": 0.00421800018658284,
+        "mean_abs_context_adjustment": 0.39627121981054414
+      },
+      "no_context": {
+        "mae": 0.6517068520513685,
+        "corr": 0.8210396649458909,
+        "acc2_nonzero": 0.875,
+        "reference_mae": 0.6517068520513685,
+        "reference_corr": 0.8210396649458909,
+        "base_mae": 0.6546648118205727,
+        "mean_conditioned_vision_weight": 0.2661169144003672,
+        "mean_reference_vision_weight": 0.2661169144003672,
+        "mean_abs_weight_change": 0.0,
+        "mean_abs_context_adjustment": 0.0
+      }
+    },
+    {
+      "seed": 42,
+      "best_epoch": 1,
+      "all": {
+        "mae": 0.6517345461359971,
+        "corr": 0.8210299230574281,
+        "acc2_nonzero": 0.875,
+        "reference_mae": 0.6517068520513685,
+        "reference_corr": 0.8210396649458909,
+        "base_mae": 0.6546648118205727,
+        "mean_conditioned_vision_weight": 0.2708756933436123,
+        "mean_reference_vision_weight": 0.2661169144003672,
+        "mean_abs_weight_change": 0.004758778943245067,
+        "mean_abs_context_adjustment": 0.44720945855415545
+      },
+      "semantic_only": {
+        "mae": 0.6517330207516272,
+        "corr": 0.8210313573466044,
+        "acc2_nonzero": 0.875,
+        "reference_mae": 0.6517068520513685,
+        "reference_corr": 0.8210396649458909,
+        "base_mae": 0.6546648118205727,
+        "mean_conditioned_vision_weight": 0.2709728293934243,
+        "mean_reference_vision_weight": 0.2661169144003672,
+        "mean_abs_weight_change": 0.004855914993057085,
+        "mean_abs_context_adjustment": 0.4561821526835579
+      },
+      "recent_only": {
+        "mae": 0.651698279507686,
+        "corr": 0.8210495991433224,
+        "acc2_nonzero": 0.875,
+        "reference_mae": 0.6517068520513685,
+        "reference_corr": 0.8210396649458909,
+        "base_mae": 0.6546648118205727,
+        "mean_conditioned_vision_weight": 0.27005430964923843,
+        "mean_reference_vision_weight": 0.2661169144003672,
+        "mean_abs_weight_change": 0.003937395248871183,
+        "mean_abs_context_adjustment": 0.36965854134101533
+      },
+      "no_context": {
+        "mae": 0.6517068520513685,
+        "corr": 0.8210396649458909,
+        "acc2_nonzero": 0.875,
+        "reference_mae": 0.6517068520513685,
+        "reference_corr": 0.8210396649458909,
+        "base_mae": 0.6546648118205727,
+        "mean_conditioned_vision_weight": 0.2661169144003672,
+        "mean_reference_vision_weight": 0.2661169144003672,
+        "mean_abs_weight_change": 0.0,
+        "mean_abs_context_adjustment": 0.0
+      }
+    },
+    {
+      "seed": 2026,
+      "best_epoch": 1,
+      "all": {
+        "mae": 0.6517371044343736,
+        "corr": 0.8210264873732319,
+        "acc2_nonzero": 0.875,
+        "reference_mae": 0.6517068520513685,
+        "reference_corr": 0.8210396649458909,
+        "base_mae": 0.6546648118205727,
+        "mean_conditioned_vision_weight": 0.2721008135892418,
+        "mean_reference_vision_weight": 0.2661169144003672,
+        "mean_abs_weight_change": 0.0059838991888745904,
+        "mean_abs_context_adjustment": 0.5616185381422918
+      },
+      "semantic_only": {
+        "mae": 0.6517342295757939,
+        "corr": 0.8210287257320769,
+        "acc2_nonzero": 0.875,
+        "reference_mae": 0.6517068520513685,
+        "reference_corr": 0.8210396649458909,
+        "base_mae": 0.6546648118205727,
+        "mean_conditioned_vision_weight": 0.2722420245409012,
+        "mean_reference_vision_weight": 0.2661169144003672,
+        "mean_abs_weight_change": 0.006125110140533947,
+        "mean_abs_context_adjustment": 0.574566329410503
+      },
+      "recent_only": {
+        "mae": 0.651704954625998,
+        "corr": 0.8210519064643806,
+        "acc2_nonzero": 0.875,
+        "reference_mae": 0.6517068520513685,
+        "reference_corr": 0.8210396649458909,
+        "base_mae": 0.6546648118205727,
+        "mean_conditioned_vision_weight": 0.2708687740642431,
+        "mean_reference_vision_weight": 0.2661169144003672,
+        "mean_abs_weight_change": 0.004751859663875863,
+        "mean_abs_context_adjustment": 0.44510966773636995
+      },
+      "no_context": {
+        "mae": 0.6517068520513685,
+        "corr": 0.8210396649458909,
+        "acc2_nonzero": 0.875,
+        "reference_mae": 0.6517068520513685,
+        "reference_corr": 0.8210396649458909,
+        "base_mae": 0.6546648118205727,
+        "mean_conditioned_vision_weight": 0.2661169144003672,
+        "mean_reference_vision_weight": 0.2661169144003672,
+        "mean_abs_weight_change": 0.0,
+        "mean_abs_context_adjustment": 0.0
+      }
+    }
+  ]
+}

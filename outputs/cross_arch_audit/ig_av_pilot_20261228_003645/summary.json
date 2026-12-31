@@ -1,0 +1,177 @@
+{
+  "status": "COMPLETE",
+  "verified_checkpoints": 27,
+  "ig_intervals": [
+    16,
+    64
+  ],
+  "ig_integration": "trapezoidal",
+  "split": "valid",
+  "training": false,
+  "test_evaluated": false,
+  "protocol_frozen": false,
+  "results": [
+    {
+      "model": "b0",
+      "dataset": "sims",
+      "seed": 1,
+      "status": "PASS"
+    },
+    {
+      "model": "b0",
+      "dataset": "sims",
+      "seed": 42,
+      "status": "PASS"
+    },
+    {
+      "model": "b0",
+      "dataset": "sims",
+      "seed": 2026,
+      "status": "PASS"
+    },
+    {
+      "model": "self_mm",
+      "dataset": "sims",
+      "seed": 1,
+      "status": "PASS"
+    },
+    {
+      "model": "self_mm",
+      "dataset": "sims",
+      "seed": 42,
+      "status": "PASS"
+    },
+    {
+      "model": "self_mm",
+      "dataset": "sims",
+      "seed": 2026,
+      "status": "PASS"
+    },
+    {
+      "model": "almt",
+      "dataset": "sims",
+      "seed": 1,
+      "status": "PASS"
+    },
+    {
+      "model": "almt",
+      "dataset": "sims",
+      "seed": 42,
+      "status": "PASS"
+    },
+    {
+      "model": "almt",
+      "dataset": "sims",
+      "seed": 2026,
+      "status": "PASS"
+    },
+    {
+      "model": "b0",
+      "dataset": "mosi",
+      "seed": 1,
+      "status": "PASS"
+    },
+    {
+      "model": "b0",
+      "dataset": "mosi",
+      "seed": 42,
+      "status": "PASS"
+    },
+    {
+      "model": "b0",
+      "dataset": "mosi",
+      "seed": 2026,
+      "status": "PASS"
+    },
+    {
+      "model": "self_mm",
+      "dataset": "mosi",
+      "seed": 1,
+      "status": "PASS"
+    },
+    {
+      "model": "self_mm",
+      "dataset": "mosi",
+      "seed": 42,
+      "status": "PASS"
+    },
+    {
+      "model": "self_mm",
+      "dataset": "mosi",
+      "seed": 2026,
+      "status": "PASS"
+    },
+    {
+      "model": "almt",
+      "dataset": "mosi",
+      "seed": 1,
+      "status": "PASS"
+    },
+    {
+      "model": "almt",
+      "dataset": "mosi",
+      "seed": 42,
+      "status": "PASS"
+    },
+    {
+      "model": "almt",
+      "dataset": "mosi",
+      "seed": 2026,
+      "status": "PASS"
+    },
+    {
+      "model": "b0",
+      "dataset": "mosei",
+      "seed": 1,
+      "status": "PASS"
+    },
+    {
+      "model": "b0",
+      "dataset": "mosei",
+      "seed": 42,
+      "status": "PASS"
+    },
+    {
+      "model": "b0",
+      "dataset": "mosei",
+      "seed": 2026,
+      "status": "PASS"
+    },
+    {
+      "model": "self_mm",
+      "dataset": "mosei",
+      "seed": 1,
+      "status": "PASS"
+    },
+    {
+      "model": "self_mm",
+      "dataset": "mosei",
+      "seed": 42,
+      "status": "PASS"
+    },
+    {
+      "model": "self_mm",
+      "dataset": "mosei",
+      "seed": 2026,
+      "status": "PASS"
+    },
+    {
+      "model": "almt",
+      "dataset": "mosei",
+      "seed": 1,
+      "status": "PASS"
+    },
+    {
+      "model": "almt",
+      "dataset": "mosei",
+      "seed": 42,
+      "status": "PASS"
+    },
+    {
+      "model": "almt",
+      "dataset": "mosei",
+      "seed": 2026,
+      "status": "PASS"
+    }
+  ]
+}

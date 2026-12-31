@@ -1,0 +1,84 @@
+seed=1 epoch=001 train_loss=0.148709 val_base=0.414198 val_vision=0.416910 gain=-0.002711
+seed=1 epoch=002 train_loss=0.147163 val_base=0.414198 val_vision=0.417530 gain=-0.003332
+seed=1 epoch=003 train_loss=0.144838 val_base=0.414198 val_vision=0.421881 gain=-0.007683
+seed=1 epoch=004 train_loss=0.142725 val_base=0.414198 val_vision=0.415821 gain=-0.001623
+seed=1 epoch=005 train_loss=0.140520 val_base=0.414198 val_vision=0.415925 gain=-0.001727
+seed=1 epoch=006 train_loss=0.138282 val_base=0.414198 val_vision=0.414160 gain=+0.000038
+seed=1 epoch=007 train_loss=0.136259 val_base=0.414198 val_vision=0.410762 gain=+0.003436
+seed=1 epoch=008 train_loss=0.135901 val_base=0.414198 val_vision=0.411492 gain=+0.002706
+seed=1 epoch=009 train_loss=0.134382 val_base=0.414198 val_vision=0.409065 gain=+0.005133
+seed=1 epoch=010 train_loss=0.131800 val_base=0.414198 val_vision=0.411681 gain=+0.002517
+seed=1 epoch=011 train_loss=0.131179 val_base=0.414198 val_vision=0.409151 gain=+0.005047
+seed=1 epoch=012 train_loss=0.129016 val_base=0.414198 val_vision=0.406762 gain=+0.007436
+seed=1 epoch=013 train_loss=0.127440 val_base=0.414198 val_vision=0.408200 gain=+0.005998
+seed=1 epoch=014 train_loss=0.128340 val_base=0.414198 val_vision=0.404164 gain=+0.010034
+seed=1 epoch=015 train_loss=0.128670 val_base=0.414198 val_vision=0.403424 gain=+0.010775
+seed=1 epoch=016 train_loss=0.125833 val_base=0.414198 val_vision=0.411022 gain=+0.003176
+seed=1 epoch=017 train_loss=0.123993 val_base=0.414198 val_vision=0.406805 gain=+0.007393
+seed=1 epoch=018 train_loss=0.122510 val_base=0.414198 val_vision=0.406428 gain=+0.007770
+seed=1 epoch=019 train_loss=0.121065 val_base=0.414198 val_vision=0.408821 gain=+0.005377
+seed=1 epoch=020 train_loss=0.120874 val_base=0.414198 val_vision=0.402271 gain=+0.011927
+seed=1 epoch=021 train_loss=0.120586 val_base=0.414198 val_vision=0.406064 gain=+0.008135
+seed=1 epoch=022 train_loss=0.122222 val_base=0.414198 val_vision=0.403286 gain=+0.010912
+seed=1 epoch=023 train_loss=0.116771 val_base=0.414198 val_vision=0.392807 gain=+0.021391
+seed=1 epoch=024 train_loss=0.115531 val_base=0.414198 val_vision=0.396353 gain=+0.017845
+seed=1 epoch=025 train_loss=0.115954 val_base=0.414198 val_vision=0.401798 gain=+0.012400
+seed=1 epoch=026 train_loss=0.114721 val_base=0.414198 val_vision=0.398595 gain=+0.015603
+seed=1 epoch=027 train_loss=0.115503 val_base=0.414198 val_vision=0.395192 gain=+0.019006
+seed=1 epoch=028 train_loss=0.113625 val_base=0.414198 val_vision=0.396676 gain=+0.017522
+seed=1 epoch=029 train_loss=0.111878 val_base=0.414198 val_vision=0.394947 gain=+0.019251
+seed=1 epoch=030 train_loss=0.111071 val_base=0.414198 val_vision=0.402692 gain=+0.011506
+seed=1 epoch=031 train_loss=0.110082 val_base=0.414198 val_vision=0.403241 gain=+0.010957
+seed=1 epoch=032 train_loss=0.107966 val_base=0.414198 val_vision=0.398345 gain=+0.015853
+seed=1 epoch=033 train_loss=0.106828 val_base=0.414198 val_vision=0.401319 gain=+0.012879
+seed=1 epoch=034 train_loss=0.107993 val_base=0.414198 val_vision=0.399192 gain=+0.015006
+seed=1 epoch=035 train_loss=0.104221 val_base=0.414198 val_vision=0.395242 gain=+0.018956
+
+CH-SIMS OOF SELECTIVE VISION RESULT
+{
+  "dataset": "chsims",
+  "seed": 1,
+  "protocol": "clean_oof_selective_vision_validation_only",
+  "test_touched": false,
+  "best_epoch": 23,
+  "null_invariance": {
+    "before_training_max_abs_diff": 0.0,
+    "after_training_max_abs_diff": 0.0
+  },
+  "train_oof": {
+    "mae": 0.34584865553375355,
+    "corr": 0.719721129098356,
+    "acc2_nonzero": 0.8337639965546942,
+    "base_mae": 0.41374108457171266,
+    "base_corr": 0.6160335345167507,
+    "base_acc2_nonzero": 0.7950043066322137,
+    "mae_gain": 0.06789242903795911,
+    "mean_abs_correction": 0.14246356070303318,
+    "mean_vision_weight": 0.9275771182040354,
+    "mean_null_weight": 0.07242288321433149
+  },
+  "validation": {
+    "mae": 0.39280708656613633,
+    "corr": 0.6408175293757973,
+    "acc2_nonzero": 0.8087855297157622,
+    "base_mae": 0.41419812851164717,
+    "base_corr": 0.6037099853855036,
+    "base_acc2_nonzero": 0.7855297157622739,
+    "mae_gain": 0.021391041945510836,
+    "mean_abs_correction": 0.13985388308197463,
+    "mean_vision_weight": 0.9281125524257515,
+    "mean_null_weight": 0.07188744822445817
+  },
+  "correction_scale": 0.1677989661693573,
+  "training": {
+    "seed": 1,
+    "gpu": 0,
+    "epochs": 100,
+    "patience": 12,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001
+  }
+}
+
+IMPORTANT: TEST SPLIT WAS NOT LOADED

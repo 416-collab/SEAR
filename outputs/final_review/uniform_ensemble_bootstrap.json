@@ -1,0 +1,41 @@
+{
+  "protocol": "paired sample bootstrap comparing fixed uniform ensemble error against the per-sample mean error of independently trained seed models",
+  "n_boot": 10000,
+  "bootstrap_seed": 20261013,
+  "mosi": {
+    "samples": 686,
+    "average_single_seed_mae": 0.7154963469008746,
+    "uniform_ensemble_mae": 0.6945924470816326,
+    "mae_gain": 0.020903899819241994,
+    "relative_mae_reduction_pct": 2.9215942065652554,
+    "bootstrap_95_ci": [
+      0.016929146683527695,
+      0.025286893774344038
+    ],
+    "bootstrap_probability_gain_gt_zero": 1.0
+  },
+  "mosei": {
+    "samples": 4659,
+    "average_single_seed_mae": 0.5326728183627387,
+    "uniform_ensemble_mae": 0.5145851162601417,
+    "mae_gain": 0.018087702102597122,
+    "relative_mae_reduction_pct": 3.395649539278685,
+    "bootstrap_95_ci": [
+      0.01670798992116334,
+      0.019543206983065033
+    ],
+    "bootstrap_probability_gain_gt_zero": 1.0
+  },
+  "chsims": {
+    "samples": 457,
+    "average_single_seed_mae": 0.40870268933915205,
+    "uniform_ensemble_mae": 0.4057722279460956,
+    "mae_gain": 0.0029304613930565184,
+    "relative_mae_reduction_pct": 0.7170154416636945,
+    "bootstrap_95_ci": [
+      0.001665483550443695,
+      0.004399076874084621
+    ],
+    "bootstrap_probability_gain_gt_zero": 1.0
+  }
+}

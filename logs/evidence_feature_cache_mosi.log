@@ -1,0 +1,122 @@
+{
+  "train": {
+    "raw_nodes": 3028,
+    "after_linguistic_filter": 2974,
+    "final_feature_nodes": 2966,
+    "retention_fraction": 0.9795244385733157,
+    "samples_with_evidence": 1152,
+    "sample_coverage": 0.897196261682243,
+    "mean_nodes_per_sample": 2.309968847352025,
+    "mean_grounding_similarity": 0.6699729372533095,
+    "median_grounding_similarity": 0.7424178421497345,
+    "truncated_or_unaligned_nodes": 8,
+    "rejections": {
+      "content_too_long": 8,
+      "content_without_noun": 46
+    }
+  },
+  "valid": {
+    "raw_nodes": 561,
+    "after_linguistic_filter": 555,
+    "final_feature_nodes": 555,
+    "retention_fraction": 0.9893048128342246,
+    "samples_with_evidence": 215,
+    "sample_coverage": 0.9388646288209607,
+    "mean_nodes_per_sample": 2.423580786026201,
+    "mean_grounding_similarity": 0.727252033928426,
+    "median_grounding_similarity": 0.7938417792320251,
+    "truncated_or_unaligned_nodes": 0,
+    "rejections": {
+      "content_without_noun": 6
+    }
+  },
+  "test": {
+    "raw_nodes": 1859,
+    "after_linguistic_filter": 1833,
+    "final_feature_nodes": 1816,
+    "retention_fraction": 0.9768692845615923,
+    "samples_with_evidence": 626,
+    "sample_coverage": 0.9125364431486881,
+    "mean_nodes_per_sample": 2.6472303206997085,
+    "mean_grounding_similarity": 0.7215314351380208,
+    "median_grounding_similarity": 0.7802832424640656,
+    "truncated_or_unaligned_nodes": 17,
+    "rejections": {
+      "content_without_noun": 20,
+      "content_too_long": 4,
+      "repetitive_content": 2
+    }
+  }
+}
+
+TRAIN PRIORS: 1404
+
+TOP POSITIVE APPRAISAL
+amazing freq= 6 valence= 0.6367 confidence= 0.6988
+cool freq= 18 valence= 0.6124 confidence= 0.9727
+recommend freq= 6 valence= 0.4193 confidence= 0.6988
+love freq= 15 valence= 0.4136 confidence= 0.8235
+perfect freq= 4 valence= 0.3763 confidence= 0.5507
+incredible freq= 3 valence= 0.3509 confidence= 0.4512
+awesome freq= 4 valence= 0.3120 confidence= 0.5507
+enjoy freq= 11 valence= 0.3086 confidence= 0.7275
+favorite freq= 7 valence= 0.3075 confidence= 0.5381
+gorgeous freq= 3 valence= 0.3008 confidence= 0.4512
+
+TOP NEGATIVE APPRAISAL
+disappointed freq= 6 valence= -0.3882 confidence= 0.6988
+scared freq= 4 valence= -0.2360 confidence= 0.6321
+strange freq= 3 valence= -0.1504 confidence= 0.4512
+bad freq= 26 valence= -0.0575 confidence= 0.2785
+thats freq= 10 valence= -0.0351 confidence= 0.2882
+green freq= 9 valence= -0.0319 confidence= 0.2782
+3d freq= 4 valence= -0.0275 confidence= 0.2753
+surprised freq= 4 valence= -0.0241 confidence= 0.2753
+acting freq= 3 valence= -0.0167 confidence= 0.1504
+huge freq= 8 valence= -0.0166 confidence= 0.3991
+
+CLEAN EXAMPLES
+0h-zjBukYpk$_$25
+  content | SCENE -> scene | ground= 0.442 | prior= 0.000 | conf= 0.000
+  content | MAGICAL -> magical | ground= 0.715 | prior= 0.000 | conf= 0.000
+
+0h-zjBukYpk$_$20
+  content | BIG CHARACTER APPEARANCES -> big character appearances | ground= 0.917 | prior= 0.000 | conf= 0.000
+  content | MOVIE -> movie | ground= 0.878 | prior= 0.000 | conf= 0.000
+  content | EASILY DEADPOOL -> easily deadpool | ground= 0.943 | prior= 0.000 | conf= 0.000
+  content | GAMBIT -> gambit | ground= 0.922 | prior= 0.000 | conf= 0.000
+
+0h-zjBukYpk$_$22
+  appraisal | GOOD -> good | ground= 0.706 | prior= 0.207 | conf= 0.600
+  content | ACTOR -> actor | ground= 0.549 | prior= 0.000 | conf= 0.000
+  appraisal | DEAD -> dead | ground= 0.388 | prior= 0.176 | conf= 0.330
+  appraisal | POOR -> poor | ground= 0.171 | prior= 0.109 | conf= 0.181
+  content | CHARACTER -> character | ground= 0.675 | prior= 0.000 | conf= 0.000
+
+0h-zjBukYpk$_$23
+  content | HES -> hes | ground= 0.362 | prior= 0.000 | conf= 0.000
+  content | BEGINNING -> beginning | ground= 0.298 | prior= 0.000 | conf= 0.000
+
+0h-zjBukYpk$_$1
+  content | TITLE -> title | ground= 0.773 | prior= 0.000 | conf= 0.000
+  content | MOVIE BASICALLY -> movie basically | ground= 0.948 | prior= 0.000 | conf= 0.000
+
+0h-zjBukYpk$_$3
+  content | IM A COMIC -> comic | ground= 0.873 | prior= 0.000 | conf= 0.000
+  content | BOOK -> book | ground= 0.858 | prior= 0.000 | conf= 0.000
+  content | FAN -> fan | ground= 0.883 | prior= 0.000 | conf= 0.000
+
+0h-zjBukYpk$_$2
+  content | GONNA SUGAR COAT -> sugar coat | ground= -0.033 | prior= 0.000 | conf= 0.000
+  content | MOVIE -> movie | ground= -0.008 | prior= 0.000 | conf= 0.000
+  content | EXTREME EXTENT -> extreme extent | ground= -0.037 | prior= 0.000 | conf= 0.000
+  content | LOUDLY -> loudly | ground= 0.322 | prior= 0.000 | conf= 0.000
+  content | END -> end | ground= 0.366 | prior= 0.000 | conf= 0.000
+  content | FILM -> film | ground= 0.084 | prior= 0.000 | conf= 0.000
+
+0h-zjBukYpk$_$5
+  appraisal | HUH -> huh | ground= 0.909 | prior= 0.048 | conf= 0.181
+  content | SURPRISINGLY DECENT CAST -> surprisingly decent cast | ground= 0.843 | prior= 0.000 | conf= 0.000
+
+FEATURE CACHE: data/evidence/mosi_evidence_features.pt
+AUDIT: data/evidence/mosi_evidence_features_audit.json

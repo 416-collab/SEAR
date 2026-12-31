@@ -1,0 +1,118 @@
+fold=0 epoch=01 loss=1.107182 macro_f1=0.2316 help_f1=0.0792 harm_f1=0.4801 utility_corr=-0.0176
+fold=0 epoch=02 loss=1.055337 macro_f1=0.3213 help_f1=0.5175 harm_f1=0.3416 utility_corr=0.0816
+fold=0 epoch=03 loss=0.826951 macro_f1=0.3422 help_f1=0.4233 harm_f1=0.3442 utility_corr=-0.0070
+fold=0 epoch=04 loss=0.596046 macro_f1=0.3349 help_f1=0.4818 harm_f1=0.2215 utility_corr=0.0112
+fold=0 epoch=05 loss=0.486991 macro_f1=0.3487 help_f1=0.4408 harm_f1=0.3548 utility_corr=-0.0186
+fold=0 epoch=06 loss=0.440982 macro_f1=0.3414 help_f1=0.4134 harm_f1=0.3915 utility_corr=-0.0165
+fold=1 epoch=01 loss=1.104456 macro_f1=0.2791 help_f1=0.1615 harm_f1=0.3469 utility_corr=-0.0432
+fold=1 epoch=02 loss=1.060984 macro_f1=0.2696 help_f1=0.2286 harm_f1=0.2556 utility_corr=-0.0467
+fold=1 epoch=03 loss=0.902938 macro_f1=0.2787 help_f1=0.2543 harm_f1=0.3360 utility_corr=-0.1310
+fold=1 epoch=04 loss=0.697444 macro_f1=0.2892 help_f1=0.2997 harm_f1=0.3086 utility_corr=-0.0987
+fold=1 epoch=05 loss=0.501362 macro_f1=0.3055 help_f1=0.3793 harm_f1=0.2809 utility_corr=-0.0354
+fold=1 epoch=06 loss=0.392997 macro_f1=0.3221 help_f1=0.3047 harm_f1=0.3437 utility_corr=-0.0900
+fold=2 epoch=01 loss=1.103876 macro_f1=0.2652 help_f1=0.2794 harm_f1=0.0946 utility_corr=-0.0189
+fold=2 epoch=02 loss=1.076460 macro_f1=0.3259 help_f1=0.2805 harm_f1=0.3063 utility_corr=0.0295
+fold=2 epoch=03 loss=0.953375 macro_f1=0.3281 help_f1=0.3058 harm_f1=0.3224 utility_corr=-0.0218
+fold=2 epoch=04 loss=0.751070 macro_f1=0.3307 help_f1=0.3767 harm_f1=0.3516 utility_corr=0.0172
+fold=2 epoch=05 loss=0.541128 macro_f1=0.3408 help_f1=0.3596 harm_f1=0.3745 utility_corr=-0.0124
+fold=2 epoch=06 loss=0.388593 macro_f1=0.3273 help_f1=0.4076 harm_f1=0.3018 utility_corr=-0.0067
+fold=3 epoch=01 loss=1.104421 macro_f1=0.2645 help_f1=0.4571 harm_f1=0.0932 utility_corr=-0.0298
+fold=3 epoch=02 loss=1.053138 macro_f1=0.2991 help_f1=0.3749 harm_f1=0.1258 utility_corr=0.0055
+fold=3 epoch=03 loss=0.885472 macro_f1=0.3005 help_f1=0.2255 harm_f1=0.2727 utility_corr=-0.0271
+fold=3 epoch=04 loss=0.681350 macro_f1=0.3074 help_f1=0.3433 harm_f1=0.2423 utility_corr=-0.0226
+fold=3 epoch=05 loss=0.512223 macro_f1=0.3099 help_f1=0.3551 harm_f1=0.2016 utility_corr=-0.0313
+fold=3 epoch=06 loss=0.422714 macro_f1=0.3136 help_f1=0.2881 harm_f1=0.3233 utility_corr=-0.0052
+fold=4 epoch=01 loss=1.101202 macro_f1=0.3564 help_f1=0.3009 harm_f1=0.5482 utility_corr=0.0320
+fold=4 epoch=02 loss=1.059588 macro_f1=0.3338 help_f1=0.3385 harm_f1=0.4149 utility_corr=0.0318
+fold=4 epoch=03 loss=0.875578 macro_f1=0.3586 help_f1=0.3632 harm_f1=0.4317 utility_corr=0.0267
+fold=4 epoch=04 loss=0.623132 macro_f1=0.3195 help_f1=0.3299 harm_f1=0.4622 utility_corr=0.0059
+fold=4 epoch=05 loss=0.460742 macro_f1=0.3426 help_f1=0.2561 harm_f1=0.4644 utility_corr=0.0153
+fold=4 epoch=06 loss=0.386508 macro_f1=0.3347 help_f1=0.3433 harm_f1=0.4476 utility_corr=0.0199
+
+UTILITY RANKER 5-FOLD SUMMARY
+{
+  "thresholds": {
+    "harmful": -0.05,
+    "helpful": 0.05
+  },
+  "cv": [
+    {
+      "fold": 0,
+      "best_epoch": 5,
+      "accuracy": 0.36916299559471366,
+      "macro_f1": 0.348700714908272,
+      "harmful_f1": 0.3547557840616966,
+      "neutral_f1": 0.2504970178926441,
+      "helpful_f1": 0.44084934277047527,
+      "utility_corr": -0.01864740036334051
+    },
+    {
+      "fold": 1,
+      "best_epoch": 6,
+      "accuracy": 0.32266666666666666,
+      "macro_f1": 0.3220996997900971,
+      "harmful_f1": 0.34374999999999994,
+      "neutral_f1": 0.31788079470198677,
+      "helpful_f1": 0.30466830466830463,
+      "utility_corr": -0.08997831287375775
+    },
+    {
+      "fold": 2,
+      "best_epoch": 5,
+      "accuracy": 0.34660633484162895,
+      "macro_f1": 0.34076494205672286,
+      "harmful_f1": 0.3745498199279712,
+      "neutral_f1": 0.2881944444444445,
+      "helpful_f1": 0.3595505617977528,
+      "utility_corr": -0.01240322589616764
+    },
+    {
+      "fold": 3,
+      "best_epoch": 6,
+      "accuracy": 0.314410480349345,
+      "macro_f1": 0.31361707603722405,
+      "harmful_f1": 0.32331902718168815,
+      "neutral_f1": 0.3294663573085847,
+      "helpful_f1": 0.28806584362139914,
+      "utility_corr": -0.00524791883786048
+    },
+    {
+      "fold": 4,
+      "best_epoch": 3,
+      "accuracy": 0.37168141592920356,
+      "macro_f1": 0.35858441266738206,
+      "harmful_f1": 0.4316702819956616,
+      "neutral_f1": 0.2808988764044944,
+      "helpful_f1": 0.36318407960199006,
+      "utility_corr": 0.026741411150804507
+    }
+  ],
+  "summary": {
+    "accuracy": {
+      "mean": 0.34490557867631155,
+      "std": 0.026138001726530722
+    },
+    "macro_f1": {
+      "mean": 0.33675336909193965,
+      "std": 0.018610778688848043
+    },
+    "harmful_f1": {
+      "mean": 0.36560898263340347,
+      "std": 0.0413161022425586
+    },
+    "neutral_f1": {
+      "mean": 0.29338749815043086,
+      "std": 0.03132144804589298
+    },
+    "helpful_f1": {
+      "mean": 0.3512636264919844,
+      "std": 0.0600030308314714
+    },
+    "utility_corr": {
+      "mean": -0.019907089364064372,
+      "std": 0.042891855369845085
+    }
+  },
+  "median_best_epoch": 5
+}
+OUTPUT: outputs/utility_ranker_v3/mosi/cv_summary.json

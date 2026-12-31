@@ -1,0 +1,92 @@
+{
+  "status": "VERIFIED",
+  "protocol_sha256": "f72f77b6b6c0116c594645388ccd167ff0f9b323ace7f62c5ec709fb39c651aa",
+  "executables": {
+    "full_runner.py": "d93a8032c6bc9e6f80ed2d6772e1b394590920ae8ff976af2e78cfb5f555a277",
+    "statistics_core.py": "6c28b6b2a00d42b2b99044fee353e36956a6c7a007d169c0fcc6cd1b3d4047f3",
+    "launch.sh": "851321f7a911359526f4d96a38e1557406de2ae3516f9f2dcce35fdf49be7127"
+  },
+  "validation_records": 54,
+  "verified_checkpoints": 27,
+  "timings": {
+    "sims": {
+      "records": 18,
+      "mean_base_seconds": 0.8389787160687976,
+      "mean_three_modality_ig_seconds": 15.069506003624863
+    },
+    "mosi": {
+      "records": 18,
+      "mean_base_seconds": 0.21476837827099693,
+      "mean_three_modality_ig_seconds": 7.7350827099548445
+    },
+    "mosei": {
+      "records": 18,
+      "mean_base_seconds": 0.5338610408620702,
+      "mean_three_modality_ig_seconds": 12.664248621505168
+    }
+  },
+  "elapsed_seconds": 2832.5191841050982,
+  "verification_scope": "54 inherited primary validation records plus targeted endpoint repair verification",
+  "recovery_verification": {
+    "status": "PASS",
+    "sample": "video_0014$_$0015",
+    "model": "b0",
+    "dataset": "sims",
+    "seed": 1,
+    "repairs": {
+      "text": {
+        "status": "PASS",
+        "backend": "cudnn_enabled",
+        "original_failure": {
+          "baseline": 0.12025505304336548,
+          "endpoint": -0.8588237762451172,
+          "expected_baseline": null,
+          "expected_original": -0.8586772084236145,
+          "tolerance": 0.0001,
+          "failed_endpoint": "original"
+        },
+        "recovered_endpoints": {
+          "baseline": 0.12048006802797318,
+          "endpoint": -0.8586761951446533,
+          "expected_baseline": null,
+          "expected_original": -0.8586772084236145,
+          "tolerance": 0.0001
+        },
+        "recurrent_modules": 2,
+        "tolerance_unchanged": true
+      },
+      "vision": {
+        "status": "PASS",
+        "backend": "cudnn_enabled",
+        "original_failure": {
+          "baseline": -0.866484522819519,
+          "endpoint": -0.8588237762451172,
+          "expected_baseline": -0.8663969039916992,
+          "expected_original": -0.8586772084236145,
+          "tolerance": 0.0001,
+          "failed_endpoint": "original"
+        },
+        "recovered_endpoints": {
+          "baseline": -0.8663960695266724,
+          "endpoint": -0.8586761951446533,
+          "expected_baseline": -0.8663969039916992,
+          "expected_original": -0.8586772084236145,
+          "tolerance": 0.0001
+        },
+        "recurrent_modules": 2,
+        "tolerance_unchanged": true
+      }
+    },
+    "preserved_test_records": 416,
+    "preserved_validation_records": 54,
+    "parent_record_sha256": "1154c7ce5b3e8549c1aa39b60cf73ac237d3f2b1323cce2c5f3c551645864c63",
+    "parent_executables": {
+      "full_runner.py": "f759fc980d87a452e658d24eb933772a81acb24aa0ef3a35da35b77806b5fa2b",
+      "statistics_core.py": "c58fe506b60a60f0ab0999e366fc954d95265b41d59269ee24f0aea8c5c04e53",
+      "launch.sh": "bf9bc98ee383d8b5f4390e36085caf5d3ed18f18f1b62a78543a24614a77b5ff"
+    },
+    "tolerance": 0.0001,
+    "primary_protocol_unchanged": true,
+    "test_results_used_for_parameter_tuning": false
+  }
+}

@@ -1,0 +1,70 @@
+SELECTIVE NULL TEST
+prediction_diff= 0.000000000000
+correction= 0.000000000000
+target_shortcut= 0.000000000000
+PASSED= True
+
+======================================================================
+MODE: vision_only
+======================================================================
+vision_only epoch=01 train=0.027205 val=0.650468 base=0.654665 corr=0.820987 acc2=0.875000 null=0.737 t=0.000 a=0.000 v=0.263 delta=0.0617
+vision_only epoch=02 train=0.015167 val=0.667351 base=0.654665 corr=0.820144 acc2=0.870370 null=0.574 t=0.000 a=0.000 v=0.426 delta=0.1368
+vision_only epoch=03 train=0.012059 val=0.670485 base=0.654665 corr=0.820116 acc2=0.870370 null=0.584 t=0.000 a=0.000 v=0.416 delta=0.1486
+vision_only epoch=04 train=0.011946 val=0.666156 base=0.654665 corr=0.820470 acc2=0.875000 null=0.601 t=0.000 a=0.000 v=0.399 delta=0.1326
+vision_only epoch=05 train=0.011599 val=0.667069 base=0.654665 corr=0.820637 acc2=0.875000 null=0.576 t=0.000 a=0.000 v=0.424 delta=0.1341
+vision_only epoch=06 train=0.011577 val=0.665869 base=0.654665 corr=0.820869 acc2=0.884259 null=0.588 t=0.000 a=0.000 v=0.412 delta=0.1412
+vision_only epoch=07 train=0.011245 val=0.666549 base=0.654665 corr=0.821297 acc2=0.884259 null=0.563 t=0.000 a=0.000 v=0.437 delta=0.1513
+vision_only epoch=08 train=0.011559 val=0.666402 base=0.654665 corr=0.820672 acc2=0.884259 null=0.608 t=0.000 a=0.000 v=0.392 delta=0.1429
+vision_only epoch=09 train=0.011366 val=0.671765 base=0.654665 corr=0.821041 acc2=0.884259 null=0.558 t=0.000 a=0.000 v=0.442 delta=0.1653
+
+======================================================================
+MODE: text_vision
+======================================================================
+text_vision epoch=01 train=0.027704 val=0.650607 base=0.654665 corr=0.820881 acc2=0.879630 null=0.667 t=0.088 a=0.000 v=0.245 delta=0.0545
+text_vision epoch=02 train=0.015754 val=0.666123 base=0.654665 corr=0.820079 acc2=0.875000 null=0.546 t=0.047 a=0.000 v=0.407 delta=0.1349
+text_vision epoch=03 train=0.012169 val=0.671455 base=0.654665 corr=0.820253 acc2=0.875000 null=0.524 t=0.050 a=0.000 v=0.426 delta=0.1546
+text_vision epoch=04 train=0.011799 val=0.665816 base=0.654665 corr=0.820295 acc2=0.875000 null=0.543 t=0.059 a=0.000 v=0.398 delta=0.1309
+text_vision epoch=05 train=0.011680 val=0.668223 base=0.654665 corr=0.820388 acc2=0.875000 null=0.532 t=0.057 a=0.000 v=0.412 delta=0.1414
+text_vision epoch=06 train=0.011479 val=0.666572 base=0.654665 corr=0.820641 acc2=0.875000 null=0.523 t=0.057 a=0.000 v=0.420 delta=0.1350
+text_vision epoch=07 train=0.011426 val=0.667005 base=0.654665 corr=0.820849 acc2=0.875000 null=0.506 t=0.059 a=0.000 v=0.435 delta=0.1409
+text_vision epoch=08 train=0.011045 val=0.672327 base=0.654665 corr=0.820643 acc2=0.870370 null=0.475 t=0.056 a=0.000 v=0.469 delta=0.1570
+text_vision epoch=09 train=0.010879 val=0.670833 base=0.654665 corr=0.820253 acc2=0.875000 null=0.456 t=0.062 a=0.000 v=0.482 delta=0.1428
+
+======================================================================
+MODE: full
+======================================================================
+full epoch=01 train=0.026627 val=0.651156 base=0.654665 corr=0.820961 acc2=0.875000 null=0.536 t=0.069 a=0.195 v=0.200 delta=0.0780
+full epoch=02 train=0.013978 val=0.671926 base=0.654665 corr=0.818469 acc2=0.875000 null=0.352 t=0.026 a=0.293 v=0.329 delta=0.1271
+full epoch=03 train=0.012296 val=0.672311 base=0.654665 corr=0.819978 acc2=0.879630 null=0.385 t=0.033 a=0.254 v=0.328 delta=0.1612
+full epoch=04 train=0.011914 val=0.671815 base=0.654665 corr=0.819868 acc2=0.875000 null=0.389 t=0.035 a=0.259 v=0.317 delta=0.1551
+full epoch=05 train=0.011508 val=0.668114 base=0.654665 corr=0.820120 acc2=0.875000 null=0.381 t=0.035 a=0.280 v=0.304 delta=0.1307
+full epoch=06 train=0.011351 val=0.670361 base=0.654665 corr=0.820247 acc2=0.875000 null=0.376 t=0.035 a=0.269 v=0.320 delta=0.1495
+full epoch=07 train=0.011409 val=0.667176 base=0.654665 corr=0.820383 acc2=0.875000 null=0.378 t=0.045 a=0.248 v=0.329 delta=0.1287
+full epoch=08 train=0.011095 val=0.668314 base=0.654665 corr=0.820170 acc2=0.875000 null=0.370 t=0.053 a=0.269 v=0.308 delta=0.1278
+full epoch=09 train=0.010939 val=0.671516 base=0.654665 corr=0.820201 acc2=0.875000 null=0.360 t=0.059 a=0.253 v=0.329 delta=0.1457
+
+======================================================================
+SELECTIVE FUSION DECISION
+======================================================================
+B0 VAL: 0.654665
+vision_only VAL= 0.650468 GAIN= +0.004197
+text_vision VAL= 0.650607 GAIN= +0.004058
+full VAL= 0.651156 GAIN= +0.003509
+BEST MODE: vision_only
+BEST GAIN: +0.004197
+PROMISING >= 0.001: True
+
+SELECTED CHECKPOINT ABLATION
+full         MAE=0.651104 Corr=0.820857 Acc2=0.875000 Null=0.560 T=0.114 A=0.125 V=0.201
+text_vision  MAE=0.650903 Corr=0.820874 Acc2=0.875000 Null=0.641 T=0.130 A=0.000 V=0.229
+vision_only  MAE=0.650468 Corr=0.820987 Acc2=0.875000 Null=0.737 T=0.000 A=0.000 V=0.263
+text_only    MAE=0.655068 Corr=0.820636 Acc2=0.875000 Null=0.832 T=0.168 A=0.000 V=0.000
+audio_only   MAE=0.654684 Corr=0.820608 Acc2=0.875000 Null=0.818 T=0.000 A=0.182 V=0.000
+no_evidence  MAE=0.654665 Corr=0.820609 Acc2=0.875000 Null=1.000 T=0.000 A=0.000 V=0.000
+
+SELECTED TEST MAE: 0.703568
+TEST BASE: 0.702755
+TEST CORR: 0.794218
+TEST ACC2: 0.850610
+
+OUTPUT: outputs/cser_selective/mosi/selective_suite_seed_42.json

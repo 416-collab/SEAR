@@ -1,0 +1,1056 @@
+========================================================================
+MOSI ARCHITECTURE FREEZE
+========================================================================
+{
+  "status": "MOSI_ARCHITECTURE_SEARCH_FROZEN",
+  "predictive_core": "Frozen B0 + null-gated selective vision residual",
+  "b0_validation_mae": 0.654665,
+  "vision_validation_mean_mae": 0.6516375532479526,
+  "vision_validation_mean_gain": 0.0030272585726201394,
+  "vision_validation_wins": 5,
+  "context_predictive_path": false,
+  "context_reason": {
+    "mean_gain": -2.6336875154446087e-05,
+    "wins": 0
+  },
+  "relation_graph_predictive_path": false,
+  "relation_graph_reason": {
+    "mean_gain": 0.00017646901727030873,
+    "wins": 3,
+    "meaningful_wins": 0
+  },
+  "semantic_explanation_layer": "Robust dynamic text q/v/r + SUPPORT/CONTRADICT/NEUTRAL/IRRELEVANT relation graph",
+  "vision_node_relation_labels": false,
+  "graph_faithfulness_by_seed": [
+    {
+      "seed": 1,
+      "samples": 107,
+      "ratio": 3.183246248845578,
+      "top_gt_bottom": 0.897196261682243,
+      "top_error_change": -0.00024019608221878514,
+      "bottom_error_change": -0.00011282230544591618
+    },
+    {
+      "seed": 42,
+      "samples": 107,
+      "ratio": 3.137670620152262,
+      "top_gt_bottom": 0.9065420560747663,
+      "top_error_change": -0.0002582858830133331,
+      "bottom_error_change": -0.0001403868598776443
+    },
+    {
+      "seed": 2026,
+      "samples": 107,
+      "ratio": 3.5563525425722333,
+      "top_gt_bottom": 0.897196261682243,
+      "top_error_change": -0.00024916447490175194,
+      "bottom_error_change": -6.565637016129271e-05
+    }
+  ],
+  "test_used_for_future_architecture_selection": false
+}
+
+========================================================================
+MOSEI DATASET AUDIT
+========================================================================
+{
+  "path": "/home/insuper/CSER_DATA/processed/MOSEI/unaligned_50.pkl",
+  "top_type": "dict",
+  "top_keys": [
+    "train",
+    "valid",
+    "test"
+  ],
+  "splits": {
+    "train": {
+      "type": "dict",
+      "keys": [
+        "raw_text",
+        "audio",
+        "vision",
+        "id",
+        "text",
+        "text_bert",
+        "audio_lengths",
+        "vision_lengths",
+        "annotations",
+        "classification_labels",
+        "regression_labels"
+      ],
+      "fields": {
+        "raw_text": {
+          "type": "ndarray",
+          "shape": [
+            16326
+          ],
+          "dtype": "<U1662"
+        },
+        "audio": {
+          "type": "ndarray",
+          "shape": [
+            16326,
+            500,
+            74
+          ],
+          "dtype": "float64",
+          "min": -60.02680587768555,
+          "max": 500.0
+        },
+        "vision": {
+          "type": "ndarray",
+          "shape": [
+            16326,
+            500,
+            35
+          ],
+          "dtype": "float64",
+          "min": -39.62459945678711,
+          "max": 31.25309944152832
+        },
+        "id": {
+          "type": "list",
+          "shape": [
+            16326
+          ],
+          "first_type": "str",
+          "first_value": "-3g5yACwYnA$_$10"
+        },
+        "text": {
+          "type": "ndarray",
+          "shape": [
+            16326,
+            50,
+            768
+          ],
+          "dtype": "float32",
+          "min": -9.978604316711426,
+          "max": 5.195648670196533
+        },
+        "text_bert": {
+          "type": "ndarray",
+          "shape": [
+            16326,
+            3,
+            50
+          ],
+          "dtype": "int64",
+          "min": 0.0,
+          "max": 30108.0
+        },
+        "audio_lengths": {
+          "type": "list",
+          "shape": [
+            16326
+          ],
+          "first_type": "int"
+        },
+        "vision_lengths": {
+          "type": "list",
+          "shape": [
+            16326
+          ],
+          "first_type": "int"
+        },
+        "annotations": {
+          "type": "list",
+          "shape": [
+            16326
+          ],
+          "first_type": "str",
+          "first_value": "Positive"
+        },
+        "classification_labels": {
+          "type": "ndarray",
+          "shape": [
+            16326
+          ],
+          "dtype": "float64",
+          "min": 0.0,
+          "max": 2.0
+        },
+        "regression_labels": {
+          "type": "ndarray",
+          "shape": [
+            16326
+          ],
+          "dtype": "float64",
+          "min": -3.0,
+          "max": 3.0
+        }
+      }
+    },
+    "valid": {
+      "type": "dict",
+      "keys": [
+        "raw_text",
+        "audio",
+        "vision",
+        "id",
+        "text",
+        "text_bert",
+        "audio_lengths",
+        "vision_lengths",
+        "annotations",
+        "classification_labels",
+        "regression_labels"
+      ],
+      "fields": {
+        "raw_text": {
+          "type": "ndarray",
+          "shape": [
+            1871
+          ],
+          "dtype": "<U1570"
+        },
+        "audio": {
+          "type": "ndarray",
+          "shape": [
+            1871,
+            500,
+            74
+          ],
+          "dtype": "float64",
+          "min": -57.76616287231445,
+          "max": 500.0
+        },
+        "vision": {
+          "type": "ndarray",
+          "shape": [
+            1871,
+            500,
+            35
+          ],
+          "dtype": "float64",
+          "min": -35.588401794433594,
+          "max": 31.594900131225586
+        },
+        "id": {
+          "type": "list",
+          "shape": [
+            1871
+          ],
+          "first_type": "str",
+          "first_value": "--qXJuDtHPw$_$5"
+        },
+        "text": {
+          "type": "ndarray",
+          "shape": [
+            1871,
+            50,
+            768
+          ],
+          "dtype": "float32",
+          "min": -9.98080825805664,
+          "max": 4.742989540100098
+        },
+        "text_bert": {
+          "type": "ndarray",
+          "shape": [
+            1871,
+            3,
+            50
+          ],
+          "dtype": "int64",
+          "min": 0.0,
+          "max": 29656.0
+        },
+        "audio_lengths": {
+          "type": "list",
+          "shape": [
+            1871
+          ],
+          "first_type": "int"
+        },
+        "vision_lengths": {
+          "type": "list",
+          "shape": [
+            1871
+          ],
+          "first_type": "int"
+        },
+        "annotations": {
+          "type": "list",
+          "shape": [
+            1871
+          ],
+          "first_type": "str",
+          "first_value": "Positive"
+        },
+        "classification_labels": {
+          "type": "ndarray",
+          "shape": [
+            1871
+          ],
+          "dtype": "float64",
+          "min": 0.0,
+          "max": 2.0
+        },
+        "regression_labels": {
+          "type": "ndarray",
+          "shape": [
+            1871
+          ],
+          "dtype": "float64",
+          "min": -3.0,
+          "max": 3.0
+        }
+      }
+    },
+    "test": {
+      "type": "dict",
+      "keys": [
+        "raw_text",
+        "audio",
+        "vision",
+        "id",
+        "text",
+        "text_bert",
+        "audio_lengths",
+        "vision_lengths",
+        "annotations",
+        "classification_labels",
+        "regression_labels"
+      ],
+      "fields": {
+        "raw_text": {
+          "type": "ndarray",
+          "shape": [
+            4659
+          ],
+          "dtype": "<U1479"
+        },
+        "audio": {
+          "type": "ndarray",
+          "shape": [
+            4659,
+            500,
+            74
+          ],
+          "dtype": "float64",
+          "min": -52.60148239135742,
+          "max": 500.0
+        },
+        "vision": {
+          "type": "ndarray",
+          "shape": [
+            4659,
+            500,
+            35
+          ],
+          "dtype": "float64",
+          "min": -36.95429992675781,
+          "max": 28.583099365234375
+        },
+        "id": {
+          "type": "list",
+          "shape": [
+            4659
+          ],
+          "first_type": "str",
+          "first_value": "-6rXp3zJ3kc$_$9"
+        },
+        "text": {
+          "type": "ndarray",
+          "shape": [
+            4659,
+            50,
+            768
+          ],
+          "dtype": "float32",
+          "min": -10.011839866638184,
+          "max": 5.553917407989502
+        },
+        "text_bert": {
+          "type": "ndarray",
+          "shape": [
+            4659,
+            3,
+            50
+          ],
+          "dtype": "int64",
+          "min": 0.0,
+          "max": 29658.0
+        },
+        "audio_lengths": {
+          "type": "list",
+          "shape": [
+            4659
+          ],
+          "first_type": "int"
+        },
+        "vision_lengths": {
+          "type": "list",
+          "shape": [
+            4659
+          ],
+          "first_type": "int"
+        },
+        "annotations": {
+          "type": "list",
+          "shape": [
+            4659
+          ],
+          "first_type": "str",
+          "first_value": "Positive"
+        },
+        "classification_labels": {
+          "type": "ndarray",
+          "shape": [
+            4659
+          ],
+          "dtype": "float64",
+          "min": 0.0,
+          "max": 2.0
+        },
+        "regression_labels": {
+          "type": "ndarray",
+          "shape": [
+            4659
+          ],
+          "dtype": "float64",
+          "min": -3.0,
+          "max": 3.0
+        }
+      }
+    }
+  }
+}
+
+========================================================================
+CHSIMS DATASET AUDIT
+========================================================================
+{
+  "path": "/home/insuper/CSER_DATA/processed/CHSIMS/unaligned_39.pkl",
+  "top_type": "dict",
+  "top_keys": [
+    "train",
+    "valid",
+    "test"
+  ],
+  "splits": {
+    "train": {
+      "type": "dict",
+      "keys": [
+        "raw_text",
+        "text_bert",
+        "audio_lengths",
+        "vision_lengths",
+        "classification_labels",
+        "regression_labels",
+        "classification_labels_T",
+        "regression_labels_T",
+        "classification_labels_A",
+        "regression_labels_A",
+        "classification_labels_V",
+        "regression_labels_V",
+        "text",
+        "audio",
+        "vision",
+        "id"
+      ],
+      "fields": {
+        "raw_text": {
+          "type": "list",
+          "shape": [
+            1368
+          ],
+          "first_type": "str",
+          "first_value": "\u95ed\u5634\uff0c\u4e0d\u662f\u6765\u6293\u4f60\u7684\u3002"
+        },
+        "text_bert": {
+          "type": "ndarray",
+          "shape": [
+            1368,
+            3,
+            39
+          ],
+          "dtype": "int64",
+          "min": 0.0,
+          "max": 11025.0
+        },
+        "audio_lengths": {
+          "type": "list",
+          "shape": [
+            1368
+          ],
+          "first_type": "int"
+        },
+        "vision_lengths": {
+          "type": "list",
+          "shape": [
+            1368
+          ],
+          "first_type": "int"
+        },
+        "classification_labels": {
+          "type": "ndarray",
+          "shape": [
+            1368
+          ],
+          "dtype": "float64",
+          "min": 0.0,
+          "max": 2.0
+        },
+        "regression_labels": {
+          "type": "ndarray",
+          "shape": [
+            1368
+          ],
+          "dtype": "float64",
+          "min": -1.0,
+          "max": 1.0
+        },
+        "classification_labels_T": {
+          "type": "ndarray",
+          "shape": [
+            1368
+          ],
+          "dtype": "float64",
+          "min": 0.0,
+          "max": 2.0
+        },
+        "regression_labels_T": {
+          "type": "ndarray",
+          "shape": [
+            1368
+          ],
+          "dtype": "float64",
+          "min": -1.0,
+          "max": 1.0
+        },
+        "classification_labels_A": {
+          "type": "ndarray",
+          "shape": [
+            1368
+          ],
+          "dtype": "float64",
+          "min": 0.0,
+          "max": 2.0
+        },
+        "regression_labels_A": {
+          "type": "ndarray",
+          "shape": [
+            1368
+          ],
+          "dtype": "float64",
+          "min": -1.0,
+          "max": 1.0
+        },
+        "classification_labels_V": {
+          "type": "ndarray",
+          "shape": [
+            1368
+          ],
+          "dtype": "float64",
+          "min": 0.0,
+          "max": 2.0
+        },
+        "regression_labels_V": {
+          "type": "ndarray",
+          "shape": [
+            1368
+          ],
+          "dtype": "float64",
+          "min": -1.0,
+          "max": 1.0
+        },
+        "text": {
+          "type": "ndarray",
+          "shape": [
+            1368,
+            39,
+            768
+          ],
+          "dtype": "float32",
+          "min": -6.7160444259643555,
+          "max": 17.476428985595703
+        },
+        "audio": {
+          "type": "ndarray",
+          "shape": [
+            1368,
+            400,
+            33
+          ],
+          "dtype": "float64",
+          "min": -827.6748046875,
+          "max": 276.5599365234375
+        },
+        "vision": {
+          "type": "ndarray",
+          "shape": [
+            1368,
+            55,
+            709
+          ],
+          "dtype": "float64",
+          "min": -15151193.0,
+          "max": 27619360.0
+        },
+        "id": {
+          "type": "list",
+          "shape": [
+            1368
+          ],
+          "first_type": "str",
+          "first_value": "video_0018$_$0004"
+        }
+      }
+    },
+    "valid": {
+      "type": "dict",
+      "keys": [
+        "raw_text",
+        "text_bert",
+        "audio_lengths",
+        "vision_lengths",
+        "classification_labels",
+        "regression_labels",
+        "classification_labels_T",
+        "regression_labels_T",
+        "classification_labels_A",
+        "regression_labels_A",
+        "classification_labels_V",
+        "regression_labels_V",
+        "text",
+        "audio",
+        "vision",
+        "id"
+      ],
+      "fields": {
+        "raw_text": {
+          "type": "list",
+          "shape": [
+            456
+          ],
+          "first_type": "str",
+          "first_value": "\u56e0\u4e3a\u90a3\u4e2a\u5236\u7247\u4eba\u662f\u6211\u7684\u8001\u540c\u5b66"
+        },
+        "text_bert": {
+          "type": "ndarray",
+          "shape": [
+            456,
+            3,
+            39
+          ],
+          "dtype": "int64",
+          "min": 0.0,
+          "max": 9377.0
+        },
+        "audio_lengths": {
+          "type": "list",
+          "shape": [
+            456
+          ],
+          "first_type": "int"
+        },
+        "vision_lengths": {
+          "type": "list",
+          "shape": [
+            456
+          ],
+          "first_type": "int"
+        },
+        "classification_labels": {
+          "type": "ndarray",
+          "shape": [
+            456
+          ],
+          "dtype": "float64",
+          "min": 0.0,
+          "max": 2.0
+        },
+        "regression_labels": {
+          "type": "ndarray",
+          "shape": [
+            456
+          ],
+          "dtype": "float64",
+          "min": -1.0,
+          "max": 1.0
+        },
+        "classification_labels_T": {
+          "type": "ndarray",
+          "shape": [
+            456
+          ],
+          "dtype": "float64",
+          "min": 0.0,
+          "max": 2.0
+        },
+        "regression_labels_T": {
+          "type": "ndarray",
+          "shape": [
+            456
+          ],
+          "dtype": "float64",
+          "min": -1.0,
+          "max": 1.0
+        },
+        "classification_labels_A": {
+          "type": "ndarray",
+          "shape": [
+            456
+          ],
+          "dtype": "float64",
+          "min": 0.0,
+          "max": 2.0
+        },
+        "regression_labels_A": {
+          "type": "ndarray",
+          "shape": [
+            456
+          ],
+          "dtype": "float64",
+          "min": -1.0,
+          "max": 1.0
+        },
+        "classification_labels_V": {
+          "type": "ndarray",
+          "shape": [
+            456
+          ],
+          "dtype": "float64",
+          "min": 0.0,
+          "max": 2.0
+        },
+        "regression_labels_V": {
+          "type": "ndarray",
+          "shape": [
+            456
+          ],
+          "dtype": "float64",
+          "min": -1.0,
+          "max": 1.0
+        },
+        "text": {
+          "type": "ndarray",
+          "shape": [
+            456,
+            39,
+            768
+          ],
+          "dtype": "float32",
+          "min": -6.7295331954956055,
+          "max": 17.591060638427734
+        },
+        "audio": {
+          "type": "ndarray",
+          "shape": [
+            456,
+            400,
+            33
+          ],
+          "dtype": "float64",
+          "min": -811.0225219726562,
+          "max": 262.18408203125
+        },
+        "vision": {
+          "type": "ndarray",
+          "shape": [
+            456,
+            55,
+            709
+          ],
+          "dtype": "float64",
+          "min": -15151193.0,
+          "max": 27619360.0
+        },
+        "id": {
+          "type": "list",
+          "shape": [
+            456
+          ],
+          "first_type": "str",
+          "first_value": "video_0038$_$0028"
+        }
+      }
+    },
+    "test": {
+      "type": "dict",
+      "keys": [
+        "raw_text",
+        "text_bert",
+        "audio_lengths",
+        "vision_lengths",
+        "classification_labels",
+        "regression_labels",
+        "classification_labels_T",
+        "regression_labels_T",
+        "classification_labels_A",
+        "regression_labels_A",
+        "classification_labels_V",
+        "regression_labels_V",
+        "text",
+        "audio",
+        "vision",
+        "id"
+      ],
+      "fields": {
+        "raw_text": {
+          "type": "list",
+          "shape": [
+            457
+          ],
+          "first_type": "str",
+          "first_value": "\u8fd9\u4e8b\u7ed3\u5a5a\u524d\u54b1\u4fe9\u4e0d\u662f\u8bf4\u597d\u4e86\uff1f"
+        },
+        "text_bert": {
+          "type": "ndarray",
+          "shape": [
+            457,
+            3,
+            39
+          ],
+          "dtype": "int64",
+          "min": 0.0,
+          "max": 13231.0
+        },
+        "audio_lengths": {
+          "type": "list",
+          "shape": [
+            457
+          ],
+          "first_type": "int"
+        },
+        "vision_lengths": {
+          "type": "list",
+          "shape": [
+            457
+          ],
+          "first_type": "int"
+        },
+        "classification_labels": {
+          "type": "ndarray",
+          "shape": [
+            457
+          ],
+          "dtype": "float64",
+          "min": 0.0,
+          "max": 2.0
+        },
+        "regression_labels": {
+          "type": "ndarray",
+          "shape": [
+            457
+          ],
+          "dtype": "float64",
+          "min": -1.0,
+          "max": 1.0
+        },
+        "classification_labels_T": {
+          "type": "ndarray",
+          "shape": [
+            457
+          ],
+          "dtype": "float64",
+          "min": 0.0,
+          "max": 2.0
+        },
+        "regression_labels_T": {
+          "type": "ndarray",
+          "shape": [
+            457
+          ],
+          "dtype": "float64",
+          "min": -1.0,
+          "max": 1.0
+        },
+        "classification_labels_A": {
+          "type": "ndarray",
+          "shape": [
+            457
+          ],
+          "dtype": "float64",
+          "min": 0.0,
+          "max": 2.0
+        },
+        "regression_labels_A": {
+          "type": "ndarray",
+          "shape": [
+            457
+          ],
+          "dtype": "float64",
+          "min": -1.0,
+          "max": 1.0
+        },
+        "classification_labels_V": {
+          "type": "ndarray",
+          "shape": [
+            457
+          ],
+          "dtype": "float64",
+          "min": 0.0,
+          "max": 2.0
+        },
+        "regression_labels_V": {
+          "type": "ndarray",
+          "shape": [
+            457
+          ],
+          "dtype": "float64",
+          "min": -1.0,
+          "max": 1.0
+        },
+        "text": {
+          "type": "ndarray",
+          "shape": [
+            457,
+            39,
+            768
+          ],
+          "dtype": "float32",
+          "min": -6.67378568649292,
+          "max": 17.24007797241211
+        },
+        "audio": {
+          "type": "ndarray",
+          "shape": [
+            457,
+            400,
+            33
+          ],
+          "dtype": "float64",
+          "min": -817.0595703125,
+          "max": 266.6017150878906
+        },
+        "vision": {
+          "type": "ndarray",
+          "shape": [
+            457,
+            55,
+            709
+          ],
+          "dtype": "float64",
+          "min": -15151193.0,
+          "max": 27619360.0
+        },
+        "id": {
+          "type": "list",
+          "shape": [
+            457
+          ],
+          "first_type": "str",
+          "first_value": "video_0003$_$0006"
+        }
+      }
+    }
+  }
+}
+
+========================================================================
+CURRENT SCRIPT TRANSFER AUDIT
+========================================================================
+{
+  "scripts/train_bert_baseline.py": {
+    "path": "/home/insuper/CSER-Net/scripts/train_bert_baseline.py",
+    "arguments": [
+      "--dataset",
+      "--seed",
+      "--gpu",
+      "--batch-size",
+      "--epochs",
+      "--patience",
+      "--bert-lr",
+      "--head-lr",
+      "--weight-decay",
+      "--dropout",
+      "--num-workers"
+    ],
+    "dataset_tokens": [
+      {
+        "token": "mosi",
+        "count": 1
+      },
+      {
+        "token": "MOSI",
+        "count": 1
+      },
+      {
+        "token": "mosei",
+        "count": 1
+      },
+      {
+        "token": "MOSEI",
+        "count": 1
+      }
+    ]
+  },
+  "scripts/build_dynamic_evidence_nodes.py": {
+    "path": "/home/insuper/CSER-Net/scripts/build_dynamic_evidence_nodes.py",
+    "arguments": [],
+    "dataset_tokens": [
+      {
+        "token": "mosi",
+        "count": 2
+      },
+      {
+        "token": "MOSI",
+        "count": 1
+      }
+    ]
+  },
+  "scripts/build_counterfactual_evidence_cache.py": {
+    "path": "/home/insuper/CSER-Net/scripts/build_counterfactual_evidence_cache.py",
+    "arguments": [],
+    "dataset_tokens": [
+      {
+        "token": "mosi",
+        "count": 3
+      },
+      {
+        "token": "MOSI",
+        "count": 1
+      }
+    ]
+  },
+  "scripts/build_robust_evidence_cache.py": {
+    "path": "/home/insuper/CSER-Net/scripts/build_robust_evidence_cache.py",
+    "arguments": [],
+    "dataset_tokens": [
+      {
+        "token": "mosi",
+        "count": 4
+      },
+      {
+        "token": "MOSI",
+        "count": 1
+      }
+    ]
+  },
+  "scripts/build_av_evidence_cache.py": {
+    "path": "/home/insuper/CSER-Net/scripts/build_av_evidence_cache.py",
+    "arguments": [],
+    "dataset_tokens": [
+      {
+        "token": "mosi",
+        "count": 3
+      },
+      {
+        "token": "MOSI",
+        "count": 1
+      }
+    ]
+  },
+  "scripts/train_text_conditioned_nonverbal_suite.py": {
+    "path": "/home/insuper/CSER-Net/scripts/train_text_conditioned_nonverbal_suite.py",
+    "arguments": [
+      "--gpu",
+      "--batch-size",
+      "--epochs",
+      "--patience",
+      "--lr",
+      "--weight-decay",
+      "--seed"
+    ],
+    "dataset_tokens": [
+      {
+        "token": "mosi",
+        "count": 2
+      }
+    ]
+  }
+}
+
+MANIFEST: /home/insuper/CSER-Net/outputs/final_freeze/mosi_architecture_manifest.json
+TRANSFER AUDIT: /home/insuper/CSER-Net/outputs/final_freeze/crossdataset_transfer_audit.json

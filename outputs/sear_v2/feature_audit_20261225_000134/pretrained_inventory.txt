@@ -1,0 +1,3 @@
+total 8.0K
+drwxrwxr-x 2 insuper insuper 4.0K 10月  8 22:30 bert-base-chinese
+drwxrwxr-x 3 insuper insuper 4.0K 10月  7 17:09 bert-base-uncased

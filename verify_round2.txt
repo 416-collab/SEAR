@@ -1,0 +1,1647 @@
+
+======================================================================
+V11 commands as typed
+======================================================================
+
+======================================================================
+V11a full-train epoch rule
+======================================================================
+
+##### scripts/build_chsims_oof_base.py lines 1186-1560 of 1560
+ 1186  def finalize(args):
+ 1187      train_dataset = (
+ 1188          MMSAPickleDataset(
+ 1189              DATA_PATH,
+ 1190              "train"
+ 1191          )
+ 1192      )
+ 1193  
+ 1194      valid_dataset = (
+ 1195          MMSAPickleDataset(
+ 1196              DATA_PATH,
+ 1197              "valid"
+ 1198          )
+ 1199      )
+ 1200  
+ 1201      n = len(
+ 1202          train_dataset
+ 1203      )
+ 1204  
+ 1205      oof_predictions = np.full(
+ 1206          n,
+ 1207          np.nan,
+ 1208          dtype=np.float64
+ 1209      )
+ 1210  
+ 1211      oof_labels = np.full(
+ 1212          n,
+ 1213          np.nan,
+ 1214          dtype=np.float64
+ 1215      )
+ 1216  
+ 1217      assigned = np.zeros(
+ 1218          n,
+ 1219          dtype=np.int64
+ 1220      )
+ 1221  
+ 1222      best_epochs = []
+ 1223  
+ 1224      fold_metrics = []
+ 1225  
+ 1226      for fold in range(
+ 1227          N_FOLDS
+ 1228      ):
+ 1229          npz_path = (
+ 1230              OUT_DIR
+ 1231              / f"fold_{fold}.npz"
+ 1232          )
+ 1233  
+ 1234          summary_path = (
+ 1235              OUT_DIR
+ 1236              / f"fold_{fold}_summary.json"
+ 1237          )
+ 1238  
+ 1239          if (
+ 1240              not npz_path.exists()
+ 1241              or not summary_path.exists()
+ 1242          ):
+ 1243              raise FileNotFoundError(
+ 1244                  f"Missing fold {fold}"
+ 1245              )
+ 1246  
+ 1247          data = np.load(
+ 1248              npz_path,
+ 1249              allow_pickle=False
+ 1250          )
+ 1251  
+ 1252          summary = json.loads(
+ 1253              summary_path.read_text()
+ 1254          )
+ 1255  
+ 1256          indices = data[
+ 1257              "indices"
+ 1258          ].astype(
+ 1259              np.int64
+ 1260          )
+ 1261  
+ 1262          oof_predictions[
+ 1263              indices
+ 1264          ] = data[
+ 1265              "predictions"
+ 1266          ]
+ 1267  
+ 1268          oof_labels[
+ 1269              indices
+ 1270          ] = data[
+ 1271              "labels"
+ 1272          ]
+ 1273  
+ 1274          assigned[
+ 1275              indices
+ 1276          ] += 1
+ 1277  
+ 1278          best_epochs.append(
+ 1279              int(
+ 1280                  summary[
+ 1281                      "best_epoch"
+ 1282                  ]
+ 1283              )
+ 1284          )
+ 1285  
+ 1286          fold_metrics.append(
+ 1287              summary[
+ 1288                  "held_metrics"
+ 1289              ]
+ 1290          )
+ 1291  
+ 1292      if not np.all(
+ 1293          assigned == 1
+ 1294      ):
+ 1295          raise RuntimeError(
+ 1296              "Every train sample must receive "
+ 1297              "exactly one OOF prediction"
+ 1298          )
+ 1299  
+ 1300      if (
+ 1301          np.isnan(
+ 1302              oof_predictions
+ 1303          ).any()
+ 1304      ):
+ 1305          raise RuntimeError(
+ 1306              "OOF prediction missing"
+ 1307          )
+ 1308  
+ 1309      full_epochs = int(
+ 1310          round(
+ 1311              float(
+ 1312                  np.median(
+ 1313                      best_epochs
+ 1314                  )
+ 1315              )
+ 1316          )
+ 1317      )
+ 1318  
+ 1319      full_epochs = max(
+ 1320          full_epochs,
+ 1321          1
+ 1322      )
+ 1323  
+ 1324      print()
+ 1325      print(
+ 1326          "OOF BEST EPOCHS:",
+ 1327          best_epochs
+ 1328      )
+ 1329  
+ 1330      print(
+ 1331          "FULL TRAIN EPOCHS "
+ 1332          "(median):",
+ 1333          full_epochs
+ 1334      )
+ 1335  
+ 1336      device = torch.device(
+ 1337          f"cuda:{args.gpu}"
+ 1338      )
+ 1339  
+ 1340      full_model = (
+ 1341          train_full_model(
+ 1342              train_dataset,
+ 1343              full_epochs,
+ 1344              device,
+ 1345              args.batch_size
+ 1346          )
+ 1347      )
+ 1348  
+ 1349      valid_indices = np.arange(
+ 1350          len(
+ 1351              valid_dataset
+ 1352          ),
+ 1353          dtype=np.int64
+ 1354      )
+ 1355  
+ 1356      valid_loader = make_loader(
+ 1357          valid_dataset,
+ 1358          valid_indices,
+ 1359          args.batch_size,
+ 1360          False,
+ 1361          BASE_SEED
+ 1362      )
+ 1363  
+ 1364      (
+ 1365          valid_ids,
+ 1366          valid_labels,
+ 1367          valid_predictions
+ 1368      ) = predict_loader(
+ 1369          full_model,
+ 1370          valid_loader,
+ 1371          device
+ 1372      )
+ 1373  
+ 1374      checkpoint_path = (
+ 1375          OUT_DIR
+ 1376          / "full_train_checkpoint.pt"
+ 1377      )
+ 1378  
+ 1379      torch.save(
+ 1380          {
+ 1381              "model": (
+ 1382                  full_model.state_dict()
+ 1383              ),
+ 1384              "epochs": (
+ 1385                  full_epochs
+ 1386              ),
+ 1387              "base_seed": (
+ 1388                  BASE_SEED
+ 1389              ),
+ 1390              "protocol": (
+ 1391                  "train_only_grouped_nested_epoch_"
+ 1392                  "selection_then_full_refit"
+ 1393              )
+ 1394          },
+ 1395          checkpoint_path
+ 1396      )
+ 1397  
+ 1398      train_ids = np.asarray(
+ 1399          train_dataset.ids,
+ 1400          dtype=str
+ 1401      )
+ 1402  
+ 1403      train_labels = np.asarray(
+ 1404          train_dataset.labels,
+ 1405          dtype=np.float64
+ 1406      )
+ 1407  
+ 1408      if not np.allclose(
+ 1409          train_labels,
+ 1410          oof_labels
+ 1411      ):
+ 1412          raise RuntimeError(
+ 1413              "OOF labels do not align with "
+ 1414              "original train order"
+ 1415          )
+ 1416  
+ 1417      np.savez(
+ 1418          OUT_DIR
+ 1419          / "clean_oof_base.npz",
+ 1420          train_ids=train_ids,
+ 1421          train_labels=train_labels,
+ 1422          train_oof_predictions=(
+ 1423              oof_predictions
+ 1424          ),
+ 1425          valid_ids=np.asarray(
+ 1426              valid_ids,
+ 1427              dtype=str
+ 1428          ),
+ 1429          valid_labels=(
+ 1430              valid_labels
+ 1431          ),
+ 1432          valid_base_predictions=(
+ 1433              valid_predictions
+ 1434          )
+ 1435      )
+ 1436  
+ 1437      summary = {
+ 1438          "dataset": "chsims",
+ 1439          "base_seed": (
+ 1440              BASE_SEED
+ 1441          ),
+ 1442          "protocol": (
+ 1443              "5_fold_video_grouped_outer_oof_"
+ 1444              "with_inner_grouped_epoch_selection"
+ 1445          ),
+ 1446          "test_touched": False,
+ 1447          "fold_best_epochs": (
+ 1448              best_epochs
+ 1449          ),
+ 1450          "full_train_epochs": (
+ 1451              full_epochs
+ 1452          ),
+ 1453          "oof_train_metrics": metrics(
+ 1454              train_labels,
+ 1455              oof_predictions
+ 1456          ),
+ 1457          "official_validation_base_metrics": (
+ 1458              metrics(
+ 1459                  valid_labels,
+ 1460                  valid_predictions
+ 1461              )
+ 1462          ),
+ 1463          "fold_held_metrics": (
+ 1464              fold_metrics
+ 1465          ),
+ 1466          "checkpoint": str(
+ 1467              checkpoint_path
+ 1468          )
+ 1469      }
+ 1470  
+ 1471      (
+ 1472          OUT_DIR
+ 1473          / "clean_oof_summary.json"
+ 1474      ).write_text(
+ 1475          json.dumps(
+ 1476              summary,
+ 1477              indent=2
+ 1478          )
+ 1479      )
+ 1480  
+ 1481      print()
+ 1482      print(
+ 1483          "CH-SIMS CLEAN OOF BASE SUMMARY"
+ 1484      )
+ 1485  
+ 1486      print(
+ 1487          json.dumps(
+ 1488              summary,
+ 1489              indent=2
+ 1490          )
+ 1491      )
+ 1492  
+ 1493      print()
+ 1494      print(
+ 1495          "IMPORTANT: TEST SPLIT WAS NOT LOADED"
+ 1496      )
+ 1497  
+ 1498  
+ 1499  def main():
+ 1500      parser = argparse.ArgumentParser()
+ 1501  
+ 1502      parser.add_argument(
+ 1503          "--fold",
+ 1504          type=int,
+ 1505          choices=list(
+ 1506              range(
+ 1507                  N_FOLDS
+ 1508              )
+ 1509          )
+ 1510      )
+ 1511  
+ 1512      parser.add_argument(
+ 1513          "--finalize",
+ 1514          action="store_true"
+ 1515      )
+ 1516  
+ 1517      parser.add_argument(
+ 1518          "--gpu",
+ 1519          type=int,
+ 1520          default=0
+ 1521      )
+ 1522  
+ 1523      parser.add_argument(
+ 1524          "--batch-size",
+ 1525          type=int,
+ 1526          default=16
+ 1527      )
+ 1528  
+ 1529      parser.add_argument(
+ 1530          "--max-epochs",
+ 1531          type=int,
+ 1532          default=40
+ 1533      )
+ 1534  
+ 1535      parser.add_argument(
+ 1536          "--patience",
+ 1537          type=int,
+ 1538          default=5
+ 1539      )
+ 1540  
+ 1541      args = parser.parse_args()
+ 1542  
+ 1543      if args.finalize:
+ 1544          finalize(
+ 1545              args
+ 1546          )
+ 1547          return
+ 1548  
+ 1549      if args.fold is None:
+ 1550          raise SystemExit(
+ 1551              "Use --fold 0..4 or --finalize"
+ 1552          )
+ 1553  
+ 1554      run_fold(
+ 1555          args
+ 1556      )
+ 1557  
+ 1558  
+ 1559  if __name__ == "__main__":
+ 1560      main()
+
+##### outputs/chsims_oof/base_seed_42/clean_oof_summary.json
+{
+ "dataset": "chsims",
+ "base_seed": 42,
+ "protocol": "5_fold_video_grouped_outer_oof_with_inner_grouped_epoch_selection",
+ "test_touched": false,
+ "fold_best_epochs": [
+  7,
+  10,
+  4,
+  18,
+  13
+ ],
+ "full_train_epochs": 10,
+ "oof_train_metrics": {
+  "mae": 0.41374108457171266,
+  "corr": 0.616033534516751,
+  "acc2_nonzero": 0.7950043066322137
+ },
+ "official_validation_base_metrics": {
+  "mae": 0.41419812851164717,
+  "corr": 0.6037099853855036,
+  "acc2_nonzero": 0.7855297157622739
+ },
+ "fold_held_metrics": [
+  {
+   "mae": 0.4393473337130511,
+   "corr": 0.5720666840147721,
+   "acc2_nonzero": 0.7543859649122807
+  },
+  {
+   "mae": 0.40730883896581993,
+   "corr": 0.644542945797346,
+   "acc2_nonzero": 0.8173913043478261
+  },
+  {
+   "mae": 0.4309966079686789,
+   "corr": 0.5954403503961191,
+   "acc2_nonzero": 0.7824267782426778
+  },
+  {
+   "mae": 0.37079531410470223,
+   "corr": 0.6728401081504738,
+   "acc2_nonzero": 0.8185840707964602
+  },
+  {
+   "mae": 0.4202636935036968,
+   "corr": 0.601783262307828,
+   "acc2_nonzero": 0.8025210084033614
+  }
+ ],
+ "checkpoint": "/home/insuper/CSER-Net/outputs/chsims_oof/base_seed_42/full_train_checkpoint.pt"
+}
+
+##### outputs/chsims_oof/base_seed_42/fold_0_summary.json
+{
+ "fold": 0,
+ "base_seed": 42,
+ "best_epoch": 7,
+ "best_inner_valid_mae": 0.4056736152455902,
+ "outer_train_samples": 1096,
+ "outer_held_samples": 272,
+ "held_groups": [
+  "video_0002",
+  "video_0007",
+  "video_0010",
+  "video_0016",
+  "video_0018",
+  "video_0021",
+  "video_0036",
+  "video_0042",
+  "video_0043",
+  "video_0056",
+  "video_0057",
+  "video_0060"
+ ],
+ "held_metrics": {
+  "mae": 0.4393473337130511,
+  "corr": 0.5720666840147721,
+  "acc2_nonzero": 0.7543859649122807
+ }
+}
+
+##### outputs/chsims_oof/base_seed_42/fold_1_summary.json
+{
+ "fold": 1,
+ "base_seed": 42,
+ "best_epoch": 10,
+ "best_inner_valid_mae": 0.4187714745290577,
+ "outer_train_samples": 1094,
+ "outer_held_samples": 274,
+ "held_groups": [
+  "video_0004",
+  "video_0006",
+  "video_0015",
+  "video_0020",
+  "video_0022",
+  "video_0027",
+  "video_0033",
+  "video_0047",
+  "video_0048",
+  "video_0051",
+  "video_0052",
+  "video_0053",
+  "video_0055"
+ ],
+ "held_metrics": {
+  "mae": 0.40730883896581993,
+  "corr": 0.644542945797346,
+  "acc2_nonzero": 0.8173913043478261
+ }
+}
+
+##### outputs/chsims_oof/base_seed_42/fold_2_summary.json
+{
+ "fold": 2,
+ "base_seed": 42,
+ "best_epoch": 4,
+ "best_inner_valid_mae": 0.4254474061562669,
+ "outer_train_samples": 1094,
+ "outer_held_samples": 274,
+ "held_groups": [
+  "video_0014",
+  "video_0023",
+  "video_0024",
+  "video_0025",
+  "video_0028",
+  "video_0029",
+  "video_0032",
+  "video_0035",
+  "video_0038",
+  "video_0049",
+  "video_0050",
+  "video_0058"
+ ],
+ "held_metrics": {
+  "mae": 0.4309966079686789,
+  "corr": 0.5954403503961191,
+  "acc2_nonzero": 0.7824267782426778
+ }
+}
+
+##### outputs/chsims_oof/base_seed_42/fold_3_summary.json
+{
+ "fold": 3,
+ "base_seed": 42,
+ "best_epoch": 18,
+ "best_inner_valid_mae": 0.449582549787703,
+ "outer_train_samples": 1095,
+ "outer_held_samples": 273,
+ "held_groups": [
+  "video_0005",
+  "video_0008",
+  "video_0011",
+  "video_0012",
+  "video_0013",
+  "video_0031",
+  "video_0034",
+  "video_0037",
+  "video_0039",
+  "video_0040",
+  "video_0045",
+  "video_0046"
+ ],
+ "held_metrics": {
+  "mae": 0.37079531410470223,
+  "corr": 0.6728401081504738,
+  "acc2_nonzero": 0.8185840707964602
+ }
+}
+
+##### outputs/chsims_oof/base_seed_42/fold_4_summary.json
+{
+ "fold": 4,
+ "base_seed": 42,
+ "best_epoch": 13,
+ "best_inner_valid_mae": 0.4180570774152307,
+ "outer_train_samples": 1093,
+ "outer_held_samples": 275,
+ "held_groups": [
+  "video_0001",
+  "video_0003",
+  "video_0009",
+  "video_0017",
+  "video_0019",
+  "video_0026",
+  "video_0030",
+  "video_0041",
+  "video_0044",
+  "video_0054",
+  "video_0059"
+ ],
+ "held_metrics": {
+  "mae": 0.4202636935036968,
+  "corr": 0.601783262307828,
+  "acc2_nonzero": 0.8025210084033614
+ }
+}
+
+======================================================================
+V11b residual run arguments
+======================================================================
+Traceback (most recent call last):
+  File "<stdin>", line 17, in run
+  File "<stdin>", line 30, in v11b
+  File "/home/insuper/miniconda3/envs/cser/lib/python3.10/pathlib.py", line 1134, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/home/insuper/miniconda3/envs/cser/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+IsADirectoryError: [Errno 21] Is a directory: 'logs/chsims_oof/selective_vision'
+
+##### scripts/train_chsims_oof_vision_residual.py lines 1200-1306 of 1306
+ 1200      checkpoint = torch.load(
+ 1201          out_dir
+ 1202          / "checkpoint.pt",
+ 1203          map_location=device,
+ 1204          weights_only=False
+ 1205      )
+ 1206  
+ 1207      model.load_state_dict(
+ 1208          checkpoint[
+ 1209              "model"
+ 1210          ]
+ 1211      )
+ 1212  
+ 1213      final_null_diff = (
+ 1214          null_invariance(
+ 1215              model,
+ 1216              valid_dataset,
+ 1217              device
+ 1218          )
+ 1219      )
+ 1220  
+ 1221      if final_null_diff != 0.0:
+ 1222          raise RuntimeError(
+ 1223              "NULL INVARIANCE FAILED "
+ 1224              f"AFTER TRAINING: "
+ 1225              f"{final_null_diff}"
+ 1226          )
+ 1227  
+ 1228      train_result = evaluate(
+ 1229          model,
+ 1230          train_loader,
+ 1231          device
+ 1232      )
+ 1233  
+ 1234      validation = evaluate(
+ 1235          model,
+ 1236          valid_loader,
+ 1237          device
+ 1238      )
+ 1239  
+ 1240      result = {
+ 1241          "dataset": "chsims",
+ 1242          "seed": args.seed,
+ 1243          "protocol": (
+ 1244              "clean_oof_selective_vision_"
+ 1245              "validation_only"
+ 1246          ),
+ 1247          "test_touched": False,
+ 1248          "best_epoch": (
+ 1249              checkpoint[
+ 1250                  "best_epoch"
+ 1251              ]
+ 1252          ),
+ 1253          "null_invariance": {
+ 1254              "before_training_max_abs_diff": (
+ 1255                  initial_null_diff
+ 1256              ),
+ 1257              "after_training_max_abs_diff": (
+ 1258                  final_null_diff
+ 1259              )
+ 1260          },
+ 1261          "train_oof": (
+ 1262              train_result
+ 1263          ),
+ 1264          "validation": (
+ 1265              validation
+ 1266          ),
+ 1267          "correction_scale": float(
+ 1268              torch.sigmoid(
+ 1269                  model.correction_logit
+ 1270              ).detach().cpu()
+ 1271          ),
+ 1272          "training": vars(
+ 1273              args
+ 1274          )
+ 1275      }
+ 1276  
+ 1277      (
+ 1278          out_dir
+ 1279          / "metrics.json"
+ 1280      ).write_text(
+ 1281          json.dumps(
+ 1282              result,
+ 1283              indent=2
+ 1284          )
+ 1285      )
+ 1286  
+ 1287      print()
+ 1288      print(
+ 1289          "CH-SIMS OOF SELECTIVE VISION RESULT"
+ 1290      )
+ 1291  
+ 1292      print(
+ 1293          json.dumps(
+ 1294              result,
+ 1295              indent=2
+ 1296          )
+ 1297      )
+ 1298  
+ 1299      print()
+ 1300      print(
+ 1301          "IMPORTANT: TEST SPLIT WAS NOT LOADED"
+ 1302      )
+ 1303  
+ 1304  
+ 1305  if __name__ == "__main__":
+ 1306      main()
+outputs/chsims_oof/selective_vision/seed_1/checkpoint.pt
+outputs/chsims_oof/selective_vision/seed_1/metrics.json
+outputs/chsims_oof/selective_vision/seed_2026/checkpoint.pt
+outputs/chsims_oof/selective_vision/seed_2026/metrics.json
+outputs/chsims_oof/selective_vision/seed_42/checkpoint.pt
+outputs/chsims_oof/selective_vision/seed_42/metrics.json
+
+##### outputs/chsims_oof/selective_vision/seed_1/metrics.json
+{
+ "dataset": "chsims",
+ "seed": 1,
+ "protocol": "clean_oof_selective_vision_validation_only",
+ "test_touched": false,
+ "best_epoch": 23,
+ "null_invariance": {
+  "before_training_max_abs_diff": 0.0,
+  "after_training_max_abs_diff": 0.0
+ },
+ "train_oof": {
+  "mae": 0.34584865553375355,
+  "corr": 0.719721129098356,
+  "acc2_nonzero": 0.8337639965546942,
+  "base_mae": 0.41374108457171266,
+  "base_corr": 0.6160335345167507,
+  "base_acc2_nonzero": 0.7950043066322137,
+  "mae_gain": 0.06789242903795911,
+  "mean_abs_correction": 0.14246356070303318,
+  "mean_vision_weight": 0.9275771182040354,
+  "mean_null_weight": 0.07242288321433149
+ },
+ "validation": {
+  "mae": 0.39280708656613633,
+  "corr": 0.6408175293757973,
+  "acc2_nonzero": 0.8087855297157622,
+  "base_mae": 0.41419812851164717,
+  "base_corr": 0.6037099853855036,
+  "base_acc2_nonzero": 0.7855297157622739,
+  "mae_gain": 0.021391041945510836,
+  "mean_abs_correction": 0.13985388308197463,
+  "mean_vision_weight": 0.9281125524257515,
+  "mean_null_weight": 0.07188744822445817
+ },
+ "correction_scale": 0.1677989661693573,
+ "training": {
+  "seed": 1,
+  "gpu": 0,
+  "epochs": 100,
+  "patience": 12,
+  "batch_size": 64,
+  "lr": 0.001,
+  "weight_decay": 0.0001
+ }
+}
+
+##### outputs/chsims_oof/selective_vision/seed_2026/metrics.json
+{
+ "dataset": "chsims",
+ "seed": 2026,
+ "protocol": "clean_oof_selective_vision_validation_only",
+ "test_touched": false,
+ "best_epoch": 36,
+ "null_invariance": {
+  "before_training_max_abs_diff": 0.0,
+  "after_training_max_abs_diff": 0.0
+ },
+ "train_oof": {
+  "mae": 0.31659004816578495,
+  "corr": 0.7633216681815393,
+  "acc2_nonzero": 0.8415159345391904,
+  "base_mae": 0.41374108457171266,
+  "base_corr": 0.6160335345167511,
+  "base_acc2_nonzero": 0.7950043066322137,
+  "mae_gain": 0.0971510364059277,
+  "mean_abs_correction": 0.1960301010550631,
+  "mean_vision_weight": 0.9744233709669231,
+  "mean_null_weight": 0.025576630358840984
+ },
+ "validation": {
+  "mae": 0.39297201557967226,
+  "corr": 0.6429196247908586,
+  "acc2_nonzero": 0.8062015503875969,
+  "base_mae": 0.41419812851164717,
+  "base_corr": 0.6037099853855036,
+  "base_acc2_nonzero": 0.7855297157622739,
+  "mae_gain": 0.021226112931974905,
+  "mean_abs_correction": 0.19000343597658406,
+  "mean_vision_weight": 0.9744435668514374,
+  "mean_null_weight": 0.025556435313071373
+ },
+ "correction_scale": 0.22246427834033966,
+ "training": {
+  "seed": 2026,
+  "gpu": 0,
+  "epochs": 100,
+  "patience": 12,
+  "batch_size": 64,
+  "lr": 0.001,
+  "weight_decay": 0.0001
+ }
+}
+
+##### outputs/chsims_oof/selective_vision/seed_42/metrics.json
+{
+ "dataset": "chsims",
+ "seed": 42,
+ "protocol": "clean_oof_selective_vision_validation_only",
+ "test_touched": false,
+ "best_epoch": 20,
+ "null_invariance": {
+  "before_training_max_abs_diff": 0.0,
+  "after_training_max_abs_diff": 0.0
+ },
+ "train_oof": {
+  "mae": 0.3438549358915124,
+  "corr": 0.7222867720432109,
+  "acc2_nonzero": 0.8268733850129198,
+  "base_mae": 0.41374108457171266,
+  "base_corr": 0.616033534516751,
+  "base_acc2_nonzero": 0.7950043066322137,
+  "mae_gain": 0.06988614868020027,
+  "mean_abs_correction": 0.1397758966283049,
+  "mean_vision_weight": 0.9778145392539731,
+  "mean_null_weight": 0.022185461747288738
+ },
+ "validation": {
+  "mae": 0.3982326580914097,
+  "corr": 0.6323331697758161,
+  "acc2_nonzero": 0.7932816537467701,
+  "base_mae": 0.41419812851164717,
+  "base_corr": 0.6037099853855036,
+  "base_acc2_nonzero": 0.7855297157622739,
+  "mae_gain": 0.015965470420237493,
+  "mean_abs_correction": 0.1341168149964161,
+  "mean_vision_weight": 0.9726613645927915,
+  "mean_null_weight": 0.027338635910158223
+ },
+ "correction_scale": 0.15850339829921722,
+ "training": {
+  "seed": 42,
+  "gpu": 1,
+  "epochs": 100,
+  "patience": 12,
+  "batch_size": 64,
+  "lr": 0.001,
+  "weight_decay": 0.0001
+ }
+}
+
+======================================================================
+V5a jieba version
+======================================================================
+jieba 0.42.1
+
+======================================================================
+V5b English node rules behind data/evidence/mosei
+======================================================================
+scripts/audit_explanations_context_batch.py | run_vision, positive_quantile, relation, text_thresholds, vision_thresholds, make_map, context_schema
+scripts/build_av_evidence_cache.py | load_b0, encode_text, encode_audio, encode_vision, predict_latent, make_segments, neighbor_replacement, make_perturbations, encode_segments, reliability, build_nodes, process_split, collect_modality, train_tau, add_qvr, modality_stats, serializable_node, strongest_examples
+scripts/build_context_embedding_cache.py | main
+scripts/build_counterfactual_evidence_cache.py | clean_text, normalize, valid_lemma, extract_content, extract_appraisal, extract_nodes, build_train_frequency, load_b0, tokenize_exact, node_token_indices, encode_original_tokens, predict_variants, process_split
+scripts/build_dynamic_evidence_nodes.py | clean_text, normalize, valid_word, content_nodes, appraisal_nodes, deduplicate, extract_split, main
+scripts/build_evidence_feature_cache.py | clean_text, normalize, overlapping_tokens, clean_node, clean_split, build_train_priors, load_b0, canonical_embeddings, contextualize_split, split_stats, main
+scripts/build_robust_evidence_cache.py | load_b0, predict_variants, reliability_from_effects, process_split, add_qvr, make_stats, collect_examples
+scripts/evaluate_mosei_semantic_seed.py | seed_all, clean_text, cache_path, checkpoint_path, output_dir, load_model, derive_thresholds, relation_label, tokenize_text, delete_span, node_key, flush_variants, summarise_faithfulness, analyse_split, main
+scripts/run_generic_evidence_stage.py | paths, replace_required, transform, main
+scripts/run_relation_graph_block.py | seed_all, thresholds, load_vision_core, eval_model, train_epoch, null_test, faithfulness, metadata_map, export_graph, train_seed, main
+scripts/train_cser_core.py | seed_everything, pad_tensor_list, make_collate, move_batch, metrics, run_epoch, main
+scripts/train_frozen_vision_transfer.py | seed_all, configure, full_eval, verify_base, main
+
+##### scripts/run_generic_evidence_stage.py lines 1-171 of 171
+    1  import argparse
+    2  import os
+    3  from pathlib import Path
+    4  
+    5  ROOT = Path(__file__).resolve().parents[1]
+    6  
+    7  DATASETS = {
+    8      "mosi": "/home/insuper/CSER_DATA/processed/MOSI/unaligned_50.pkl",
+    9      "mosei": "/home/insuper/CSER_DATA/processed/MOSEI/unaligned_50.pkl",
+   10  }
+   11  
+   12  SOURCES = {
+   13      "counterfactual": ROOT / "scripts/build_counterfactual_evidence_cache.py",
+   14      "robust": ROOT / "scripts/build_robust_evidence_cache.py",
+   15      "av": ROOT / "scripts/build_av_evidence_cache.py",
+   16  }
+   17  
+   18  
+   19  def paths(dataset, seed):
+   20      d = ROOT / "data/evidence" / dataset / f"seed_{seed}"
+   21      d.mkdir(parents=True, exist_ok=True)
+   22  
+   23      return {
+   24          "data": DATASETS[dataset],
+   25          "b0": str(
+   26              ROOT
+   27              / "outputs/baseline_bert"
+   28              / dataset
+   29              / f"seed_{seed}"
+   30              / "checkpoint.pt"
+   31          ),
+   32          "counterfactual": str(d / "counterfactual.pt"),
+   33          "counterfactual_audit": str(d / "counterfactual_audit.json"),
+   34          "robust": str(d / "robust.pt"),
+   35          "robust_audit": str(d / "robust_audit.json"),
+   36          "av": str(d / "av.pt"),
+   37          "av_audit": str(d / "av_audit.json"),
+   38      }
+   39  
+   40  
+   41  def replace_required(source, old, new):
+   42      if old not in source:
+   43          raise RuntimeError(
+   44              f"Required source token not found: {old}"
+   45          )
+   46      return source.replace(old, new)
+   47  
+   48  
+   49  def transform(stage, dataset, seed):
+   50      source_path = SOURCES[stage]
+   51      source = source_path.read_text(encoding="utf-8")
+   52      p = paths(dataset, seed)
+   53  
+   54      source = replace_required(
+   55          source,
+   56          "/home/insuper/CSER_DATA/processed/MOSI/unaligned_50.pkl",
+   57          p["data"]
+   58      )
+   59  
+   60      source = replace_required(
+   61          source,
+   62          "outputs/baseline_bert/mosi/seed_42/checkpoint.pt",
+   63          p["b0"]
+   64      )
+   65  
+   66      if stage == "counterfactual":
+   67          source = replace_required(
+   68              source,
+   69              "data/evidence/mosi_counterfactual_evidence.pt",
+   70              p["counterfactual"]
+   71          )
+   72          source = replace_required(
+   73              source,
+   74              "data/evidence/mosi_counterfactual_evidence_audit.json",
+   75              p["counterfactual_audit"]
+   76          )
+   77  
+   78      elif stage == "robust":
+   79          source = replace_required(
+   80              source,
+   81              "data/evidence/mosi_counterfactual_evidence.pt",
+   82              p["counterfactual"]
+   83          )
+   84          source = replace_required(
+   85              source,
+   86              "data/evidence/mosi_robust_evidence.pt",
+   87              p["robust"]
+   88          )
+   89          source = replace_required(
+   90              source,
+   91              "data/evidence/mosi_robust_evidence_audit.json",
+   92              p["robust_audit"]
+   93          )
+   94  
+   95      elif stage == "av":
+   96          source = replace_required(
+   97              source,
+   98              "data/evidence/mosi_av_evidence.pt",
+   99              p["av"]
+  100          )
+  101          source = replace_required(
+  102              source,
+  103              "data/evidence/mosi_av_evidence_audit.json",
+  104              p["av_audit"]
+  105          )
+  106  
+  107      return source_path, source, p
+  108  
+  109  
+  110  def main():
+  111      parser = argparse.ArgumentParser()
+  112  
+  113      parser.add_argument(
+  114          "--dataset",
+  115          choices=DATASETS.keys(),
+  116          required=True
+  117      )
+  118  
+  119      parser.add_argument(
+  120          "--seed",
+  121          type=int,
+  122          required=True
+  123      )
+  124  
+  125      parser.add_argument(
+  126          "--stage",
+  127          choices=SOURCES.keys(),
+  128          required=True
+  129      )
+  130  
+  131      parser.add_argument(
+  132          "--gpu",
+  133          type=int,
+  134          default=0
+  135      )
+  136  
+  137      args = parser.parse_args()
+  138  
+  139      os.environ["CUDA_VISIBLE_DEVICES"] = str(args.gpu)
+  140  
+  141      source_path, source, p = transform(
+  142          args.stage,
+  143          args.dataset,
+  144          args.seed
+  145      )
+  146  
+  147      print("GENERIC EVIDENCE STAGE")
+  148      print("dataset=", args.dataset)
+  149      print("seed=", args.seed)
+  150      print("stage=", args.stage)
+  151      print("physical_gpu=", args.gpu)
+  152      print("b0=", p["b0"])
+  153  
+  154      scope = {
+  155          "__name__": "__main__",
+  156          "__file__": str(source_path),
+  157          "__package__": None,
+  158      }
+  159  
+  160      exec(
+  161          compile(
+  162              source,
+  163              str(source_path),
+  164              "exec"
+  165          ),
+  166          scope
+  167      )
+  168  
+  169  
+  170  if __name__ == "__main__":
+  171      main()
+
+##### scripts/train_frozen_vision_transfer.py lines 1-421 of 421
+    1  import argparse
+    2  import importlib
+    3  import json
+    4  import math
+    5  import random
+    6  import sys
+    7  from pathlib import Path
+    8  
+    9  import numpy as np
+   10  import torch
+   11  from torch.utils.data import DataLoader
+   12  
+   13  ROOT = Path(__file__).resolve().parents[1]
+   14  sys.path.insert(0, str(ROOT))
+   15  
+   16  from metrics.sentiment import sentiment_metrics
+   17  import scripts.train_cser_core as core
+   18  
+   19  
+   20  DATASETS = {
+   21      "mosi": {
+   22          "path": "/home/insuper/CSER_DATA/processed/MOSI/unaligned_50.pkl",
+   23          "range": (-3.0, 3.0)
+   24      },
+   25      "mosei": {
+   26          "path": "/home/insuper/CSER_DATA/processed/MOSEI/unaligned_50.pkl",
+   27          "range": (-3.0, 3.0)
+   28      }
+   29  }
+   30  
+   31  
+   32  def seed_all(seed):
+   33      random.seed(seed)
+   34      np.random.seed(seed)
+   35      torch.manual_seed(seed)
+   36      torch.cuda.manual_seed_all(seed)
+   37  
+   38  
+   39  def configure(dataset, seed):
+   40      d = ROOT / "data/evidence" / dataset / f"seed_{seed}"
+   41  
+   42      core.DATA_PATH = DATASETS[dataset]["path"]
+   43      core.TEXT_CACHE = str(d / "robust.pt")
+   44      core.AV_CACHE = str(d / "av.pt")
+   45  
+   46  
+   47  def full_eval(model, loader, suite, device, limits):
+   48      pred = []
+   49      base = []
+   50      labels = []
+   51      weights = []
+   52      corrections = []
+   53  
+   54      model.eval()
+   55  
+   56      with torch.no_grad():
+   57          for batch in loader:
+   58              batch = suite.move_batch(batch, device)
+   59  
+   60              out = suite.forward_mode(
+   61                  model,
+   62                  batch,
+   63                  "vision_reference"
+   64              )
+   65  
+   66              pred.extend(
+   67                  out["prediction"].cpu().tolist()
+   68              )
+   69  
+   70              base.extend(
+   71                  batch["base_prediction"].cpu().tolist()
+   72              )
+   73  
+   74              labels.extend(
+   75                  batch["label"].cpu().tolist()
+   76              )
+   77  
+   78              weights.extend(
+   79                  out["modality_weights"][:, 2].cpu().tolist()
+   80              )
+   81  
+   82              corrections.extend(
+   83                  out["correction"].abs().cpu().tolist()
+   84              )
+   85  
+   86      pred = np.asarray(pred, dtype=float)
+   87      base = np.asarray(base, dtype=float)
+   88      labels = np.asarray(labels, dtype=float)
+   89  
+   90      lo, hi = limits
+   91  
+   92      return {
+   93          "vision": sentiment_metrics(
+   94              labels,
+   95              np.clip(pred, lo, hi)
+   96          ),
+   97          "base": sentiment_metrics(
+   98              labels,
+   99              np.clip(base, lo, hi)
+  100          ),
+  101          "selection_mae": float(
+  102              np.mean(
+  103                  np.abs(pred - labels)
+  104              )
+  105          ),
+  106          "mean_vision_weight": float(
+  107              np.mean(weights)
+  108          ),
+  109          "mean_abs_correction": float(
+  110              np.mean(corrections)
+  111          )
+  112      }
+  113  
+  114  
+  115  def verify_base(dataset, seed, valid, test):
+  116      p = (
+  117          ROOT
+  118          / "outputs/baseline_bert"
+  119          / dataset
+  120          / f"seed_{seed}"
+  121          / "metrics.json"
+  122      )
+  123  
+  124      expected = json.loads(
+  125          p.read_text()
+  126      )
+  127  
+  128      dv = abs(
+  129          valid["base"]["mae"]
+  130          - expected["validation"]["mae"]
+  131      )
+  132  
+  133      dt = abs(
+  134          test["base"]["mae"]
+  135          - expected["test"]["mae"]
+  136      )
+  137  
+  138      passed = (
+  139          dv <= 1e-4
+  140          and dt <= 1e-4
+  141      )
+  142  
+  143      print("BASE CACHE INTEGRITY")
+  144      print("validation_mae_diff=", f"{dv:.12f}")
+  145      print("test_mae_diff=", f"{dt:.12f}")
+  146      print("PASSED=", passed)
+  147  
+  148      if not passed:
+  149          raise RuntimeError(
+  150              "Cached B0 does not reproduce baseline"
+  151          )
+  152  
+  153  
+  154  def main():
+  155      parser = argparse.ArgumentParser()
+  156  
+  157      parser.add_argument(
+  158          "--dataset",
+  159          choices=DATASETS.keys(),
+  160          required=True
+  161      )
+  162  
+  163      parser.add_argument(
+  164          "--seed",
+  165          type=int,
+  166          required=True
+  167      )
+  168  
+  169      parser.add_argument(
+  170          "--gpu",
+  171          type=int,
+  172          default=0
+  173      )
+  174  
+  175      parser.add_argument(
+  176          "--batch-size",
+  177          type=int,
+  178          default=32
+  179      )
+  180  
+  181      parser.add_argument(
+  182          "--epochs",
+  183          type=int,
+  184          default=40
+  185      )
+  186  
+  187      parser.add_argument(
+  188          "--patience",
+  189          type=int,
+  190          default=8
+  191      )
+  192  
+  193      parser.add_argument(
+  194          "--lr",
+  195          type=float,
+  196          default=1e-4
+  197      )
+  198  
+  199      parser.add_argument(
+  200          "--weight-decay",
+  201          type=float,
+  202          default=1e-4
+  203      )
+  204  
+  205      args = parser.parse_args()
+  206  
+  207      seed_all(args.seed)
+  208      configure(args.dataset, args.seed)
+  209  
+  210      suite = importlib.import_module(
+  211          "scripts.train_text_conditioned_nonverbal_suite"
+  212      )
+  213  
+  214      device = torch.device(
+  215          f"cuda:{args.gpu}"
+  216      )
+  217  
+  218      train_ds = suite.CSEREvidenceDataset(
+  219          "train"
+  220      )
+  221  
+  222      valid_ds = suite.CSEREvidenceDataset(
+  223          "valid"
+  224      )
+  225  
+  226      test_ds = suite.CSEREvidenceDataset(
+  227          "test"
+  228      )
+  229  
+  230      collate = suite.make_collate(
+  231          train_ds.text_dim,
+  232          train_ds.audio_dim,
+  233          train_ds.vision_dim
+  234      )
+  235  
+  236      train_loader = suite.make_train_loader(
+  237          train_ds,
+  238          collate,
+  239          args.batch_size,
+  240          args.seed
+  241      )
+  242  
+  243      valid_loader = DataLoader(
+  244          valid_ds,
+  245          batch_size=args.batch_size,
+  246          shuffle=False,
+  247          num_workers=0,
+  248          collate_fn=collate
+  249      )
+  250  
+  251      test_loader = DataLoader(
+  252          test_ds,
+  253          batch_size=args.batch_size,
+  254          shuffle=False,
+  255          num_workers=0,
+  256          collate_fn=collate
+  257      )
+  258  
+  259      model = suite.make_model(
+  260          train_ds,
+  261          device
+  262      )
+  263  
+  264      suite.hard_tests(
+  265          model,
+  266          valid_loader,
+  267          device
+  268      )
+  269  
+  270      optimizer = torch.optim.AdamW(
+  271          model.parameters(),
+  272          lr=args.lr,
+  273          weight_decay=args.weight_decay
+  274      )
+  275  
+  276      out_dir = (
+  277          ROOT
+  278          / "outputs/cser_frozen_vision"
+  279          / args.dataset
+  280          / f"seed_{args.seed}"
+  281      )
+  282  
+  283      out_dir.mkdir(
+  284          parents=True,
+  285          exist_ok=True
+  286      )
+  287  
+  288      best = math.inf
+  289      best_epoch = 0
+  290      wait = 0
+  291  
+  292      for epoch in range(
+  293          1,
+  294          args.epochs + 1
+  295      ):
+  296          train_loss = suite.train_epoch(
+  297              model,
+  298              train_loader,
+  299              device,
+  300              optimizer,
+  301              "vision_reference"
+  302          )
+  303  
+  304          val = suite.evaluate(
+  305              model,
+  306              valid_loader,
+  307              device,
+  308              "vision_reference"
+  309          )
+  310  
+  311          print(
+  312              f"epoch={epoch:02d} "
+  313              f"train={train_loss:.6f} "
+  314              f"val={val['mae']:.6f} "
+  315              f"base={val['base_mae']:.6f} "
+  316              f"gain={val['base_mae'] - val['mae']:+.6f} "
+  317              f"vw={val['mean_vision_weight']:.4f} "
+  318              f"delta={val['mean_abs_correction']:.5f}"
+  319          )
+  320  
+  321          if val["mae"] < best - 1e-6:
+  322              best = val["mae"]
+  323              best_epoch = epoch
+  324              wait = 0
+  325  
+  326              torch.save(
+  327                  {
+  328                      "model": model.state_dict(),
+  329                      "dataset": args.dataset,
+  330                      "seed": args.seed,
+  331                      "epoch": epoch,
+  332                      "selection_val_mae": best
+  333                  },
+  334                  out_dir / "checkpoint.pt"
+  335              )
+  336          else:
+  337              wait += 1
+  338  
+  339          if wait >= args.patience:
+  340              break
+  341  
+  342      checkpoint = torch.load(
+  343          out_dir / "checkpoint.pt",
+  344          map_location=device,
+  345          weights_only=False
+  346      )
+  347  
+  348      model.load_state_dict(
+  349          checkpoint["model"]
+  350      )
+  351  
+  352      valid = full_eval(
+  353          model,
+  354          valid_loader,
+  355          suite,
+  356          device,
+  357          DATASETS[args.dataset]["range"]
+  358      )
+  359  
+  360      test = full_eval(
+  361          model,
+  362          test_loader,
+  363          suite,
+  364          device,
+  365          DATASETS[args.dataset]["range"]
+  366      )
+  367  
+  368      verify_base(
+  369          args.dataset,
+  370          args.seed,
+  371          valid,
+  372          test
+  373      )
+  374  
+  375      result = {
+  376          "protocol": (
+  377              "frozen_mosi_null_gated_selective_vision_transfer"
+  378          ),
+  379          "architecture_selected_on_this_dataset": False,
+  380          "dataset": args.dataset,
+  381          "seed": args.seed,
+  382          "best_epoch": best_epoch,
+  383          "validation": valid,
+  384          "test": test,
+  385          "validation_gain_mae": (
+  386              valid["base"]["mae"]
+  387              - valid["vision"]["mae"]
+  388          ),
+  389          "test_gain_mae": (
+  390              test["base"]["mae"]
+  391              - test["vision"]["mae"]
+  392          )
+  393      }
+  394  
+  395      (
+  396          out_dir
+  397          / "metrics.json"
+  398      ).write_text(
+  399          json.dumps(
+  400              result,
+  401              indent=2
+  402          )
+  403      )
+  404  
+  405      print()
+  406      print("FROZEN VISION TRANSFER RESULT")
+  407      print(
+  408          json.dumps(
+  409              result,
+  410              indent=2
+  411          )
+  412      )
+  413  
+  414      print(
+  415          "OUTPUT:",
+  416          out_dir
+  417      )
+  418  
+  419  
+  420  if __name__ == "__main__":
+  421      main()
+{'protocol': "'three_perturbation_consensus_evidence'", 'perturbations': "['mask', 'unk', 'attention_drop']", 'tau_source': "'train_median_robust_absolute_effect'", 'tau': '0.06425970792770386', 'q_definition': "'1-exp(-robust_abs/tau)'", 'v_definition': "'tanh(robust_effect/tau)'", 'r_definition': "'perturbation_sign_magnitude_stability'", 'scalar_feature_order': "['mask_effect', 'unk_effect', 'drop_effect', 'robust_effect', 'robust_absolute_effect', 'perturbation_reliability', 'train_support_norm', 'seen_in_train']", 'splits': ['train', 'valid', 'test']}
+{"id": "-3g5yACwYnA$_$10", "target_embedding": "tensor([ 1.3171e-01,  5.2094e-02, -1.4075e-01,  3.2568e-01, -1.5182e-02,\n         5.5176e-01, -1.2683e-01,  1.1346e-01,  3.4082e-01,  3.2886e-01,\n         7.3389e-01,  1.4795e-01, -7.6965e-02, -4.7394e-02,  5.0342e-01,\n        -5.6488e-02,  4.4434e-01,  2.9004e-01,  3.3081e-02,  4.3774e-01,\n        -9.9426e-02,  3.5962e-01, -1.2708e-01, -1.2805e-01,  7.6562e-01,\n        -9.7717e-02,  2.9736e-01,  2.8442e-01, -1.4709e-01,  4.3433e-01,\n        -1.2537e-01, -1.4258e-01,  4.6777e-01, -9.5215e-03, -3.6285e-02,\n         1.3782e-01, -1.3513e-01, -2.2755e-03,  2.5970e-02, -1.1108e-01,\n        -5.8861e-03,  2.3840e-01,  4.5825e-01,  5.8057e-01,  3.1055e-01,\n         1.1162e+00, -1.5186e-01, -1.6467e-01, -1.1609e-01,  1.0176e+00,\n         6.9775e-01,  4.0991e-01,  1.7395e-01, -1.2878e-01, -1.7538e-03,\n         5.0195e-01, -1.6064e-01,  1.7224e-01,  6.0742e-01, -6.1523e-02,\n        -1.2433e-01, -1.5613e-01, -9.8633e-02, -7.3425e-02, -1.1542e-01,\n        -1.5759e-01,  6.4014e-01,  3.9331e-01,  8.9697e-01, -4.3452e-05,\n         3.6914e-01,  1.8823e-01, -1.5918e-01,  2.0300e-01,  2.8833e-01,\n        -1.4258e-01,  5.3906e-01,  8.7695e-01,  1.9250e-01,  8.0615e-01,\n         1.5002e-01,  4.8187e-02,  3.4790e-01,  9.4421e-02, -1.5308e-01,\n         1.5808e-01,  5.0830e-01,  6.1133e-01,  7.1533e-01,  8.1641e-01,\n        -1.5430e-01,  3.5034e-02, -5.5450e-02,  1.7261e-01,  7.6123e-01,\n        -1.2305e-01,  5.5713e-01, -1.5759e-01, -9.0271e-02,  4.3286e-01,\n        -1.6968e-01, -1.3501e-01,  4.7803e-01,  3.8647e-01,  3.8379e-01,\n         3.4277e-01, -2.9230e-04, -1.2048e-01, -9.0897e-05, -5.4512e-03,\n         3.5107e-01, -1.3721e-01,  5.2100e-01,  5.3809e-01,  3.0444e-01,\n         5.6104e-01, -1.6882e-01, -1.0535e-01,  5.2071e-03,  5.3320e-01,\n        -1.4453e-01,  5.5225e-01,  3.9062e-01,  3.3179e-01, -1.4539e-01,\n        -1.5137e-01,  2.8003e-01,  5.0488e-01,  6.3672e-01,  4.3042e-01,\n         2.9370e-01,  5.9814e-01, -1.1444e-01, -1.1682e-01, -1.5442e-01,\n        -1.6846e-01, -8.7524e-02,  6.3916e-01,  7.6514e-01,  2.4243e-01,\n         6.1768e-01, -1.6687e-01,  1.1237e-01,  7.4219e-01, -1.1548e-01,\n        -1.1725e-01,  4.9878e-01,  2.7075e-01,  8.3801e-02,  8.8477e-01,\n         4.5349e-02, -1.2219e-01, -1.1316e-01, -1.0864e-01, -1.1102e-01,\n         1.1212e-01,  6.8848e-01, -1.6150e-01,  1.9043e-02, -1.2378e-01,\n         8.3594e-01, -1.2659e-01,  2.8979e-01, -4.2358e-02, -3.2043e-02,\n        -1.1462e-01,  3.2373e-01, -1.1670e-01,  3.3423e-01,  5.5939e-02,\n        -1.1963e-04,  1.8250e-01, -1.6129e-02,  8.3447e-01,  1.0400e+00,\n        -1.1786e-01, -1.1792e-01, -4.9072e-02,  3.1885e-01, -1.6614e-01,\n        -5.3358e-04, -9.2590e-02,  5.6641e-01,  3.6548e-01, -5.1453e-02,\n        -1.5472e-02,  4.8218e-01, -1.6675e-01,  4.1602e-01, -3.4213e-04,\n         5.5566e-01,  1.2103e-01,  3.0469e-01, -3.5187e-02, -1.6693e-02,\n        -1.1926e-01,  5.4736e-01,  1.0918e+00, -7.6477e-02,  9.960
+
+======================================================================
+V18 relation structure of the CSER variants
+======================================================================
+
+##### scripts/train_cser_core.py lines 1-40 of 1230
+    1  import argparse
+    2  import json
+    3  import math
+    4  import pickle
+    5  import random
+    6  import sys
+    7  from pathlib import Path
+    8  
+    9  import numpy as np
+   10  import torch
+   11  import torch.nn as nn
+   12  from torch.utils.data import Dataset, DataLoader
+   13  
+   14  ROOT = Path(__file__).resolve().parents[1]
+   15  sys.path.insert(0, str(ROOT))
+   16  
+   17  from models.cser_core import CSERCore
+   18  
+   19  
+   20  DATA_PATH = "/home/insuper/CSER_DATA/processed/MOSI/unaligned_50.pkl"
+   21  
+   22  TEXT_CACHE = (
+   23      "data/evidence/mosi_robust_evidence.pt"
+   24  )
+   25  
+   26  AV_CACHE = (
+   27      "data/evidence/mosi_av_evidence.pt"
+   28  )
+   29  
+   30  
+   31  def seed_everything(seed):
+   32      random.seed(
+   33          seed
+   34      )
+   35  
+   36      np.random.seed(
+   37          seed
+   38      )
+   39  
+   40      torch.manual_seed(
+scripts/train_cser_core.py:20: DATA_PATH = "/home/insuper/CSER_DATA/processed/MOSI/unaligned_50.pkl"
+scripts/train_cser_core.py:59:             DATA_PATH,
+
+##### scripts/train_cser_null_suite.py lines 1-40 of 1203
+    1  import argparse
+    2  import json
+    3  import math
+    4  import random
+    5  import sys
+    6  from pathlib import Path
+    7  
+    8  import numpy as np
+    9  import torch
+   10  import torch.nn as nn
+   11  from torch.utils.data import DataLoader
+   12  
+   13  ROOT = Path(__file__).resolve().parents[1]
+   14  sys.path.insert(0, str(ROOT))
+   15  
+   16  from models.cser_null_invariant import (
+   17      CSERNullInvariant
+   18  )
+   19  
+   20  from scripts.train_cser_core import (
+   21      CSEREvidenceDataset,
+   22      make_collate,
+   23      move_batch,
+   24      metrics
+   25  )
+   26  
+   27  
+   28  def seed_everything(seed):
+   29      random.seed(
+   30          seed
+   31      )
+   32  
+   33      np.random.seed(
+   34          seed
+   35      )
+   36  
+   37      torch.manual_seed(
+   38          seed
+   39      )
+   40  
+
+##### scripts/train_cser_selective_suite.py lines 1-40 of 967
+    1  import argparse
+    2  import json
+    3  import math
+    4  import random
+    5  import sys
+    6  from pathlib import Path
+    7  
+    8  import numpy as np
+    9  import torch
+   10  import torch.nn as nn
+   11  from torch.utils.data import DataLoader
+   12  
+   13  ROOT = Path(__file__).resolve().parents[1]
+   14  sys.path.insert(0, str(ROOT))
+   15  
+   16  from models.cser_selective_fusion import (
+   17      CSERSelectiveFusion
+   18  )
+   19  
+   20  from scripts.train_cser_core import (
+   21      CSEREvidenceDataset,
+   22      make_collate,
+   23      move_batch,
+   24      metrics
+   25  )
+   26  
+   27  
+   28  def seed_everything(seed):
+   29      random.seed(seed)
+   30      np.random.seed(seed)
+   31      torch.manual_seed(seed)
+   32      torch.cuda.manual_seed_all(seed)
+   33  
+   34  
+   35  def apply_mode(batch, mode):
+   36      text_mask = batch[
+   37          "text_mask"
+   38      ].clone()
+   39  
+   40      audio_mask = batch[
+
+##### scripts/diagnose_cser_core.py lines 1-40 of 400
+    1  import json
+    2  import sys
+    3  from pathlib import Path
+    4  
+    5  import numpy as np
+    6  import torch
+    7  from torch.utils.data import DataLoader
+    8  
+    9  ROOT = Path(__file__).resolve().parents[1]
+   10  sys.path.insert(0, str(ROOT))
+   11  
+   12  from models.cser_core import CSERCore
+   13  from scripts.train_cser_core import (
+   14      CSEREvidenceDataset,
+   15      make_collate,
+   16      move_batch,
+   17      metrics
+   18  )
+   19  
+   20  
+   21  CHECKPOINT = "outputs/cser_core/mosi/seed_42/checkpoint.pt"
+   22  
+   23  
+   24  def evaluate(
+   25      model,
+   26      loader,
+   27      device,
+   28      mode
+   29  ):
+   30      model.eval()
+   31  
+   32      predictions = []
+   33      labels = []
+   34      bases = []
+   35  
+   36      raw_corrections = []
+   37      effective_corrections = []
+   38  
+   39      text_gates = []
+   40      audio_gates = []
+
+DONE. NOTHING WAS TRAINED, CHANGED OR SELECTED.

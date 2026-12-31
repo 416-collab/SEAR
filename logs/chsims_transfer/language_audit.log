@@ -1,0 +1,131 @@
+============================================================================
+CH-SIMS TRANSFER AUDIT
+============================================================================
+
+[TRAIN]
+KEYS: ['raw_text', 'text_bert', 'audio_lengths', 'vision_lengths', 'classification_labels', 'regression_labels', 'classification_labels_T', 'regression_labels_T', 'classification_labels_A', 'regression_labels_A', 'classification_labels_V', 'regression_labels_V', 'text', 'audio', 'vision', 'id']
+text = {'shape': [1368, 39, 768], 'dtype': 'float32'}
+text_bert = {'shape': [1368, 3, 39], 'dtype': 'int64'}
+audio = {'shape': [1368, 400, 33], 'dtype': 'float64'}
+vision = {'shape': [1368, 55, 709], 'dtype': 'float64'}
+regression_labels = {'shape': [1368], 'dtype': 'float64'}
+raw_text = {'shape': [1368], 'dtype': '<U47'}
+id = {'shape': [1368], 'dtype': '<U17'}
+RAW TEXT: {"samples": 1368, "mean_characters": 15.908625730994151, "median_characters": 15.0, "max_characters": 47, "mean_spaces": 0.0007309941520467836, "median_spaces": 0.0, "mean_chinese_fraction": 0.9989118824645139, "fraction_predominantly_chinese": 0.9985380116959064}
+LABELS: {"min": -1.0, "max": 1.0, "mean": -0.19283625730994153, "std": 0.6909025557988508, "unique_count": 11, "first_20_unique": [-1.0, -0.8, -0.6, -0.4, -0.2, 0.0, 0.2, 0.4, 0.6, 0.8, 1.0]}
+TEXT_BERT: {"shape": [1368, 3, 39], "dtype": "int64", "input_id_min": 0, "input_id_max": 11025, "attention_mask_values": [0, 1], "mean_token_length": 17.832602339181285, "median_token_length": 17.0, "max_token_length": 39, "token_type_values": [0]}
+EXAMPLES:
+  '闭嘴，不是来抓你的。'
+  '听得见吗，只要我活着，我就会记住你'
+  '我是真的爱你'
+  '那天你们抓人的时候，他路上闹了吗。'
+  '你怀疑我的智商。'
+
+[VALID]
+KEYS: ['raw_text', 'text_bert', 'audio_lengths', 'vision_lengths', 'classification_labels', 'regression_labels', 'classification_labels_T', 'regression_labels_T', 'classification_labels_A', 'regression_labels_A', 'classification_labels_V', 'regression_labels_V', 'text', 'audio', 'vision', 'id']
+text = {'shape': [456, 39, 768], 'dtype': 'float32'}
+text_bert = {'shape': [456, 3, 39], 'dtype': 'int64'}
+audio = {'shape': [456, 400, 33], 'dtype': 'float64'}
+vision = {'shape': [456, 55, 709], 'dtype': 'float64'}
+regression_labels = {'shape': [456], 'dtype': 'float64'}
+raw_text = {'shape': [456], 'dtype': '<U38'}
+id = {'shape': [456], 'dtype': '<U17'}
+RAW TEXT: {"samples": 456, "mean_characters": 15.649122807017545, "median_characters": 14.0, "max_characters": 38, "mean_spaces": 0.0, "median_spaces": 0.0, "mean_chinese_fraction": 0.9995180258338153, "fraction_predominantly_chinese": 1.0}
+LABELS: {"min": -1.0, "max": 1.0, "mean": -0.1942982456140351, "std": 0.6903234295352747, "unique_count": 11, "first_20_unique": [-1.0, -0.8, -0.6, -0.4, -0.2, 0.0, 0.2, 0.4, 0.6, 0.8, 1.0]}
+TEXT_BERT: {"shape": [456, 3, 39], "dtype": "int64", "input_id_min": 0, "input_id_max": 9377, "attention_mask_values": [0, 1], "mean_token_length": 17.611842105263158, "median_token_length": 16.0, "max_token_length": 39, "token_type_values": [0]}
+EXAMPLES:
+  '因为那个制片人是我的老同学'
+  '格格也不必鞋奴婢，奴婢不过是想救他们罢了'
+  '怎么，吃不惯啊'
+  '今天在紫苏那里，本王差点就保不住你了。'
+  '你今天找我来是叙旧吵架还是交易啊'
+
+[TEST]
+KEYS: ['raw_text', 'text_bert', 'audio_lengths', 'vision_lengths', 'classification_labels', 'regression_labels', 'classification_labels_T', 'regression_labels_T', 'classification_labels_A', 'regression_labels_A', 'classification_labels_V', 'regression_labels_V', 'text', 'audio', 'vision', 'id']
+text = {'shape': [457, 39, 768], 'dtype': 'float32'}
+text_bert = {'shape': [457, 3, 39], 'dtype': 'int64'}
+audio = {'shape': [457, 400, 33], 'dtype': 'float64'}
+vision = {'shape': [457, 55, 709], 'dtype': 'float64'}
+regression_labels = {'shape': [457], 'dtype': 'float64'}
+raw_text = {'shape': [457], 'dtype': '<U44'}
+id = {'shape': [457], 'dtype': '<U17'}
+RAW TEXT: {"samples": 457, "mean_characters": 15.87308533916849, "median_characters": 15.0, "max_characters": 44, "mean_spaces": 0.0, "median_spaces": 0.0, "mean_chinese_fraction": 0.9970251120141711, "fraction_predominantly_chinese": 0.9934354485776805}
+LABELS: {"min": -1.0, "max": 1.0, "mean": -0.1925601750547046, "std": 0.6908192969826176, "unique_count": 11, "first_20_unique": [-1.0, -0.8, -0.6, -0.4, -0.2, 0.0, 0.2, 0.4, 0.6, 0.8, 1.0]}
+TEXT_BERT: {"shape": [457, 3, 39], "dtype": "int64", "input_id_min": 0, "input_id_max": 13231, "attention_mask_values": [0, 1], "mean_token_length": 17.792122538293217, "median_token_length": 17.0, "max_token_length": 39, "token_type_values": [0]}
+EXAMPLES:
+  '这事结婚前咱俩不是说好了？'
+  '你妈说来磊儿来了影响方一凡学习。'
+  '你看我行吗？'
+  '那也让我见识下你的本事。'
+  '以我对你的判断我觉得你应该会先派黄橙橙'
+
+============================================================================
+LOCAL PRETRAINED MODELS
+============================================================================
+{"path": "/home/insuper/CSER_DATA/pretrained/bert-base-uncased", "model_type": "bert", "vocab_size": 30522, "architectures": ["BertForMaskedLM"]}
+
+============================================================================
+TOKENIZER COMPATIBILITY
+============================================================================
+{"path": "/home/insuper/CSER_DATA/pretrained/bert-base-uncased", "loaded": true, "tested_samples": 100, "exact_match_fraction": 0.0, "input_ids_match_fraction": 0.0, "attention_mask_match_fraction": 1.0, "tokenizer_class": "BertTokenizer", "vocab_size": 30522}
+
+============================================================================
+CHINESE NLP TOOLS
+============================================================================
+{
+  "jieba": false,
+  "pkuseg": false,
+  "stanza": false,
+  "hanlp": false,
+  "thulac": false,
+  "spacy": true,
+  "spacy_models": [
+    "en_core_web_sm"
+  ]
+}
+
+============================================================================
+MMSA CONFIG HITS
+============================================================================
+/home/insuper/CSER_DATA/authoritative/MMSA/README.md:14 | - Supports 3 MSA datasets: [MOSI](https://ieeexplore.ieee.org/abstract/document/7742221), [MOSEI](https://aclanthology.org/P18-1208.pdf), and [CH-SIMS](https://aclanthology.org/2020.acl-main.343/).
+/home/insuper/CSER_DATA/authoritative/MMSA/README.md:91 | MMSA currently supports MOSI, MOSEI, and CH-SIMS dataset. Use the following links to download raw videos, feature files and label files. You don't need to download raw videos if you're not planning to run end-to-end tasks.
+/home/insuper/CSER_DATA/authoritative/MMSA/README.md:116 | "text": [],                  # bert feature
+/home/insuper/CSER_DATA/authoritative/MMSA/README.md:117 | "text_bert": [],             # word ids for bert
+/home/insuper/CSER_DATA/authoritative/MMSA/README.md:129 | > **Note:** For MOSI and MOSEI, the pre-extracted text features are from BERT, different from the original glove features in the [CMU-Multimodal-SDK](http://immortal.multicomp.cs.cmu.edu/raw_datasets/processed_data/).
+/home/insuper/CSER_DATA/authoritative/MMSA/README.md:150 | | Single-Task |   [BERT-MAG](src/MMSA/models/singleTask/BERT_MAG.py)    |        [MAG-BERT](https://github.com/WasifurRahman/BERT_multimodal_transformer)        | ACL 2020          |
+/home/insuper/CSER_DATA/authoritative/MMSA/README.md:165 | - [CH-SIMS: A Chinese Multimodal Sentiment Analysis Dataset with Fine-grained Annotations of Modality](https://www.aclweb.org/anthology/2020.acl-main.343/)
+/home/insuper/CSER_DATA/authoritative/MMSA/README.md:173 | title={CH-SIMS: A Chinese Multimodal Sentiment Analysis Dataset with Fine-grained Annotation of Modality},
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/__main__.py:9 | choices=['lf_dnn', 'ef_lstm', 'tfn', 'mctn','lmf', 'mfn', 'graph_mfn', 'mult', 'bert_mag',
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/__main__.py:11 | parser.add_argument('-d', '--dataset', type=str, default='sims',
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/__main__.py:12 | choices=['sims', 'mosi', 'mosei', 'simsv2'], help='Name of dataset')
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/data_loader.py:34 | if self.args.get('use_bert', None):
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/data_loader.py:35 | self.text = data[self.mode]['text_bert'].astype(np.float32)
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/data_loader.py:51 | if self.args.get('use_bert', None):
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/data_loader.py:52 | self.text = data_T[self.mode]['text_bert'].astype(np.float32)
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/data_loader.py:72 | if 'sims' in self.args['dataset_name']:
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/data_loader.py:186 | if 'use_bert' in self.args and self.args['use_bert']:
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/run.py:28 | 'MulT', 'MISA', 'BERT_MAG', 'MLF_DNN', 'MTFN', 'MLMF', 'Self_MM', 'MMIM'
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/run.py:30 | SUPPORTED_DATASETS = ['MOSI', 'MOSEI', 'SIMS']
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/run.py:90 | default BERT features. Default: ""
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/run.py:327 | if args.get('use_bert', None):
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/run.py:328 | if type(text := feature['text_bert']) == np.ndarray:
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/run.py:347 | input_mask = torch.tensor(feature['text_bert'][1]).unsqueeze(0).to(device)
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/run.py:437 | if 'use_bert' in args and args['use_bert']:
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/trains/multiTask/MLMF.py:15 | assert 'sims' in args.dataset_name
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/trains/multiTask/MLF_DNN.py:15 | assert 'sims' in args.dataset_name
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/trains/multiTask/MTFN.py:15 | assert 'sims' in args.dataset_name
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json:337 | "use_bert": false
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json:484 | "bert_mag": {
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json:488 | "use_bert": true,
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json:499 | "transformers": "bert",
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json:500 | "pretrained": "bert-base-uncased"
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json:507 | "transformers": "bert",
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json:508 | "pretrained": "bert-base-uncased"
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json:515 | "transformers": "bert",
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json:516 | "pretrained": "bert-base-chinese"
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json:525 | "use_bert": false,
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json:526 | "use_bert_finetune": false,
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json:550 | "transformers": "bert",
+/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json:551 | "pretrained": "bert-base-uncased"
+
+OUTPUT: /home/insuper/CSER-Net/outputs/chsims_transfer/language_audit.json

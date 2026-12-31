@@ -1,0 +1,275 @@
+{
+  "status": "COMPLETE",
+  "verified_checkpoints": 27,
+  "reused_checks": 18,
+  "new_checks": 9,
+  "deletion_policy": "preserve_original_tail_zero_vacated_prefix",
+  "protocol_frozen": false,
+  "split": "valid",
+  "av_function_sha256": "5c4aec1c2f74a1545f8e2b1a6abfb53af7d596ad8d85d7e964b1899f60c37f7a",
+  "training_performed": false,
+  "test_evaluated": false,
+  "results": [
+    {
+      "model": "b0",
+      "dataset": "sims",
+      "seed": 1,
+      "audio_segments": 16,
+      "vision_segments": 16,
+      "text_checks": 4,
+      "status": "PASS",
+      "verification_origin": "reused"
+    },
+    {
+      "model": "b0",
+      "dataset": "sims",
+      "seed": 42,
+      "audio_segments": 16,
+      "vision_segments": 16,
+      "text_checks": 4,
+      "status": "PASS",
+      "verification_origin": "reused"
+    },
+    {
+      "model": "b0",
+      "dataset": "sims",
+      "seed": 2026,
+      "audio_segments": 16,
+      "vision_segments": 16,
+      "text_checks": 4,
+      "status": "PASS",
+      "verification_origin": "reused"
+    },
+    {
+      "model": "self_mm",
+      "dataset": "sims",
+      "seed": 1,
+      "audio_segments": 16,
+      "vision_segments": 16,
+      "text_checks": 4,
+      "status": "PASS",
+      "verification_origin": "reused"
+    },
+    {
+      "model": "self_mm",
+      "dataset": "sims",
+      "seed": 42,
+      "audio_segments": 16,
+      "vision_segments": 16,
+      "text_checks": 4,
+      "status": "PASS",
+      "verification_origin": "reused"
+    },
+    {
+      "model": "self_mm",
+      "dataset": "sims",
+      "seed": 2026,
+      "audio_segments": 16,
+      "vision_segments": 16,
+      "text_checks": 4,
+      "status": "PASS",
+      "verification_origin": "reused"
+    },
+    {
+      "model": "almt",
+      "dataset": "sims",
+      "seed": 1,
+      "audio_segments": 16,
+      "vision_segments": 16,
+      "text_checks": 4,
+      "status": "PASS",
+      "verification_origin": "reused"
+    },
+    {
+      "model": "almt",
+      "dataset": "sims",
+      "seed": 42,
+      "audio_segments": 16,
+      "vision_segments": 16,
+      "text_checks": 4,
+      "status": "PASS",
+      "verification_origin": "reused"
+    },
+    {
+      "model": "almt",
+      "dataset": "sims",
+      "seed": 2026,
+      "audio_segments": 16,
+      "vision_segments": 16,
+      "text_checks": 4,
+      "status": "PASS",
+      "verification_origin": "reused"
+    },
+    {
+      "model": "b0",
+      "dataset": "mosi",
+      "seed": 1,
+      "audio_segments": 16,
+      "vision_segments": 16,
+      "text_checks": 4,
+      "status": "PASS",
+      "verification_origin": "reused"
+    },
+    {
+      "model": "b0",
+      "dataset": "mosi",
+      "seed": 42,
+      "audio_segments": 16,
+      "vision_segments": 16,
+      "text_checks": 4,
+      "status": "PASS",
+      "verification_origin": "reused"
+    },
+    {
+      "model": "b0",
+      "dataset": "mosi",
+      "seed": 2026,
+      "audio_segments": 16,
+      "vision_segments": 16,
+      "text_checks": 4,
+      "status": "PASS",
+      "verification_origin": "reused"
+    },
+    {
+      "model": "self_mm",
+      "dataset": "mosi",
+      "seed": 1,
+      "audio_segments": 16,
+      "vision_segments": 16,
+      "text_checks": 4,
+      "status": "PASS",
+      "verification_origin": "reused"
+    },
+    {
+      "model": "self_mm",
+      "dataset": "mosi",
+      "seed": 42,
+      "audio_segments": 16,
+      "vision_segments": 16,
+      "text_checks": 4,
+      "status": "PASS",
+      "verification_origin": "reused"
+    },
+    {
+      "model": "self_mm",
+      "dataset": "mosi",
+      "seed": 2026,
+      "audio_segments": 16,
+      "vision_segments": 16,
+      "text_checks": 4,
+      "status": "PASS",
+      "verification_origin": "reused"
+    },
+    {
+      "model": "almt",
+      "dataset": "mosi",
+      "seed": 1,
+      "audio_segments": 16,
+      "vision_segments": 16,
+      "text_checks": 4,
+      "status": "PASS",
+      "verification_origin": "reused"
+    },
+    {
+      "model": "almt",
+      "dataset": "mosi",
+      "seed": 42,
+      "audio_segments": 16,
+      "vision_segments": 16,
+      "text_checks": 4,
+      "status": "PASS",
+      "verification_origin": "reused"
+    },
+    {
+      "model": "almt",
+      "dataset": "mosi",
+      "seed": 2026,
+      "audio_segments": 16,
+      "vision_segments": 16,
+      "text_checks": 4,
+      "status": "PASS",
+      "verification_origin": "reused"
+    },
+    {
+      "model": "b0",
+      "dataset": "mosei",
+      "seed": 1,
+      "audio_segments": 16,
+      "vision_segments": 16,
+      "text_checks": 4,
+      "status": "PASS"
+    },
+    {
+      "model": "b0",
+      "dataset": "mosei",
+      "seed": 42,
+      "audio_segments": 16,
+      "vision_segments": 16,
+      "text_checks": 4,
+      "status": "PASS"
+    },
+    {
+      "model": "b0",
+      "dataset": "mosei",
+      "seed": 2026,
+      "audio_segments": 16,
+      "vision_segments": 16,
+      "text_checks": 4,
+      "status": "PASS"
+    },
+    {
+      "model": "self_mm",
+      "dataset": "mosei",
+      "seed": 1,
+      "audio_segments": 16,
+      "vision_segments": 16,
+      "text_checks": 4,
+      "status": "PASS"
+    },
+    {
+      "model": "self_mm",
+      "dataset": "mosei",
+      "seed": 42,
+      "audio_segments": 16,
+      "vision_segments": 16,
+      "text_checks": 4,
+      "status": "PASS"
+    },
+    {
+      "model": "self_mm",
+      "dataset": "mosei",
+      "seed": 2026,
+      "audio_segments": 16,
+      "vision_segments": 16,
+      "text_checks": 4,
+      "status": "PASS"
+    },
+    {
+      "model": "almt",
+      "dataset": "mosei",
+      "seed": 1,
+      "audio_segments": 16,
+      "vision_segments": 16,
+      "text_checks": 4,
+      "status": "PASS"
+    },
+    {
+      "model": "almt",
+      "dataset": "mosei",
+      "seed": 42,
+      "audio_segments": 16,
+      "vision_segments": 16,
+      "text_checks": 4,
+      "status": "PASS"
+    },
+    {
+      "model": "almt",
+      "dataset": "mosei",
+      "seed": 2026,
+      "audio_segments": 16,
+      "vision_segments": 16,
+      "text_checks": 4,
+      "status": "PASS"
+    }
+  ]
+}

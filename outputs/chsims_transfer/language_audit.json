@@ -1,0 +1,1016 @@
+{
+  "dataset_path": "/home/insuper/CSER_DATA/processed/CHSIMS/unaligned_39.pkl",
+  "top_level_type": "<class 'dict'>",
+  "top_level_keys": [
+    "train",
+    "valid",
+    "test"
+  ],
+  "splits": {
+    "train": {
+      "keys": [
+        "raw_text",
+        "text_bert",
+        "audio_lengths",
+        "vision_lengths",
+        "classification_labels",
+        "regression_labels",
+        "classification_labels_T",
+        "regression_labels_T",
+        "classification_labels_A",
+        "regression_labels_A",
+        "classification_labels_V",
+        "regression_labels_V",
+        "text",
+        "audio",
+        "vision",
+        "id"
+      ],
+      "fields": {
+        "raw_text": {
+          "shape": [
+            1368
+          ],
+          "dtype": "<U47"
+        },
+        "text_bert": {
+          "shape": [
+            1368,
+            3,
+            39
+          ],
+          "dtype": "int64"
+        },
+        "audio_lengths": {
+          "shape": [
+            1368
+          ],
+          "dtype": "int64"
+        },
+        "vision_lengths": {
+          "shape": [
+            1368
+          ],
+          "dtype": "int64"
+        },
+        "classification_labels": {
+          "shape": [
+            1368
+          ],
+          "dtype": "float64"
+        },
+        "regression_labels": {
+          "shape": [
+            1368
+          ],
+          "dtype": "float64"
+        },
+        "classification_labels_T": {
+          "shape": [
+            1368
+          ],
+          "dtype": "float64"
+        },
+        "regression_labels_T": {
+          "shape": [
+            1368
+          ],
+          "dtype": "float64"
+        },
+        "classification_labels_A": {
+          "shape": [
+            1368
+          ],
+          "dtype": "float64"
+        },
+        "regression_labels_A": {
+          "shape": [
+            1368
+          ],
+          "dtype": "float64"
+        },
+        "classification_labels_V": {
+          "shape": [
+            1368
+          ],
+          "dtype": "float64"
+        },
+        "regression_labels_V": {
+          "shape": [
+            1368
+          ],
+          "dtype": "float64"
+        },
+        "text": {
+          "shape": [
+            1368,
+            39,
+            768
+          ],
+          "dtype": "float32"
+        },
+        "audio": {
+          "shape": [
+            1368,
+            400,
+            33
+          ],
+          "dtype": "float64"
+        },
+        "vision": {
+          "shape": [
+            1368,
+            55,
+            709
+          ],
+          "dtype": "float64"
+        },
+        "id": {
+          "shape": [
+            1368
+          ],
+          "dtype": "<U17"
+        }
+      },
+      "raw_text_statistics": {
+        "samples": 1368,
+        "mean_characters": 15.908625730994151,
+        "median_characters": 15.0,
+        "max_characters": 47,
+        "mean_spaces": 0.0007309941520467836,
+        "median_spaces": 0.0,
+        "mean_chinese_fraction": 0.9989118824645139,
+        "fraction_predominantly_chinese": 0.9985380116959064
+      },
+      "raw_text_examples": [
+        "闭嘴，不是来抓你的。",
+        "听得见吗，只要我活着，我就会记住你",
+        "我是真的爱你",
+        "那天你们抓人的时候，他路上闹了吗。",
+        "你怀疑我的智商。",
+        "俺说的是这娃",
+        "所以我为了报恩才这样",
+        "我爸想自杀骗保，追求莫妮卡是我爸活下去的唯一希望",
+        "他保护什么小雪啊他一小孩",
+        "一个人走，我实在是不放心",
+        "你敢打我",
+        "你快三十多岁的人了"
+      ],
+      "label_statistics": {
+        "min": -1.0,
+        "max": 1.0,
+        "mean": -0.19283625730994153,
+        "std": 0.6909025557988508,
+        "unique_count": 11,
+        "first_20_unique": [
+          -1.0,
+          -0.8,
+          -0.6,
+          -0.4,
+          -0.2,
+          0.0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1.0
+        ]
+      },
+      "text_bert_audit": {
+        "shape": [
+          1368,
+          3,
+          39
+        ],
+        "dtype": "int64",
+        "input_id_min": 0,
+        "input_id_max": 11025,
+        "attention_mask_values": [
+          0,
+          1
+        ],
+        "mean_token_length": 17.832602339181285,
+        "median_token_length": 17.0,
+        "max_token_length": 39,
+        "token_type_values": [
+          0
+        ]
+      }
+    },
+    "valid": {
+      "keys": [
+        "raw_text",
+        "text_bert",
+        "audio_lengths",
+        "vision_lengths",
+        "classification_labels",
+        "regression_labels",
+        "classification_labels_T",
+        "regression_labels_T",
+        "classification_labels_A",
+        "regression_labels_A",
+        "classification_labels_V",
+        "regression_labels_V",
+        "text",
+        "audio",
+        "vision",
+        "id"
+      ],
+      "fields": {
+        "raw_text": {
+          "shape": [
+            456
+          ],
+          "dtype": "<U38"
+        },
+        "text_bert": {
+          "shape": [
+            456,
+            3,
+            39
+          ],
+          "dtype": "int64"
+        },
+        "audio_lengths": {
+          "shape": [
+            456
+          ],
+          "dtype": "int64"
+        },
+        "vision_lengths": {
+          "shape": [
+            456
+          ],
+          "dtype": "int64"
+        },
+        "classification_labels": {
+          "shape": [
+            456
+          ],
+          "dtype": "float64"
+        },
+        "regression_labels": {
+          "shape": [
+            456
+          ],
+          "dtype": "float64"
+        },
+        "classification_labels_T": {
+          "shape": [
+            456
+          ],
+          "dtype": "float64"
+        },
+        "regression_labels_T": {
+          "shape": [
+            456
+          ],
+          "dtype": "float64"
+        },
+        "classification_labels_A": {
+          "shape": [
+            456
+          ],
+          "dtype": "float64"
+        },
+        "regression_labels_A": {
+          "shape": [
+            456
+          ],
+          "dtype": "float64"
+        },
+        "classification_labels_V": {
+          "shape": [
+            456
+          ],
+          "dtype": "float64"
+        },
+        "regression_labels_V": {
+          "shape": [
+            456
+          ],
+          "dtype": "float64"
+        },
+        "text": {
+          "shape": [
+            456,
+            39,
+            768
+          ],
+          "dtype": "float32"
+        },
+        "audio": {
+          "shape": [
+            456,
+            400,
+            33
+          ],
+          "dtype": "float64"
+        },
+        "vision": {
+          "shape": [
+            456,
+            55,
+            709
+          ],
+          "dtype": "float64"
+        },
+        "id": {
+          "shape": [
+            456
+          ],
+          "dtype": "<U17"
+        }
+      },
+      "raw_text_statistics": {
+        "samples": 456,
+        "mean_characters": 15.649122807017545,
+        "median_characters": 14.0,
+        "max_characters": 38,
+        "mean_spaces": 0.0,
+        "median_spaces": 0.0,
+        "mean_chinese_fraction": 0.9995180258338153,
+        "fraction_predominantly_chinese": 1.0
+      },
+      "raw_text_examples": [
+        "因为那个制片人是我的老同学",
+        "格格也不必鞋奴婢，奴婢不过是想救他们罢了",
+        "怎么，吃不惯啊",
+        "今天在紫苏那里，本王差点就保不住你了。",
+        "你今天找我来是叙旧吵架还是交易啊",
+        "我今天输的一点都没有遗憾，我来这个舞台我已经达到我的目的了",
+        "你这样会让老板破产的，你这是犯法，会坐牢的。",
+        "最好咱们还是别让邻居们发现。",
+        "你什么时候喜欢上她的",
+        "但恳请各位领导从轻处分",
+        "我俩是高中同学，不过我俩没早恋",
+        "别做梦了好吗，就那破图能成楼吗"
+      ],
+      "label_statistics": {
+        "min": -1.0,
+        "max": 1.0,
+        "mean": -0.1942982456140351,
+        "std": 0.6903234295352747,
+        "unique_count": 11,
+        "first_20_unique": [
+          -1.0,
+          -0.8,
+          -0.6,
+          -0.4,
+          -0.2,
+          0.0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1.0
+        ]
+      },
+      "text_bert_audit": {
+        "shape": [
+          456,
+          3,
+          39
+        ],
+        "dtype": "int64",
+        "input_id_min": 0,
+        "input_id_max": 9377,
+        "attention_mask_values": [
+          0,
+          1
+        ],
+        "mean_token_length": 17.611842105263158,
+        "median_token_length": 16.0,
+        "max_token_length": 39,
+        "token_type_values": [
+          0
+        ]
+      }
+    },
+    "test": {
+      "keys": [
+        "raw_text",
+        "text_bert",
+        "audio_lengths",
+        "vision_lengths",
+        "classification_labels",
+        "regression_labels",
+        "classification_labels_T",
+        "regression_labels_T",
+        "classification_labels_A",
+        "regression_labels_A",
+        "classification_labels_V",
+        "regression_labels_V",
+        "text",
+        "audio",
+        "vision",
+        "id"
+      ],
+      "fields": {
+        "raw_text": {
+          "shape": [
+            457
+          ],
+          "dtype": "<U44"
+        },
+        "text_bert": {
+          "shape": [
+            457,
+            3,
+            39
+          ],
+          "dtype": "int64"
+        },
+        "audio_lengths": {
+          "shape": [
+            457
+          ],
+          "dtype": "int64"
+        },
+        "vision_lengths": {
+          "shape": [
+            457
+          ],
+          "dtype": "int64"
+        },
+        "classification_labels": {
+          "shape": [
+            457
+          ],
+          "dtype": "float64"
+        },
+        "regression_labels": {
+          "shape": [
+            457
+          ],
+          "dtype": "float64"
+        },
+        "classification_labels_T": {
+          "shape": [
+            457
+          ],
+          "dtype": "float64"
+        },
+        "regression_labels_T": {
+          "shape": [
+            457
+          ],
+          "dtype": "float64"
+        },
+        "classification_labels_A": {
+          "shape": [
+            457
+          ],
+          "dtype": "float64"
+        },
+        "regression_labels_A": {
+          "shape": [
+            457
+          ],
+          "dtype": "float64"
+        },
+        "classification_labels_V": {
+          "shape": [
+            457
+          ],
+          "dtype": "float64"
+        },
+        "regression_labels_V": {
+          "shape": [
+            457
+          ],
+          "dtype": "float64"
+        },
+        "text": {
+          "shape": [
+            457,
+            39,
+            768
+          ],
+          "dtype": "float32"
+        },
+        "audio": {
+          "shape": [
+            457,
+            400,
+            33
+          ],
+          "dtype": "float64"
+        },
+        "vision": {
+          "shape": [
+            457,
+            55,
+            709
+          ],
+          "dtype": "float64"
+        },
+        "id": {
+          "shape": [
+            457
+          ],
+          "dtype": "<U17"
+        }
+      },
+      "raw_text_statistics": {
+        "samples": 457,
+        "mean_characters": 15.87308533916849,
+        "median_characters": 15.0,
+        "max_characters": 44,
+        "mean_spaces": 0.0,
+        "median_spaces": 0.0,
+        "mean_chinese_fraction": 0.9970251120141711,
+        "fraction_predominantly_chinese": 0.9934354485776805
+      },
+      "raw_text_examples": [
+        "这事结婚前咱俩不是说好了？",
+        "你妈说来磊儿来了影响方一凡学习。",
+        "你看我行吗？",
+        "那也让我见识下你的本事。",
+        "以我对你的判断我觉得你应该会先派黄橙橙",
+        "镇长，您把心放宽，多保重。",
+        "无所谓，乱世。",
+        "老马，平时在里边儿都爱喝啥啊",
+        "现在好了，汽水不冰了，可我的心却是冰冰的",
+        "倒是也行，你是法人，你看着办。",
+        "娘",
+        "你看他发挥多稳定啊，说明他心理素质特别好。"
+      ],
+      "label_statistics": {
+        "min": -1.0,
+        "max": 1.0,
+        "mean": -0.1925601750547046,
+        "std": 0.6908192969826176,
+        "unique_count": 11,
+        "first_20_unique": [
+          -1.0,
+          -0.8,
+          -0.6,
+          -0.4,
+          -0.2,
+          0.0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1.0
+        ]
+      },
+      "text_bert_audit": {
+        "shape": [
+          457,
+          3,
+          39
+        ],
+        "dtype": "int64",
+        "input_id_min": 0,
+        "input_id_max": 13231,
+        "attention_mask_values": [
+          0,
+          1
+        ],
+        "mean_token_length": 17.792122538293217,
+        "median_token_length": 17.0,
+        "max_token_length": 39,
+        "token_type_values": [
+          0
+        ]
+      }
+    }
+  },
+  "local_pretrained_models": [
+    {
+      "path": "/home/insuper/CSER_DATA/pretrained/bert-base-uncased",
+      "model_type": "bert",
+      "vocab_size": 30522,
+      "architectures": [
+        "BertForMaskedLM"
+      ]
+    }
+  ],
+  "tokenizer_compatibility": [
+    {
+      "path": "/home/insuper/CSER_DATA/pretrained/bert-base-uncased",
+      "loaded": true,
+      "tested_samples": 100,
+      "exact_match_fraction": 0.0,
+      "input_ids_match_fraction": 0.0,
+      "attention_mask_match_fraction": 1.0,
+      "tokenizer_class": "BertTokenizer",
+      "vocab_size": 30522
+    }
+  ],
+  "available_chinese_tools": {
+    "jieba": false,
+    "pkuseg": false,
+    "stanza": false,
+    "hanlp": false,
+    "thulac": false,
+    "spacy": true,
+    "spacy_models": [
+      "en_core_web_sm"
+    ]
+  },
+  "mmsa_configuration_hits": [
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/README.md",
+      "line": 14,
+      "text": "- Supports 3 MSA datasets: [MOSI](https://ieeexplore.ieee.org/abstract/document/7742221), [MOSEI](https://aclanthology.org/P18-1208.pdf), and [CH-SIMS](https://aclanthology.org/2020.acl-main.343/)."
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/README.md",
+      "line": 91,
+      "text": "MMSA currently supports MOSI, MOSEI, and CH-SIMS dataset. Use the following links to download raw videos, feature files and label files. You don't need to download raw videos if you're not planning to run end-to-end tasks."
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/README.md",
+      "line": 116,
+      "text": "\"text\": [],                  # bert feature"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/README.md",
+      "line": 117,
+      "text": "\"text_bert\": [],             # word ids for bert"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/README.md",
+      "line": 129,
+      "text": "> **Note:** For MOSI and MOSEI, the pre-extracted text features are from BERT, different from the original glove features in the [CMU-Multimodal-SDK](http://immortal.multicomp.cs.cmu.edu/raw_datasets/processed_data/)."
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/README.md",
+      "line": 150,
+      "text": "| Single-Task |   [BERT-MAG](src/MMSA/models/singleTask/BERT_MAG.py)    |        [MAG-BERT](https://github.com/WasifurRahman/BERT_multimodal_transformer)        | ACL 2020          |"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/README.md",
+      "line": 165,
+      "text": "- [CH-SIMS: A Chinese Multimodal Sentiment Analysis Dataset with Fine-grained Annotations of Modality](https://www.aclweb.org/anthology/2020.acl-main.343/)"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/README.md",
+      "line": 173,
+      "text": "title={CH-SIMS: A Chinese Multimodal Sentiment Analysis Dataset with Fine-grained Annotation of Modality},"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/__main__.py",
+      "line": 9,
+      "text": "choices=['lf_dnn', 'ef_lstm', 'tfn', 'mctn','lmf', 'mfn', 'graph_mfn', 'mult', 'bert_mag',"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/__main__.py",
+      "line": 11,
+      "text": "parser.add_argument('-d', '--dataset', type=str, default='sims',"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/__main__.py",
+      "line": 12,
+      "text": "choices=['sims', 'mosi', 'mosei', 'simsv2'], help='Name of dataset')"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/data_loader.py",
+      "line": 34,
+      "text": "if self.args.get('use_bert', None):"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/data_loader.py",
+      "line": 35,
+      "text": "self.text = data[self.mode]['text_bert'].astype(np.float32)"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/data_loader.py",
+      "line": 51,
+      "text": "if self.args.get('use_bert', None):"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/data_loader.py",
+      "line": 52,
+      "text": "self.text = data_T[self.mode]['text_bert'].astype(np.float32)"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/data_loader.py",
+      "line": 72,
+      "text": "if 'sims' in self.args['dataset_name']:"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/data_loader.py",
+      "line": 186,
+      "text": "if 'use_bert' in self.args and self.args['use_bert']:"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/run.py",
+      "line": 28,
+      "text": "'MulT', 'MISA', 'BERT_MAG', 'MLF_DNN', 'MTFN', 'MLMF', 'Self_MM', 'MMIM'"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/run.py",
+      "line": 30,
+      "text": "SUPPORTED_DATASETS = ['MOSI', 'MOSEI', 'SIMS']"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/run.py",
+      "line": 90,
+      "text": "default BERT features. Default: \"\""
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/run.py",
+      "line": 327,
+      "text": "if args.get('use_bert', None):"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/run.py",
+      "line": 328,
+      "text": "if type(text := feature['text_bert']) == np.ndarray:"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/run.py",
+      "line": 347,
+      "text": "input_mask = torch.tensor(feature['text_bert'][1]).unsqueeze(0).to(device)"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/run.py",
+      "line": 437,
+      "text": "if 'use_bert' in args and args['use_bert']:"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/trains/multiTask/MLMF.py",
+      "line": 15,
+      "text": "assert 'sims' in args.dataset_name"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/trains/multiTask/MLF_DNN.py",
+      "line": 15,
+      "text": "assert 'sims' in args.dataset_name"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/trains/multiTask/MTFN.py",
+      "line": 15,
+      "text": "assert 'sims' in args.dataset_name"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 337,
+      "text": "\"use_bert\": false"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 484,
+      "text": "\"bert_mag\": {"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 488,
+      "text": "\"use_bert\": true,"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 499,
+      "text": "\"transformers\": \"bert\","
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 500,
+      "text": "\"pretrained\": \"bert-base-uncased\""
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 507,
+      "text": "\"transformers\": \"bert\","
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 508,
+      "text": "\"pretrained\": \"bert-base-uncased\""
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 515,
+      "text": "\"transformers\": \"bert\","
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 516,
+      "text": "\"pretrained\": \"bert-base-chinese\""
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 525,
+      "text": "\"use_bert\": false,"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 526,
+      "text": "\"use_bert_finetune\": false,"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 550,
+      "text": "\"transformers\": \"bert\","
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 551,
+      "text": "\"pretrained\": \"bert-base-uncased\""
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 572,
+      "text": "\"transformers\": \"bert\","
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 573,
+      "text": "\"pretrained\": \"bert-base-uncased\""
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 594,
+      "text": "\"transformers\": \"bert\","
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 595,
+      "text": "\"pretrained\": \"bert-base-chinese\""
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 616,
+      "text": "\"transformers\": \"bert\","
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 617,
+      "text": "\"pretrained\": \"bert-base-chinese\""
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 626,
+      "text": "\"use_bert\": true,"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 645,
+      "text": "\"transformers\": \"bert\","
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 646,
+      "text": "\"pretrained\": \"bert-base-uncased\""
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 660,
+      "text": "\"transformers\": \"bert\","
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 661,
+      "text": "\"pretrained\": \"bert-base-uncased\""
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 675,
+      "text": "\"transformers\": \"bert\","
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 676,
+      "text": "\"pretrained\": \"bert-base-chinese\""
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 690,
+      "text": "\"transformers\": \"bert\","
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 691,
+      "text": "\"pretrained\": \"bert-base-chinese\""
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 995,
+      "text": "\"use_bert\": true,"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 1005,
+      "text": "\"learning_rate_bert\": 5e-5,"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 1009,
+      "text": "\"weight_decay_bert\": 0.001,"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 1022,
+      "text": "\"t_bert_dropout\": 0.1,"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 1032,
+      "text": "\"transformers\": \"bert\","
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 1033,
+      "text": "\"pretrained\": \"bert-base-uncased\""
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 1037,
+      "text": "\"learning_rate_bert\": 5e-5,"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 1041,
+      "text": "\"weight_decay_bert\": 0.001,"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 1054,
+      "text": "\"t_bert_dropout\": 0.1,"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 1064,
+      "text": "\"transformers\": \"bert\","
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 1065,
+      "text": "\"pretrained\": \"bert-base-uncased\""
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 1069,
+      "text": "\"learning_rate_bert\": 5e-5,"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 1073,
+      "text": "\"weight_decay_bert\": 0.001,"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 1086,
+      "text": "\"t_bert_dropout\": 0.1,"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 1096,
+      "text": "\"transformers\": \"bert\","
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 1097,
+      "text": "\"pretrained\": \"bert-base-chinese\""
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 1101,
+      "text": "\"learning_rate_bert\": 5e-5,"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 1105,
+      "text": "\"weight_decay_bert\": 0.01,"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 1118,
+      "text": "\"t_bert_dropout\": 0.1,"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 1128,
+      "text": "\"transformers\": \"bert\","
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 1129,
+      "text": "\"pretrained\": \"bert-base-chinese\""
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 1138,
+      "text": "\"use_bert\": true,"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 1166,
+      "text": "\"lr_bert\": 5e-5,"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 1167,
+      "text": "\"weight_decay_bert\": 1e-4,"
+    },
+    {
+      "file": "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/config/config_regression.json",
+      "line": 1175,
+      "text": "\"transformers\": \"bert\","
+    }
+  ]
+}

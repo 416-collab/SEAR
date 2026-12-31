@@ -1,0 +1,288 @@
+===== FROZEN MODEL REVIEW =====
+PINNED COMMIT: PASS
+EXACT FILES: 6
+LINE ENDINGS ONLY: 67
+TOTAL VERIFIED: 73
+ACTUAL CONTENT CHANGES: 0
+PINNED REPOSITORY: PASS
+ORIGINAL A/V FUNCTIONS: VERIFIED
+A/V FUNCTION HASH: 5c4aec1c2f74a1545f8e2b1a6abfb53af7d596ad8d85d7e964b1899f60c37f7a
+MMSA NAMESPACE SETUP: PASS
+--- /home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/trains/multiTask/SELF_MM.py
++++ controlled_trainer
+@@ -106,10 +106,10 @@
+                 'valid': [],
+                 'test': []
+             }
+-        min_or_max = 'min' if self.args.KeyEval in ['Loss'] else 'max'
++        min_or_max = 'min' if self.args.KeyEval in ['Loss', 'MAE'] else 'max'
+         best_valid = 1e8 if min_or_max == 'min' else 0
+         # loop util earlystop
+-        while True: 
++        while epochs < self.args.max_epochs: 
+             epochs += 1
+             # train
+             y_pred = {'M': [], 'T': [], 'A': [], 'V': []}
+@@ -150,6 +150,8 @@
+                         loss += self.weighted_loss(outputs[m], self.label_map[self.name_map[m]][indexes], \
+                                                     indexes=indexes, mode=self.name_map[m])
+                     # backward
++                    if not torch.isfinite(loss).item():
++                        raise FloatingPointError('Nonfinite loss')
+                     loss.backward()
+                     train_loss += loss.item()
+                     # update features
+@@ -168,8 +170,8 @@
+                         # update
+                         optimizer.step()
+                         left_epochs = self.args.update_epochs
+-                if not left_epochs:
+-                    # update
++                if left_epochs != self.args.update_epochs:
++                    # flush incomplete group
+                     optimizer.step()
+             train_loss = train_loss / len(dataloader['train'])
+             
+
+--- /home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/trains/singleTask/ALMT.py
++++ controlled_trainer
+@@ -28,10 +28,10 @@
+                 'valid': [],
+                 'test': []
+             }
+-        min_or_max = 'min' if self.args.KeyEval in ['Loss'] else 'max'
++        min_or_max = 'min' if self.args.KeyEval in ['Loss', 'MAE'] else 'max'
+         best_valid = 1e8 if min_or_max == 'min' else 0
+ 
+-        while True: 
++        while epochs < self.args.max_epochs: 
+             epochs += 1
+             y_pred, y_true = [], []
+             model.train()
+@@ -48,6 +48,8 @@
+                     outputs = model(text,audio,vision)
+                     logits = outputs
+                     loss += self.criterion(logits, labels)
++                    if not torch.isfinite(loss).item():
++                        raise FloatingPointError('Nonfinite loss')
+                     loss.backward()
+                     optimizer.step()
+                     logits = logits.detach().cpu()
+
+PREVIOUS SUCCESSFUL CHECKS REUSED: 18
+
+===== LOADING VALIDATION: mosei =====
+Dataset: /home/insuper/CSER_DATA/processed/MOSEI/unaligned_50.pkl
+===== FULL VALIDATION TAIL AUDIT =====
+audio {"samples": 1871, "affected_samples": 0, "nonzero_tail_values": 0, "total_tail_frames": 643052, "nonzero_tail_frames": 0}
+vision {"samples": 1871, "affected_samples": 350, "nonzero_tail_values": 786920, "total_tail_frames": 746932, "nonzero_tail_frames": 22498}
+VALIDATION SAMPLES: 1871
+FIXED SMOKE INDICES: [0, 623, 1246, 1870]
+
+CHECKPOINT: b0 mosei 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5024.93it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+TAIL DIAGNOSTIC: b0 80855$_$2 vision nonzero: 665 zero_tail_effect: 0.0
+PASS: b0 mosei 1 A: 16 V: 16 T: 4
+VERIFIED: 19 /27
+
+CHECKPOINT: b0 mosei 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4872.40it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+TAIL DIAGNOSTIC: b0 80855$_$2 vision nonzero: 665 zero_tail_effect: 0.0
+PASS: b0 mosei 42 A: 16 V: 16 T: 4
+VERIFIED: 20 /27
+
+CHECKPOINT: b0 mosei 2026
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4875.73it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+TAIL DIAGNOSTIC: b0 80855$_$2 vision nonzero: 665 zero_tail_effect: 0.0
+PASS: b0 mosei 2026 A: 16 V: 16 T: 4
+VERIFIED: 21 /27
+
+CHECKPOINT: self_mm mosei 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4381.31it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+TAIL DIAGNOSTIC: self_mm 80855$_$2 vision nonzero: 665 zero_tail_effect: 0.0
+PASS: self_mm mosei 1 A: 16 V: 16 T: 4
+VERIFIED: 22 /27
+
+CHECKPOINT: self_mm mosei 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6177.36it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+TAIL DIAGNOSTIC: self_mm 80855$_$2 vision nonzero: 665 zero_tail_effect: 0.0
+PASS: self_mm mosei 42 A: 16 V: 16 T: 4
+VERIFIED: 23 /27
+
+CHECKPOINT: self_mm mosei 2026
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3645.91it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+TAIL DIAGNOSTIC: self_mm 80855$_$2 vision nonzero: 665 zero_tail_effect: 0.0
+PASS: self_mm mosei 2026 A: 16 V: 16 T: 4
+VERIFIED: 24 /27
+
+CHECKPOINT: almt mosei 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4764.62it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+TAIL DIAGNOSTIC: almt 80855$_$2 vision nonzero: 665 zero_tail_effect: -0.020074307918548584
+PASS: almt mosei 1 A: 16 V: 16 T: 4
+VERIFIED: 25 /27
+
+CHECKPOINT: almt mosei 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3778.50it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+TAIL DIAGNOSTIC: almt 80855$_$2 vision nonzero: 665 zero_tail_effect: -0.009746938943862915
+PASS: almt mosei 42 A: 16 V: 16 T: 4
+VERIFIED: 26 /27
+
+CHECKPOINT: almt mosei 2026
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3903.79it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+TAIL DIAGNOSTIC: almt 80855$_$2 vision nonzero: 665 zero_tail_effect: -0.008077025413513184
+PASS: almt mosei 2026 A: 16 V: 16 T: 4
+VERIFIED: 27 /27
+
+===== FINAL VERIFICATION SUMMARY =====
+{"model": "b0", "dataset": "sims", "seed": 1, "audio_segments": 16, "vision_segments": 16, "text_checks": 4, "status": "PASS", "verification_origin": "reused"}
+{"model": "b0", "dataset": "sims", "seed": 42, "audio_segments": 16, "vision_segments": 16, "text_checks": 4, "status": "PASS", "verification_origin": "reused"}
+{"model": "b0", "dataset": "sims", "seed": 2026, "audio_segments": 16, "vision_segments": 16, "text_checks": 4, "status": "PASS", "verification_origin": "reused"}
+{"model": "self_mm", "dataset": "sims", "seed": 1, "audio_segments": 16, "vision_segments": 16, "text_checks": 4, "status": "PASS", "verification_origin": "reused"}
+{"model": "self_mm", "dataset": "sims", "seed": 42, "audio_segments": 16, "vision_segments": 16, "text_checks": 4, "status": "PASS", "verification_origin": "reused"}
+{"model": "self_mm", "dataset": "sims", "seed": 2026, "audio_segments": 16, "vision_segments": 16, "text_checks": 4, "status": "PASS", "verification_origin": "reused"}
+{"model": "almt", "dataset": "sims", "seed": 1, "audio_segments": 16, "vision_segments": 16, "text_checks": 4, "status": "PASS", "verification_origin": "reused"}
+{"model": "almt", "dataset": "sims", "seed": 42, "audio_segments": 16, "vision_segments": 16, "text_checks": 4, "status": "PASS", "verification_origin": "reused"}
+{"model": "almt", "dataset": "sims", "seed": 2026, "audio_segments": 16, "vision_segments": 16, "text_checks": 4, "status": "PASS", "verification_origin": "reused"}
+{"model": "b0", "dataset": "mosi", "seed": 1, "audio_segments": 16, "vision_segments": 16, "text_checks": 4, "status": "PASS", "verification_origin": "reused"}
+{"model": "b0", "dataset": "mosi", "seed": 42, "audio_segments": 16, "vision_segments": 16, "text_checks": 4, "status": "PASS", "verification_origin": "reused"}
+{"model": "b0", "dataset": "mosi", "seed": 2026, "audio_segments": 16, "vision_segments": 16, "text_checks": 4, "status": "PASS", "verification_origin": "reused"}
+{"model": "self_mm", "dataset": "mosi", "seed": 1, "audio_segments": 16, "vision_segments": 16, "text_checks": 4, "status": "PASS", "verification_origin": "reused"}
+{"model": "self_mm", "dataset": "mosi", "seed": 42, "audio_segments": 16, "vision_segments": 16, "text_checks": 4, "status": "PASS", "verification_origin": "reused"}
+{"model": "self_mm", "dataset": "mosi", "seed": 2026, "audio_segments": 16, "vision_segments": 16, "text_checks": 4, "status": "PASS", "verification_origin": "reused"}
+{"model": "almt", "dataset": "mosi", "seed": 1, "audio_segments": 16, "vision_segments": 16, "text_checks": 4, "status": "PASS", "verification_origin": "reused"}
+{"model": "almt", "dataset": "mosi", "seed": 42, "audio_segments": 16, "vision_segments": 16, "text_checks": 4, "status": "PASS", "verification_origin": "reused"}
+{"model": "almt", "dataset": "mosi", "seed": 2026, "audio_segments": 16, "vision_segments": 16, "text_checks": 4, "status": "PASS", "verification_origin": "reused"}
+{"model": "b0", "dataset": "mosei", "seed": 1, "audio_segments": 16, "vision_segments": 16, "text_checks": 4, "status": "PASS"}
+{"model": "b0", "dataset": "mosei", "seed": 42, "audio_segments": 16, "vision_segments": 16, "text_checks": 4, "status": "PASS"}
+{"model": "b0", "dataset": "mosei", "seed": 2026, "audio_segments": 16, "vision_segments": 16, "text_checks": 4, "status": "PASS"}
+{"model": "self_mm", "dataset": "mosei", "seed": 1, "audio_segments": 16, "vision_segments": 16, "text_checks": 4, "status": "PASS"}
+{"model": "self_mm", "dataset": "mosei", "seed": 42, "audio_segments": 16, "vision_segments": 16, "text_checks": 4, "status": "PASS"}
+{"model": "self_mm", "dataset": "mosei", "seed": 2026, "audio_segments": 16, "vision_segments": 16, "text_checks": 4, "status": "PASS"}
+{"model": "almt", "dataset": "mosei", "seed": 1, "audio_segments": 16, "vision_segments": 16, "text_checks": 4, "status": "PASS"}
+{"model": "almt", "dataset": "mosei", "seed": 42, "audio_segments": 16, "vision_segments": 16, "text_checks": 4, "status": "PASS"}
+{"model": "almt", "dataset": "mosei", "seed": 2026, "audio_segments": 16, "vision_segments": 16, "text_checks": 4, "status": "PASS"}
+
+ALL 27 FROZEN CHECKPOINTS: PASS
+ORIGINAL SEAR A/V OPERATORS: PASS
+INDEPENDENT A/V DELETION: PASS
+NO TRAINING
+NO TEST EVALUATION
+NO CHECKPOINT MODIFICATION
+SAVED: /home/insuper/CSER-Net/outputs/cross_arch_audit/validation_smoke_tail_20261227_232512

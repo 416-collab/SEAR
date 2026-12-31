@@ -1,0 +1,27 @@
+===== LOADING TRAIN AND VALIDATION =====
+===== TRAIN-ONLY NORMALIZATION =====
+audio {"train_frames": 217258, "original_std_min": 0.07850844085443438, "original_std_max": 126.44706226849296, "splits": {"train": {"shape": [1368, 400, 33], "max_absolute_value": 9.331076622009277, "padding_preserved": true}, "valid": {"shape": [456, 400, 33], "max_absolute_value": 8.684250831604004, "padding_preserved": true}}, "normalized_train": {"max_absolute_mean": 4.714106093078289e-09, "std_min": 0.9999999925618175, "std_max": 1.00000000801818}}
+vision {"train_frames": 30339, "original_std_min": 0.10018631011890829, "original_std_max": 4122668.7031230293, "splits": {"train": {"shape": [1368, 55, 709], "max_absolute_value": 44.80895233154297, "padding_preserved": true}, "valid": {"shape": [456, 55, 709], "max_absolute_value": 22.76268768310547, "padding_preserved": true}}, "normalized_train": {"max_absolute_mean": 3.649259455230179e-08, "std_min": 0.9999999671437707, "std_max": 1.000000032304585}}
+[OK] Train-only normalization saved
+[OK] Validation uses training statistics
+[OK] Zero padding preserved
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4805.80it/s]
+[W1225 00:05:58.265974105 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 10420224, total: 25140527104).
+[W1225 00:05:58.266183692 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 10420224, total: 25140527104).
+Traceback (most recent call last):
+  File "/home/insuper/CSER-Net/outputs/sear_v2/normalized_b0_seed42_20261225_000503/train_normalized.py", line 271, in <module>
+    ).to(device)
+  File "/home/insuper/miniconda3/envs/cser/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1383, in to
+    return self._apply(convert)
+  File "/home/insuper/miniconda3/envs/cser/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/home/insuper/miniconda3/envs/cser/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/home/insuper/miniconda3/envs/cser/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 3 more times]
+  File "/home/insuper/miniconda3/envs/cser/lib/python3.10/site-packages/torch/nn/modules/module.py", line 964, in _apply
+    param_applied = fn(param)
+  File "/home/insuper/miniconda3/envs/cser/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1369, in convert
+    return t.to(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 23.41 GiB of which 9.94 MiB is free. Process 2933724 has 498.00 MiB memory in use. Process 1026324 has 22.24 GiB memory in use. Including non-PyTorch memory, this process has 642.00 MiB memory in use. Of the allocated memory 136.12 MiB is allocated by PyTorch, and 7.88 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

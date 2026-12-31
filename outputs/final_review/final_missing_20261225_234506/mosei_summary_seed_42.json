@@ -1,0 +1,48 @@
+{
+  "text_only": {
+    "rank_agreement_text_full": {
+      "n": 3922,
+      "mean": 0.9933574310655332,
+      "std": 0.04512883239319572
+    },
+    "top1_agreement_text_full": {
+      "n": 3922,
+      "mean": 0.9913309535951046,
+      "std": 0.09271507860165235
+    },
+    "full_vs_full_deletion": {
+      "n": 3922,
+      "mean": 0.7944158025179112,
+      "std": 0.23255298366295904
+    },
+    "text_vs_full_deletion": {
+      "n": 3922,
+      "mean": 0.79417956834716,
+      "std": 0.23227424311143843
+    },
+    "mean_abs_attribution_change": {
+      "n": 3922,
+      "mean": 0.006120487528537118,
+      "std": 0.008841506948013446
+    }
+  },
+  "physical_joint_deletion": {
+    "samples": 3588,
+    "excluded_overlapping_character_spans": 0,
+    "coverage_of_ranking_cohort": 0.9148393676695563,
+    "signed_interaction": {
+      "n": 3588,
+      "mean": 0.006239232701408275,
+      "std": 0.22578761734000766
+    },
+    "absolute_nonadditivity": {
+      "n": 3588,
+      "mean": 0.1082770899174384,
+      "std": 0.1982215688840754
+    },
+    "fraction_abs_ge_001": 0.842530657748049,
+    "fraction_abs_ge_005": 0.47157190635451507,
+    "singleton_spotchecks": 10,
+    "max_reproduction_error": 7.227063179016113e-06
+  }
+}

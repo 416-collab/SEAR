@@ -1,0 +1,38 @@
+===== LOADING TRAIN AND VALIDATION =====
+===== TRAIN-ONLY NORMALIZATION =====
+audio {"train_frames": 217258, "original_std_min": 0.07850844085443438, "original_std_max": 126.44706226849296, "splits": {"train": {"shape": [1368, 400, 33], "max_absolute_value": 9.331076622009277, "padding_preserved": true}, "valid": {"shape": [456, 400, 33], "max_absolute_value": 8.684250831604004, "padding_preserved": true}}, "normalized_train": {"max_absolute_mean": 4.714106093078289e-09, "std_min": 0.9999999925618175, "std_max": 1.00000000801818}}
+vision {"train_frames": 30339, "original_std_min": 0.10018631011890829, "original_std_max": 4122668.7031230293, "splits": {"train": {"shape": [1368, 55, 709], "max_absolute_value": 44.80895233154297, "padding_preserved": true}, "valid": {"shape": [456, 55, 709], "max_absolute_value": 22.76268768310547, "padding_preserved": true}}, "normalized_train": {"max_absolute_mean": 3.649259455230179e-08, "std_min": 0.9999999671437707, "std_max": 1.000000032304585}}
+[OK] Train-only normalization saved
+[OK] Validation uses training statistics
+[OK] Zero padding preserved
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5737.25it/s]
+
+===== PROPER MODEL TRAINING STARTED =====
+{"epoch": 1, "train_fusion_loss": 0.18260498632464492, "train_audio_loss": 0.3026903201090662, "train_vision_loss": 0.3734398125207912, "mae": 0.4463884379702473, "corr": 0.5917846115768779, "acc2": 0.756578947368421, "f1": 0.756331229306958, "audio_aux_mae": 0.6461307686394113, "vision_aux_mae": 0.7351025932125355}
+[SAVED] Best checkpoint
+{"epoch": 2, "train_fusion_loss": 0.10887568051877775, "train_audio_loss": 0.30945198229181836, "train_vision_loss": 0.3544479092659309, "mae": 0.4248633708727236, "corr": 0.6017030220938283, "acc2": 0.7543859649122807, "f1": 0.7562517074876249, "audio_aux_mae": 0.6467575013408797, "vision_aux_mae": 0.725140606028665}
+[SAVED] Best checkpoint
+{"epoch": 3, "train_fusion_loss": 0.06454420802101754, "train_audio_loss": 0.3126576640452558, "train_vision_loss": 0.34041423442070945, "mae": 0.43948154426547453, "corr": 0.5762509073184007, "acc2": 0.7302631578947368, "f1": 0.7358544449207689, "audio_aux_mae": 0.6460870874620843, "vision_aux_mae": 0.7089377629587001}
+{"epoch": 4, "train_fusion_loss": 0.044743547804261506, "train_audio_loss": 0.3058310027359522, "train_vision_loss": 0.33101815821831687, "mae": 0.4460109051178095, "corr": 0.5779355337256381, "acc2": 0.7171052631578947, "f1": 0.7274993476834838, "audio_aux_mae": 0.6469504796703788, "vision_aux_mae": 0.66444796862963}
+{"epoch": 5, "train_fusion_loss": 0.03578930295328474, "train_audio_loss": 0.31139757418841646, "train_vision_loss": 0.30706078275951026, "mae": 0.4287420116087193, "corr": 0.5871007036030071, "acc2": 0.7412280701754386, "f1": 0.745697165437258, "audio_aux_mae": 0.6485488015194342, "vision_aux_mae": 0.6695728505504105}
+{"epoch": 6, "train_fusion_loss": 0.026388633015908693, "train_audio_loss": 0.3111096571760568, "train_vision_loss": 0.31508542850003607, "mae": 0.45503342964506727, "corr": 0.5830170072604118, "acc2": 0.6973684210526315, "f1": 0.708817470305308, "audio_aux_mae": 0.6456758583274981, "vision_aux_mae": 0.6726972771024233}
+{"epoch": 7, "train_fusion_loss": 0.01749343122219482, "train_audio_loss": 0.30415004404664736, "train_vision_loss": 0.3121350283859766, "mae": 0.425552246269051, "corr": 0.5873459645296046, "acc2": 0.7478070175438597, "f1": 0.751599299460089, "audio_aux_mae": 0.649547136519431, "vision_aux_mae": 0.6621327762116205}
+EARLY STOPPING
+
+===== FINAL PILOT RESULT =====
+{
+  "best_epoch": 2,
+  "validation": {
+    "mae": 0.4248633708727236,
+    "corr": 0.6017030220938283,
+    "acc2": 0.7543859649122807,
+    "f1": 0.7562517074876249,
+    "audio_aux_mae": 0.6467575013408797,
+    "vision_aux_mae": 0.725140606028665
+  },
+  "old_B0_seed42_validation_mae": 0.4278007155843896,
+  "mae_improvement_vs_old_B0": 0.0029373447116660123,
+  "test_evaluated": false
+}
+SAVED: /home/insuper/CSER-Net/outputs/sear_v2/normalized_retry_20261225_002012
+NO TEST-BASED MODEL SELECTION

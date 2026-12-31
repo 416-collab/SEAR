@@ -1,0 +1,60 @@
+
+FILE: /home/insuper/CSER-Net/outputs/chsims_semantic/deletion_faithfulness/seed_1_rows.csv
+COLUMNS: ['id', 'raw_text', 'model_text', 'label', 'original_prediction', 'top_surface', 'top_type', 'top_start', 'top_end', 'top_token_count', 'top_strength', 'top_q', 'top_v', 'top_r', 'top_qvr_effect', 'top_deleted_text', 'top_deleted_prediction', 'top_deletion_effect', 'top_prediction_change', 'top_error_change', 'bottom_surface', 'bottom_type', 'bottom_start', 'bottom_end', 'bottom_token_count', 'bottom_strength', 'bottom_q', 'bottom_v', 'bottom_r', 'bottom_deleted_text', 'bottom_deleted_prediction', 'bottom_deletion_effect', 'bottom_prediction_change', 'bottom_error_change', 'reproduction_difference']
+
+FILE: /home/insuper/CSER-Net/outputs/chsims_semantic/deletion_faithfulness/seed_2026_rows.csv
+COLUMNS: ['id', 'raw_text', 'model_text', 'label', 'original_prediction', 'top_surface', 'top_type', 'top_start', 'top_end', 'top_token_count', 'top_strength', 'top_q', 'top_v', 'top_r', 'top_qvr_effect', 'top_deleted_text', 'top_deleted_prediction', 'top_deletion_effect', 'top_prediction_change', 'top_error_change', 'bottom_surface', 'bottom_type', 'bottom_start', 'bottom_end', 'bottom_token_count', 'bottom_strength', 'bottom_q', 'bottom_v', 'bottom_r', 'bottom_deleted_text', 'bottom_deleted_prediction', 'bottom_deletion_effect', 'bottom_prediction_change', 'bottom_error_change', 'reproduction_difference']
+
+FILE: /home/insuper/CSER-Net/outputs/chsims_semantic/deletion_faithfulness/seed_42_rows.csv
+COLUMNS: ['id', 'raw_text', 'model_text', 'label', 'original_prediction', 'top_surface', 'top_type', 'top_start', 'top_end', 'top_token_count', 'top_strength', 'top_q', 'top_v', 'top_r', 'top_qvr_effect', 'top_deleted_text', 'top_deleted_prediction', 'top_deletion_effect', 'top_prediction_change', 'top_error_change', 'bottom_surface', 'bottom_type', 'bottom_start', 'bottom_end', 'bottom_token_count', 'bottom_strength', 'bottom_q', 'bottom_v', 'bottom_r', 'bottom_deleted_text', 'bottom_deleted_prediction', 'bottom_deletion_effect', 'bottom_prediction_change', 'bottom_error_change', 'reproduction_difference']
+
+{
+  "dataset": "CH-SIMS",
+  "analysis": "post-hoc descriptive audit of existing independent deletion rows",
+  "total_rows": 611,
+  "top_evidence_by_type": {
+    "content": {
+      "n": 446,
+      "mean_change": 0.18082617536592277,
+      "median_change": 0.1051871478557586
+    },
+    "appraisal": {
+      "n": 165,
+      "mean_change": 0.2854002543922627,
+      "median_change": 0.1994152069091797
+    }
+  },
+  "bottom_evidence_by_type": {
+    "content": {
+      "n": 506,
+      "mean_change": 0.0834084484402252,
+      "median_change": 0.05046235024929045
+    },
+    "appraisal": {
+      "n": 105,
+      "mean_change": 0.10890101648512338,
+      "median_change": 0.047991394996643
+    }
+  },
+  "same_type_pairs": {
+    "content": {
+      "n": 379,
+      "mean_top_change": 0.18065826952737563,
+      "mean_bottom_change": 0.08003920355030285,
+      "top_bottom_ratio": 2.257122279007136,
+      "fraction_top_gt_bottom": 0.7546174142480211
+    },
+    "appraisal": {
+      "n": 38,
+      "mean_top_change": 0.2558265093125795,
+      "mean_bottom_change": 0.09846315611349904,
+      "top_bottom_ratio": 2.59819529873374,
+      "fraction_top_gt_bottom": 0.8947368421052632
+    }
+  },
+  "unknown_type_counts": {
+    "top": 0,
+    "bottom": 0
+  }
+}
+SAVED: /home/insuper/CSER-Net/outputs/final_review/chsims_faithfulness_by_type.json

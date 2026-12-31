@@ -1,0 +1,193 @@
+CH-SIMS TRAIN SEMANTIC CANDIDATE AUDIT
+{
+  "dataset": "chsims",
+  "split": "train",
+  "design_scope": "train_only_candidate_design_audit",
+  "samples": 1368,
+  "alignment_counts": {
+    "exact": 1367,
+    "documented_source_suffix_mismatch": 1
+  },
+  "candidate_nodes_before_alignment": 2208,
+  "final_aligned_nodes": 2198,
+  "unaligned_nodes": 10,
+  "samples_with_evidence": 1110,
+  "sample_coverage": 0.8114035087719298,
+  "mean_nodes_per_sample": 1.6067251461988303,
+  "median_nodes_per_sample": 1.0,
+  "max_nodes_per_sample": 7,
+  "type_counts": {
+    "appraisal": 417,
+    "content": 1781
+  },
+  "top_pos_tags": [
+    [
+      "n",
+      1242
+    ],
+    [
+      "a",
+      243
+    ],
+    [
+      "nr",
+      173
+    ],
+    [
+      "v",
+      95
+    ],
+    [
+      "n+n",
+      89
+    ],
+    [
+      "vn",
+      58
+    ],
+    [
+      "ns",
+      53
+    ],
+    [
+      "phrase",
+      32
+    ],
+    [
+      "ad",
+      32
+    ],
+    [
+      "nr+n",
+      27
+    ],
+    [
+      "nz",
+      20
+    ],
+    [
+      "ng",
+      15
+    ],
+    [
+      "n+vn",
+      12
+    ],
+    [
+      "ns+n",
+      11
+    ],
+    [
+      "an",
+      10
+    ],
+    [
+      "n+nr",
+      9
+    ],
+    [
+      "n+n+n",
+      9
+    ],
+    [
+      "eng",
+      8
+    ],
+    [
+      "nrt",
+      8
+    ],
+    [
+      "n+ng",
+      4
+    ]
+  ]
+}
+
+SEMANTIC EXAMPLES
+
+video_0001$_$0016 | 我爸想自杀骗保，追求莫妮卡是我爸活下去的唯一希望
+  content | 爸 | POS= n | TOKENS= [2]
+  content | 莫妮卡 | POS= nr | TOKENS= [11, 12, 13]
+  content | 爸 | POS= n | TOKENS= [16]
+  appraisal | 希望 | POS= v | TOKENS= [23, 24]
+
+video_0027$_$0044 | 大夫求求你，我就这一个女儿了
+  content | 大夫 | POS= n | TOKENS= [1, 2]
+  appraisal | 求求 | POS= v | TOKENS= [3, 4]
+  content | 女儿 | POS= n | TOKENS= [12, 13]
+
+video_0016$_$0010 | 自己挣的钱，你好意思吗夏洛，从毕业到现在，你挣过一分钱吗
+  content | 钱 | POS= n | TOKENS= [5]
+  appraisal | 好意思 | POS= phrase | TOKENS= [8, 9, 10]
+  content | 夏洛 | POS= nr | TOKENS= [12, 13]
+  content | 毕业 | POS= n | TOKENS= [16, 17]
+  content | 一分钱 | POS= n | TOKENS= [25, 26, 27]
+
+video_0045$_$0063 | 黄小山，小山哥就是那个认真说话的人
+  content | 小山 | POS= nr | TOKENS= [2, 3]
+  content | 小山哥 | POS= nr+n | TOKENS= [5, 6, 7]
+  appraisal | 认真 | POS= ad | TOKENS= [12, 13]
+
+video_0057$_$0021 | 你这人真的很奇怪啊，你的车停到这里了吗，凭什么说这个车位是你的
+  appraisal | 真的很奇怪 | POS= v | TOKENS= [4, 5, 6, 7, 8]
+  content | 车 | POS= n | TOKENS= [13]
+  content | 车位 | POS= n | TOKENS= [27, 28]
+
+video_0054$_$0013 | 自己有能力可以驾驭更好的角色更好的剧本
+  content | 能力 | POS= n | TOKENS= [4, 5]
+  content | 角色 | POS= n | TOKENS= [13, 14]
+  content | 剧本 | POS= n | TOKENS= [18, 19]
+
+video_0025$_$0047 | 这个杀手思维缜密，现场没有任何多余痕迹，绝不会是随机杀人。
+  content | 思维 | POS= n | TOKENS= [5, 6]
+  appraisal | 缜密 | POS= a | TOKENS= [7, 8]
+  content | 现场 | POS= n | TOKENS= [10, 11]
+  content | 痕迹 | POS= n | TOKENS= [18, 19]
+  content | 杀人 | POS= n | TOKENS= [27, 28]
+
+video_0032$_$0014 | 洪先生，我是你的粉丝，特别喜欢你的戏，但是我在网上搜过你，你已经结婚了
+  content | 洪先生 | POS= nr+n | TOKENS= [1, 2, 3]
+  content | 粉丝 | POS= n | TOKENS= [9, 10]
+  appraisal | 特别喜欢 | POS= v | TOKENS= [12, 13, 14, 15]
+  content | 戏 | POS= n | TOKENS= [18]
+
+video_0031$_$0005 | 那你就当我视频吗就好了，我叫文泰，这个叫朱月，你这匹叫什么？
+  content | 视频 | POS= n | TOKENS= [6, 7]
+  appraisal | 好 | POS= a | TOKENS= [10]
+  content | 文泰 | POS= nz | TOKENS= [15, 16]
+  content | 朱 | POS= nr | TOKENS= [21]
+
+video_0056$_$0075 | 西游记吗，我要个授权书比西天取经还难
+  content | 西游记 | POS= n | TOKENS= [1, 2, 3]
+  content | 授权书 | POS= n | TOKENS= [9, 10, 11]
+  appraisal | 难 | POS= a | TOKENS= [18]
+
+video_0046$_$0024 | 不不，别跟我提这个，以为内男人和女人像的东西永远都不同，他永远不会明白你在想什么
+  content | 别跟我 | POS= nr | TOKENS= [4, 5, 6]
+  content | 内男人 | POS= n+n | TOKENS= [13, 14, 15]
+  content | 女人 | POS= n | TOKENS= [17, 18]
+  content | 明白 | POS= nr | TOKENS= [34, 35]
+
+video_0016$_$0006 | 你看，我都不知道你结婚我就穿成这样就来了，实在是不好意思，恭喜恭喜啊，恭喜啊伯父
+  appraisal | 不好意思 | POS= phrase | TOKENS= [25, 26, 27, 28]
+  appraisal | 恭喜 | POS= a | TOKENS= [30, 31]
+  appraisal | 恭喜 | POS= a | TOKENS= [32, 33]
+  appraisal | 恭喜 | POS= a | TOKENS= [36, 37]
+
+video_0029$_$0021 | 你好你好，你见过这个小孩吗？带个红色帽子，穿一个深蓝色马甲，这么高，他是我儿子，叫姜淼。
+  content | 小孩 | POS= n | TOKENS= [11, 12]
+  content | 红色帽子 | POS= n+n | TOKENS= [17, 18, 19, 20]
+  content | 深蓝色马甲 | POS= n+nr | TOKENS= [25, 26, 27, 28, 29]
+
+video_0010$_$0035 | 季胜利的儿子绝不允许进慢班。
+  content | 季胜利 | POS= n+vn | TOKENS= [1, 2, 3]
+  content | 儿子 | POS= n | TOKENS= [5, 6]
+  content | 慢班 | POS= nz | TOKENS= [12, 13]
+
+video_0034$_$0016 | 冰山只会在大海上所以北边是海。
+  content | 冰山 | POS= ns | TOKENS= [1, 2]
+  content | 大 | POS= n | TOKENS= [6]
+  content | 海 | POS= n | TOKENS= [14]
+
+OUTPUT: /home/insuper/CSER-Net/outputs/chsims_semantic/train_candidate_audit.json

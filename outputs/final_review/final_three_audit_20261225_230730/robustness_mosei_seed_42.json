@@ -1,0 +1,166 @@
+{
+  "dataset": "mosei",
+  "seed": 42,
+  "train_nodes": 64750,
+  "cached_test_nodes": 19093,
+  "matched_deletion_nodes": 19093,
+  "direction_evaluable_nodes": 19093,
+  "total_test_utterances": 4659,
+  "utterances_with_matched_nodes": 4483,
+  "ranking_utterances": 3922,
+  "ranking_coverage": 0.8418115475423911,
+  "threshold_sensitivity": {
+    "epsilon_001": {
+      "nonzero_r_fraction": 0.9033153511758236,
+      "mean_r": 0.5255609292848291,
+      "risk_coverage": {
+        "1": {
+          "n": 19093,
+          "direction_agreement": 0.8255905305609386,
+          "risk": 0.17440946943906144
+        },
+        "0.8": {
+          "n": 15275,
+          "direction_agreement": 0.867823240589198,
+          "risk": 0.13217675941080198
+        },
+        "0.6": {
+          "n": 11456,
+          "direction_agreement": 0.8948149441340782,
+          "risk": 0.10518505586592175
+        },
+        "0.4": {
+          "n": 7638,
+          "direction_agreement": 0.9590206860434669,
+          "risk": 0.04097931395653309
+        },
+        "0.2": {
+          "n": 3819,
+          "direction_agreement": 0.9630793401413983,
+          "risk": 0.03692065985860171
+        }
+      },
+      "conditional_direction": {
+        "low_a": {
+          "train_r_median": 0.3128945088856082,
+          "low_r": {
+            "n": 3085,
+            "agreement": 0.6158833063209076
+          },
+          "high_r": {
+            "n": 3027,
+            "agreement": 0.7482656095143707
+          }
+        },
+        "medium_a": {
+          "train_r_median": 0.415769896652533,
+          "low_r": {
+            "n": 3357,
+            "agreement": 0.7801608579088471
+          },
+          "high_r": {
+            "n": 2869,
+            "agreement": 0.9125130707563611
+          }
+        },
+        "high_a": {
+          "train_r_median": 0.8499868047229139,
+          "low_r": {
+            "n": 3561,
+            "agreement": 0.8991856220162876
+          },
+          "high_r": {
+            "n": 3194,
+            "agreement": 0.9890419536631183
+          }
+        }
+      }
+    },
+    "epsilon_005": {
+      "nonzero_r_fraction": 0.7674540407479181,
+      "mean_r": 0.3955479209489066,
+      "risk_coverage": {
+        "1": {
+          "n": 19093,
+          "direction_agreement": 0.8255905305609386,
+          "risk": 0.17440946943906144
+        },
+        "0.8": {
+          "n": 15275,
+          "direction_agreement": 0.8538134206219312,
+          "risk": 0.14618657937806878
+        },
+        "0.6": {
+          "n": 11456,
+          "direction_agreement": 0.9053770949720671,
+          "risk": 0.09462290502793291
+        },
+        "0.4": {
+          "n": 7638,
+          "direction_agreement": 0.9512961508248232,
+          "risk": 0.04870384917517678
+        },
+        "0.2": {
+          "n": 3819,
+          "direction_agreement": 0.9897879025923016,
+          "risk": 0.01021209740769835
+        }
+      },
+      "conditional_direction": {
+        "low_a": {
+          "train_r_median": 0.19968881451328116,
+          "low_r": {
+            "n": 2959,
+            "agreement": 0.6637377492396079
+          },
+          "high_r": {
+            "n": 3153,
+            "agreement": 0.6980653346019664
+          }
+        },
+        "medium_a": {
+          "train_r_median": 0.2914638960281657,
+          "low_r": {
+            "n": 3232,
+            "agreement": 0.786200495049505
+          },
+          "high_r": {
+            "n": 2994,
+            "agreement": 0.9004676018704075
+          }
+        },
+        "high_a": {
+          "train_r_median": 0.8247207224502495,
+          "low_r": {
+            "n": 3567,
+            "agreement": 0.8968320717689936
+          },
+          "high_r": {
+            "n": 3188,
+            "agreement": 0.9918444165621079
+          }
+        }
+      }
+    }
+  },
+  "tau_sanity_check": {
+    "0.5": {
+      "tau": 0.027412738651037216,
+      "ranking_groups": 3922,
+      "q_rank_changes_due_to_numerics": 58,
+      "primary_a_changed": false
+    },
+    "1.0": {
+      "tau": 0.05482547730207443,
+      "ranking_groups": 3922,
+      "q_rank_changes_due_to_numerics": 9,
+      "primary_a_changed": false
+    },
+    "2.0": {
+      "tau": 0.10965095460414886,
+      "ranking_groups": 3922,
+      "q_rank_changes_due_to_numerics": 0,
+      "primary_a_changed": false
+    }
+  }
+}

@@ -1,0 +1,43 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4821.62it/s]
+epoch=001 train_loss=0.187652 val_mae=0.463034 val_corr=0.584596 val_acc2=0.782946
+epoch=002 train_loss=0.112534 val_mae=0.488100 val_corr=0.572878 val_acc2=0.720930
+epoch=003 train_loss=0.073480 val_mae=0.448324 val_corr=0.591004 val_acc2=0.777778
+epoch=004 train_loss=0.045723 val_mae=0.451201 val_corr=0.581804 val_acc2=0.788114
+epoch=005 train_loss=0.035855 val_mae=0.451318 val_corr=0.577887 val_acc2=0.767442
+epoch=006 train_loss=0.026618 val_mae=0.446512 val_corr=0.584384 val_acc2=0.762274
+epoch=007 train_loss=0.018383 val_mae=0.430698 val_corr=0.579017 val_acc2=0.795866
+epoch=008 train_loss=0.016060 val_mae=0.423573 val_corr=0.585436 val_acc2=0.798450
+epoch=009 train_loss=0.015027 val_mae=0.427347 val_corr=0.583797 val_acc2=0.803618
+epoch=010 train_loss=0.012473 val_mae=0.421085 val_corr=0.590372 val_acc2=0.775194
+epoch=011 train_loss=0.010780 val_mae=0.436521 val_corr=0.586227 val_acc2=0.785530
+epoch=012 train_loss=0.008899 val_mae=0.435849 val_corr=0.591088 val_acc2=0.764858
+epoch=013 train_loss=0.008809 val_mae=0.421561 val_corr=0.585035 val_acc2=0.780362
+epoch=014 train_loss=0.007292 val_mae=0.420264 val_corr=0.586990 val_acc2=0.788114
+epoch=015 train_loss=0.007041 val_mae=0.446975 val_corr=0.571883 val_acc2=0.754522
+epoch=016 train_loss=0.006210 val_mae=0.430665 val_corr=0.582023 val_acc2=0.775194
+epoch=017 train_loss=0.005945 val_mae=0.425825 val_corr=0.586992 val_acc2=0.780362
+epoch=018 train_loss=0.005499 val_mae=0.420150 val_corr=0.592011 val_acc2=0.790698
+epoch=019 train_loss=0.005629 val_mae=0.425864 val_corr=0.590519 val_acc2=0.785530
+epoch=020 train_loss=0.005084 val_mae=0.417826 val_corr=0.596908 val_acc2=0.782946
+
+BEST EPOCH: 20
+VALIDATION: {
+  "mae": 0.4178261466900279,
+  "corr": 0.5969076396415499,
+  "acc2_nonzero": 0.7829457364341085,
+  "f1_nonzero": 0.7822296157981101,
+  "acc2_all": 0.7390350877192983,
+  "f1_all": 0.7350487078153004,
+  "acc7": 0.6271929824561403
+}
+TEST: {
+  "mae": 0.41575015312635405,
+  "corr": 0.5887828616658374,
+  "acc2_nonzero": 0.7860824742268041,
+  "f1_nonzero": 0.7831678943423632,
+  "acc2_all": 0.7199124726477024,
+  "f1_all": 0.7115540871704676,
+  "acc7": 0.612691466083151
+}
+DELTA SCALE: 0.09876319766044617
+OUTPUT: /home/insuper/CSER-Net/outputs/baseline_bert/chsims/seed_111

@@ -1,0 +1,14 @@
+{
+  "dataset": "/home/insuper/CSER_DATA/processed/CHSIMS/unaligned_39.pkl",
+  "seed": 42,
+  "script_sha256": "8abf979ee193ec00fc95e1c6e3b7bab95c11ad9c63bede8ffc61dd6d0df07d98",
+  "features": [
+    "mean",
+    "std",
+    "min",
+    "max",
+    "mean_absolute_frame_difference"
+  ],
+  "training": true,
+  "test_evaluated": false
+}

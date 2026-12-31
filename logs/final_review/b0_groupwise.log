@@ -1,0 +1,60 @@
+{
+  "n_nodes": 727,
+  "median_abs_mu_by_seed": {
+    "1": 0.055676043033599854,
+    "12": 0.07049065828323364,
+    "42": 0.06306582689285278,
+    "111": 0.05728590488433838,
+    "2026": 0.05535118281841278
+  },
+  "by_threshold": {
+    "0.0": {
+      "n_nodes": 727,
+      "all_five_same_sign": 0.4814305364511692,
+      "fleiss_kappa_all5": 0.4776129152668907,
+      "fleiss_kappa_groupA": 0.4919206654719256,
+      "sign_agree_within_A": 0.7551581843191197,
+      "sign_agree_within_B": 0.7620357634112792,
+      "sign_agree_between_A_B": 0.7384227418615313,
+      "pearson_within_A": 0.752771178310727,
+      "pearson_within_B": 0.8435882762996049,
+      "pearson_between_A_B": 0.7651956280189279
+    },
+    "0.01": {
+      "n_nodes": 716,
+      "all_five_same_sign": 0.4888268156424581,
+      "fleiss_kappa_all5": 0.48613769796873557,
+      "fleiss_kappa_groupA": 0.4990829504415072,
+      "sign_agree_within_A": 0.7588454376163872,
+      "sign_agree_within_B": 0.7667597765363129,
+      "sign_agree_between_A_B": 0.7427839851024208,
+      "pearson_within_A": 0.7527357380568481,
+      "pearson_within_B": 0.8436065735107791,
+      "pearson_between_A_B": 0.7652285875775818
+    },
+    "0.03": {
+      "n_nodes": 583,
+      "all_five_same_sign": 0.5746140651801029,
+      "fleiss_kappa_all5": 0.5775782823551453,
+      "fleiss_kappa_groupA": 0.5887203941791853,
+      "sign_agree_within_A": 0.8033161806746713,
+      "sign_agree_within_B": 0.8044596912521441,
+      "sign_agree_between_A_B": 0.7913093196112064,
+      "pearson_within_A": 0.7544293909669563,
+      "pearson_within_B": 0.8450341752995452,
+      "pearson_between_A_B": 0.7670295375455997
+    },
+    "0.05": {
+      "n_nodes": 460,
+      "all_five_same_sign": 0.658695652173913,
+      "fleiss_kappa_all5": 0.6616627874146149,
+      "fleiss_kappa_groupA": 0.671044277360067,
+      "sign_agree_within_A": 0.8449275362318841,
+      "sign_agree_within_B": 0.8478260869565217,
+      "sign_agree_between_A_B": 0.8333333333333334,
+      "pearson_within_A": 0.7581451993279037,
+      "pearson_within_B": 0.8495046911291311,
+      "pearson_between_A_B": 0.771217610522076
+    }
+  }
+}

@@ -1,0 +1,366 @@
+{
+  "project": "SEAR",
+  "snapshot": "current final-review experimental snapshot",
+  "paper_numbers_validation": "PASS",
+  "paper_numbers_path": "outputs/final_review/paper_numbers.json",
+  "paper_numbers_sha256": "8f941577906095502f77d9c69dc19bb349c4dfdffd28ee72c0d273b1f0a54474",
+  "file_count": 69,
+  "files": [
+    {
+      "path": "models/bert_tav_regression.py",
+      "bytes": 3547,
+      "sha256": "87f73eeb2d5fdf2db6d8f1b16659af4504922739241f0a4d4167ef2317643a89"
+    },
+    {
+      "path": "outputs/baseline_bert/mosei/seed_1/predictions.csv",
+      "bytes": 174388,
+      "sha256": "92c83403e4d3f55ce85fcda9e22b23072debd2b6c702cd36ae9ec100870ca8a1"
+    },
+    {
+      "path": "outputs/baseline_bert/mosei/seed_111/predictions.csv",
+      "bytes": 174516,
+      "sha256": "2644393cb61c4b054d2701dbd09ae5b30d934b58d44db2d9e48f2d45a7cca892"
+    },
+    {
+      "path": "outputs/baseline_bert/mosei/seed_12/predictions.csv",
+      "bytes": 174359,
+      "sha256": "15a9a1ffafff1a58849bc17ced1c1cb30c736a14c703a5b31e828faa75ed6695"
+    },
+    {
+      "path": "outputs/baseline_bert/mosei/seed_2026/predictions.csv",
+      "bytes": 174474,
+      "sha256": "7687df3d97b1fb6b4baf77b26da0221c8483f83e784d683cd67824ae880c7b6c"
+    },
+    {
+      "path": "outputs/baseline_bert/mosei/seed_42/predictions.csv",
+      "bytes": 174387,
+      "sha256": "814e19a37d3e86064c98c8384e933c2b582c70aadfe950ac4504f717d05c4435"
+    },
+    {
+      "path": "outputs/baseline_bert/mosi/seed_1/predictions.csv",
+      "bytes": 27287,
+      "sha256": "b167dc40e283dd951ef0c930929dcf3f8f64b1a3adf234c9fbc39e1fa1d6ed61"
+    },
+    {
+      "path": "outputs/baseline_bert/mosi/seed_111/predictions.csv",
+      "bytes": 27284,
+      "sha256": "cd0f8ac9a8f63390e846fc936f2afd3f275e1be72e2be990f376702e0dd5274c"
+    },
+    {
+      "path": "outputs/baseline_bert/mosi/seed_12/predictions.csv",
+      "bytes": 27259,
+      "sha256": "aa86b8d8c4a83a893b4ce55cbb86bae79cdeab2e1cd437719cb7878538f0928c"
+    },
+    {
+      "path": "outputs/baseline_bert/mosi/seed_2026/predictions.csv",
+      "bytes": 27280,
+      "sha256": "13588759ddff09c80adbf72778eea5672379abf8cb9c7d873cb418886530507b"
+    },
+    {
+      "path": "outputs/baseline_bert/mosi/seed_42/predictions.csv",
+      "bytes": 27276,
+      "sha256": "e7fef13bdcef88b7d581fe5f75ca17ef92c2c5a775053d9d5a906aa8476a0af8"
+    },
+    {
+      "path": "outputs/chsims_oof/frozen_vision_test/predictions.csv",
+      "bytes": 47695,
+      "sha256": "4ae9fd85430db8da4882d7790c4424dff82d4518e0403491bb82d40906102779"
+    },
+    {
+      "path": "outputs/final_review/Professor_Final_Review_Report.md",
+      "bytes": 4975,
+      "sha256": "69d59c8aac6ea3de66cecbf7e3165bab1c2f61ac1328c5645798deda21f527ec"
+    },
+    {
+      "path": "outputs/final_review/b0_mu_matrix.npy",
+      "bytes": 29208,
+      "sha256": "88caff6272abf88b9c589d889ebd16694e02fc36c61a70e2eb324c0a1ec698a2"
+    },
+    {
+      "path": "outputs/final_review/chsims_attribution_baseline/attribution_baseline_summary.json",
+      "bytes": 18170,
+      "sha256": "7f6e64c6f20ed6d20a762361dfd6ac4931f3e63a52b83e686aacd383174d252f"
+    },
+    {
+      "path": "outputs/final_review/chsims_attribution_baseline/nodes_seed_1.csv",
+      "bytes": 74579,
+      "sha256": "fac3b9ade4a15b3ce0e3fad80696fb5f8ffb09d47564fbebb98da11d2a639be5"
+    },
+    {
+      "path": "outputs/final_review/chsims_attribution_baseline/nodes_seed_2026.csv",
+      "bytes": 74892,
+      "sha256": "f670e5941ad2c094efcb2b97d7b3a39df80c53921048bef3aa41a0e1bb28dbb6"
+    },
+    {
+      "path": "outputs/final_review/chsims_attribution_baseline/nodes_seed_42.csv",
+      "bytes": 76012,
+      "sha256": "247befd043a174f829fde46f35525e7a0a0671fae1e65e4d2db51c22de60b0d5"
+    },
+    {
+      "path": "outputs/final_review/chsims_b0_groupwise_agreement.json",
+      "bytes": 2139,
+      "sha256": "f7fe391c56a1ffac2eb2fa5b059287bfdda1b4ac554b7a541ecae0d1fdce860a"
+    },
+    {
+      "path": "outputs/final_review/chsims_deletion_controls/controls_summary.json",
+      "bytes": 19629,
+      "sha256": "19e2cb3d76317a642c5ebca469caf6c5e65bfc2ff357017ffa187e1bce2c8887"
+    },
+    {
+      "path": "outputs/final_review/chsims_deletion_controls/seed_1_rows.csv",
+      "bytes": 85239,
+      "sha256": "3f39a90fdf98ed788e9a2488db4dfe89c6e299bf5e19001c0c17744c822555c0"
+    },
+    {
+      "path": "outputs/final_review/chsims_deletion_controls/seed_2026_rows.csv",
+      "bytes": 84076,
+      "sha256": "8137dc32f7f2264688ca8cfb1c4aec7875fafd8c6a5e5c363cd84bd3a32a2123"
+    },
+    {
+      "path": "outputs/final_review/chsims_deletion_controls/seed_42_rows.csv",
+      "bytes": 86249,
+      "sha256": "2a898d44c8201008a34e8db05c3b76058f6bb16dbfce43f39a7678684e3e0d4b"
+    },
+    {
+      "path": "outputs/final_review/chsims_eligibility_bias.json",
+      "bytes": 6077,
+      "sha256": "9e0925abda1c81bcd3d979c8b34791b807dc2ae31176391b725ac25bf33d91db"
+    },
+    {
+      "path": "outputs/final_review/chsims_faithfulness_by_type.json",
+      "bytes": 1244,
+      "sha256": "7c7b881885fe446a59ad8c4b8cf6e8ad1ce625072a6dc0bae84d921568860ff2"
+    },
+    {
+      "path": "outputs/final_review/chsims_faithfulness_by_type_per_seed.json",
+      "bytes": 5020,
+      "sha256": "70239e66e5f10e016626e5e5370f8b287e4bcf29dc0912cc8be454c783fc4a1e"
+    },
+    {
+      "path": "outputs/final_review/chsims_five_b0_attribution_robustness.json",
+      "bytes": 16475,
+      "sha256": "ba3f30d92c68232fb531af0caacb8f9ec523cc600de0cac4efdf04a95feef420"
+    },
+    {
+      "path": "outputs/final_review/chsims_paired_bootstrap.json",
+      "bytes": 5837,
+      "sha256": "e3f33b533a04a1556ba496fe2ba9008c6ccc335d5be2484c424cfe363ae0e7cb"
+    },
+    {
+      "path": "outputs/final_review/chsims_raw_effect_stability.json",
+      "bytes": 6412,
+      "sha256": "4ba4f1701ae4adf33dd3c21d1f4fc3a060a23a8bcbb3c52349bc65de5e0bcf20"
+    },
+    {
+      "path": "outputs/final_review/chsims_saturation_stability.json",
+      "bytes": 1941,
+      "sha256": "5d3acd17fa5e3251eaf5c9b464776bad349ff5a24fca2d8f580265498f845dba"
+    },
+    {
+      "path": "outputs/final_review/chsims_verified_relation_agreement.json",
+      "bytes": 1605,
+      "sha256": "62a9187ef2264be316ed7d255bf18d0ccba4f08aaabaf97dc60ad6a3b2f12e02"
+    },
+    {
+      "path": "outputs/final_review/ensemble_fair_audit.json",
+      "bytes": 5062,
+      "sha256": "3e190b737028ce379e2d8e1311783dd1c3ed832f5e9026e64e5f6c3da8fad87a"
+    },
+    {
+      "path": "outputs/final_review/fixed_uniform_ensemble.json",
+      "bytes": 1083,
+      "sha256": "56c1b1e9b63a932a05b998037ffa7eabfe2f3193dd7775e990ca592e9a0fd005"
+    },
+    {
+      "path": "outputs/final_review/manifest.json",
+      "bytes": 61299,
+      "sha256": "98d6b31b47d243d3dbe73562cb88bc9c318d94e581f391ba875cf36ef16f5dcb"
+    },
+    {
+      "path": "outputs/final_review/paper_numbers.json",
+      "bytes": 102526,
+      "sha256": "8f941577906095502f77d9c69dc19bb349c4dfdffd28ee72c0d273b1f0a54474"
+    },
+    {
+      "path": "outputs/final_review/uniform_ensemble_bootstrap.json",
+      "bytes": 1289,
+      "sha256": "40596076d09c727bef7ff08e908463967b2f3aaa026c68795b9da8fd993ff6e6"
+    },
+    {
+      "path": "scripts/build_chsims_final_qvr.py",
+      "bytes": 34440,
+      "sha256": "c25c0c753e1291ab1dde498982a7eaaa60750b89daa65e7b9213ec634b29602f"
+    },
+    {
+      "path": "scripts/evaluate_chsims_deletion_faithfulness.py",
+      "bytes": 24696,
+      "sha256": "9a06e889c4d706ee4a3daaae5cbcb0b7b864b03df25ece8a2e44e6f1391d1ff0"
+    },
+    {
+      "path": "scripts/final_review/00_inspect_schema.py",
+      "bytes": 3108,
+      "sha256": "7dedd28a369772f5304da1eece17e299883674a6b3813603fd87bc5d18686498"
+    },
+    {
+      "path": "scripts/final_review/01_chsims_paired_bootstrap.py",
+      "bytes": 2438,
+      "sha256": "688ac8d4f77ad5aaefae141eb5282ebcaee705f3736b87df015c7024389af6e1"
+    },
+    {
+      "path": "scripts/final_review/03_saturation_and_stability.py",
+      "bytes": 3304,
+      "sha256": "17ed3b21f9284f79727c6e3db9bd63a30d3117744c9eea35193a3a9dfe30f4b7"
+    },
+    {
+      "path": "scripts/final_review/04_eligibility_bias.py",
+      "bytes": 2565,
+      "sha256": "6e05a41a398dfab44488c073b88a7ac5d0ae14297f38c308de79d351340cc186"
+    },
+    {
+      "path": "scripts/final_review/05_mosei_vision_story.py",
+      "bytes": 1492,
+      "sha256": "40fbcde435f8cad45366f3524239981d9af13da36613d60366ab10fb886ddeb9"
+    },
+    {
+      "path": "scripts/final_review/07_final_manifest.py",
+      "bytes": 1297,
+      "sha256": "aa6e29d2ea4a71669da78ea02d9df4002d726df6f55d2d501c282ba11ab9737f"
+    },
+    {
+      "path": "scripts/final_review/11_collate_b0_caches.py",
+      "bytes": 4895,
+      "sha256": "2ff7bdc552c7e443907876c3e99be83f4eac50709c1e67af1d5acd687a8ae2cf"
+    },
+    {
+      "path": "scripts/final_review/12_cross_backbone_stability.py",
+      "bytes": 7042,
+      "sha256": "ca56d1f57eb8fa1a0daae7d27fc2f1ac7c680640338051c070000f1cc8af49c4"
+    },
+    {
+      "path": "scripts/final_review/13_paper_numbers_export.py",
+      "bytes": 5304,
+      "sha256": "3001aaceceee3f245bc93270ac4c42f14ad82f2c0709d9d5f656f4b3ed5bda90"
+    },
+    {
+      "path": "scripts/final_review/14_raw_effect_stability.py",
+      "bytes": 6495,
+      "sha256": "95b4f60faf0567393cb3dc38389faa671991920df2400f0956bc330ed5853b9c"
+    },
+    {
+      "path": "scripts/final_review/15_verify_relation_agreement.py",
+      "bytes": 4928,
+      "sha256": "ecdb237d991e797661ac0f6a807bf0b2bd10c544cb3a3c210a9bb6eede81bc84"
+    },
+    {
+      "path": "scripts/final_review/16_faithfulness_by_type.py",
+      "bytes": 7762,
+      "sha256": "f60366e7d3b669d3135d3e546a2be09352a9161a07cb2a9353c5bd13a7ea4de8"
+    },
+    {
+      "path": "scripts/final_review/16b_faithfulness_by_type_per_seed.py",
+      "bytes": 4314,
+      "sha256": "a04fda7226109fa4341f56ab8781c98c4df2f18315a6d9165058e16d98be2530"
+    },
+    {
+      "path": "scripts/final_review/17_b0_backbone_attribution_robustness.py",
+      "bytes": 15046,
+      "sha256": "4fd28ade52de92f95f645aa98a3a3c0cf785a7c829f875ac75da7a540af44c4c"
+    },
+    {
+      "path": "scripts/final_review/17b_b0_save_mu.py",
+      "bytes": 15146,
+      "sha256": "7f37f8e88f9f2f2b4404aa88b92c3e48752c8c42ec22647934722049e0423b8e"
+    },
+    {
+      "path": "scripts/final_review/18_fixed_uniform_ensemble.py",
+      "bytes": 7369,
+      "sha256": "48f681369129d241a39f53615f7de4e732575b03cc82819e8217f0ad9ee5c89b"
+    },
+    {
+      "path": "scripts/final_review/19_uniform_ensemble_bootstrap.py",
+      "bytes": 4421,
+      "sha256": "3da5620dd2946ec34d8aae88b94752dd51c565ad7782a6a12c99b980602515fb"
+    },
+    {
+      "path": "scripts/final_review/20_ensemble_fair_audit.py",
+      "bytes": 8757,
+      "sha256": "cc4b616951e6b4039dbfd3ec5b60700ef89ed882f1aa94cd35510a195e8bf7f9"
+    },
+    {
+      "path": "scripts/final_review/21_professor_final_report.py",
+      "bytes": 10473,
+      "sha256": "df8e772ca3e3a840ed22f7ce6deb9fc5b17332d842da5a643d2f01e0344a265c"
+    },
+    {
+      "path": "scripts/final_review/22_deletion_controls.py",
+      "bytes": 7877,
+      "sha256": "3973287ca80d4a8b1c3429e5dcd3ba32be5e55df44522374d63ec5ed8684dd2f"
+    },
+    {
+      "path": "scripts/final_review/23_b0_groupwise_agreement.py",
+      "bytes": 2493,
+      "sha256": "bad8d93e5dd7e51ed2e6b0c915b51c3bb4fe2b138a768bad721589d09a3fda73"
+    },
+    {
+      "path": "scripts/final_review/24_attribution_baseline.py",
+      "bytes": 8739,
+      "sha256": "a4bcf93ea20d67d302a82bfc0fe31e7e445a5afc84b3a552922f603859e8e510"
+    },
+    {
+      "path": "scripts/final_review/24b_attribution_baseline_nodes.py",
+      "bytes": 9142,
+      "sha256": "47485b30ddae5e34fa863d6155c9240c855678e030b7ba995ae66990004f2488"
+    },
+    {
+      "path": "scripts/final_review/25_tie_aware_controls.py",
+      "bytes": 1828,
+      "sha256": "0ebba977e80b2f701885c86ef6ec5cb91421f4e1c75475848bec0320853d6349"
+    },
+    {
+      "path": "scripts/final_review/26_r_value_analysis.py",
+      "bytes": 1389,
+      "sha256": "09bb0776418a4a069b6194f6ee2e55f24106d8ee06e2885dcfd781506a5b6e75"
+    },
+    {
+      "path": "scripts/final_review/27_r_beyond_q.py",
+      "bytes": 1243,
+      "sha256": "363673e5a2f52ac1e4fc07a5baa65d27229053b32af25ad46af6e982c14265c2"
+    },
+    {
+      "path": "scripts/final_review/28_build_paper_numbers.py",
+      "bytes": 10810,
+      "sha256": "ced0e5c4915e57c1148e78c8df9d710a2e4cf7b30b10c56590ece87ab579ea2d"
+    },
+    {
+      "path": "scripts/final_review/29_build_final_manifest.py",
+      "bytes": 4237,
+      "sha256": "0b6b5be2fe7ba931b91c5625d8856dc018f5087587c136cce188d54310b72377"
+    },
+    {
+      "path": "scripts/final_review/frv_common.py",
+      "bytes": 4009,
+      "sha256": "dac5563ac366ec7702b42c674c350a42ff7f00ac610113eb8cce66e636574191"
+    },
+    {
+      "path": "scripts/final_review/paper_numbers_helpers.py",
+      "bytes": 2921,
+      "sha256": "c9cd3238040e8a0c7266a814df610065fbd2221ba2cda76ade8d18c888356b6c"
+    },
+    {
+      "path": "scripts/final_review/paper_numbers_predictive.py",
+      "bytes": 3581,
+      "sha256": "4a06077e5f2c914800f0b2d7b2735f41c3b5e16e60ac776f9a12ecb87094d455"
+    }
+  ],
+  "freeze_policy": {
+    "predictive_primary": "independent seed mean ± sample SD",
+    "uniform_ensemble": "post-hoc fixed uniform ensemble; supplementary only",
+    "test_set": "No further test-driven architecture, threshold, ensemble-weight, or hyperparameter selection.",
+    "explanation": "Current q/v/r definitions and semantic candidate rules are frozen."
+  },
+  "remaining_non_selection_work": [
+    "Verify five-B0 training metadata; retraining only if a genuine protocol mismatch is demonstrated.",
+    "Current Integrated Gradients comparison is B0-only; a final-predictor IG check may be added as an auxiliary fair XAI baseline without model selection.",
+    "Verify published comparison numbers against original papers before inserting the literature comparison table."
+  ]
+}

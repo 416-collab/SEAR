@@ -1,0 +1,105 @@
+{
+  "fold": 1,
+  "base_seed": 42,
+  "best_epoch": 10,
+  "best_inner_valid_mae": 0.4187714745290577,
+  "outer_train_samples": 1094,
+  "outer_held_samples": 274,
+  "held_groups": [
+    "video_0004",
+    "video_0006",
+    "video_0015",
+    "video_0020",
+    "video_0022",
+    "video_0027",
+    "video_0033",
+    "video_0047",
+    "video_0048",
+    "video_0051",
+    "video_0052",
+    "video_0053",
+    "video_0055"
+  ],
+  "held_metrics": {
+    "mae": 0.40730883896581993,
+    "corr": 0.644542945797346,
+    "acc2_nonzero": 0.8173913043478261
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.18804117087769298,
+      "inner_valid_mae": 0.519351863699328
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.10152134694884309,
+      "inner_valid_mae": 0.49694795421275656
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.06565050629124178,
+      "inner_valid_mae": 0.48567361313065416
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.04404415546265324,
+      "inner_valid_mae": 0.44663802884323034
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.03345030196736344,
+      "inner_valid_mae": 0.4710399253342889
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.026241868281061145,
+      "inner_valid_mae": 0.5019908375253803
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.023673375030006983,
+      "inner_valid_mae": 0.4572225106880069
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.017166537817864293,
+      "inner_valid_mae": 0.4269881259331382
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.015488347714453671,
+      "inner_valid_mae": 0.43081674100340983
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.014162717621971285,
+      "inner_valid_mae": 0.4187714745290577
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.011754992368540405,
+      "inner_valid_mae": 0.43761920579218944
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.010410700607385519,
+      "inner_valid_mae": 0.43114026911605735
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.008541359302414729,
+      "inner_valid_mae": 0.44449312129842217
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.007263624743945831,
+      "inner_valid_mae": 0.42220583257608507
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.007786912773529777,
+      "inner_valid_mae": 0.42474396173401097
+    }
+  ]
+}

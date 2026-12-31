@@ -1,0 +1,166 @@
+{
+  "protocol": "fixed uniform seed ensemble; no fitted weights",
+  "important_note": "Best-test-seed comparisons are descriptive only. Inferential comparison, where possible, uses the single seed selected exclusively by validation MAE.",
+  "mosi": {
+    "samples": 686,
+    "validation_mae_by_seed": {
+      "1": 0.6759214074590841,
+      "12": 0.6741027548648905,
+      "42": 0.6546648797217155,
+      "111": 0.6619930199335236,
+      "2026": 0.6725445144187545
+    },
+    "individual_test_metrics": {
+      "1": {
+        "MAE": 0.7160811109475218,
+        "Corr": 0.8008367794775155,
+        "Acc2_nonzero": 0.8475609756097561,
+        "F1_nonzero": 0.8468698214690281
+      },
+      "12": {
+        "MAE": 0.7258783245043732,
+        "Corr": 0.7883508184437604,
+        "Acc2_nonzero": 0.8307926829268293,
+        "F1_nonzero": 0.8311939967944301
+      },
+      "42": {
+        "MAE": 0.7027553931195335,
+        "Corr": 0.7943571046345135,
+        "Acc2_nonzero": 0.850609756097561,
+        "F1_nonzero": 0.8504586192247034
+      },
+      "111": {
+        "MAE": 0.7064408697084549,
+        "Corr": 0.7927974942627188,
+        "Acc2_nonzero": 0.8445121951219512,
+        "F1_nonzero": 0.8439064759818582
+      },
+      "2026": {
+        "MAE": 0.7263260362244899,
+        "Corr": 0.7933099053510037,
+        "Acc2_nonzero": 0.8445121951219512,
+        "F1_nonzero": 0.8441850370860752
+      }
+    },
+    "uniform_ensemble": {
+      "MAE": 0.6945924470816326,
+      "Corr": 0.8036021944835913,
+      "Acc2_nonzero": 0.8445121951219512,
+      "F1_nonzero": 0.8442715387189413
+    },
+    "best_test_seed_descriptive_only": "42",
+    "best_test_seed_mae": 0.7027553931195335,
+    "ensemble_beats_best_test_mae": true,
+    "validation_selected_seed": "42",
+    "ensemble_vs_validation_selected_seed": {
+      "reference_minus_ensemble_mae_gain": 0.008162946037900886,
+      "bootstrap_95_ci": [
+        -0.007233070090087464,
+        0.02391926928476677
+      ],
+      "probability_gain_gt_zero": 0.8528
+    }
+  },
+  "mosei": {
+    "samples": 4659,
+    "validation_mae_by_seed": {
+      "1": 0.519478260584769,
+      "12": 0.5166747906155196,
+      "42": 0.5213353044130924,
+      "111": 0.515286540758922,
+      "2026": 0.5155190674519392
+    },
+    "individual_test_metrics": {
+      "1": {
+        "MAE": 0.5316069687980253,
+        "Corr": 0.7761657175749748,
+        "Acc2_nonzero": 0.8624105668684645,
+        "F1_nonzero": 0.8614437711916565
+      },
+      "12": {
+        "MAE": 0.5311217246318953,
+        "Corr": 0.7757809445288509,
+        "Acc2_nonzero": 0.8582828838745185,
+        "F1_nonzero": 0.856953353298418
+      },
+      "42": {
+        "MAE": 0.5389772275295128,
+        "Corr": 0.7627898090994517,
+        "Acc2_nonzero": 0.8508530544854155,
+        "F1_nonzero": 0.8494969445795757
+      },
+      "111": {
+        "MAE": 0.5285184936939258,
+        "Corr": 0.7718905536581766,
+        "Acc2_nonzero": 0.8591084204733076,
+        "F1_nonzero": 0.8590004191780608
+      },
+      "2026": {
+        "MAE": 0.5331396771603347,
+        "Corr": 0.7658684498359447,
+        "Acc2_nonzero": 0.8522289488167308,
+        "F1_nonzero": 0.8518688129411546
+      }
+    },
+    "uniform_ensemble": {
+      "MAE": 0.5145851162601417,
+      "Corr": 0.7876997903791895,
+      "Acc2_nonzero": 0.8632361034672538,
+      "F1_nonzero": 0.8623374995468546
+    },
+    "best_test_seed_descriptive_only": "111",
+    "best_test_seed_mae": 0.5285184936939258,
+    "ensemble_beats_best_test_mae": true,
+    "validation_selected_seed": "111",
+    "ensemble_vs_validation_selected_seed": {
+      "reference_minus_ensemble_mae_gain": 0.013933377433784073,
+      "bootstrap_95_ci": [
+        0.00893625192160335,
+        0.018992161538999786
+      ],
+      "probability_gain_gt_zero": 1.0
+    }
+  },
+  "chsims": {
+    "samples": 457,
+    "individual_test_metrics": {
+      "1": {
+        "MAE": 0.4102075955783643,
+        "Corr": 0.6239410751049258,
+        "Acc2": 0.7855579868708972,
+        "F1": 0.7871661116587397,
+        "Acc3": 0.6630196936542669,
+        "Acc5": 0.4223194748358862
+      },
+      "42": {
+        "MAE": 0.40571825955413626,
+        "Corr": 0.6289506300452687,
+        "Acc2": 0.7986870897155361,
+        "F1": 0.800881731185624,
+        "Acc3": 0.6652078774617067,
+        "Acc5": 0.4135667396061269
+      },
+      "2026": {
+        "MAE": 0.41018221288495565,
+        "Corr": 0.6267943813119061,
+        "Acc2": 0.787746170678337,
+        "F1": 0.7898840110380936,
+        "Acc3": 0.6630196936542669,
+        "Acc5": 0.4179431072210066
+      }
+    },
+    "uniform_ensemble": {
+      "MAE": 0.4057722279460956,
+      "Corr": 0.631568501269092,
+      "Acc2": 0.7943107221006565,
+      "F1": 0.7965530731679201,
+      "Acc3": 0.6564551422319475,
+      "Acc5": 0.4179431072210066
+    },
+    "best_test_seed_descriptive_only": "42",
+    "best_test_seed_mae": 0.40571825955413626,
+    "ensemble_beats_best_test_mae": false,
+    "important_note": "No single residual seed is selected as the confirmatory model on the basis of test performance."
+  }
+}
+SAVED: /home/insuper/CSER-Net/outputs/final_review/ensemble_fair_audit.json

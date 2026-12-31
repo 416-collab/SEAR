@@ -1,0 +1,79 @@
+TRAIN-DERIVED GRAPH THRESHOLDS
+relevance= 0.179697372019
+neutral= 0.358999855816
+GRAPH NULL-INVARIANCE
+max_graph_vs_reference_diff= 0.000000000000
+max_graph_correction= 0.000000000000
+PASSED= True
+
+========================================================================
+RELATION GRAPH SEED: 1
+========================================================================
+seed=1 epoch=01 train=0.021804 val=0.651469 reference=0.651707 gain=+0.000238 correction=0.005238 scale=0.02413
+seed=1 epoch=02 train=0.020889 val=0.651770 reference=0.651707 gain=-0.000063 correction=0.015665 scale=0.02944
+seed=1 epoch=03 train=0.020228 val=0.652287 reference=0.651707 gain=-0.000580 correction=0.022269 scale=0.03451
+seed=1 epoch=04 train=0.019929 val=0.652703 reference=0.651707 gain=-0.000996 correction=0.026109 scale=0.03889
+seed=1 epoch=05 train=0.019653 val=0.652785 reference=0.651707 gain=-0.001078 correction=0.028907 scale=0.04299
+seed=1 epoch=06 train=0.019376 val=0.652386 reference=0.651707 gain=-0.000679 correction=0.030687 scale=0.04691
+
+========================================================================
+RELATION GRAPH SEED: 42
+========================================================================
+seed=42 epoch=01 train=0.021799 val=0.651587 reference=0.651707 gain=+0.000120 correction=0.006081 scale=0.02443
+seed=42 epoch=02 train=0.020743 val=0.652060 reference=0.651707 gain=-0.000353 correction=0.018176 scale=0.03010
+seed=42 epoch=03 train=0.020136 val=0.652522 reference=0.651707 gain=-0.000815 correction=0.023272 scale=0.03510
+seed=42 epoch=04 train=0.019842 val=0.652687 reference=0.651707 gain=-0.000980 correction=0.025676 scale=0.03926
+seed=42 epoch=05 train=0.019554 val=0.653259 reference=0.651707 gain=-0.001552 correction=0.028327 scale=0.04344
+seed=42 epoch=06 train=0.019315 val=0.653437 reference=0.651707 gain=-0.001730 correction=0.030742 scale=0.04753
+
+========================================================================
+RELATION GRAPH SEED: 2026
+========================================================================
+seed=2026 epoch=01 train=0.021803 val=0.651535 reference=0.651707 gain=+0.000172 correction=0.005451 scale=0.02444
+seed=2026 epoch=02 train=0.020772 val=0.651876 reference=0.651707 gain=-0.000169 correction=0.016992 scale=0.02999
+seed=2026 epoch=03 train=0.020167 val=0.652351 reference=0.651707 gain=-0.000644 correction=0.023130 scale=0.03513
+seed=2026 epoch=04 train=0.019844 val=0.652649 reference=0.651707 gain=-0.000943 correction=0.026202 scale=0.03947
+seed=2026 epoch=05 train=0.019614 val=0.652840 reference=0.651707 gain=-0.001133 correction=0.028144 scale=0.04337
+seed=2026 epoch=06 train=0.019373 val=0.652008 reference=0.651707 gain=-0.000301 correction=0.027680 scale=0.04710
+
+========================================================================
+RELATION GRAPH DECISION
+========================================================================
+seed=1 reference=0.651707 graph=0.651469 gain=+0.000238 epoch=1
+seed=42 reference=0.651707 graph=0.651587 gain=+0.000120 epoch=1
+seed=2026 reference=0.651707 graph=0.651535 gain=+0.000172 epoch=1
+MEAN GAIN: +0.000176
+STD GAIN: 0.000059
+WINS: 3/3
+GAINS >= 0.001: 0/3
+KEEP GRAPH: False
+
+BEST-SEED RELATION ABLATION
+seed: 1
+full             MAE=0.651469 reference=0.651707 gain=+0.000238
+support_only     MAE=0.651410 reference=0.651707 gain=+0.000297
+contradict_only  MAE=0.651617 reference=0.651707 gain=+0.000090
+neutral_only     MAE=0.651679 reference=0.651707 gain=+0.000028
+
+GRAPH FAITHFULNESS
+{
+  "samples": 107,
+  "mean_top_prediction_change": 0.002072585085145781,
+  "mean_bottom_prediction_change": 0.0006510916592501034,
+  "top_bottom_change_ratio": 3.183246248845578,
+  "fraction_top_gt_bottom": 0.897196261682243,
+  "mean_top_removal_error_change": -0.00024019608221878514,
+  "mean_bottom_removal_error_change": -0.00011282230544591618
+}
+
+BEST-SEED RELATION COUNTS
+{
+  "IRRELEVANT": 146,
+  "NEUTRAL": 10,
+  "SUPPORT": 277,
+  "CONTRADICT": 95
+}
+
+TEST EVALUATED: False
+SUMMARY OUTPUT: outputs/cser_relation_graph/mosi/relation_graph_suite.json
+EXPLANATION OUTPUT: outputs/cser_relation_graph/mosi/validation_graph_explanations.json

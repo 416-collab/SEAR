@@ -1,0 +1,256 @@
+{
+  "dataset": "mosei",
+  "seeds": [
+    1,
+    12,
+    42,
+    111,
+    2026
+  ],
+  "protocol": "robust_semantic_qvr_with_independent_phrase_deletion",
+  "architecture_changed": false,
+  "test_used_for_architecture_selection": false,
+  "relation_claim_scope": "operational_model_conditioned_not_semantic_ground_truth",
+  "thresholds": {
+    "relevance": {
+      "mean": 0.15370233729481697,
+      "std": 0.011406749767346883
+    },
+    "neutral": {
+      "mean": 0.34664088040590285,
+      "std": 0.017845770315331976
+    },
+    "per_seed": {
+      "1": {
+        "relevance": 0.16806916892528534,
+        "neutral": 0.37169840186834335
+      },
+      "12": {
+        "relevance": 0.14564738795161247,
+        "neutral": 0.34416844695806503
+      },
+      "42": {
+        "relevance": 0.14138111844658852,
+        "neutral": 0.32395177334547043
+      },
+      "111": {
+        "relevance": 0.1630037985742092,
+        "neutral": 0.33878426253795624
+      },
+      "2026": {
+        "relevance": 0.1504102125763893,
+        "neutral": 0.35460151731967926
+      }
+    }
+  },
+  "relation_distribution": {
+    "validation": {
+      "IRRELEVANT": {
+        "mean": 0.32585968006046107,
+        "std": 0.008130061500493736
+      },
+      "NEUTRAL": {
+        "mean": 0.02176596548683713,
+        "std": 0.004241146470877251
+      },
+      "SUPPORT": {
+        "mean": 0.43806524751228115,
+        "std": 0.0325195629603502
+      },
+      "CONTRADICT": {
+        "mean": 0.21430910694042074,
+        "std": 0.024600143296847028
+      }
+    },
+    "test": {
+      "IRRELEVANT": {
+        "mean": 0.3162625045828314,
+        "std": 0.005425779154303973
+      },
+      "NEUTRAL": {
+        "mean": 0.021871890221547164,
+        "std": 0.002714835360819444
+      },
+      "SUPPORT": {
+        "mean": 0.4518724139737077,
+        "std": 0.029845386237026882
+      },
+      "CONTRADICT": {
+        "mean": 0.20999319122191382,
+        "std": 0.026470208273528324
+      }
+    }
+  },
+  "cross_seed_stability": {
+    "common_nodes": 19093,
+    "union_nodes": 19093,
+    "common_fraction_of_union": 1.0,
+    "all_5_same_relation_fraction": 0.2706751165348557,
+    "at_least_4_of_5_same_relation_fraction": 0.5321321950453045,
+    "mean_pairwise_relation_agreement": 0.5755355365840884,
+    "majority_relation_counts": {
+      "IRRELEVANT": 6179,
+      "NEUTRAL": 77,
+      "SUPPORT": 8972,
+      "CONTRADICT": 3865
+    },
+    "continuous_score_pairwise_correlations": {
+      "q": {
+        "mean": 0.5675831173866854,
+        "std": 0.04295088336330452
+      },
+      "v": {
+        "mean": 0.6731043039038961,
+        "std": 0.03304675728614649
+      },
+      "r": {
+        "mean": 0.3555170296036515,
+        "std": 0.04726380905515311
+      },
+      "strength": {
+        "mean": 0.5479326234959099,
+        "std": 0.044011482586011806
+      },
+      "score": {
+        "mean": 0.5871913243752063,
+        "std": 0.043001139322533306
+      }
+    }
+  },
+  "faithfulness": {
+    "validation": {
+      "mean_top_prediction_change": {
+        "mean": 0.30975334608749433,
+        "std": 0.019355711772371928
+      },
+      "mean_bottom_prediction_change": {
+        "mean": 0.07999503975876761,
+        "std": 0.010225911463849262
+      },
+      "mean_random_prediction_change": {
+        "mean": 0.10370933424254958,
+        "std": 0.012668760397394702
+      },
+      "top_bottom_change_ratio": {
+        "mean": 3.9071340028660573,
+        "std": 0.37958052644338475
+      },
+      "top_random_change_ratio": {
+        "mean": 3.01044619708488,
+        "std": 0.26655178632598175
+      },
+      "fraction_top_gt_bottom": {
+        "mean": 0.8642954027093183,
+        "std": 0.00834280638675914
+      },
+      "fraction_top_gt_random": {
+        "mean": 0.8229487935469522,
+        "std": 0.01099074875805028
+      },
+      "mean_top_removal_error_change": {
+        "mean": 0.07612846964211048,
+        "std": 0.00913226230785763
+      },
+      "mean_bottom_removal_error_change": {
+        "mean": 0.003353041873088631,
+        "std": 0.0026049293384144997
+      },
+      "mean_random_removal_error_change": {
+        "mean": 0.007336717670106245,
+        "std": 0.002859141286083514
+      },
+      "top_deletion_sign_agreement_with_v": {
+        "mean": 0.9773121304621893,
+        "std": 0.002488539511967688
+      },
+      "bottom_deletion_sign_agreement_with_v": {
+        "mean": 0.8181784160035261,
+        "std": 0.024486932893527373
+      },
+      "random_deletion_sign_agreement_with_v": {
+        "mean": 0.8727858086846332,
+        "std": 0.012118687384022227
+      },
+      "top_support_direction_consistency": {
+        "mean": 0.9868217274491518,
+        "std": 0.006030076332432874
+      },
+      "top_contradict_direction_consistency": {
+        "mean": 0.9516669612198934,
+        "std": 0.011617991007868035
+      }
+    },
+    "test": {
+      "mean_top_prediction_change": {
+        "mean": 0.3157925051176992,
+        "std": 0.01633307374284778
+      },
+      "mean_bottom_prediction_change": {
+        "mean": 0.08475183854233301,
+        "std": 0.011093620647496824
+      },
+      "mean_random_prediction_change": {
+        "mean": 0.10701241179223546,
+        "std": 0.01254805211585878
+      },
+      "top_bottom_change_ratio": {
+        "mean": 3.765108634513868,
+        "std": 0.3876543226018112
+      },
+      "top_random_change_ratio": {
+        "mean": 2.974366046356663,
+        "std": 0.26483689385334064
+      },
+      "fraction_top_gt_bottom": {
+        "mean": 0.860672673454798,
+        "std": 0.012976225446684087
+      },
+      "fraction_top_gt_random": {
+        "mean": 0.8212777962598112,
+        "std": 0.013402297273310668
+      },
+      "mean_top_removal_error_change": {
+        "mean": 0.08724437238780088,
+        "std": 0.003423907454785639
+      },
+      "mean_bottom_removal_error_change": {
+        "mean": 0.00640524111464563,
+        "std": 0.003478105701257698
+      },
+      "mean_random_removal_error_change": {
+        "mean": 0.009431914335018221,
+        "std": 0.004588303534267425
+      },
+      "top_deletion_sign_agreement_with_v": {
+        "mean": 0.9796348772824965,
+        "std": 0.006592084375502929
+      },
+      "bottom_deletion_sign_agreement_with_v": {
+        "mean": 0.8318412072061632,
+        "std": 0.011712294349232644
+      },
+      "random_deletion_sign_agreement_with_v": {
+        "mean": 0.88275513496722,
+        "std": 0.013336281768648489
+      },
+      "top_support_direction_consistency": {
+        "mean": 0.9893408007013754,
+        "std": 0.0024614241391491955
+      },
+      "top_contradict_direction_consistency": {
+        "mean": 0.9508830467116208,
+        "std": 0.02053935703863941
+      }
+    }
+  },
+  "decision_diagnostics": {
+    "top_bottom_ratio_gt_1_seeds": 5,
+    "top_gt_bottom_above_50pct_seeds": 5,
+    "mean_test_top_bottom_ratio": 3.765108634513868,
+    "mean_test_fraction_top_gt_bottom": 0.860672673454798,
+    "mean_test_top_sign_agreement": 0.9796348772824965,
+    "mean_test_support_direction_consistency": 0.9893408007013754,
+    "mean_test_contradict_direction_consistency": 0.9508830467116208,
+    "random_control_warning": "current random comparator may overlap with bottom node; top-vs-bottom is the primary faithfulness comparison"
+  }
+}

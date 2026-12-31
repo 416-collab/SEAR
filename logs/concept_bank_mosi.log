@@ -1,0 +1,67 @@
+TRAIN UTTERANCES: 1284
+UNIQUE PHRASES AFTER FILTER: 305
+K=8 silhouette=0.260646
+0 see it | see it ; know ; real ; hes ; the way
+1 different | different ; looking ; fact ; a lot ; theyre
+2 disappointed | disappointed ; bored ; boring ; upset ; stupid
+3 you | you ; like ; the first movie ; looked ; the guy
+4 its | its ; him ; her ; they ; actually
+5 wouldnt | wouldnt ; not really ; i dont ; any ; the rest
+6 awesome | awesome ; well done ; perfect ; incredible ; so good
+7 cool | cool ; favorite ; funny ; enjoyable ; kids
+K=12 silhouette=0.210036
+0 wasnt | wasnt ; isnt ; didnt ; it doesnt ; couldve
+1 some | some ; getting ; which ; most ; those
+2 awesome | awesome ; incredible ; amazing ; well done
+3 other | other ; people ; the first one ; the ending ; the writers
+4 everybody | everybody ; youll ; the way ; so i think ; see it
+5 hysterical | hysterical ; excited ; beautiful ; kids ; cute
+6 disappointed | disappointed ; bored ; boring ; upset ; stupid
+7 not really | not really ; weird ; worried ; wrong ; wouldnt
+8 saw | saw ; seen ; shes ; thats ; myself
+9 it | it ; he ; actually ; him ; liked
+10 very good | very good ; a good movie ; a good job ; that great ; funny
+11 different | different ; looking ; a lot ; hoping ; something
+K=16 silhouette=0.170837
+0 saw | saw ; seen ; shes ; thats ; deal
+1 very good | very good ; a good job ; funny ; a good movie ; that great
+2 disappointed | disappointed ; bored ; boring ; upset ; stupid
+3 different | different ; looking ; something ; the fact ; someone
+4 coz | coz ; liked it ; everyone ; youll ; guys
+5 hysterical | hysterical ; beautiful ; excited ; kids ; cute
+6 those | those ; her ; which ; them ; course
+7 see it | see it ; the way ; everybody ; know ; real
+8 wasnt | wasnt ; isnt ; didnt ; i dont ; havent
+9 it | it ; he ; quite ; she ; actually
+10 like | like ; you ; that ; the first movie ; looked
+11 kinda | kinda ; theyre ; wanted ; fact ; a lot
+12 amazing | amazing ; incredible ; awesome
+13 the story | the story ; the ending ; the characters ; the actors ; the writers
+14 other | other ; the first one ; times ; saying ; serious
+15 weird | weird ; not really ; wrong ; worried ; wouldnt
+
+{
+  "dataset": "mosi",
+  "source_split": "train_only",
+  "representation": "frozen_b0_task_finetuned_bert_cls_projection",
+  "min_frequency": 3,
+  "n_train_utterances": 1284,
+  "n_phrases": 305,
+  "tested_k": [
+    {
+      "k": 8,
+      "silhouette_cosine": 0.2606457471847534
+    },
+    {
+      "k": 12,
+      "silhouette_cosine": 0.21003557741641998
+    },
+    {
+      "k": 16,
+      "silhouette_cosine": 0.17083744704723358
+    }
+  ],
+  "selected_k": 8,
+  "selection_rule": "maximum_train_only_cosine_silhouette"
+}
+OUTPUT: data/concepts/mosi

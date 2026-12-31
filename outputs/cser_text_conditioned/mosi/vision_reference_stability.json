@@ -1,0 +1,78 @@
+{
+  "protocol": "same_seed42_b0_five_second_stage_initializations",
+  "seeds": [
+    1,
+    12,
+    42,
+    111,
+    2026
+  ],
+  "results": {
+    "1": {
+      "best_epoch": 1,
+      "mae": 0.6515923311372641,
+      "base_mae": 0.6546648118205727,
+      "corr": 0.8207766380741132,
+      "acc2": 0.875,
+      "gain": 0.003072480683308565,
+      "checkpoint": "outputs/cser_text_conditioned/mosi/vision_reference/seed_1/checkpoint.pt"
+    },
+    "12": {
+      "best_epoch": 1,
+      "mae": 0.6514029917042848,
+      "base_mae": 0.6546648118205727,
+      "corr": 0.8207799676074307,
+      "acc2": 0.8796296296296297,
+      "gain": 0.003261820116287839,
+      "checkpoint": "outputs/cser_text_conditioned/mosi/vision_reference/seed_12/checkpoint.pt"
+    },
+    "42": {
+      "best_epoch": 1,
+      "mae": 0.6517068528403491,
+      "base_mae": 0.6546648118205727,
+      "corr": 0.8210396645212098,
+      "acc2": 0.875,
+      "gain": 0.0029579589802235517,
+      "checkpoint": "outputs/cser_text_conditioned/mosi/vision_reference/seed_42/checkpoint.pt"
+    },
+    "111": {
+      "best_epoch": 1,
+      "mae": 0.6527073464181485,
+      "base_mae": 0.6546648118205727,
+      "corr": 0.8211215802138918,
+      "acc2": 0.8796296296296297,
+      "gain": 0.001957465402424141,
+      "checkpoint": "outputs/cser_text_conditioned/mosi/vision_reference/seed_111/checkpoint.pt"
+    },
+    "2026": {
+      "best_epoch": 1,
+      "mae": 0.6507782441397161,
+      "base_mae": 0.6546648118205727,
+      "corr": 0.8208111457050884,
+      "acc2": 0.8796296296296297,
+      "gain": 0.0038865676808566008,
+      "checkpoint": "outputs/cser_text_conditioned/mosi/vision_reference/seed_2026/checkpoint.pt"
+    }
+  },
+  "mean_validation_mae": 0.6516375532479526,
+  "std_validation_mae": 0.000697268987024622,
+  "mean_gain": 0.0030272585726201394,
+  "std_gain": 0.000697268987024622,
+  "wins_vs_b0": 5,
+  "meaningful_wins_ge_0_001": 5,
+  "stable_architecture_candidate": true,
+  "selector_analysis_seed42_validation": {
+    "samples": 229,
+    "mean_utility": 0.0029579589802234975,
+    "median_utility": 0.021995799615979195,
+    "helpful_fraction": 0.5327510917030568,
+    "vision_weight_utility_corr": -0.011358064635831548,
+    "mean_vision_weight": 0.2661169145305084,
+    "mean_weight_helpful": 0.2657177971034754,
+    "mean_weight_harmful": 0.26657198299871426,
+    "low_weight_mean_utility": 0.0019011600264187518,
+    "high_weight_mean_utility": 0.009996512840534079,
+    "q25_vision_weight": 0.25129491090774536,
+    "q75_vision_weight": 0.278860479593277
+  }
+}

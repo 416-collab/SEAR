@@ -1,0 +1,8 @@
+{
+  "script_sha256": "59541638d3dadf7d676b13a167a9f5f9aadd4df2175f96aeff9e9f3c5d1f51bd",
+  "encoder_source_sha256": "87f73eeb2d5fdf2db6d8f1b16659af4504922739241f0a4d4167ef2317643a89",
+  "dataset": "/home/insuper/CSER_DATA/processed/CHSIMS/unaligned_39.pkl",
+  "torch_version": "2.13.0+cu132",
+  "seed": 42,
+  "test_evaluated": false
+}

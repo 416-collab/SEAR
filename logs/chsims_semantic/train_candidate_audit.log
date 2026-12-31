@@ -1,0 +1,207 @@
+CH-SIMS TRAIN SEMANTIC CANDIDATE AUDIT
+{
+  "dataset": "chsims",
+  "split": "train",
+  "design_scope": "train_only_candidate_design_audit",
+  "samples": 1368,
+  "alignment_counts": {
+    "exact": 1367,
+    "documented_source_suffix_mismatch": 1
+  },
+  "candidate_nodes_before_alignment": 5467,
+  "final_aligned_nodes": 5453,
+  "unaligned_nodes": 14,
+  "samples_with_evidence": 1352,
+  "sample_coverage": 0.9883040935672515,
+  "mean_nodes_per_sample": 3.986111111111111,
+  "median_nodes_per_sample": 4.0,
+  "max_nodes_per_sample": 14,
+  "type_counts": {
+    "content": 4821,
+    "appraisal": 632
+  },
+  "top_pos_tags": [
+    [
+      "v",
+      2641
+    ],
+    [
+      "n",
+      1704
+    ],
+    [
+      "a",
+      333
+    ],
+    [
+      "nr",
+      232
+    ],
+    [
+      "l",
+      151
+    ],
+    [
+      "i",
+      89
+    ],
+    [
+      "ns",
+      88
+    ],
+    [
+      "vn",
+      77
+    ],
+    [
+      "ad",
+      33
+    ],
+    [
+      "ng",
+      23
+    ],
+    [
+      "nz",
+      22
+    ],
+    [
+      "nrt",
+      16
+    ],
+    [
+      "vg",
+      11
+    ],
+    [
+      "an",
+      11
+    ],
+    [
+      "eng",
+      8
+    ],
+    [
+      "nrfg",
+      5
+    ],
+    [
+      "nt",
+      5
+    ],
+    [
+      "vq",
+      2
+    ],
+    [
+      "ag",
+      2
+    ]
+  ]
+}
+
+SEMANTIC EXAMPLES
+
+video_0018$_$0004 | 闭嘴，不是来抓你的。
+  content | 闭嘴 | POS= v | TOKENS= [1, 2]
+  content | 来 | POS= v | TOKENS= [6]
+  content | 抓 | POS= v | TOKENS= [7]
+
+video_0029$_$0010 | 听得见吗，只要我活着，我就会记住你
+  content | 听得见 | POS= v | TOKENS= [1, 2, 3]
+  content | 活着 | POS= v | TOKENS= [9, 10]
+  content | 会 | POS= v | TOKENS= [14]
+  content | 记住 | POS= v | TOKENS= [15, 16]
+
+video_0032$_$0006 | 那天你们抓人的时候，他路上闹了吗。
+  content | 抓 | POS= v | TOKENS= [5]
+  content | 人 | POS= n | TOKENS= [6]
+  content | 时候 | POS= n | TOKENS= [8, 9]
+  content | 闹 | POS= v | TOKENS= [14]
+
+video_0001$_$0016 | 我爸想自杀骗保，追求莫妮卡是我爸活下去的唯一希望
+  content | 爸 | POS= n | TOKENS= [2]
+  content | 想 | POS= v | TOKENS= [3]
+  content | 自杀 | POS= v | TOKENS= [4, 5]
+  content | 骗保 | POS= v | TOKENS= [6, 7]
+  content | 追求 | POS= v | TOKENS= [9, 10]
+  content | 莫妮卡 | POS= nr | TOKENS= [11, 12, 13]
+  content | 爸 | POS= n | TOKENS= [16]
+  content | 活下去 | POS= l | TOKENS= [17, 18, 19]
+  appraisal | 希望 | POS= v | TOKENS= [23, 24]
+
+video_0058$_$0014 | 他保护什么小雪啊他一小孩
+  content | 保护 | POS= v | TOKENS= [2, 3]
+  content | 小雪 | POS= n | TOKENS= [6, 7]
+  content | 小孩 | POS= n | TOKENS= [11, 12]
+
+video_0006$_$0006 | 一个人走，我实在是不放心
+  content | 人 | POS= n | TOKENS= [3]
+  content | 走 | POS= v | TOKENS= [4]
+  content | 实在 | POS= v | TOKENS= [7, 8]
+  appraisal | 不放心 | POS= v | TOKENS= [10, 11, 12]
+
+video_0047$_$0076 | 她现在生不如死，你能说跟你一点关系都没有吗
+  content | 生不如死 | POS= l | TOKENS= [4, 5, 6, 7]
+  content | 能 | POS= v | TOKENS= [10]
+  content | 说 | POS= v | TOKENS= [11]
+  content | 关系 | POS= n | TOKENS= [16, 17]
+
+video_0027$_$0044 | 大夫求求你，我就这一个女儿了
+  content | 大夫 | POS= n | TOKENS= [1, 2]
+  content | 求求 | POS= v | TOKENS= [3, 4]
+  content | 女儿 | POS= n | TOKENS= [12, 13]
+
+video_0016$_$0010 | 自己挣的钱，你好意思吗夏洛，从毕业到现在，你挣过一分钱吗
+  content | 挣 | POS= v | TOKENS= [3]
+  content | 钱 | POS= n | TOKENS= [5]
+  content | 好意思 | POS= l | TOKENS= [8, 9, 10]
+  content | 夏洛 | POS= nr | TOKENS= [12, 13]
+  content | 毕业 | POS= n | TOKENS= [16, 17]
+  content | 到 | POS= v | TOKENS= [18]
+  content | 挣过 | POS= v | TOKENS= [23, 24]
+  content | 一分钱 | POS= n | TOKENS= [25, 26, 27]
+
+video_0045$_$0063 | 黄小山，小山哥就是那个认真说话的人
+  appraisal | 黄 | POS= a | TOKENS= [1]
+  content | 小山 | POS= nr | TOKENS= [2, 3]
+  content | 小山 | POS= nr | TOKENS= [5, 6]
+  content | 哥 | POS= n | TOKENS= [7]
+  appraisal | 认真 | POS= ad | TOKENS= [12, 13]
+  content | 说话 | POS= v | TOKENS= [14, 15]
+  content | 人 | POS= n | TOKENS= [17]
+
+video_0009$_$0034 | 我也是没有办法才把他带到这里来的。
+  appraisal | 没有办法 | POS= n | TOKENS= [4, 5, 6, 7]
+  content | 带到 | POS= v | TOKENS= [11, 12]
+  content | 来 | POS= v | TOKENS= [15]
+
+video_0057$_$0021 | 你这人真的很奇怪啊，你的车停到这里了吗，凭什么说这个车位是你的
+  content | 奇怪 | POS= v | TOKENS= [7, 8]
+  content | 车 | POS= n | TOKENS= [13]
+  content | 停到 | POS= v | TOKENS= [14, 15]
+  content | 说 | POS= v | TOKENS= [24]
+  content | 车位 | POS= n | TOKENS= [27, 28]
+
+video_0047$_$0034 | 谁叫我的唱片被人掰成两半了
+  content | 叫 | POS= v | TOKENS= [2]
+  content | 唱片 | POS= n | TOKENS= [5, 6]
+  content | 人 | POS= n | TOKENS= [8]
+  content | 掰成 | POS= v | TOKENS= [9, 10]
+
+video_0054$_$0013 | 自己有能力可以驾驭更好的角色更好的剧本
+  content | 能力 | POS= n | TOKENS= [4, 5]
+  content | 驾驭 | POS= v | TOKENS= [8, 9]
+  content | 角色 | POS= n | TOKENS= [13, 14]
+  content | 剧本 | POS= n | TOKENS= [18, 19]
+
+video_0025$_$0047 | 这个杀手思维缜密，现场没有任何多余痕迹，绝不会是随机杀人。
+  content | 杀手 | POS= v | TOKENS= [3, 4]
+  content | 思维 | POS= n | TOKENS= [5, 6]
+  appraisal | 缜密 | POS= a | TOKENS= [7, 8]
+  content | 现场 | POS= n | TOKENS= [10, 11]
+  content | 痕迹 | POS= n | TOKENS= [18, 19]
+  content | 绝不会 | POS= l | TOKENS= [21, 22, 23]
+  content | 杀人 | POS= n | TOKENS= [27, 28]
+
+OUTPUT: /home/insuper/CSER-Net/outputs/chsims_semantic/train_candidate_audit.json

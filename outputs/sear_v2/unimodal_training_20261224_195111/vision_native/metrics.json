@@ -1,0 +1,16 @@
+{
+  "best_epoch": 1,
+  "native_validation": {
+    "mae": 0.6422159143053648,
+    "corr": 0.11417363471410638,
+    "acc2": 0.6491228070175439
+  },
+  "overall_validation": {
+    "mae": 0.5861550395033861,
+    "corr": 0.10227388014334722,
+    "acc2": 0.6951754385964912
+  },
+  "test_evaluated": false,
+  "native_median_baseline_mae": 0.6469298005104065,
+  "overall_median_baseline_mae": 0.5881578922271729
+}

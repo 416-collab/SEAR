@@ -1,0 +1,192 @@
+{
+  "dataset": "CH-SIMS",
+  "analysis": "descriptive subtype faithfulness summarised per independent residual seed",
+  "seeds": [
+    1,
+    42,
+    2026
+  ],
+  "per_seed": {
+    "1": {
+      "seed": 1,
+      "rows": 203,
+      "same_type": {
+        "content": {
+          "n": 125,
+          "mean_top_change": 0.1815853661634028,
+          "mean_bottom_change": 0.08408236747980115,
+          "top_bottom_ratio": 2.159612908223885,
+          "fraction_top_gt_bottom": 0.752
+        },
+        "appraisal": {
+          "n": 13,
+          "mean_top_change": 0.25723913541206944,
+          "mean_bottom_change": 0.09196276160386889,
+          "top_bottom_ratio": 2.797209771930635,
+          "fraction_top_gt_bottom": 0.9230769230769231
+        }
+      },
+      "top_by_type": {
+        "content": {
+          "n": 147,
+          "mean": 0.18384643664684933,
+          "median": 0.1088206768035888
+        },
+        "appraisal": {
+          "n": 56,
+          "mean": 0.28127029285367044,
+          "median": 0.1965351104736328
+        }
+      },
+      "bottom_by_type": {
+        "content": {
+          "n": 168,
+          "mean": 0.08629278492714673,
+          "median": 0.05201742053031915
+        },
+        "appraisal": {
+          "n": 35,
+          "mean": 0.10842432826757427,
+          "median": 0.047991394996643
+        }
+      }
+    },
+    "42": {
+      "seed": 42,
+      "rows": 205,
+      "same_type": {
+        "content": {
+          "n": 127,
+          "mean_top_change": 0.19204173853078227,
+          "mean_bottom_change": 0.07557006831478882,
+          "top_bottom_ratio": 2.5412407691736902,
+          "fraction_top_gt_bottom": 0.7480314960629921
+        },
+        "appraisal": {
+          "n": 13,
+          "mean_top_change": 0.25805359391065746,
+          "mean_bottom_change": 0.09411420271946828,
+          "top_bottom_ratio": 2.741919778886646,
+          "fraction_top_gt_bottom": 0.9230769230769231
+        }
+      },
+      "top_by_type": {
+        "content": {
+          "n": 149,
+          "mean": 0.19115808041103735,
+          "median": 0.1091465353965759
+        },
+        "appraisal": {
+          "n": 56,
+          "mean": 0.28721351815121515,
+          "median": 0.19939358532428736
+        }
+      },
+      "bottom_by_type": {
+        "content": {
+          "n": 170,
+          "mean": 0.08044619297280027,
+          "median": 0.0521343722939491
+        },
+        "appraisal": {
+          "n": 35,
+          "mean": 0.11237164863518302,
+          "median": 0.0482805073261261
+        }
+      }
+    },
+    "2026": {
+      "seed": 2026,
+      "rows": 203,
+      "same_type": {
+        "content": {
+          "n": 127,
+          "mean_top_change": 0.16836230383496584,
+          "mean_bottom_change": 0.08052884672922409,
+          "top_bottom_ratio": 2.0907079968632756,
+          "fraction_top_gt_bottom": 0.7637795275590551
+        },
+        "appraisal": {
+          "n": 12,
+          "mean_top_change": 0.25188348939021427,
+          "mean_bottom_change": 0.11021661634246505,
+          "top_bottom_ratio": 2.2853495030872835,
+          "fraction_top_gt_bottom": 0.8333333333333334
+        }
+      },
+      "top_by_type": {
+        "content": {
+          "n": 150,
+          "mean": 0.1676032936324676,
+          "median": 0.0984992980957031
+        },
+        "appraisal": {
+          "n": 53,
+          "mean": 0.28784808600848577,
+          "median": 0.2030282616615295
+        }
+      },
+      "bottom_by_type": {
+        "content": {
+          "n": 168,
+          "mean": 0.08352163236676932,
+          "median": 0.0432780906558036
+        },
+        "appraisal": {
+          "n": 35,
+          "mean": 0.1059070725526128,
+          "median": 0.0478518605232238
+        }
+      }
+    }
+  },
+  "aggregate_across_seeds": {
+    "content": {
+      "mean_top_change": {
+        "mean": 0.18066313617638363,
+        "std": 0.011866624962055419
+      },
+      "mean_bottom_change": {
+        "mean": 0.08006042750793803,
+        "std": 0.0042754381873464226
+      },
+      "top_bottom_ratio": {
+        "mean": 2.2638538914202835,
+        "std": 0.2426820588027489
+      },
+      "fraction_top_gt_bottom": {
+        "mean": 0.7546036745406823,
+        "std": 0.008190510657803705
+      },
+      "eligible_pairs_per_seed": [
+        125,
+        127,
+        127
+      ]
+    },
+    "appraisal": {
+      "mean_top_change": {
+        "mean": 0.25572540623764706,
+        "std": 0.003352026172096737
+      },
+      "mean_bottom_change": {
+        "mean": 0.09876452688860075,
+        "std": 0.009975968091516503
+      },
+      "top_bottom_ratio": {
+        "mean": 2.6081596846348547,
+        "std": 0.28092535630623144
+      },
+      "fraction_top_gt_bottom": {
+        "mean": 0.8931623931623932,
+        "std": 0.05181348569650489
+      },
+      "eligible_pairs_per_seed": [
+        13,
+        13,
+        12
+      ]
+    }
+  },
+  "important_note": "Seed-level summaries are the reporting unit. The pooled 611 rows are not treated as 611 statistically independent observations."
+}

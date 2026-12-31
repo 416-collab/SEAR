@@ -1,0 +1,16 @@
+DEVICE: cuda:0
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 38/199 [00:00<00:00, 314.89it/s]Loading weights:  35%|███▌      | 70/199 [00:00<00:00, 250.68it/s]Loading weights:  49%|████▊     | 97/199 [00:00<00:00, 249.07it/s]Loading weights:  62%|██████▏   | 123/199 [00:00<00:00, 225.38it/s]Loading weights:  73%|███████▎  | 146/199 [00:00<00:00, 212.60it/s]Loading weights:  85%|████████▍ | 169/199 [00:00<00:00, 212.81it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 239.67it/s]
+
+======================================================================
+FINAL-PREDICTOR IG SEED: 1
+======================================================================
+Traceback (most recent call last):
+  File "/home/insuper/CSER-Net/scripts/final_review/31_final_predictor_ig.py", line 1072, in <module>
+    main()
+  File "/home/insuper/CSER-Net/scripts/final_review/31_final_predictor_ig.py", line 947, in main
+    per_seed[str(seed)] = run_seed(
+  File "/home/insuper/CSER-Net/scripts/final_review/31_final_predictor_ig.py", line 714, in run_seed
+    final_predictor_ig(
+  File "/home/insuper/CSER-Net/scripts/final_review/31_final_predictor_ig.py", line 319, in final_predictor_ig
+    E.CLIP_MIN,
+AttributeError: module 'evaluate_chsims_deletion_faithfulness' has no attribute 'CLIP_MIN'

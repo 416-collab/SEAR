@@ -1,0 +1,70 @@
+INFO:MMSA:TRAIN-(almt) (1/1)>> loss: 1.8337 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.7098  Has0_F1_score: 0.5893  Non0_acc_2: 0.6294  Non0_F1_score: 0.4863  Mult_acc_5: 0.2522  Mult_acc_7: 0.2522  MAE: 1.0618  Corr: -0.1311 
+INFO:MMSA:TRAIN-(almt) (1/2)>> loss: 1.0609 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.7536  Has0_F1_score: 0.7419  Non0_acc_2: 0.7396  Non0_F1_score: 0.7208  Mult_acc_5: 0.4112  Mult_acc_7: 0.4112  MAE: 0.7797  Corr: 0.4073 
+INFO:MMSA:TRAIN-(almt) (1/3)>> loss: 0.5421 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8239  Has0_F1_score: 0.8279  Non0_acc_2: 0.8606  Non0_F1_score: 0.8599  Mult_acc_5: 0.5264  Mult_acc_7: 0.5117  MAE: 0.5607  Corr: 0.7554 
+INFO:MMSA:TRAIN-(almt) (1/4)>> loss: 0.4051 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8404  Has0_F1_score: 0.8442  Non0_acc_2: 0.8872  Non0_F1_score: 0.8867  Mult_acc_5: 0.5816  Mult_acc_7: 0.5570  MAE: 0.4866  Corr: 0.8247 
+INFO:MMSA:TRAIN-(almt) (2/5)>> loss: 0.3230 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8534  Has0_F1_score: 0.8571  Non0_acc_2: 0.9027  Non0_F1_score: 0.9024  Mult_acc_5: 0.6242  Mult_acc_7: 0.5965  MAE: 0.4403  Corr: 0.8627 
+INFO:MMSA:TRAIN-(almt) (3/6)>> loss: 0.2413 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8705  Has0_F1_score: 0.8739  Non0_acc_2: 0.9254  Non0_F1_score: 0.9252  Mult_acc_5: 0.6778  Mult_acc_7: 0.6479  MAE: 0.3781  Corr: 0.8994 
+INFO:MMSA:TRAIN-(almt) (4/7)>> loss: 0.1800 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8748  Has0_F1_score: 0.8785  Non0_acc_2: 0.9427  Non0_F1_score: 0.9426  Mult_acc_5: 0.7267  Mult_acc_7: 0.6970  MAE: 0.3265  Corr: 0.9259 
+INFO:MMSA:TRAIN-(almt) (5/8)>> loss: 0.1422 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8813  Has0_F1_score: 0.8849  Non0_acc_2: 0.9530  Non0_F1_score: 0.9530  Mult_acc_5: 0.7611  Mult_acc_7: 0.7313  MAE: 0.2916  Corr: 0.9421 
+INFO:MMSA:TRAIN-(almt) (6/9)>> loss: 0.1168 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8797  Has0_F1_score: 0.8837  Non0_acc_2: 0.9571  Non0_F1_score: 0.9571  Mult_acc_5: 0.7919  Mult_acc_7: 0.7634  MAE: 0.2628  Corr: 0.9527 
+INFO:MMSA:TRAIN-(almt) (7/10)>> loss: 0.0907 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8880  Has0_F1_score: 0.8918  Non0_acc_2: 0.9703  Non0_F1_score: 0.9703  Mult_acc_5: 0.8248  Mult_acc_7: 0.7986  MAE: 0.2303  Corr: 0.9636 
+INFO:MMSA:TRAIN-(almt) (8/11)>> loss: 0.0881 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8869  Has0_F1_score: 0.8907  Non0_acc_2: 0.9709  Non0_F1_score: 0.9709  Mult_acc_5: 0.8283  Mult_acc_7: 0.8017  MAE: 0.2257  Corr: 0.9645 
+INFO:MMSA:TRAIN-(almt) (9/12)>> loss: 0.0709 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8922  Has0_F1_score: 0.8959  Non0_acc_2: 0.9805  Non0_F1_score: 0.9805  Mult_acc_5: 0.8480  Mult_acc_7: 0.8227  MAE: 0.2025  Corr: 0.9715 
+INFO:MMSA:TRAIN-(almt) (10/13)>> loss: 0.0665 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8932  Has0_F1_score: 0.8969  Non0_acc_2: 0.9812  Non0_F1_score: 0.9812  Mult_acc_5: 0.8512  Mult_acc_7: 0.8269  MAE: 0.1958  Corr: 0.9734 
+INFO:MMSA:TRAIN-(almt) (11/14)>> loss: 0.0637 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8908  Has0_F1_score: 0.8946  Non0_acc_2: 0.9799  Non0_F1_score: 0.9799  Mult_acc_5: 0.8609  Mult_acc_7: 0.8395  MAE: 0.1909  Corr: 0.9745 
+INFO:MMSA:TRAIN-(almt) (12/15)>> loss: 0.0590 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8918  Has0_F1_score: 0.8956  Non0_acc_2: 0.9855  Non0_F1_score: 0.9855  Mult_acc_5: 0.8609  Mult_acc_7: 0.8405  MAE: 0.1847  Corr: 0.9763 
+INFO:MMSA:TRAIN-(almt) (13/16)>> loss: 0.0557 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8946  Has0_F1_score: 0.8982  Non0_acc_2: 0.9858  Non0_F1_score: 0.9858  Mult_acc_5: 0.8684  Mult_acc_7: 0.8475  MAE: 0.1788  Corr: 0.9778 
+INFO:MMSA:TRAIN-(almt) (14/17)>> loss: 0.0587 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8902  Has0_F1_score: 0.8940  Non0_acc_2: 0.9849  Non0_F1_score: 0.9849  Mult_acc_5: 0.8599  Mult_acc_7: 0.8412  MAE: 0.1837  Corr: 0.9768 
+INFO:MMSA:TRAIN-(almt) (15/18)>> loss: 0.0622 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8916  Has0_F1_score: 0.8953  Non0_acc_2: 0.9851  Non0_F1_score: 0.9851  Mult_acc_5: 0.8553  Mult_acc_7: 0.8347  MAE: 0.1887  Corr: 0.9751 
+INFO:MMSA:TRAIN-(almt) (16/19)>> loss: 0.0584 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8920  Has0_F1_score: 0.8957  Non0_acc_2: 0.9836  Non0_F1_score: 0.9836  Mult_acc_5: 0.8648  Mult_acc_7: 0.8445  MAE: 0.1837  Corr: 0.9766 
+INFO:MMSA:TRAIN-(almt) (17/20)>> loss: 0.0583 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8956  Has0_F1_score: 0.8992  Non0_acc_2: 0.9855  Non0_F1_score: 0.9855  Mult_acc_5: 0.8652  Mult_acc_7: 0.8431  MAE: 0.1831  Corr: 0.9766 
+INFO:MMSA:TRAIN-(almt) (18/21)>> loss: 0.0530 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8933  Has0_F1_score: 0.8970  Non0_acc_2: 0.9869  Non0_F1_score: 0.9869  Mult_acc_5: 0.8724  Mult_acc_7: 0.8518  MAE: 0.1732  Corr: 0.9788 
+INFO:MMSA:TRAIN-(almt) (19/22)>> loss: 0.0511 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8929  Has0_F1_score: 0.8966  Non0_acc_2: 0.9875  Non0_F1_score: 0.9875  Mult_acc_5: 0.8777  Mult_acc_7: 0.8580  MAE: 0.1680  Corr: 0.9797 
+INFO:MMSA:TRAIN-(almt) (20/23)>> loss: 0.1989 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8580  Has0_F1_score: 0.8629  Non0_acc_2: 0.9381  Non0_F1_score: 0.9381  Mult_acc_5: 0.7337  Mult_acc_7: 0.7048  MAE: 0.3238  Corr: 0.9177 
+INFO:MMSA:TRAIN-(almt) (21/24)>> loss: 0.2145 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8608  Has0_F1_score: 0.8655  Non0_acc_2: 0.9352  Non0_F1_score: 0.9352  Mult_acc_5: 0.7298  Mult_acc_7: 0.7015  MAE: 0.3336  Corr: 0.9110 
+INFO:MMSA:TRAIN-(almt) (22/25)>> loss: 0.0987 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8814  Has0_F1_score: 0.8853  Non0_acc_2: 0.9648  Non0_F1_score: 0.9648  Mult_acc_5: 0.8207  Mult_acc_7: 0.7959  MAE: 0.2314  Corr: 0.9601 
+INFO:MMSA:TRAIN-(almt) (23/26)>> loss: 0.0521 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8908  Has0_F1_score: 0.8947  Non0_acc_2: 0.9865  Non0_F1_score: 0.9865  Mult_acc_5: 0.8807  Mult_acc_7: 0.8597  MAE: 0.1690  Corr: 0.9792 
+INFO:MMSA:TRAIN-(almt) (24/27)>> loss: 0.0352 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8986  Has0_F1_score: 0.9021  Non0_acc_2: 0.9936  Non0_F1_score: 0.9936  Mult_acc_5: 0.9124  Mult_acc_7: 0.8953  MAE: 0.1376  Corr: 0.9860 
+INFO:MMSA:TRAIN-(almt) (25/28)>> loss: 0.0414 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8962  Has0_F1_score: 0.8999  Non0_acc_2: 0.9931  Non0_F1_score: 0.9931  Mult_acc_5: 0.9138  Mult_acc_7: 0.8995  MAE: 0.1368  Corr: 0.9835 
+INFO:MMSA:TRAIN-(almt) (26/29)>> loss: 0.0464 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8925  Has0_F1_score: 0.8963  Non0_acc_2: 0.9918  Non0_F1_score: 0.9918  Mult_acc_5: 0.9011  Mult_acc_7: 0.8853  MAE: 0.1507  Corr: 0.9815 
+INFO:MMSA:TRAIN-(almt) (27/30)>> loss: 0.0285 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.9029  Has0_F1_score: 0.9062  Non0_acc_2: 0.9959  Non0_F1_score: 0.9959  Mult_acc_5: 0.9215  Mult_acc_7: 0.9081  MAE: 0.1242  Corr: 0.9887 
+INFO:MMSA:TRAIN-(almt) (28/31)>> loss: 0.0216 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8986  Has0_F1_score: 0.9022  Non0_acc_2: 0.9977  Non0_F1_score: 0.9977  Mult_acc_5: 0.9420  Mult_acc_7: 0.9321  MAE: 0.1083  Corr: 0.9914 
+INFO:MMSA:TRAIN-(almt) (29/32)>> loss: 0.0194 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.9011  Has0_F1_score: 0.9045  Non0_acc_2: 0.9980  Non0_F1_score: 0.9980  Mult_acc_5: 0.9503  Mult_acc_7: 0.9400  MAE: 0.1014  Corr: 0.9923 
+INFO:MMSA:TRAIN-(almt) (30/33)>> loss: 0.0192 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.8934  Has0_F1_score: 0.8973  Non0_acc_2: 0.9987  Non0_F1_score: 0.9987  Mult_acc_5: 0.9466  Mult_acc_7: 0.9381  MAE: 0.1012  Corr: 0.9924 
+INFO:MMSA:TRAIN-(almt) (31/34)>> loss: 0.0187 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.9000  Has0_F1_score: 0.9035  Non0_acc_2: 0.9987  Non0_F1_score: 0.9987  Mult_acc_5: 0.9514  Mult_acc_7: 0.9437  MAE: 0.0999  Corr: 0.9926 
+INFO:MMSA:TRAIN-(almt) (32/35)>> loss: 0.0185 
+INFO:MMSA:Multimodal: >>  Has0_acc_2: 0.9010  Has0_F1_score: 0.9045  Non0_acc_2: 0.9980  Non0_F1_score: 0.9980  Mult_acc_5: 0.9497  Mult_acc_7: 0.9415  MAE: 0.0990  Corr: 0.9927 

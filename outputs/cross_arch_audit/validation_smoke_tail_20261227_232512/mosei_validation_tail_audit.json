@@ -1,0 +1,16 @@
+{
+  "audio": {
+    "samples": 1871,
+    "affected_samples": 0,
+    "nonzero_tail_values": 0,
+    "total_tail_frames": 643052,
+    "nonzero_tail_frames": 0
+  },
+  "vision": {
+    "samples": 1871,
+    "affected_samples": 350,
+    "nonzero_tail_values": 786920,
+    "total_tail_frames": 746932,
+    "nonzero_tail_frames": 22498
+  }
+}

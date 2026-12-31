@@ -1,0 +1,421 @@
+{
+  "dataset": "CMU-MOSEI",
+  "predictor": "existing frozen B0",
+  "seeds": [
+    1,
+    12,
+    42,
+    111,
+    2026
+  ],
+  "eligibility": "at least two semantic nodes",
+  "training": false,
+  "model_selection": false,
+  "per_seed": {
+    "1": {
+      "test_samples": 4659,
+      "samples_with_nodes": 4483,
+      "ranking_samples": 3922,
+      "total_nodes": 19093,
+      "max_reproduction_error": 2.86102294921875e-06,
+      "direction_agreement": 0.8283140417954225,
+      "direction_evaluable_nodes": 19093,
+      "metrics": {
+        "a_concordance": 0.7891599581666174,
+        "a_top1": 0.7626211116777154,
+        "q_concordance": 0.7891486260798136,
+        "q_top1": 0.7623661397246303,
+        "S_concordance": 0.7441901961519054,
+        "S_top1": 0.6737633860275369,
+        "r_concordance": 0.660075567489552,
+        "r_top1": 0.4901835798062213,
+        "occlusion_concordance": 0.7304505483084839,
+        "occlusion_top1": 0.6912289648138705,
+        "length_concordance": 0.5426327588120041,
+        "length_top1": 0.3369624341322454
+      },
+      "valid_metric_counts": {
+        "a_concordance": 3922,
+        "a_top1": 3922,
+        "q_concordance": 3922,
+        "q_top1": 3922,
+        "S_concordance": 3922,
+        "S_top1": 3922,
+        "r_concordance": 3922,
+        "r_top1": 3922,
+        "occlusion_concordance": 3922,
+        "occlusion_top1": 3922,
+        "length_concordance": 3922,
+        "length_top1": 3922
+      },
+      "a_vs_baselines": {
+        "S_concordance": {
+          "n": 3922,
+          "mean_difference": 0.04496976201471206,
+          "ci95": [
+            0.037294500718682184,
+            0.05261124750254883
+          ]
+        },
+        "S_top1": {
+          "n": 3922,
+          "mean_difference": 0.08885772565017848,
+          "ci95": [
+            0.07610912799592044,
+            0.10173699643039262
+          ]
+        },
+        "occlusion_concordance": {
+          "n": 3922,
+          "mean_difference": 0.0587094098581335,
+          "ci95": [
+            0.05254512172832096,
+            0.06495792237391848
+          ]
+        },
+        "occlusion_top1": {
+          "n": 3922,
+          "mean_difference": 0.07139214686384497,
+          "ci95": [
+            0.06068332483426823,
+            0.08235594084650688
+          ]
+        }
+      }
+    },
+    "12": {
+      "test_samples": 4659,
+      "samples_with_nodes": 4483,
+      "ranking_samples": 3922,
+      "total_nodes": 19093,
+      "max_reproduction_error": 7.20098614692688e-06,
+      "direction_agreement": 0.8236002723511234,
+      "direction_evaluable_nodes": 19093,
+      "metrics": {
+        "a_concordance": 0.7832232473797401,
+        "a_top1": 0.7514023457419684,
+        "q_concordance": 0.7830614616047469,
+        "q_top1": 0.7509348971613122,
+        "S_concordance": 0.7384844306819889,
+        "S_top1": 0.6579126296107428,
+        "r_concordance": 0.6657765572443708,
+        "r_top1": 0.48580656127825944,
+        "occlusion_concordance": 0.7160660058440304,
+        "occlusion_top1": 0.6779704232534421,
+        "length_concordance": 0.539300839367432,
+        "length_top1": 0.33256416794152643
+      },
+      "valid_metric_counts": {
+        "a_concordance": 3922,
+        "a_top1": 3922,
+        "q_concordance": 3922,
+        "q_top1": 3922,
+        "S_concordance": 3922,
+        "S_top1": 3922,
+        "r_concordance": 3922,
+        "r_top1": 3922,
+        "occlusion_concordance": 3922,
+        "occlusion_top1": 3922,
+        "length_concordance": 3922,
+        "length_top1": 3922
+      },
+      "a_vs_baselines": {
+        "S_concordance": {
+          "n": 3922,
+          "mean_difference": 0.04473881669775121,
+          "ci95": [
+            0.03702647785937187,
+            0.05258990836352795
+          ]
+        },
+        "S_top1": {
+          "n": 3922,
+          "mean_difference": 0.09348971613122556,
+          "ci95": [
+            0.08023011218765937,
+            0.10721676865544788
+          ]
+        },
+        "occlusion_concordance": {
+          "n": 3922,
+          "mean_difference": 0.0671572415357099,
+          "ci95": [
+            0.06026346740872268,
+            0.07408469291536715
+          ]
+        },
+        "occlusion_top1": {
+          "n": 3922,
+          "mean_difference": 0.07343192248852626,
+          "ci95": [
+            0.062213156552779196,
+            0.08490566037735849
+          ]
+        }
+      }
+    },
+    "42": {
+      "test_samples": 4659,
+      "samples_with_nodes": 4483,
+      "ranking_samples": 3922,
+      "total_nodes": 19093,
+      "max_reproduction_error": 4.291534423828125e-06,
+      "direction_agreement": 0.8255905305609386,
+      "direction_evaluable_nodes": 19093,
+      "metrics": {
+        "a_concordance": 0.7944158025179112,
+        "a_top1": 0.7728199898011219,
+        "q_concordance": 0.7944478763707399,
+        "q_top1": 0.7723525412204657,
+        "S_concordance": 0.749875314887801,
+        "S_top1": 0.6820499745028047,
+        "r_concordance": 0.6640391102114187,
+        "r_top1": 0.5112187659357471,
+        "occlusion_concordance": 0.7377839781890837,
+        "occlusion_top1": 0.7136664966853646,
+        "length_concordance": 0.5466891995887557,
+        "length_top1": 0.3407020227774945
+      },
+      "valid_metric_counts": {
+        "a_concordance": 3922,
+        "a_top1": 3922,
+        "q_concordance": 3922,
+        "q_top1": 3922,
+        "S_concordance": 3922,
+        "S_top1": 3922,
+        "r_concordance": 3922,
+        "r_top1": 3922,
+        "occlusion_concordance": 3922,
+        "occlusion_top1": 3922,
+        "length_concordance": 3922,
+        "length_top1": 3922
+      },
+      "a_vs_baselines": {
+        "S_concordance": {
+          "n": 3922,
+          "mean_difference": 0.04454048763011028,
+          "ci95": [
+            0.03657708445569156,
+            0.05275285855179723
+          ]
+        },
+        "S_top1": {
+          "n": 3922,
+          "mean_difference": 0.09077001529831719,
+          "ci95": [
+            0.07661907190209077,
+            0.10517911779704228
+          ]
+        },
+        "occlusion_concordance": {
+          "n": 3922,
+          "mean_difference": 0.05663182432882766,
+          "ci95": [
+            0.049892532068100875,
+            0.06341665531697441
+          ]
+        },
+        "occlusion_top1": {
+          "n": 3922,
+          "mean_difference": 0.059153493115757266,
+          "ci95": [
+            0.0479347271800102,
+            0.07088220295767465
+          ]
+        }
+      }
+    },
+    "111": {
+      "test_samples": 4659,
+      "samples_with_nodes": 4483,
+      "ranking_samples": 3922,
+      "total_nodes": 19093,
+      "max_reproduction_error": 3.680586814880371e-06,
+      "direction_agreement": 0.8157963651600063,
+      "direction_evaluable_nodes": 19093,
+      "metrics": {
+        "a_concordance": 0.7990487746897292,
+        "a_top1": 0.7863335033146354,
+        "q_concordance": 0.7981647707396874,
+        "q_top1": 0.7845486996430393,
+        "S_concordance": 0.7684105931650327,
+        "S_top1": 0.7176185619581846,
+        "r_concordance": 0.6902699509150675,
+        "r_top1": 0.5284293727689954,
+        "occlusion_concordance": 0.7237426522498664,
+        "occlusion_top1": 0.691993880673126,
+        "length_concordance": 0.540758170305895,
+        "length_top1": 0.33279789223185446
+      },
+      "valid_metric_counts": {
+        "a_concordance": 3922,
+        "a_top1": 3922,
+        "q_concordance": 3922,
+        "q_top1": 3922,
+        "S_concordance": 3922,
+        "S_top1": 3922,
+        "r_concordance": 3922,
+        "r_top1": 3922,
+        "occlusion_concordance": 3922,
+        "occlusion_top1": 3922,
+        "length_concordance": 3922,
+        "length_top1": 3922
+      },
+      "a_vs_baselines": {
+        "S_concordance": {
+          "n": 3922,
+          "mean_difference": 0.030638181524696512,
+          "ci95": [
+            0.023552902507328145,
+            0.03768847515701705
+          ]
+        },
+        "S_top1": {
+          "n": 3922,
+          "mean_difference": 0.06871494135645079,
+          "ci95": [
+            0.0563488016318205,
+            0.0809535951045385
+          ]
+        },
+        "occlusion_concordance": {
+          "n": 3922,
+          "mean_difference": 0.07530612243986275,
+          "ci95": [
+            0.06811849868141488,
+            0.0824002521100884
+          ]
+        },
+        "occlusion_top1": {
+          "n": 3922,
+          "mean_difference": 0.09433962264150944,
+          "ci95": [
+            0.08234956654767975,
+            0.10632330443651199
+          ]
+        }
+      }
+    },
+    "2026": {
+      "test_samples": 4659,
+      "samples_with_nodes": 4483,
+      "ranking_samples": 3922,
+      "total_nodes": 19093,
+      "max_reproduction_error": 6.079673767089844e-06,
+      "direction_agreement": 0.8065259519195517,
+      "direction_evaluable_nodes": 19093,
+      "metrics": {
+        "a_concordance": 0.7778419918763981,
+        "a_top1": 0.7442631310555838,
+        "q_concordance": 0.7776765636449321,
+        "q_top1": 0.7436681964983851,
+        "S_concordance": 0.7294318791668959,
+        "S_top1": 0.6560428352881184,
+        "r_concordance": 0.6544476247292562,
+        "r_top1": 0.4765425803161652,
+        "occlusion_concordance": 0.7022733431251744,
+        "occlusion_top1": 0.6593574706782254,
+        "length_concordance": 0.539221972315757,
+        "length_top1": 0.3340939996600374
+      },
+      "valid_metric_counts": {
+        "a_concordance": 3922,
+        "a_top1": 3922,
+        "q_concordance": 3922,
+        "q_top1": 3922,
+        "S_concordance": 3922,
+        "S_top1": 3922,
+        "r_concordance": 3922,
+        "r_top1": 3922,
+        "occlusion_concordance": 3922,
+        "occlusion_top1": 3922,
+        "length_concordance": 3922,
+        "length_top1": 3922
+      },
+      "a_vs_baselines": {
+        "S_concordance": {
+          "n": 3922,
+          "mean_difference": 0.04841011270950228,
+          "ci95": [
+            0.0406132612604935,
+            0.055839537601364723
+          ]
+        },
+        "S_top1": {
+          "n": 3922,
+          "mean_difference": 0.08822029576746558,
+          "ci95": [
+            0.07419365119836818,
+            0.10211945436002036
+          ]
+        },
+        "occlusion_concordance": {
+          "n": 3922,
+          "mean_difference": 0.07556864875122367,
+          "ci95": [
+            0.06824942982233494,
+            0.08295502737546301
+          ]
+        },
+        "occlusion_top1": {
+          "n": 3922,
+          "mean_difference": 0.08490566037735849,
+          "ci95": [
+            0.07292197858235594,
+            0.09663437021927589
+          ]
+        }
+      }
+    }
+  },
+  "aggregate": {
+    "a_concordance": {
+      "mean": 0.7887379549260792,
+      "std": 0.008483263733835547
+    },
+    "a_top1": {
+      "mean": 0.763488016318205,
+      "std": 0.016773589176767554
+    },
+    "q_concordance": {
+      "mean": 0.788499859687984,
+      "std": 0.008305573683890663
+    },
+    "q_top1": {
+      "mean": 0.7627740948495665,
+      "std": 0.016364965856085094
+    },
+    "S_concordance": {
+      "mean": 0.7460784828107248,
+      "std": 0.01459009727360541
+    },
+    "S_top1": {
+      "mean": 0.6774774774774776,
+      "std": 0.02494111076850198
+    },
+    "r_concordance": {
+      "mean": 0.666921762117933,
+      "std": 0.013758938738184484
+    },
+    "r_top1": {
+      "mean": 0.4984361720210776,
+      "std": 0.02103525910117026
+    },
+    "occlusion_concordance": {
+      "mean": 0.7220633055433276,
+      "std": 0.013674024747605948
+    },
+    "occlusion_top1": {
+      "mean": 0.6868434472208057,
+      "std": 0.01999653202875889
+    },
+    "length_concordance": {
+      "mean": 0.5417205880779689,
+      "std": 0.0031041773592401347
+    },
+    "length_top1": {
+      "mean": 0.33542410334863165,
+      "std": 0.0034303165408782602
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "dataset": "mosei",
+  "seed": 111,
+  "train_nodes": 64750,
+  "cached_test_nodes": 19093,
+  "matched_deletion_nodes": 19093,
+  "direction_evaluable_nodes": 19093,
+  "total_test_utterances": 4659,
+  "utterances_with_matched_nodes": 4483,
+  "ranking_utterances": 3922,
+  "ranking_coverage": 0.8418115475423911,
+  "threshold_sensitivity": {
+    "epsilon_001": {
+      "nonzero_r_fraction": 0.916671031268004,
+      "mean_r": 0.6152056980257943,
+      "risk_coverage": {
+        "1": {
+          "n": 19093,
+          "direction_agreement": 0.8157963651600063,
+          "risk": 0.1842036348399937
+        },
+        "0.8": {
+          "n": 15275,
+          "direction_agreement": 0.8724058919803601,
+          "risk": 0.12759410801963988
+        },
+        "0.6": {
+          "n": 11456,
+          "direction_agreement": 0.9361906424581006,
+          "risk": 0.06380935754189943
+        },
+        "0.4": {
+          "n": 7638,
+          "direction_agreement": 0.9673998428908092,
+          "risk": 0.03260015710919084
+        },
+        "0.2": {
+          "n": 3819,
+          "direction_agreement": 0.9719821942916994,
+          "risk": 0.02801780570830059
+        }
+      },
+      "conditional_direction": {
+        "low_a": {
+          "train_r_median": 0.32188361689872613,
+          "low_r": {
+            "n": 3196,
+            "agreement": 0.5863579474342928
+          },
+          "high_r": {
+            "n": 2951,
+            "agreement": 0.7702473737716028
+          }
+        },
+        "medium_a": {
+          "train_r_median": 0.7524729434027035,
+          "low_r": {
+            "n": 3234,
+            "agreement": 0.6960420531849103
+          },
+          "high_r": {
+            "n": 3175,
+            "agreement": 0.9467716535433071
+          }
+        },
+        "high_a": {
+          "train_r_median": 0.9042228580948761,
+          "low_r": {
+            "n": 3382,
+            "agreement": 0.898876404494382
+          },
+          "high_r": {
+            "n": 3155,
+            "agreement": 0.9927099841521395
+          }
+        }
+      }
+    },
+    "epsilon_005": {
+      "nonzero_r_fraction": 0.7017755198240193,
+      "mean_r": 0.40962070474377243,
+      "risk_coverage": {
+        "1": {
+          "n": 19093,
+          "direction_agreement": 0.8157963651600063,
+          "risk": 0.1842036348399937
+        },
+        "0.8": {
+          "n": 15275,
+          "direction_agreement": 0.8447790507364975,
+          "risk": 0.1552209492635025
+        },
+        "0.6": {
+          "n": 11456,
+          "direction_agreement": 0.910963687150838,
+          "risk": 0.08903631284916202
+        },
+        "0.4": {
+          "n": 7638,
+          "direction_agreement": 0.9619010212097407,
+          "risk": 0.03809897879025925
+        },
+        "0.2": {
+          "n": 3819,
+          "direction_agreement": 0.992930086410055,
+          "risk": 0.0070699135899450205
+        }
+      },
+      "conditional_direction": {
+        "low_a": {
+          "train_r_median": 0.0,
+          "low_r": {
+            "n": 4223,
+            "agreement": 0.6725076959507459
+          },
+          "high_r": {
+            "n": 1924,
+            "agreement": 0.6793139293139293
+          }
+        },
+        "medium_a": {
+          "train_r_median": 0.29101989651561433,
+          "low_r": {
+            "n": 3223,
+            "agreement": 0.7403040645361465
+          },
+          "high_r": {
+            "n": 3186,
+            "agreement": 0.9011299435028248
+          }
+        },
+        "high_a": {
+          "train_r_median": 0.8915064360914515,
+          "low_r": {
+            "n": 3351,
+            "agreement": 0.8967472396299612
+          },
+          "high_r": {
+            "n": 3186,
+            "agreement": 0.9940364092906466
+          }
+        }
+      }
+    }
+  },
+  "tau_sanity_check": {
+    "0.5": {
+      "tau": 0.025,
+      "ranking_groups": 3922,
+      "q_rank_changes_due_to_numerics": 77,
+      "primary_a_changed": false
+    },
+    "1.0": {
+      "tau": 0.05,
+      "ranking_groups": 3922,
+      "q_rank_changes_due_to_numerics": 16,
+      "primary_a_changed": false
+    },
+    "2.0": {
+      "tau": 0.1,
+      "ranking_groups": 3922,
+      "q_rank_changes_due_to_numerics": 0,
+      "primary_a_changed": false
+    }
+  }
+}

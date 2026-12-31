@@ -1,0 +1,227 @@
+{
+  "dataset": "CH-SIMS",
+  "seeds": [
+    1,
+    42,
+    2026
+  ],
+  "nodes_common_to_all_seeds": 727,
+  "interpretation": {
+    "mu": "raw robust signed perturbation effect",
+    "a": "raw robust absolute perturbation effect",
+    "q": "bounded relevance",
+    "v": "bounded direction",
+    "r": "perturbation reliability",
+    "S": "q*r evidence strength",
+    "C": "q*r*v signed contribution"
+  },
+  "metrics": {
+    "mu": {
+      "pairwise": [
+        {
+          "seed_a": 1,
+          "seed_b": 42,
+          "pearson": 0.9962082192962926,
+          "spearman": 0.9936223732688392,
+          "mean_absolute_difference": 0.007483065614484486
+        },
+        {
+          "seed_a": 1,
+          "seed_b": 2026,
+          "pearson": 0.9897872345979548,
+          "spearman": 0.9846705733945045,
+          "mean_absolute_difference": 0.01232680477947509
+        },
+        {
+          "seed_a": 42,
+          "seed_b": 2026,
+          "pearson": 0.9908220969658578,
+          "spearman": 0.9844177138665922,
+          "mean_absolute_difference": 0.011077816315005538
+        }
+      ],
+      "pearson_mean": 0.9922725169533684,
+      "spearman_mean": 0.9875702201766453,
+      "mad_mean": 0.010295895569655038,
+      "icc_2_1": 0.9918829928877567
+    },
+    "a": {
+      "pairwise": [
+        {
+          "seed_a": 1,
+          "seed_b": 42,
+          "pearson": 0.9946004554769006,
+          "spearman": 0.9804717996540558,
+          "mean_absolute_difference": 0.007576633838519064
+        },
+        {
+          "seed_a": 1,
+          "seed_b": 2026,
+          "pearson": 0.9856280188204003,
+          "spearman": 0.9543154929170883,
+          "mean_absolute_difference": 0.012504471964913803
+        },
+        {
+          "seed_a": 42,
+          "seed_b": 2026,
+          "pearson": 0.9870508127107189,
+          "spearman": 0.9527793495019286,
+          "mean_absolute_difference": 0.011287007040178923
+        }
+      ],
+      "pearson_mean": 0.9890930956693399,
+      "spearman_mean": 0.9625222140243576,
+      "mad_mean": 0.010456037614537263,
+      "icc_2_1": 0.9885128963006256
+    },
+    "q": {
+      "pairwise": [
+        {
+          "seed_a": 1,
+          "seed_b": 42,
+          "pearson": 0.9442718608461561,
+          "spearman": 0.9804497500585169,
+          "mean_absolute_difference": 0.029238014388445154
+        },
+        {
+          "seed_a": 1,
+          "seed_b": 2026,
+          "pearson": 0.8826126045260464,
+          "spearman": 0.954247250580635,
+          "mean_absolute_difference": 0.060032032460917144
+        },
+        {
+          "seed_a": 42,
+          "seed_b": 2026,
+          "pearson": 0.8732828518971303,
+          "spearman": 0.9527323613599366,
+          "mean_absolute_difference": 0.06316367451721569
+        }
+      ],
+      "pearson_mean": 0.900055772423111,
+      "spearman_mean": 0.9624764539996962,
+      "mad_mean": 0.05081124045552599,
+      "icc_2_1": 0.8977022452475187
+    },
+    "v": {
+      "pairwise": [
+        {
+          "seed_a": 1,
+          "seed_b": 42,
+          "pearson": 0.9896413040179768,
+          "spearman": 0.9936168308552342,
+          "mean_absolute_difference": 0.03033593774099349
+        },
+        {
+          "seed_a": 1,
+          "seed_b": 2026,
+          "pearson": 0.9764378341298623,
+          "spearman": 0.9846366567257933,
+          "mean_absolute_difference": 0.05969287404640638
+        },
+        {
+          "seed_a": 42,
+          "seed_b": 2026,
+          "pearson": 0.9751394514902635,
+          "spearman": 0.9843827672968136,
+          "mean_absolute_difference": 0.06305239363246824
+        }
+      ],
+      "pearson_mean": 0.9804061965460341,
+      "spearman_mean": 0.9875454182926138,
+      "mad_mean": 0.05102706847328937,
+      "icc_2_1": 0.9804229002139377
+    },
+    "r": {
+      "pairwise": [
+        {
+          "seed_a": 1,
+          "seed_b": 42,
+          "pearson": 0.9144109259746299,
+          "spearman": 0.9237705023277561,
+          "mean_absolute_difference": 0.03178251914915717
+        },
+        {
+          "seed_a": 1,
+          "seed_b": 2026,
+          "pearson": 0.8556671799581538,
+          "spearman": 0.8502609172404235,
+          "mean_absolute_difference": 0.052144351613898715
+        },
+        {
+          "seed_a": 42,
+          "seed_b": 2026,
+          "pearson": 0.8334457709317246,
+          "spearman": 0.8276389241342096,
+          "mean_absolute_difference": 0.0588571086341446
+        }
+      ],
+      "pearson_mean": 0.8678412922881694,
+      "spearman_mean": 0.8672234479007964,
+      "mad_mean": 0.04759465979906683,
+      "icc_2_1": 0.8654849123953253
+    },
+    "S": {
+      "pairwise": [
+        {
+          "seed_a": 1,
+          "seed_b": 42,
+          "pearson": 0.9653766436598433,
+          "spearman": 0.9665730288767346,
+          "mean_absolute_difference": 0.024329613689256336
+        },
+        {
+          "seed_a": 1,
+          "seed_b": 2026,
+          "pearson": 0.9180097979986866,
+          "spearman": 0.9243859928701421,
+          "mean_absolute_difference": 0.04683773314895459
+        },
+        {
+          "seed_a": 42,
+          "seed_b": 2026,
+          "pearson": 0.9118019298658062,
+          "spearman": 0.916711771295791,
+          "mean_absolute_difference": 0.05136441213413151
+        }
+      ],
+      "pearson_mean": 0.9317294571747787,
+      "spearman_mean": 0.935890264347556,
+      "mad_mean": 0.04084391965744748,
+      "icc_2_1": 0.930866595221396
+    },
+    "C": {
+      "pairwise": [
+        {
+          "seed_a": 1,
+          "seed_b": 42,
+          "pearson": 0.9911145456402618,
+          "spearman": 0.9902778057468538,
+          "mean_absolute_difference": 0.02223334898421372
+        },
+        {
+          "seed_a": 1,
+          "seed_b": 2026,
+          "pearson": 0.9758051992502578,
+          "spearman": 0.9759336130072622,
+          "mean_absolute_difference": 0.045613601210678964
+        },
+        {
+          "seed_a": 42,
+          "seed_b": 2026,
+          "pearson": 0.9748121675231474,
+          "spearman": 0.9735377960874357,
+          "mean_absolute_difference": 0.04889949838134909
+        }
+      ],
+      "pearson_mean": 0.980577304137889,
+      "spearman_mean": 0.9799164049471839,
+      "mad_mean": 0.03891548285874726,
+      "icc_2_1": 0.9805759683270208
+    }
+  },
+  "raw_effect_sign_agreement": {
+    "eligible_nonzero_nodes": 643,
+    "all_three_same_sign": 0.9984447900466563
+  }
+}

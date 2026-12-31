@@ -1,0 +1,282 @@
+===== WAITING FOR GPU 0 =====
+2026年 12月 25日 星期五 23:45:07 CST | GPU 0 free: 23469 MiB
+===== FROZEN PREDICTOR INFERENCE STARTED =====
+===== CH-SIMS TEXT-ONLY ATTRIBUTION =====
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 38/199 [00:00<00:00, 345.30it/s]Loading weights:  37%|███▋      | 73/199 [00:02<00:05, 23.49it/s] Loading weights:  45%|████▍     | 89/199 [00:03<00:05, 20.67it/s]Loading weights:  54%|█████▍    | 107/199 [00:03<00:03, 26.69it/s]Loading weights:  58%|█████▊    | 116/199 [00:04<00:02, 29.71it/s]Loading weights:  62%|██████▏   | 124/199 [00:04<00:02, 27.73it/s]Loading weights:  70%|██████▉   | 139/199 [00:04<00:01, 37.90it/s]Loading weights:  74%|███████▍  | 148/199 [00:04<00:01, 32.26it/s]Loading weights:  78%|███████▊  | 155/199 [00:05<00:01, 28.28it/s]Loading weights:  81%|████████  | 161/199 [00:06<00:02, 16.01it/s]Loading weights:  83%|████████▎ | 165/199 [00:06<00:02, 16.80it/s]Loading weights:  85%|████████▍ | 169/199 [00:07<00:02, 14.08it/s]Loading weights:  89%|████████▉ | 177/199 [00:07<00:01, 17.99it/s]Loading weights:  90%|█████████ | 180/199 [00:07<00:01, 15.23it/s]Loading weights:  97%|█████████▋| 193/199 [00:07<00:00, 24.36it/s]Loading weights: 100%|██████████| 199/199 [00:07<00:00, 25.50it/s]
+1 {"rank_agreement_text_full": {"n": 206, "mean": 0.9855871474803514, "std": 0.10402821063789204}, "top1_agreement_text_full": {"n": 206, "mean": 0.9854368932038835, "std": 0.12008758347732162}, "full_vs_full_deletion": {"n": 207, "mean": 0.7803887738670346, "std": 0.3465714444270302}, "text_vs_full_deletion": {"n": 207, "mean": 0.7789279963193007, "std": 0.3498035511867587}, "mean_abs_attribution_change": {"n": 221, "mean": 0.009431131274193169, "std": 0.016288282253293315}}
+42 {"rank_agreement_text_full": {"n": 207, "mean": 0.9901656314699794, "std": 0.0980701043512187}, "top1_agreement_text_full": {"n": 207, "mean": 0.9903381642512077, "std": 0.09805576797673286}, "full_vs_full_deletion": {"n": 208, "mean": 0.7684638278388278, "std": 0.35327770050923507}, "text_vs_full_deletion": {"n": 208, "mean": 0.7730998168498169, "std": 0.35301228887859043}, "mean_abs_attribution_change": {"n": 221, "mean": 0.0063549358732444515, "std": 0.011899448784515234}}
+2026 {"rank_agreement_text_full": {"n": 204, "mean": 0.9857726423902895, "std": 0.10928398273020756}, "top1_agreement_text_full": {"n": 204, "mean": 0.9803921568627451, "std": 0.13898946742976162}, "full_vs_full_deletion": {"n": 206, "mean": 0.7756010171058715, "std": 0.34853935951795995}, "text_vs_full_deletion": {"n": 206, "mean": 0.7705732778548313, "std": 0.35618568667224837}, "mean_abs_attribution_change": {"n": 221, "mean": 0.014870157694145862, "std": 0.0286632303575223}}
+[OK] Existing CH-SIMS interaction summary reused
+[OK] Shared text-only scores: 221
+
+===== MOSEI TEXT-ONLY AND JOINT DELETION =====
+
+===== MOSEI SEED 1 =====
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  21%|██        | 42/199 [00:03<00:13, 11.68it/s]Loading weights:  22%|██▏       | 44/199 [00:03<00:13, 11.88it/s]Loading weights:  26%|██▌       | 52/199 [00:06<00:23,  6.18it/s]Loading weights:  27%|██▋       | 53/199 [00:07<00:25,  5.62it/s]Loading weights:  30%|██▉       | 59/199 [00:07<00:19,  7.36it/s]Loading weights:  34%|███▎      | 67/199 [00:07<00:12, 10.27it/s]Loading weights:  36%|███▌      | 72/199 [00:09<00:23,  5.49it/s]Loading weights:  37%|███▋      | 74/199 [00:12<00:41,  3.02it/s]Loading weights:  43%|████▎     | 86/199 [00:13<00:22,  4.98it/s]Loading weights:  46%|████▌     | 92/199 [00:13<00:16,  6.41it/s]Loading weights:  48%|████▊     | 96/199 [00:13<00:13,  7.63it/s]Loading weights:  51%|█████▏    | 102/199 [00:14<00:09, 10.21it/s]Loading weights:  53%|█████▎    | 105/199 [00:17<00:27,  3.48it/s]Loading weights:  54%|█████▍    | 108/199 [00:19<00:31,  2.88it/s]Loading weights:  61%|██████    | 121/199 [00:19<00:13,  6.00it/s]Loading weights:  63%|██████▎   | 125/199 [00:20<00:11,  6.35it/s]Loading weights:  64%|██████▍   | 127/199 [00:20<00:10,  6.85it/s]Loading weights:  65%|██████▌   | 130/199 [00:22<00:19,  3.54it/s]Loading weights:  66%|██████▋   | 132/199 [00:27<00:29,  2.28it/s]Loading weights:  67%|██████▋   | 133/199 [00:32<01:18,  1.19s/it]Loading weights:  67%|██████▋   | 134/199 [00:33<01:16,  1.18s/it]Loading weights: 100%|██████████| 199/199 [00:33<00:00,  5.90it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+1 200 / 3922 | joint: 188 | error: 1.5497207641601562e-06
+1 400 / 3922 | joint: 374 | error: 1.5497207641601562e-06
+1 600 / 3922 | joint: 556 | error: 1.5497207641601562e-06
+1 800 / 3922 | joint: 748 | error: 1.5497207641601562e-06
+1 1000 / 3922 | joint: 933 | error: 1.5497207641601562e-06
+1 1200 / 3922 | joint: 1118 | error: 1.5497207641601562e-06
+1 1400 / 3922 | joint: 1305 | error: 1.5497207641601562e-06
+1 1600 / 3922 | joint: 1489 | error: 1.9073486328125e-06
+1 1800 / 3922 | joint: 1666 | error: 1.9073486328125e-06
+1 2000 / 3922 | joint: 1850 | error: 1.9073486328125e-06
+1 2200 / 3922 | joint: 2020 | error: 1.9073486328125e-06
+1 2400 / 3922 | joint: 2195 | error: 1.9073486328125e-06
+1 2600 / 3922 | joint: 2377 | error: 1.9073486328125e-06
+1 2800 / 3922 | joint: 2556 | error: 1.9073486328125e-06
+1 3000 / 3922 | joint: 2737 | error: 1.9073486328125e-06
+1 3200 / 3922 | joint: 2919 | error: 1.9073486328125e-06
+1 3400 / 3922 | joint: 3102 | error: 1.9073486328125e-06
+1 3600 / 3922 | joint: 3289 | error: 1.9073486328125e-06
+1 3800 / 3922 | joint: 3480 | error: 1.9073486328125e-06
+1 3922 / 3922 | joint: 3588 | error: 1.9073486328125e-06
+TEXT ONLY: {"rank_agreement_text_full": {"n": 3922, "mean": 0.9941524667384822, "std": 0.04327992752859262}, "top1_agreement_text_full": {"n": 3922, "mean": 0.9931157572667006, "std": 0.08269578940218805}, "full_vs_full_deletion": {"n": 3922, "mean": 0.7891599581666174, "std": 0.2390694936433369}, "text_vs_full_deletion": {"n": 3922, "mean": 0.7895911802959528, "std": 0.23827614289886828}, "mean_abs_attribution_change": {"n": 3922, "mean": 0.006016065468020118, "std": 0.008629302115447964}}
+JOINT DELETION: {"samples": 3588, "excluded_overlapping_character_spans": 0, "coverage_of_ranking_cohort": 0.9148393676695563, "signed_interaction": {"n": 3588, "mean": 0.0034426328323266513, "std": 0.21734814115931902}, "absolute_nonadditivity": {"n": 3588, "mean": 0.11705849340539572, "std": 0.18315446626862536}, "fraction_abs_ge_001": 0.9052396878483835, "fraction_abs_ge_005": 0.5699554069119287, "singleton_spotchecks": 10, "max_reproduction_error": 1.9073486328125e-06}
+
+===== MOSEI SEED 12 =====
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4357.14it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+12 200 / 3922 | joint: 188 | error: 1.1920928955078125e-06
+12 400 / 3922 | joint: 374 | error: 2.8759241104125977e-06
+12 600 / 3922 | joint: 556 | error: 3.0994415283203125e-06
+12 800 / 3922 | joint: 748 | error: 3.0994415283203125e-06
+12 1000 / 3922 | joint: 933 | error: 3.0994415283203125e-06
+12 1200 / 3922 | joint: 1118 | error: 3.0994415283203125e-06
+12 1400 / 3922 | joint: 1305 | error: 3.516674041748047e-06
+12 1600 / 3922 | joint: 1489 | error: 3.516674041748047e-06
+12 1800 / 3922 | joint: 1666 | error: 3.516674041748047e-06
+12 2000 / 3922 | joint: 1850 | error: 3.516674041748047e-06
+12 2200 / 3922 | joint: 2020 | error: 3.516674041748047e-06
+12 2400 / 3922 | joint: 2195 | error: 3.516674041748047e-06
+12 2600 / 3922 | joint: 2377 | error: 3.516674041748047e-06
+12 2800 / 3922 | joint: 2556 | error: 3.516674041748047e-06
+12 3000 / 3922 | joint: 2737 | error: 3.516674041748047e-06
+12 3200 / 3922 | joint: 2919 | error: 3.516674041748047e-06
+12 3400 / 3922 | joint: 3102 | error: 3.516674041748047e-06
+12 3600 / 3922 | joint: 3289 | error: 3.516674041748047e-06
+12 3800 / 3922 | joint: 3480 | error: 3.516674041748047e-06
+12 3922 / 3922 | joint: 3588 | error: 3.516674041748047e-06
+TEXT ONLY: {"rank_agreement_text_full": {"n": 3922, "mean": 0.9910466527836118, "std": 0.05236536975422425}, "top1_agreement_text_full": {"n": 3922, "mean": 0.9885262621111678, "std": 0.10651283434585856}, "full_vs_full_deletion": {"n": 3922, "mean": 0.7832232473797401, "std": 0.23968339382254658}, "text_vs_full_deletion": {"n": 3922, "mean": 0.7835703246691039, "std": 0.23914667395512046}, "mean_abs_attribution_change": {"n": 3922, "mean": 0.007793843795876908, "std": 0.011533420519780437}}
+JOINT DELETION: {"samples": 3588, "excluded_overlapping_character_spans": 0, "coverage_of_ranking_cohort": 0.9148393676695563, "signed_interaction": {"n": 3588, "mean": -0.0035276055764152546, "std": 0.23745200586884144}, "absolute_nonadditivity": {"n": 3588, "mean": 0.11582306183249312, "std": 0.20730938478571911}, "fraction_abs_ge_001": 0.8698439241917503, "fraction_abs_ge_005": 0.5172798216276477, "singleton_spotchecks": 10, "max_reproduction_error": 3.516674041748047e-06}
+
+===== MOSEI SEED 42 =====
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4480.44it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+42 200 / 3922 | joint: 188 | error: 1.8477439880371094e-06
+42 400 / 3922 | joint: 374 | error: 1.8477439880371094e-06
+42 600 / 3922 | joint: 556 | error: 1.8477439880371094e-06
+42 800 / 3922 | joint: 748 | error: 1.8477439880371094e-06
+42 1000 / 3922 | joint: 933 | error: 1.8477439880371094e-06
+42 1200 / 3922 | joint: 1118 | error: 1.8477439880371094e-06
+42 1400 / 3922 | joint: 1305 | error: 1.8477439880371094e-06
+42 1600 / 3922 | joint: 1489 | error: 2.0265579223632812e-06
+42 1800 / 3922 | joint: 1666 | error: 2.0265579223632812e-06
+42 2000 / 3922 | joint: 1850 | error: 2.0265579223632812e-06
+42 2200 / 3922 | joint: 2020 | error: 2.0265579223632812e-06
+42 2400 / 3922 | joint: 2195 | error: 2.0265579223632812e-06
+42 2600 / 3922 | joint: 2377 | error: 2.0265579223632812e-06
+42 2800 / 3922 | joint: 2556 | error: 2.0265579223632812e-06
+42 3000 / 3922 | joint: 2737 | error: 2.086162567138672e-06
+42 3200 / 3922 | joint: 2919 | error: 2.086162567138672e-06
+42 3400 / 3922 | joint: 3102 | error: 2.086162567138672e-06
+42 3600 / 3922 | joint: 3289 | error: 2.086162567138672e-06
+42 3800 / 3922 | joint: 3480 | error: 2.086162567138672e-06
+42 3922 / 3922 | joint: 3588 | error: 7.227063179016113e-06
+TEXT ONLY: {"rank_agreement_text_full": {"n": 3922, "mean": 0.9933574310655332, "std": 0.04512883239319572}, "top1_agreement_text_full": {"n": 3922, "mean": 0.9913309535951046, "std": 0.09271507860165235}, "full_vs_full_deletion": {"n": 3922, "mean": 0.7944158025179112, "std": 0.23255298366295904}, "text_vs_full_deletion": {"n": 3922, "mean": 0.79417956834716, "std": 0.23227424311143843}, "mean_abs_attribution_change": {"n": 3922, "mean": 0.006120487528537118, "std": 0.008841506948013446}}
+JOINT DELETION: {"samples": 3588, "excluded_overlapping_character_spans": 0, "coverage_of_ranking_cohort": 0.9148393676695563, "signed_interaction": {"n": 3588, "mean": 0.006239232701408275, "std": 0.22578761734000766}, "absolute_nonadditivity": {"n": 3588, "mean": 0.1082770899174384, "std": 0.1982215688840754}, "fraction_abs_ge_001": 0.842530657748049, "fraction_abs_ge_005": 0.47157190635451507, "singleton_spotchecks": 10, "max_reproduction_error": 7.227063179016113e-06}
+
+===== MOSEI SEED 111 =====
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4584.39it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+111 200 / 3922 | joint: 188 | error: 1.385807991027832e-06
+111 400 / 3922 | joint: 374 | error: 1.7881393432617188e-06
+111 600 / 3922 | joint: 556 | error: 1.7881393432617188e-06
+111 800 / 3922 | joint: 748 | error: 1.7881393432617188e-06
+111 1000 / 3922 | joint: 933 | error: 1.7881393432617188e-06
+111 1200 / 3922 | joint: 1118 | error: 1.7881393432617188e-06
+111 1400 / 3922 | joint: 1305 | error: 1.7881393432617188e-06
+111 1600 / 3922 | joint: 1489 | error: 1.7881393432617188e-06
+111 1800 / 3922 | joint: 1666 | error: 1.7881393432617188e-06
+111 2000 / 3922 | joint: 1850 | error: 1.7881393432617188e-06
+111 2200 / 3922 | joint: 2020 | error: 1.8477439880371094e-06
+111 2400 / 3922 | joint: 2195 | error: 1.8477439880371094e-06
+111 2600 / 3922 | joint: 2377 | error: 1.8477439880371094e-06
+111 2800 / 3922 | joint: 2556 | error: 1.8477439880371094e-06
+111 3000 / 3922 | joint: 2737 | error: 1.8477439880371094e-06
+111 3200 / 3922 | joint: 2919 | error: 1.8477439880371094e-06
+111 3400 / 3922 | joint: 3102 | error: 1.8477439880371094e-06
+111 3600 / 3922 | joint: 3289 | error: 1.8477439880371094e-06
+111 3800 / 3922 | joint: 3480 | error: 1.8477439880371094e-06
+111 3922 / 3922 | joint: 3588 | error: 5.245208740234375e-06
+TEXT ONLY: {"rank_agreement_text_full": {"n": 3922, "mean": 0.9909452861450642, "std": 0.06035506525298419}, "top1_agreement_text_full": {"n": 3922, "mean": 0.9910759816420194, "std": 0.09405655691316944}, "full_vs_full_deletion": {"n": 3922, "mean": 0.7990487746897292, "std": 0.228516615598038}, "text_vs_full_deletion": {"n": 3922, "mean": 0.7962364857731118, "std": 0.23164173124615706}, "mean_abs_attribution_change": {"n": 3922, "mean": 0.006671137832045993, "std": 0.01344177232120472}}
+JOINT DELETION: {"samples": 3588, "excluded_overlapping_character_spans": 0, "coverage_of_ranking_cohort": 0.9148393676695563, "signed_interaction": {"n": 3588, "mean": 0.0050024605448821865, "std": 0.20681038050585776}, "absolute_nonadditivity": {"n": 3588, "mean": 0.09624221238295715, "std": 0.183113132706187}, "fraction_abs_ge_001": 0.8294314381270903, "fraction_abs_ge_005": 0.4311594202898551, "singleton_spotchecks": 10, "max_reproduction_error": 5.245208740234375e-06}
+
+===== MOSEI SEED 2026 =====
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4794.51it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+2026 200 / 3922 | joint: 188 | error: 3.039836883544922e-06
+2026 400 / 3922 | joint: 374 | error: 3.039836883544922e-06
+2026 600 / 3922 | joint: 556 | error: 3.814697265625e-06
+2026 800 / 3922 | joint: 748 | error: 3.814697265625e-06
+2026 1000 / 3922 | joint: 933 | error: 3.814697265625e-06
+2026 1200 / 3922 | joint: 1118 | error: 3.814697265625e-06
+2026 1400 / 3922 | joint: 1305 | error: 3.814697265625e-06
+2026 1600 / 3922 | joint: 1489 | error: 3.814697265625e-06
+2026 1800 / 3922 | joint: 1666 | error: 3.814697265625e-06
+2026 2000 / 3922 | joint: 1850 | error: 3.814697265625e-06
+2026 2200 / 3922 | joint: 2020 | error: 3.814697265625e-06
+2026 2400 / 3922 | joint: 2195 | error: 3.814697265625e-06
+2026 2600 / 3922 | joint: 2377 | error: 3.814697265625e-06
+2026 2800 / 3922 | joint: 2556 | error: 3.814697265625e-06
+2026 3000 / 3922 | joint: 2737 | error: 3.814697265625e-06
+2026 3200 / 3922 | joint: 2919 | error: 3.814697265625e-06
+2026 3400 / 3922 | joint: 3102 | error: 3.814697265625e-06
+2026 3600 / 3922 | joint: 3289 | error: 3.814697265625e-06
+2026 3800 / 3922 | joint: 3480 | error: 3.814697265625e-06
+2026 3922 / 3922 | joint: 3588 | error: 3.814697265625e-06
+TEXT ONLY: {"rank_agreement_text_full": {"n": 3922, "mean": 0.993593093038154, "std": 0.0539921691142593}, "top1_agreement_text_full": {"n": 3922, "mean": 0.9931157572667006, "std": 0.08269578940218807}, "full_vs_full_deletion": {"n": 3922, "mean": 0.7778419918763981, "std": 0.2425331981440745}, "text_vs_full_deletion": {"n": 3922, "mean": 0.7776301139175723, "std": 0.2427600820971855}, "mean_abs_attribution_change": {"n": 3922, "mean": 0.006099456582761137, "std": 0.008475148302962879}}
+JOINT DELETION: {"samples": 3588, "excluded_overlapping_character_spans": 0, "coverage_of_ranking_cohort": 0.9148393676695563, "signed_interaction": {"n": 3588, "mean": 4.270519848929566e-05, "std": 0.26555744949886123}, "absolute_nonadditivity": {"n": 3588, "mean": 0.1263756981009717, "std": 0.23354976198195915}, "fraction_abs_ge_001": 0.8776477146042363, "fraction_abs_ge_005": 0.5261984392419174, "singleton_spotchecks": 10, "max_reproduction_error": 3.814697265625e-06}
+
+===== FINAL RESULTS =====
+{
+  "chsims": {
+    "rank_agreement_text_full": {
+      "n": 3,
+      "mean": 0.9871751404468734,
+      "std": 0.0025915014007060187
+    },
+    "top1_agreement_text_full": {
+      "n": 3,
+      "mean": 0.9853890714392787,
+      "std": 0.00497317614143273
+    },
+    "full_vs_full_deletion": {
+      "n": 3,
+      "mean": 0.7748178729372447,
+      "std": 0.006000922473716191
+    },
+    "text_vs_full_deletion": {
+      "n": 3,
+      "mean": 0.7742003636746496,
+      "std": 0.004284709166369787
+    },
+    "mean_abs_attribution_change": {
+      "n": 3,
+      "mean": 0.01021874161386116,
+      "std": 0.004311901923763206
+    }
+  },
+  "mosei": {
+    "rank_agreement_text_full": {
+      "n": 5,
+      "mean": 0.992618985954169,
+      "std": 0.0015099049439995709
+    },
+    "top1_agreement_text_full": {
+      "n": 5,
+      "mean": 0.9914329423763386,
+      "std": 0.0018874814404203598
+    },
+    "full_vs_full_deletion": {
+      "n": 5,
+      "mean": 0.7887379549260792,
+      "std": 0.008483263733835547
+    },
+    "text_vs_full_deletion": {
+      "n": 5,
+      "mean": 0.7882415346005802,
+      "std": 0.00767175800689471
+    },
+    "mean_abs_attribution_change": {
+      "n": 5,
+      "mean": 0.006540198241448254,
+      "std": 0.0007473114827400864
+    }
+  },
+  "mosei_joint_deletion": {
+    "mean_absolute_nonadditivity": {
+      "n": 5,
+      "mean": 0.11275531112785123,
+      "std": 0.011249225626294993
+    },
+    "fraction_abs_ge_001": {
+      "n": 5,
+      "mean": 0.8649386845039018,
+      "std": 0.02988576543027208
+    },
+    "fraction_abs_ge_005": {
+      "n": 5,
+      "mean": 0.5032329988851727,
+      "std": 0.05332361091626513
+    }
+  }
+}
+
+===== FINAL MISSING EXPERIMENTS COMPLETE =====
+SAVED: /home/insuper/CSER-Net/outputs/final_review/final_missing_20261225_234506
+NO PREDICTOR TRAINING
+===== QUEUE COMPLETE =====

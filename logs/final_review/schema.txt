@@ -1,0 +1,206 @@
+== predictions.csv head
+id,label,base_prediction,vision_seed_1,vision_seed_42,vision_seed_2026
+video_0003$_$0006,-1.0,-0.1686479151248932,-0.0011733174324035645,-0.010145008563995361,0.05373118817806244
+video_0010$_$0038,-0.800000011920929,-0.8608506917953491,-0.925463080406189,-0.9863232374191284,-1.0
+
+== outputs/chsims_semantic/qvr/seed_1.pt
+root: dict[13] keys=['dataset', 'seed', 'protocol', 'candidate_protocol', 'perturbations', 'tau_source', 'tau', 'q_definition', 'v_definition', 'r_definition', 'scalar_feature_order', 'type_mapping', 'splits']
+  dataset: str = 'chsims'
+  seed: int = 1
+  protocol: str = 'three_perturbation_consensus_on_frozen_final_predictor'
+  candidate_protocol: str = 'frozen_v3'
+  perturbations: list[3]
+    [0]: str = 'mask'
+  tau_source: str = 'train_median_robust_absolute_effect'
+== outputs/chsims_semantic/relations/seed_1_relations.pt
+root: dict[8] keys=['dataset', 'seed', 'protocol', 'threshold_source', 'relevance_threshold', 'neutral_threshold', 'relation_rule', 'splits']
+  dataset: str = 'chsims'
+  seed: int = 1
+  protocol: str = 'mosei_relation_rule_transferred_unchanged'
+  threshold_source: str = 'seed_specific_train_only'
+  relevance_threshold: float = 0.30073051899671555
+  neutral_threshold: float = 0.6142209321260452
+== outputs/chsims_semantic/qvr/qvr_summary.json
+root: dict[16] keys=['dataset', 'protocol', 'candidate_rules', 'perturbations', 'effect_definition', 'tau_source', 'q_definition', 'v_definition', 'r_definition', 'reliability_active_threshold', 'base_checkpoint', 'base_train_epochs', 'residual_seeds', 'split_stats', 'frozen_test_reproduction']
+  dataset: str = 'chsims'
+  protocol: str = 'frozen_v3_semantic_nodes_plus_three_perturbation_final_predictor_consensus'
+  candidate_rules: str = 'frozen_v3_train_only'
+  perturbations: list[3]
+    [0]: str = 'mask'
+  effect_definition: str = 'original_final_prediction_minus_perturbed_final_prediction'
+  tau_source: str = 'train_median_robust_absolute_effect'
+== outputs/cser_frozen_vision/mosei/five_seed_summary.json
+root: dict[5] keys=['dataset', 'seeds', 'baseline', 'frozen_vision', 'gain']
+  dataset: str = 'mosei'
+  seeds: list[5]
+    [0]: int = 1
+  baseline: dict[7] keys=['mae', 'corr', 'acc2_nonzero', 'f1_nonzero', 'acc2_all', 'f1_all', 'acc7']
+    mae: dict[2] keys=['mean', 'std']
+      mean: float = 0.5326728357287592
+      std: float = 0.0038975448225067426
+    corr: dict[2] keys=['mean', 'std']
+      mean: float = 0.7704991068381585
+      std: float = 0.005975396151365479
+    acc2_nonzero: dict[2] keys=['mean', 'std']
+      mean: float = 0.8565767749036874
+      std: float = 0.004873851990668896
+    f1_nonzero: dict[2] keys=['mean', 'std']
+      mean: float = 0.8557526602377731
+      std: float = 0.004964790883541279
+    acc2_all: dict[2] keys=['mean', 'std']
+      mean: float = 0.8218501824425843
+      std: float = 0.007219956296009501
+    f1_all: dict[2] keys=['mean', 'std']
+      mean: float = 0.8257589319326432
+      std: float = 0.006478066195976962
+  frozen_vision: dict[7] keys=['mae', 'corr', 'acc2_nonzero', 'f1_nonzero', 'acc2_all', 'f1_all', 'acc7']
+    mae: dict[2] keys=['mean', 'std']
+      mean: float = 0.5284868430263943
+      std: float = 0.0009021614216203767
+    corr: dict[2] keys=['mean', 'std']
+      mean: float = 0.774181057297414
+      std: float = 0.00327431906626348
+    acc2_nonzero: dict[2] keys=['mean', 'std']
+      mean: float = 0.8586130985140341
+      std: float = 0.0021350759208883883
+    f1_nonzero: dict[2] keys=['mean', 'std']
+      mean: float = 0.858312602378972
+      std: float = 0.0021067288744194973
+    acc2_all: dict[2] keys=['mean', 'std']
+      mean: float = 0.8190169564284181
+      std: float = 0.006025949736365517
+    f1_all: dict[2] keys=['mean', 'std']
+      mean: float = 0.8237983953753206
+      std: float = 0.005546970928667147
+  gain: dict[4] keys=['validation_mae', 'test_mae', 'validation_wins', 'test_wins']
+    validation_mae: dict[2] keys=['mean', 'std']
+      mean: float = 0.002514592054778375
+      std: float = 0.0028248556899292065
+    test_mae: dict[2] keys=['mean', 'std']
+      mean: float = 0.004185992702364994
+      std: float = 0.004351651990522722
+    validation_wins: int = 4
+    test_wins: int = 5
+== outputs/mosei_crossfit/crossfit_summary.json
+root: dict[14] keys=['protocol', 'architecture_changed', 'test_samples', 'baseline_ensemble', 'vision_ensemble', 'ensemble_mae_gain', 'fold_validation_gains', 'fold_test_gains', 'validation_wins', 'test_wins', 'mean_fold_test_gain', 'std_fold_test_gain', 'paired_sample_bootstrap', 'decision']
+  protocol: str = 'five_fold_video_grouped_crossfit_calibration_ensemble'
+  architecture_changed: bool = False
+  test_samples: int = 4659
+  baseline_ensemble: dict[7] keys=['mae', 'corr', 'acc2_nonzero', 'f1_nonzero', 'acc2_all', 'f1_all', 'acc7']
+    mae: float = 0.5162007325680407
+    corr: float = 0.7851208585063509
+    acc2_nonzero: float = 0.8599339570720969
+    f1_nonzero: float = 0.8601510118927274
+    acc2_all: float = 0.8214209057737712
+    f1_all: float = 0.8266157487247147
+  vision_ensemble: dict[7] keys=['mae', 'corr', 'acc2_nonzero', 'f1_nonzero', 'acc2_all', 'f1_all', 'acc7']
+    mae: float = 0.517429079208563
+    corr: float = 0.786088673270861
+    acc2_nonzero: float = 0.8626857457347276
+    f1_nonzero: float = 0.8618578106015861
+    acc2_all: float = 0.8319381841596909
+    f1_all: float = 0.8352616866289312
+  ensemble_mae_gain: float = -0.0012283466405222931
+== outputs/mosei_semantic_explanations/five_seed_semantic_summary.json
+root: dict[11] keys=['dataset', 'seeds', 'protocol', 'architecture_changed', 'test_used_for_architecture_selection', 'relation_claim_scope', 'thresholds', 'relation_distribution', 'cross_seed_stability', 'faithfulness', 'decision_diagnostics']
+  dataset: str = 'mosei'
+  seeds: list[5]
+    [0]: int = 1
+  protocol: str = 'robust_semantic_qvr_with_independent_phrase_deletion'
+  architecture_changed: bool = False
+  test_used_for_architecture_selection: bool = False
+  relation_claim_scope: str = 'operational_model_conditioned_not_semantic_ground_truth'
+--- scripts/chsims_semantic_utils_frozen_v3.py
+def normalize_text(text)
+def encode_with_offsets(tokenizer, text, max_length)
+def align_to_stored(raw_text, stored, tokenizer)
+def segmented_pieces(text)
+def is_punctuation(word)
+def adjective_is_appraisal(word)
+def piece_is_appraisal(piece)
+def phrase_appraisals(text)
+def piece_appraisals(text, pieces)
+def noun_like(piece)
+def content_noun_phrases(text, pieces)
+def overlaps(left, right)
+def deduplicate_appraisals(nodes)
+def extract_candidates(text)
+def attach_token_indices(candidates, offsets, stored)
+--- scripts/build_chsims_final_qvr.py
+def clean_text(value)
+def reliability_from_effects(effects)
+def load_base_model(dataset, device)
+def load_residual(seed, device)
+def encode_original_tokens(model, stored, device)
+def make_variants(stored, nodes, mask_id, unk_id)
+def predict_b0_variants(model, item, variants, device)
+def final_predictions(residual_model, residual_checkpoint, base_predictions, raw_vision, raw_mask, device)
+def build_span_embeddings(projected_tokens, nodes)
+def make_effect_rows(nodes, mapping, predictions)
+def process_split(split, raw_data, tokenizer, base_model, residual_models, residual_checkpoints, device)
+def add_qvr(samples, tau)
+def verify_frozen_test(seed_outputs)
+def strongest_train_examples(samples, limit=12)
+def main()
+--- scripts/train_chsims_oof_vision_residual.py
+def seed_everything(seed)
+def vision_features(dataset)
+def fit_normalizer(train_features, train_mask)
+def normalize_features(features, mask, mean, std)
+class ResidualDataset
+    def __init__(self, base, labels, vision, vision_mask)
+    def __len__(self)
+    def __getitem__(self, index)
+class SelectiveVisionResidual
+    def __init__(self, feature_dim, hidden_dim=128, dropout=0.2)
+    def forward(self, base, vision, vision_mask)
+def metrics(labels, predictions)
+def evaluate(model, loader, device)
+def null_invariance(model, dataset, device)
+def main()
+--- scripts/evaluate_chsims_deletion_faithfulness.py
+def encode_text(tokenizer, text, max_length)
+def delete_span(text, start, end)
+def correlation(x, y)
+def bootstrap_mean_difference(top, bottom, seed, n_boot=5000)
+def mean_std(values)
+def make_cache_map(cache)
+def choose_top_bottom(metadata)
+def evaluate_seed(seed, dataset, cache_map, tokenizer, base_model, residual_model, residual_checkpoint, raw_vision_features, raw_vision_masks, device)
+def write_rows(path, rows)
+def main()
+--- scripts/evaluate_mosei_semantic_seed.py
+def seed_all(seed)
+def clean_text(value)
+def cache_path(seed)
+def checkpoint_path(seed)
+def output_dir(seed)
+def load_model(dataset, seed, device)
+def derive_thresholds(train_samples)
+def relation_label(strength, valence, prediction, relevance_threshold, neutral_threshold)
+def tokenize_text(tokenizer, text, sequence_length)
+def delete_span(text, start, end)
+def node_key(sample_id, node)
+def flush_variants(buffer, model, device, faithfulness_rows)
+def summarise_faithfulness(rows)
+def analyse_split(split, seed, model, tokenizer, raw_data, robust_samples, relevance_threshold, neutral_threshold, device, variant_batch_size)
+def main()
+--- data/loaders/mmsa_pickle.py
+class MMSAPickleDataset
+    def __init__(self, path, split)
+    def __len__(self)
+    def __getitem__(self, idx)
+--- models/bert_tav_regression.py
+class SequenceEncoder
+    def __init__(self, input_dim, hidden_dim, out_dim, dropout)
+    def forward(self, x, lengths)
+class BertTAVRegression
+    def __init__(self, bert_path, audio_dim, vision_dim, av_hidden=64, av_out=128, text_out=256, fusion_dim=256, dropout=0.3)
+    def forward(self, text_bert, audio, vision, audio_lengths, vision_lengths)
+== B0 checkpoints
+seed_1: ['checkpoint.pt', 'predictions.csv', 'metrics.json']
+seed_111: ['checkpoint.pt', 'predictions.csv', 'metrics.json']
+seed_111_cap20_backup: ['checkpoint.pt', 'predictions.csv', 'metrics.json']
+seed_12: ['checkpoint.pt', 'predictions.csv', 'metrics.json']
+seed_2026: ['checkpoint.pt', 'predictions.csv', 'metrics.json']
+seed_42: ['checkpoint.pt', 'predictions.csv', 'metrics.json']

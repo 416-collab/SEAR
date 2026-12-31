@@ -1,0 +1,115 @@
+{
+  "train": {
+    "samples": 1284,
+    "exact_tokenization_matches": 1284,
+    "tokenization_mismatches": 0,
+    "exact_match_fraction": 1.0,
+    "candidate_nodes": 2816,
+    "unaligned_nodes": 20,
+    "final_nodes": 2796,
+    "samples_with_evidence": 1131,
+    "sample_coverage": 0.8808411214953271,
+    "mean_nodes_per_sample": 2.177570093457944,
+    "mean_effect": 0.026238565882787813,
+    "mean_absolute_effect": 0.35475307958765495,
+    "median_absolute_effect": 0.1461164951324463,
+    "fraction_abs_effect_gt_001": 0.9603004291845494,
+    "fraction_abs_effect_gt_005": 0.7950643776824035,
+    "fraction_abs_effect_gt_010": 0.626967095851216
+  },
+  "valid": {
+    "samples": 229,
+    "exact_tokenization_matches": 229,
+    "tokenization_mismatches": 0,
+    "exact_match_fraction": 1.0,
+    "candidate_nodes": 528,
+    "unaligned_nodes": 0,
+    "final_nodes": 528,
+    "samples_with_evidence": 212,
+    "sample_coverage": 0.925764192139738,
+    "mean_nodes_per_sample": 2.3056768558951966,
+    "mean_effect": 0.009004987427033484,
+    "mean_absolute_effect": 0.4459564189504211,
+    "median_absolute_effect": 0.18869763612747192,
+    "fraction_abs_effect_gt_001": 0.9734848484848485,
+    "fraction_abs_effect_gt_005": 0.8181818181818182,
+    "fraction_abs_effect_gt_010": 0.6950757575757576
+  },
+  "test": {
+    "samples": 686,
+    "exact_tokenization_matches": 686,
+    "tokenization_mismatches": 0,
+    "exact_match_fraction": 1.0,
+    "candidate_nodes": 1720,
+    "unaligned_nodes": 33,
+    "final_nodes": 1687,
+    "samples_with_evidence": 614,
+    "sample_coverage": 0.8950437317784257,
+    "mean_nodes_per_sample": 2.4591836734693877,
+    "mean_effect": -0.09625400101051626,
+    "mean_absolute_effect": 0.3784510404336369,
+    "median_absolute_effect": 0.1655564308166504,
+    "fraction_abs_effect_gt_001": 0.9602845287492591,
+    "fraction_abs_effect_gt_005": 0.8215767634854771,
+    "fraction_abs_effect_gt_010": 0.6609365737996443
+  }
+}
+
+TOP COUNTERFACTUAL EXAMPLES
+
+0h-zjBukYpk$_$25
+  content | MAGICAL -> magical | effect= 0.4192 | abs= 0.4192
+  content | SCENE -> scene | effect= 0.1449 | abs= 0.1449
+
+0h-zjBukYpk$_$20
+  content | BIG CHARACTER APPEARANCES -> big character appearances | effect= 0.4036 | abs= 0.4036
+  content | EASILY DEADPOOL -> easily deadpool | effect= -0.0743 | abs= 0.0743
+  content | MOVIE -> movie | effect= 0.0712 | abs= 0.0712
+  content | GAMBIT -> gambit | effect= 0.0201 | abs= 0.0201
+
+0h-zjBukYpk$_$22
+  appraisal | GOOD -> good | effect= 0.3664 | abs= 0.3664
+  content | ACTOR -> actor | effect= 0.1003 | abs= 0.1003
+  appraisal | DEAD -> dead | effect= 0.0651 | abs= 0.0651
+  content | CHARACTER -> character | effect= 0.0262 | abs= 0.0262
+  appraisal | POOR -> poor | effect= 0.0078 | abs= 0.0078
+
+0h-zjBukYpk$_$1
+  content | MOVIE BASICALLY -> movie basically | effect= -0.4749 | abs= 0.4749
+  content | TITLE -> title | effect= -0.0399 | abs= 0.0399
+
+0h-zjBukYpk$_$3
+  content | COMIC -> comic | effect= -0.2411 | abs= 0.2411
+  content | BOOK -> book | effect= -0.2004 | abs= 0.2004
+  content | FAN -> fan | effect= 0.1302 | abs= 0.1302
+
+0h-zjBukYpk$_$2
+  content | LOUDLY -> loudly | effect= -0.0470 | abs= 0.0470
+  content | MOVIE -> movie | effect= -0.0256 | abs= 0.0256
+  content | EXTREME EXTENT -> extreme extent | effect= -0.0243 | abs= 0.0243
+  content | END -> end | effect= -0.0193 | abs= 0.0193
+  content | SUGAR COAT -> sugar coat | effect= -0.0191 | abs= 0.0191
+
+0h-zjBukYpk$_$4
+  content | RESPONSIBLY -> responsibly | effect= -0.7308 | abs= 0.7308
+  content | COMIC BOOK CHARACTERS -> comic book character | effect= -0.3555 | abs= 0.3555
+  appraisal | LIKE -> like | effect= -0.0836 | abs= 0.0836
+
+0h-zjBukYpk$_$7
+  content | BEST CHOICE -> best choice | effect= 0.4634 | abs= 0.4634
+  content | HUGH JACKMAN -> hugh jackman | effect= 0.3638 | abs= 0.3638
+  content | WOLVERINE -> wolverine | effect= 0.1742 | abs= 0.1742
+
+0h-zjBukYpk$_$6
+  appraisal | STRANGE -> strange | effect= -2.0968 | abs= 2.0968
+  content | XMAN SERIES -> xman series | effect= -0.3338 | abs= 0.3338
+  content | GRAPES -> grapes | effect= -0.3205 | abs= 0.3205
+  content | XXX -> xxx | effect= -0.2765 | abs= 0.2765
+  appraisal | BIGGEST -> biggest | effect= -0.2209 | abs= 0.2209
+
+0h-zjBukYpk$_$8
+  content | OPINION -> opinion | effect= -0.5150 | abs= 0.5150
+  content | MOVIE -> movie | effect= 0.3791 | abs= 0.3791
+
+FEATURE CACHE: data/evidence/mosi_counterfactual_evidence.pt
+AUDIT: data/evidence/mosi_counterfactual_evidence_audit.json

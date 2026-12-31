@@ -1,0 +1,22 @@
+CONTEXT CACHE AUDIT
+{
+  "train": {
+    "samples": 1284,
+    "zero_context": 52,
+    "total_candidates": 5640,
+    "mean_candidates": 4.392523364485982
+  },
+  "valid": {
+    "samples": 229,
+    "zero_context": 10,
+    "total_candidates": 995,
+    "mean_candidates": 4.344978165938865
+  },
+  "test": {
+    "samples": 686,
+    "zero_context": 31,
+    "total_candidates": 2965,
+    "mean_candidates": 4.322157434402333
+  }
+}
+OUTPUT: data/context/mosi_context_embedding_cache.pt

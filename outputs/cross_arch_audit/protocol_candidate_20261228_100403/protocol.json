@@ -1,0 +1,930 @@
+{
+  "version": "SEAR-cross-architecture-v1",
+  "status": "PROTOCOL_CANDIDATE",
+  "validation_implementation_verified": true,
+  "full_test_runner_verified": false,
+  "test_approved": false,
+  "models": [
+    "b0",
+    "self_mm",
+    "almt"
+  ],
+  "datasets": [
+    "sims",
+    "mosi",
+    "mosei"
+  ],
+  "seeds": [
+    1,
+    42,
+    2026
+  ],
+  "primary_score": "median_absolute_effect",
+  "signed_score": "median_signed_effect",
+  "confidence": "original_SEAR_r",
+  "text": {
+    "nodes": "existing_semantic_geometry_only",
+    "require_exact_token_alignment": true,
+    "operators": [
+      "MASK",
+      "UNK",
+      "attention_drop"
+    ],
+    "deletion": "character_span_retokenization",
+    "ranking_min_nodes": 2,
+    "coalition_min_nodes": 2,
+    "coalition_max_nodes": 8,
+    "coalition_requires_disjoint_tokens": true,
+    "activity_threshold": 0.01,
+    "stability_constant": 0.05,
+    "direction_thresholds": [
+      0.01,
+      0.05
+    ]
+  },
+  "audio_vision": {
+    "segments": 4,
+    "boundaries": "integer_linspace",
+    "operators": [
+      "zero",
+      "valid_prefix_mean",
+      "neighbor_mean"
+    ],
+    "deletion": "compact_recorded_prefix_zero_vacated_positions",
+    "preserve_original_tail": true,
+    "exclude_whole_sequence_deletion": true,
+    "minimum_segments": 2,
+    "activity_threshold": 0.005,
+    "stability_constant": 0.02,
+    "direction_thresholds": [
+      0.005,
+      0.01
+    ],
+    "modalities_evaluated_separately": true
+  },
+  "baselines": {
+    "occlusion": true,
+    "exact_shapley": true,
+    "lime_style": {
+      "all_coalitions": true,
+      "ridge_alpha": 1.0,
+      "kernel_width": 25.0
+    },
+    "integrated_gradients": {
+      "text_baseline": "zero_word_embeddings",
+      "av_baseline": "zero_recorded_prefix_preserve_tail",
+      "integration": "gauss_legendre_alpha_u_squared",
+      "orders": [
+        64,
+        128,
+        256,
+        512
+      ],
+      "completeness_atol": 0.001,
+      "completeness_rtol": 0.05,
+      "node_stability_atol": 0.0001,
+      "node_stability_rtol": 0.05,
+      "retain_budget_limit_cases": true,
+      "maximum_utterances_per_dataset_modality": 200,
+      "selection": "ascending_SHA256_UTF8_of_SEAR-v1|dataset|modality|utterance_id",
+      "same_ids_across_models_seeds_methods": true
+    }
+  },
+  "ranking": {
+    "tie_tolerance": 1e-08,
+    "truth_ties": "exclude_pair",
+    "score_ties": "half_credit",
+    "top1_ties": "fractional_credit",
+    "all_truth_tied": "undefined_report_count"
+  },
+  "reliability": {
+    "retention": [
+      1.0,
+      0.8,
+      0.6,
+      0.4,
+      0.2
+    ],
+    "direction_requires_both_effects_active": true,
+    "compare_confidence_with_magnitude_retention": true,
+    "boundary_ties": "fractional_equal_weight",
+    "report_eligible_coverage": true
+  },
+  "modality_controls": {
+    "audio_zero_prefix": true,
+    "vision_zero_prefix": true,
+    "joint_av_zero_prefix": true,
+    "joint_av_full_tensor_zero": true,
+    "tail_sensitivity_separate": true,
+    "report_prediction_change_and_mae": true
+  },
+  "statistics": {
+    "bootstrap_resamples": 5000,
+    "bootstrap_unit": "utterance",
+    "bootstrap_seed": 2026,
+    "confidence_level": 0.95,
+    "paired_common_ids": true,
+    "report_per_seed_results": true,
+    "report_seed_mean_and_sample_sd": true,
+    "report_cross_seed_stability": true
+  },
+  "restrictions": {
+    "training": false,
+    "checkpoint_modification": false,
+    "dataset_modification": false,
+    "test_based_tuning": false,
+    "result_based_exclusion": false,
+    "historical_results_separate": true
+  },
+  "validation_convergence": {
+    "text": {
+      "total": 54,
+      "converged": 47,
+      "budget_limit": 7
+    },
+    "audio": {
+      "total": 54,
+      "converged": 54,
+      "budget_limit": 0
+    },
+    "vision": {
+      "total": 54,
+      "converged": 54,
+      "budget_limit": 0
+    }
+  },
+  "validation_tail_results": [
+    {
+      "model": "almt",
+      "dataset": "mosei",
+      "seed": 1,
+      "diagnostics": {
+        "vision": {
+          "n": 350,
+          "mean_abs_effect": 0.03170560410246253,
+          "median_abs_effect": 0.015450924634933472,
+          "max_abs_effect": 0.4560926705598831,
+          "fraction_ge_005": 0.7142857142857143,
+          "fraction_ge_01": 0.6028571428571429
+        }
+      }
+    },
+    {
+      "model": "almt",
+      "dataset": "mosei",
+      "seed": 42,
+      "diagnostics": {
+        "vision": {
+          "n": 350,
+          "mean_abs_effect": 0.027248934911830086,
+          "median_abs_effect": 0.013871666043996811,
+          "max_abs_effect": 0.4497617483139038,
+          "fraction_ge_005": 0.6914285714285714,
+          "fraction_ge_01": 0.5685714285714286
+        }
+      }
+    },
+    {
+      "model": "almt",
+      "dataset": "mosei",
+      "seed": 2026,
+      "diagnostics": {
+        "vision": {
+          "n": 350,
+          "mean_abs_effect": 0.02462167631302561,
+          "median_abs_effect": 0.011960372561588883,
+          "max_abs_effect": 0.3900501877069473,
+          "fraction_ge_005": 0.6914285714285714,
+          "fraction_ge_01": 0.5485714285714286
+        }
+      }
+    },
+    {
+      "model": "almt",
+      "dataset": "mosi",
+      "seed": 1,
+      "diagnostics": {
+        "audio": {
+          "n": 5,
+          "mean_abs_effect": 0.006180238723754883,
+          "max_abs_effect": 0.01119685173034668,
+          "fraction_ge_005": 0.6
+        },
+        "vision": {
+          "n": 16,
+          "mean_abs_effect": 0.0010244324803352356,
+          "max_abs_effect": 0.002425849437713623,
+          "fraction_ge_005": 0.0
+        }
+      }
+    },
+    {
+      "model": "almt",
+      "dataset": "mosi",
+      "seed": 42,
+      "diagnostics": {
+        "audio": {
+          "n": 5,
+          "mean_abs_effect": 0.008609345555305481,
+          "max_abs_effect": 0.020200535655021667,
+          "fraction_ge_005": 0.4
+        },
+        "vision": {
+          "n": 16,
+          "mean_abs_effect": 0.002610296942293644,
+          "max_abs_effect": 0.009719282388687134,
+          "fraction_ge_005": 0.1875
+        }
+      }
+    },
+    {
+      "model": "almt",
+      "dataset": "mosi",
+      "seed": 2026,
+      "diagnostics": {
+        "audio": {
+          "n": 5,
+          "mean_abs_effect": 0.005788868665695191,
+          "max_abs_effect": 0.012980043888092041,
+          "fraction_ge_005": 0.4
+        },
+        "vision": {
+          "n": 16,
+          "mean_abs_effect": 0.0013845888897776604,
+          "max_abs_effect": 0.005548834800720215,
+          "fraction_ge_005": 0.0625
+        }
+      }
+    },
+    {
+      "model": "almt",
+      "dataset": "sims",
+      "seed": 1,
+      "diagnostics": {
+        "audio": {
+          "n": 0,
+          "mean_abs_effect": null,
+          "max_abs_effect": null,
+          "fraction_ge_005": null
+        },
+        "vision": {
+          "n": 0,
+          "mean_abs_effect": null,
+          "max_abs_effect": null,
+          "fraction_ge_005": null
+        }
+      }
+    },
+    {
+      "model": "almt",
+      "dataset": "sims",
+      "seed": 42,
+      "diagnostics": {
+        "audio": {
+          "n": 0,
+          "mean_abs_effect": null,
+          "max_abs_effect": null,
+          "fraction_ge_005": null
+        },
+        "vision": {
+          "n": 0,
+          "mean_abs_effect": null,
+          "max_abs_effect": null,
+          "fraction_ge_005": null
+        }
+      }
+    },
+    {
+      "model": "almt",
+      "dataset": "sims",
+      "seed": 2026,
+      "diagnostics": {
+        "audio": {
+          "n": 0,
+          "mean_abs_effect": null,
+          "max_abs_effect": null,
+          "fraction_ge_005": null
+        },
+        "vision": {
+          "n": 0,
+          "mean_abs_effect": null,
+          "max_abs_effect": null,
+          "fraction_ge_005": null
+        }
+      }
+    },
+    {
+      "model": "b0",
+      "dataset": "mosei",
+      "seed": 1,
+      "diagnostics": {
+        "vision": {
+          "n": 350,
+          "mean_abs_effect": 0.0,
+          "median_abs_effect": 0.0,
+          "max_abs_effect": 0.0,
+          "fraction_ge_005": 0.0,
+          "fraction_ge_01": 0.0
+        }
+      }
+    },
+    {
+      "model": "b0",
+      "dataset": "mosei",
+      "seed": 42,
+      "diagnostics": {
+        "vision": {
+          "n": 350,
+          "mean_abs_effect": 0.0,
+          "median_abs_effect": 0.0,
+          "max_abs_effect": 0.0,
+          "fraction_ge_005": 0.0,
+          "fraction_ge_01": 0.0
+        }
+      }
+    },
+    {
+      "model": "b0",
+      "dataset": "mosei",
+      "seed": 2026,
+      "diagnostics": {
+        "vision": {
+          "n": 350,
+          "mean_abs_effect": 0.0,
+          "median_abs_effect": 0.0,
+          "max_abs_effect": 0.0,
+          "fraction_ge_005": 0.0,
+          "fraction_ge_01": 0.0
+        }
+      }
+    },
+    {
+      "model": "b0",
+      "dataset": "mosi",
+      "seed": 1,
+      "diagnostics": {
+        "audio": {
+          "n": 5,
+          "mean_abs_effect": 0.0,
+          "max_abs_effect": 0.0,
+          "fraction_ge_005": 0.0
+        },
+        "vision": {
+          "n": 16,
+          "mean_abs_effect": 0.0,
+          "max_abs_effect": 0.0,
+          "fraction_ge_005": 0.0
+        }
+      }
+    },
+    {
+      "model": "b0",
+      "dataset": "mosi",
+      "seed": 42,
+      "diagnostics": {
+        "audio": {
+          "n": 5,
+          "mean_abs_effect": 0.0,
+          "max_abs_effect": 0.0,
+          "fraction_ge_005": 0.0
+        },
+        "vision": {
+          "n": 16,
+          "mean_abs_effect": 0.0,
+          "max_abs_effect": 0.0,
+          "fraction_ge_005": 0.0
+        }
+      }
+    },
+    {
+      "model": "b0",
+      "dataset": "mosi",
+      "seed": 2026,
+      "diagnostics": {
+        "audio": {
+          "n": 5,
+          "mean_abs_effect": 0.0,
+          "max_abs_effect": 0.0,
+          "fraction_ge_005": 0.0
+        },
+        "vision": {
+          "n": 16,
+          "mean_abs_effect": 0.0,
+          "max_abs_effect": 0.0,
+          "fraction_ge_005": 0.0
+        }
+      }
+    },
+    {
+      "model": "b0",
+      "dataset": "sims",
+      "seed": 1,
+      "diagnostics": {
+        "audio": {
+          "n": 0,
+          "mean_abs_effect": null,
+          "max_abs_effect": null,
+          "fraction_ge_005": null
+        },
+        "vision": {
+          "n": 0,
+          "mean_abs_effect": null,
+          "max_abs_effect": null,
+          "fraction_ge_005": null
+        }
+      }
+    },
+    {
+      "model": "b0",
+      "dataset": "sims",
+      "seed": 42,
+      "diagnostics": {
+        "audio": {
+          "n": 0,
+          "mean_abs_effect": null,
+          "max_abs_effect": null,
+          "fraction_ge_005": null
+        },
+        "vision": {
+          "n": 0,
+          "mean_abs_effect": null,
+          "max_abs_effect": null,
+          "fraction_ge_005": null
+        }
+      }
+    },
+    {
+      "model": "b0",
+      "dataset": "sims",
+      "seed": 2026,
+      "diagnostics": {
+        "audio": {
+          "n": 0,
+          "mean_abs_effect": null,
+          "max_abs_effect": null,
+          "fraction_ge_005": null
+        },
+        "vision": {
+          "n": 0,
+          "mean_abs_effect": null,
+          "max_abs_effect": null,
+          "fraction_ge_005": null
+        }
+      }
+    },
+    {
+      "model": "self_mm",
+      "dataset": "mosei",
+      "seed": 1,
+      "diagnostics": {
+        "vision": {
+          "n": 350,
+          "mean_abs_effect": 0.0,
+          "median_abs_effect": 0.0,
+          "max_abs_effect": 0.0,
+          "fraction_ge_005": 0.0,
+          "fraction_ge_01": 0.0
+        }
+      }
+    },
+    {
+      "model": "self_mm",
+      "dataset": "mosei",
+      "seed": 42,
+      "diagnostics": {
+        "vision": {
+          "n": 350,
+          "mean_abs_effect": 0.0,
+          "median_abs_effect": 0.0,
+          "max_abs_effect": 0.0,
+          "fraction_ge_005": 0.0,
+          "fraction_ge_01": 0.0
+        }
+      }
+    },
+    {
+      "model": "self_mm",
+      "dataset": "mosei",
+      "seed": 2026,
+      "diagnostics": {
+        "vision": {
+          "n": 350,
+          "mean_abs_effect": 0.0,
+          "median_abs_effect": 0.0,
+          "max_abs_effect": 0.0,
+          "fraction_ge_005": 0.0,
+          "fraction_ge_01": 0.0
+        }
+      }
+    },
+    {
+      "model": "self_mm",
+      "dataset": "mosi",
+      "seed": 1,
+      "diagnostics": {
+        "audio": {
+          "n": 5,
+          "mean_abs_effect": 0.0,
+          "max_abs_effect": 0.0,
+          "fraction_ge_005": 0.0
+        },
+        "vision": {
+          "n": 16,
+          "mean_abs_effect": 0.0,
+          "max_abs_effect": 0.0,
+          "fraction_ge_005": 0.0
+        }
+      }
+    },
+    {
+      "model": "self_mm",
+      "dataset": "mosi",
+      "seed": 42,
+      "diagnostics": {
+        "audio": {
+          "n": 5,
+          "mean_abs_effect": 0.0,
+          "max_abs_effect": 0.0,
+          "fraction_ge_005": 0.0
+        },
+        "vision": {
+          "n": 16,
+          "mean_abs_effect": 0.0,
+          "max_abs_effect": 0.0,
+          "fraction_ge_005": 0.0
+        }
+      }
+    },
+    {
+      "model": "self_mm",
+      "dataset": "mosi",
+      "seed": 2026,
+      "diagnostics": {
+        "audio": {
+          "n": 5,
+          "mean_abs_effect": 0.0,
+          "max_abs_effect": 0.0,
+          "fraction_ge_005": 0.0
+        },
+        "vision": {
+          "n": 16,
+          "mean_abs_effect": 0.0,
+          "max_abs_effect": 0.0,
+          "fraction_ge_005": 0.0
+        }
+      }
+    },
+    {
+      "model": "self_mm",
+      "dataset": "sims",
+      "seed": 1,
+      "diagnostics": {
+        "audio": {
+          "n": 0,
+          "mean_abs_effect": null,
+          "max_abs_effect": null,
+          "fraction_ge_005": null
+        },
+        "vision": {
+          "n": 0,
+          "mean_abs_effect": null,
+          "max_abs_effect": null,
+          "fraction_ge_005": null
+        }
+      }
+    },
+    {
+      "model": "self_mm",
+      "dataset": "sims",
+      "seed": 42,
+      "diagnostics": {
+        "audio": {
+          "n": 0,
+          "mean_abs_effect": null,
+          "max_abs_effect": null,
+          "fraction_ge_005": null
+        },
+        "vision": {
+          "n": 0,
+          "mean_abs_effect": null,
+          "max_abs_effect": null,
+          "fraction_ge_005": null
+        }
+      }
+    },
+    {
+      "model": "self_mm",
+      "dataset": "sims",
+      "seed": 2026,
+      "diagnostics": {
+        "audio": {
+          "n": 0,
+          "mean_abs_effect": null,
+          "max_abs_effect": null,
+          "fraction_ge_005": null
+        },
+        "vision": {
+          "n": 0,
+          "mean_abs_effect": null,
+          "max_abs_effect": null,
+          "fraction_ge_005": null
+        }
+      }
+    }
+  ],
+  "checkpoints": [
+    {
+      "model": "almt",
+      "dataset": "mosei",
+      "seed": 1,
+      "path": "/home/insuper/CSER-Net/outputs/cross_arch_v2/almt/mosei/seed_1/best_checkpoint.pt",
+      "sha256": "8fffd16f7e9b4036091768fc9fb7d3fdc9dcdb4bd982b1cca511b589fd39ed4f",
+      "size": 451000815,
+      "mtime_ns": 1798368281068042479
+    },
+    {
+      "model": "almt",
+      "dataset": "mosei",
+      "seed": 42,
+      "path": "/home/insuper/CSER-Net/outputs/cross_arch_v2/almt/mosei/seed_42/best_checkpoint.pt",
+      "sha256": "41f43a14797ec3e67a4ea59e63fa8d643ae88d6c33ace60e5b6c26ea752cfb36",
+      "size": 451000815,
+      "mtime_ns": 1798363950132255815
+    },
+    {
+      "model": "almt",
+      "dataset": "mosei",
+      "seed": 2026,
+      "path": "/home/insuper/CSER-Net/outputs/cross_arch_v2/almt/mosei/seed_2026/best_checkpoint.pt",
+      "sha256": "735f6f7c90cd9d3ed9b389ce3fa6df7fe57d10f315e792ff7105bb781a155aaf",
+      "size": 451000815,
+      "mtime_ns": 1798373536525171895
+    },
+    {
+      "model": "almt",
+      "dataset": "mosi",
+      "seed": 1,
+      "path": "/home/insuper/CSER-Net/outputs/cross_arch_v2/almt/mosi/seed_1/best_checkpoint.pt",
+      "sha256": "9166ccb4ed47fb263b075a9025b46b7d9a2a409bfc80aea208aec7910bcd1787",
+      "size": 448507619,
+      "mtime_ns": 1798360173462390040
+    },
+    {
+      "model": "almt",
+      "dataset": "mosi",
+      "seed": 42,
+      "path": "/home/insuper/CSER-Net/outputs/cross_arch_v2/almt/mosi/seed_42/best_checkpoint.pt",
+      "sha256": "0626e345d8888ae5137dc858c9305f548d374fa595040b97f8100eb0fbda2e36",
+      "size": 448507619,
+      "mtime_ns": 1798357824558046194
+    },
+    {
+      "model": "almt",
+      "dataset": "mosi",
+      "seed": 2026,
+      "path": "/home/insuper/CSER-Net/outputs/cross_arch_v2/almt/mosi/seed_2026/best_checkpoint.pt",
+      "sha256": "fdaa10e5d741af48e60a0826f6f6dfc9a0c4c99855db0eb00cab1f111a0b5766",
+      "size": 448507619,
+      "mtime_ns": 1798361452829464570
+    },
+    {
+      "model": "almt",
+      "dataset": "sims",
+      "seed": 1,
+      "path": "/home/insuper/CSER-Net/outputs/cross_arch_v2/almt/sims/seed_1/best_checkpoint.pt",
+      "sha256": "e1373987e6ddcb82e11ddab4f625ce3dd3c4c3899c348833aadd263c41caf31a",
+      "size": 422181871,
+      "mtime_ns": 1798355525835174142
+    },
+    {
+      "model": "almt",
+      "dataset": "sims",
+      "seed": 42,
+      "path": "/home/insuper/CSER-Net/outputs/cross_arch_v2/almt/sims/seed_42/best_checkpoint.pt",
+      "sha256": "6f8d264d8ad74b9866ab7983eb10b998cb0bc5bdad6f6dbb5e5456438851872f",
+      "size": 422181871,
+      "mtime_ns": 1798352234866186970
+    },
+    {
+      "model": "almt",
+      "dataset": "sims",
+      "seed": 2026,
+      "path": "/home/insuper/CSER-Net/outputs/cross_arch_v2/almt/sims/seed_2026/best_checkpoint.pt",
+      "sha256": "d50855ffcd9ca557fea9f018fb484f3af42136d3fa0423dc80ea03ee4e58b2e7",
+      "size": 422181871,
+      "mtime_ns": 1798356937278249030
+    },
+    {
+      "model": "b0",
+      "dataset": "mosei",
+      "seed": 1,
+      "path": "/home/insuper/CSER-Net/outputs/baseline_bert/mosei/seed_1/checkpoint.pt",
+      "sha256": "9025246f3481248467269424b6ebafe71d84388fe8dbb233366a859db934ea67",
+      "size": 440231475,
+      "mtime_ns": 1791392731044421376
+    },
+    {
+      "model": "b0",
+      "dataset": "mosei",
+      "seed": 42,
+      "path": "/home/insuper/CSER-Net/outputs/baseline_bert/mosei/seed_42/checkpoint.pt",
+      "sha256": "fad8d7c9bdb58e231576d36d2bef84c44ad209e90317e7ad8bad30dd5c901af5",
+      "size": 440231475,
+      "mtime_ns": 1791393473233854102
+    },
+    {
+      "model": "b0",
+      "dataset": "mosei",
+      "seed": 2026,
+      "path": "/home/insuper/CSER-Net/outputs/baseline_bert/mosei/seed_2026/checkpoint.pt",
+      "sha256": "c011b3d8ac13340d4cb3bb54cec65a98c43cfe0fbf67f40ad68d14b418753359",
+      "size": 440231475,
+      "mtime_ns": 1791394288165372712
+    },
+    {
+      "model": "b0",
+      "dataset": "mosi",
+      "seed": 1,
+      "path": "/home/insuper/CSER-Net/outputs/baseline_bert/mosi/seed_1/checkpoint.pt",
+      "sha256": "48f5ba4e3a9428baa55679b32bd453edca563a07893715368660f8055f95fdc9",
+      "size": 440059379,
+      "mtime_ns": 1791367167528347204
+    },
+    {
+      "model": "b0",
+      "dataset": "mosi",
+      "seed": 42,
+      "path": "/home/insuper/CSER-Net/outputs/baseline_bert/mosi/seed_42/checkpoint.pt",
+      "sha256": "75232d75e75fc57c112910b19924dcb5359c70efa4693e4eb3024757cb6e05f2",
+      "size": 440059379,
+      "mtime_ns": 1791364685750046850
+    },
+    {
+      "model": "b0",
+      "dataset": "mosi",
+      "seed": 2026,
+      "path": "/home/insuper/CSER-Net/outputs/baseline_bert/mosi/seed_2026/checkpoint.pt",
+      "sha256": "7ddae488d52af2c77ee8a799287e359eb8f50667550eb0d744cde80fe94a474f",
+      "size": 440059379,
+      "mtime_ns": 1791366587022836777
+    },
+    {
+      "model": "b0",
+      "dataset": "sims",
+      "seed": 1,
+      "path": "/home/insuper/CSER-Net/outputs/baseline_bert/chsims/seed_1/checkpoint.pt",
+      "sha256": "967f2e61a46c69e3a599d3c7bc4614465165083a3e92a14c7afd842d9b1b52ec",
+      "size": 412669491,
+      "mtime_ns": 1791470264478919217
+    },
+    {
+      "model": "b0",
+      "dataset": "sims",
+      "seed": 42,
+      "path": "/home/insuper/CSER-Net/outputs/baseline_bert/chsims/seed_42/checkpoint.pt",
+      "sha256": "0dc9e7b54fb38ebb0d58da8c79a6c021033284167e1cda6607ca4d4df50e25c3",
+      "size": 412669491,
+      "mtime_ns": 1791470346907281437
+    },
+    {
+      "model": "b0",
+      "dataset": "sims",
+      "seed": 2026,
+      "path": "/home/insuper/CSER-Net/outputs/baseline_bert/chsims/seed_2026/checkpoint.pt",
+      "sha256": "cf713275d8895eadd98e7e096f3cef72e6a8cc5a7f4d0d69fe304473de4c6f35",
+      "size": 412669491,
+      "mtime_ns": 1791470660049516639
+    },
+    {
+      "model": "self_mm",
+      "dataset": "mosei",
+      "seed": 1,
+      "path": "/home/insuper/CSER-Net/outputs/cross_arch_v2/self_mm/mosei/seed_1/best_checkpoint.pt",
+      "sha256": "e7d199a68909565945d675ff5c4b16b6349ed5b899fd73355c90e886129e2c3f",
+      "size": 438692017,
+      "mtime_ns": 1798367107796425437
+    },
+    {
+      "model": "self_mm",
+      "dataset": "mosei",
+      "seed": 42,
+      "path": "/home/insuper/CSER-Net/outputs/cross_arch_v2/self_mm/mosei/seed_42/best_checkpoint.pt",
+      "sha256": "55e8d3e5ddf2ff478328883d8988df2a682c89f64f9a4134b6cdddcce01a5199",
+      "size": 438692017,
+      "mtime_ns": 1798362654157198965
+    },
+    {
+      "model": "self_mm",
+      "dataset": "mosei",
+      "seed": 2026,
+      "path": "/home/insuper/CSER-Net/outputs/cross_arch_v2/self_mm/mosei/seed_2026/best_checkpoint.pt",
+      "sha256": "c4ae12996342c0c73fbac434a30e48943dbfabfcdfeb807b6189089212c287e5",
+      "size": 438692017,
+      "mtime_ns": 1798371936139945495
+    },
+    {
+      "model": "self_mm",
+      "dataset": "mosi",
+      "seed": 1,
+      "path": "/home/insuper/CSER-Net/outputs/cross_arch_v2/self_mm/mosi/seed_1/best_checkpoint.pt",
+      "sha256": "5cc3d5ff77c017b251b73655509df45d516ec4a966512b032d551b986920863e",
+      "size": 438666673,
+      "mtime_ns": 1798358460671200418
+    },
+    {
+      "model": "self_mm",
+      "dataset": "mosi",
+      "seed": 42,
+      "path": "/home/insuper/CSER-Net/outputs/cross_arch_v2/self_mm/mosi/seed_42/best_checkpoint.pt",
+      "sha256": "f9d7a28ca66fc25d867b3be26934a3512842590efdc09ffc161bbd504f486668",
+      "size": 438666673,
+      "mtime_ns": 1798357503734485540
+    },
+    {
+      "model": "self_mm",
+      "dataset": "mosi",
+      "seed": 2026,
+      "path": "/home/insuper/CSER-Net/outputs/cross_arch_v2/self_mm/mosi/seed_2026/best_checkpoint.pt",
+      "sha256": "b1424508f4a8d9e6c04aa4fe4000082c416b9f193aa731b24528beb3d82e222d",
+      "size": 438666673,
+      "mtime_ns": 1798360721554841217
+    },
+    {
+      "model": "self_mm",
+      "dataset": "sims",
+      "seed": 1,
+      "path": "/home/insuper/CSER-Net/outputs/cross_arch_v2/self_mm/sims/seed_1/best_checkpoint.pt",
+      "sha256": "c2eafbe274c363898a336ca7e6b942b1c907c94244413b8f655fa408aae20abd",
+      "size": 410696497,
+      "mtime_ns": 1798354991233626586
+    },
+    {
+      "model": "self_mm",
+      "dataset": "sims",
+      "seed": 42,
+      "path": "/home/insuper/CSER-Net/outputs/cross_arch_v2/self_mm/sims/seed_42/best_checkpoint.pt",
+      "sha256": "4efb237e7a429219ff5acbd4746eb11c27e76ebfbabbeedbb9c219100a2a1b77",
+      "size": 410696497,
+      "mtime_ns": 1798351307683813775
+    },
+    {
+      "model": "self_mm",
+      "dataset": "sims",
+      "seed": 2026,
+      "path": "/home/insuper/CSER-Net/outputs/cross_arch_v2/self_mm/sims/seed_2026/best_checkpoint.pt",
+      "sha256": "16e6ec858e5801168b8f99a2a32a06fe3c4e482357362e3d10403b95040deb00",
+      "size": 410696497,
+      "mtime_ns": 1798355859031578155
+    }
+  ],
+  "dataset_fingerprints": {
+    "sims": {
+      "path": "/home/insuper/CSER_DATA/processed/CHSIMS/unaligned_39.pkl",
+      "expected_sha256": "c9e20c13ec0454d98bb9c1e520e490c75146bfa2dfeeea78d84de047dbdd442f",
+      "size": 1228189774,
+      "mtime_ns": 1791315639240434273
+    },
+    "mosi": {
+      "path": "/home/insuper/CSER_DATA/processed/MOSI/unaligned_50.pkl",
+      "expected_sha256": "78e0f8b5ef8ff71558e7307848fc1fa929ecb078203f565ab22b9daab2e02524",
+      "size": 554181170,
+      "mtime_ns": 1791313818626073930
+    },
+    "mosei": {
+      "path": "/home/insuper/CSER_DATA/processed/MOSEI/unaligned_50.pkl",
+      "expected_sha256": "ad8b23d50557045e7d47959ce6c5b955d8d983f2979c7d9b7b9226f6dd6fec1f",
+      "size": 13652131313,
+      "mtime_ns": 1791315026225745779
+    }
+  },
+  "source_and_record_fingerprints": {
+    "/home/insuper/CSER-Net/cross_arch_review_v2/train_review_verified.py": "b24238f14e9fc64cc9d1ab72bdd56a1d4a6afd6947ddb26dea57783bbf2f5494",
+    "/home/insuper/CSER-Net/data/loaders/mmsa_pickle.py": "7c934f20a5e4a8f6b99f3f61051aec39ce918ecfc5b49101c80428e3ba4c1de2",
+    "/home/insuper/CSER-Net/models/bert_tav_regression.py": "87f73eeb2d5fdf2db6d8f1b16659af4504922739241f0a4d4167ef2317643a89",
+    "/home/insuper/CSER-Net/scripts/build_av_evidence_cache.py": "232f913c68c3df588cd262107bd4c786e9533cc58a089d9b0b0a93f6f5449a91",
+    "/home/insuper/CSER-Net/scripts/build_robust_evidence_cache.py": "9f8b857f2938be4753e86c64b489eeda14415ffa022880d1889fa478125a33d3",
+    "/home/insuper/CSER-Net/outputs/cross_arch_audit/validation_smoke_tail_20261227_232512/smoke.py": "59e1a723e0d94122e29c29ae30677429a3135bb55ca75c382a83ec60b6b63a1e",
+    "/home/insuper/CSER-Net/outputs/cross_arch_audit/semantic_pilot_20261227_233411/pilot.py": "551de183f0e2f01349bb3c8127d9828d2c4f6c40ac4b375e01fcd85342686589",
+    "/home/insuper/CSER-Net/outputs/cross_arch_audit/ig_av_pilot_20261228_003645/pilot.py": "455f8e6d0f113d964d0b669842918e0fbf90e651e45fa360d88cce81fcc7f6ba",
+    "/home/insuper/CSER-Net/outputs/cross_arch_audit/ig_refinement_20261228_005938/refine.py": "97bc4e7fb7aa27058d75c209aa3d24ebbd1d4a25d4c010d19c53a56b0615d55f",
+    "/home/insuper/CSER-Net/outputs/cross_arch_audit/ig_refinement_20261228_005938/refinement_settings.json": "36a509f77df20950107ae73075728eda0b836c55dce2686abf23af56a1c8301c",
+    "/home/insuper/CSER-Net/outputs/cross_arch_audit/validation_smoke_tail_20261227_232512/verified.jsonl": "ec22f35016e34a8e51ccd7116c0b4d3a9b7faf61409b174f1c0e79dcf616a3de",
+    "/home/insuper/CSER-Net/outputs/cross_arch_audit/semantic_pilot_20261227_233411/pilot_results.jsonl": "a86e57b459f8110cab02be0882804e742ac9b20309d5e0063059a029f90ed831",
+    "/home/insuper/CSER-Net/outputs/cross_arch_audit/ig_av_pilot_20261228_003645/ig_av_results.jsonl": "a21a282801b69c911be0cac17c0810b3e13a30415f6e63190a905cb0df134d98",
+    "/home/insuper/CSER-Net/outputs/cross_arch_audit/ig_refinement_20261228_005938/refinement_results.jsonl": "7074cf6eac5c0f938c873914ba739d955085f007277c5c9f962c06b7e82d767b",
+    "/home/insuper/CSER-Net/outputs/cross_arch_audit/validation_smoke_tail_20261227_232512/summary.json": "a95d8797857f0d3311dca2204b99f228cc9c0c05cc10a17303aa286d359216bc",
+    "/home/insuper/CSER-Net/outputs/cross_arch_audit/semantic_pilot_20261227_233411/summary.json": "50e9a9c0a3567eb107ccbf36cf6025e8624b9a9f0d6f26c88e1d1fe50bc7d9cf",
+    "/home/insuper/CSER-Net/outputs/cross_arch_audit/ig_av_pilot_20261228_003645/summary.json": "28896c95393e0161d9c78128f86040ce6826f536a47ac6b3415d883763e99a4d",
+    "/home/insuper/CSER-Net/outputs/cross_arch_audit/ig_refinement_20261228_005938/summary.json": "10842574b21c9fe549c808175209aa1010c7f8fa32282badac10cf5153870dad",
+    "/home/insuper/CSER-Net/outputs/cross_arch_audit/semantic_pilot_20261227_233411/sims_validation_cohort.json": "81caffff3d28c393ba892c84ab8c45a711b30e5f7f4b985273a1759feb9aa4e1",
+    "/home/insuper/CSER-Net/outputs/cross_arch_audit/semantic_pilot_20261227_233411/mosi_validation_cohort.json": "17d20e150d1cfeb4be477b34582e3e15fba9ba7ecfa166b50178452a88ad44fc",
+    "/home/insuper/CSER-Net/outputs/cross_arch_audit/semantic_pilot_20261227_233411/mosei_validation_cohort.json": "337f5dec6ff4c409fc3dd7e31b76cfc44dd72d731d0f3fa6c96f0b10ff41e264",
+    "/home/insuper/CSER-Net/data/evidence/mosi_robust_evidence.pt": "c0e9eb1e2a1a6ee81cbc11b4fc6e05c854e0d9fec3e2727149bc13522fd97738",
+    "/home/insuper/CSER-Net/outputs/chsims_semantic/qvr/seed_1.pt": "776f51dec9ca0f22aa408498b2f51e44a40cc71098d8c7fe3e1a7c3d9f0bc63d",
+    "/home/insuper/CSER-Net/data/evidence/mosei/seed_1/robust.pt": "4f1880e1767392bec6110400079c40fcc6b2dcbc92186380b5c0fe7756e217b6",
+    "/home/insuper/CSER-Net/outputs/chsims_semantic/qvr/seed_42.pt": "727ae8683c984f91fca363d6861862b8c9bbddf7c2b78435b8bc7e9c71ccf5a7",
+    "/home/insuper/CSER-Net/data/evidence/mosei/seed_42/robust.pt": "014b8efad0c88fc83e93b11f55ce3b6058be90e939380fd440e7d7d7eda6fa4e",
+    "/home/insuper/CSER-Net/outputs/chsims_semantic/qvr/seed_2026.pt": "fd82dd72d39b1bae861258ae9f4f3b21664bed7ddecb7b0560f9eba790e090c6",
+    "/home/insuper/CSER-Net/data/evidence/mosei/seed_2026/robust.pt": "834189f73e5867e97ee85373f8a5a7b5d32c9830c2d9af01bc2b45705a4becc4"
+  }
+}

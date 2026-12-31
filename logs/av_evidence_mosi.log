@@ -1,0 +1,108 @@
+PROCESSING: train
+PROCESSING: valid
+PROCESSING: test
+
+TRAIN AUDIO TAU: 0.005000
+TRAIN VISION TAU: 0.005000
+
+{
+  "train": {
+    "audio": {
+      "nodes": 5130,
+      "mean_robust_absolute_effect": 0.00420983623582543,
+      "median_robust_absolute_effect": 0.0010042935609817505,
+      "mean_r": 0.20227179649023913,
+      "median_r": 0.0,
+      "fraction_r_ge_050": 0.20019493177387915,
+      "fraction_r_ge_075": 0.1050682261208577,
+      "mean_q": 0.3349877229589506,
+      "mean_abs_v": 0.3446672184127802
+    },
+    "vision": {
+      "nodes": 5113,
+      "mean_robust_absolute_effect": 0.004349858139592585,
+      "median_robust_absolute_effect": 0.0008516311645507812,
+      "mean_r": 0.20699188556473164,
+      "median_r": 0.0,
+      "fraction_r_ge_050": 0.17817328378642674,
+      "fraction_r_ge_075": 0.10307060434187365,
+      "mean_q": 0.32309191234923773,
+      "mean_abs_v": 0.3289736819023838
+    }
+  },
+  "valid": {
+    "audio": {
+      "nodes": 916,
+      "mean_robust_absolute_effect": 0.00440104547318673,
+      "median_robust_absolute_effect": 0.0009406954050064087,
+      "mean_r": 0.1909772909306054,
+      "median_r": 0.0,
+      "fraction_r_ge_050": 0.1888646288209607,
+      "fraction_r_ge_075": 0.09716157205240175,
+      "mean_q": 0.33750507130617435,
+      "mean_abs_v": 0.3451949964345278
+    },
+    "vision": {
+      "nodes": 912,
+      "mean_robust_absolute_effect": 0.004822554320031614,
+      "median_robust_absolute_effect": 0.0008083805441856384,
+      "mean_r": 0.2100540101178226,
+      "median_r": 0.0,
+      "fraction_r_ge_050": 0.18640350877192982,
+      "fraction_r_ge_075": 0.11513157894736842,
+      "mean_q": 0.3181588863631999,
+      "mean_abs_v": 0.32864241957824236
+    }
+  },
+  "test": {
+    "audio": {
+      "nodes": 2738,
+      "mean_robust_absolute_effect": 0.005234054793175813,
+      "median_robust_absolute_effect": 0.001141667366027832,
+      "mean_r": 0.23432506131462744,
+      "median_r": 0.0,
+      "fraction_r_ge_050": 0.2352081811541271,
+      "fraction_r_ge_075": 0.1362308254200146,
+      "mean_q": 0.3715378446807653,
+      "mean_abs_v": 0.381528338518783
+    },
+    "vision": {
+      "nodes": 2737,
+      "mean_robust_absolute_effect": 0.005770119976566728,
+      "median_robust_absolute_effect": 0.0009410381317138672,
+      "mean_r": 0.2353335110681986,
+      "median_r": 0.0,
+      "fraction_r_ge_050": 0.22323712093533066,
+      "fraction_r_ge_075": 0.134088417975886,
+      "mean_q": 0.3578132040152049,
+      "mean_abs_v": 0.36473434273902916
+    }
+  }
+}
+
+STRONGEST AUDIO
+BXuRRbG0Ugk$_$20 | segment= 3 | effect= -0.0390 | q= 1.000 v= -1.000 r= 0.998
+Nzq88NnDkEk$_$19 | segment= 0 | effect= 0.0270 | q= 0.995 v= 1.000 r= 1.000
+8d-gEyoeBzc$_$22 | segment= 0 | effect= 0.0310 | q= 0.998 v= 1.000 r= 0.997
+9T9Hf74oK10$_$1 | segment= 0 | effect= 0.0312 | q= 0.998 v= 1.000 r= 0.996
+9T9Hf74oK10$_$17 | segment= 3 | effect= -0.0391 | q= 1.000 v= -1.000 r= 0.994
+0h-zjBukYpk$_$17 | segment= 3 | effect= -0.0319 | q= 0.998 v= -1.000 r= 0.995
+VCslbP0mgZI$_$2 | segment= 0 | effect= -0.0314 | q= 0.998 v= -1.000 r= 0.993
+7JsX8y1ysxY$_$18 | segment= 3 | effect= -0.0469 | q= 1.000 v= -1.000 r= 0.992
+8qrpnFRGt2A$_$20 | segment= 3 | effect= -0.0331 | q= 0.999 v= -1.000 r= 0.990
+BioHAh1qJAQ$_$20 | segment= 0 | effect= 0.0294 | q= 0.997 v= 1.000 r= 0.990
+
+STRONGEST VISION
+9J25DZhivz8$_$11 | segment= 0 | effect= -0.0526 | q= 1.000 v= -1.000 r= 0.999
+BXuRRbG0Ugk$_$12 | segment= 0 | effect= -0.0405 | q= 1.000 v= -1.000 r= 0.996
+IumbAb8q2dM$_$10 | segment= 0 | effect= 0.1036 | q= 1.000 v= 1.000 r= 0.995
+Af8D0E4ZXaw$_$5 | segment= 0 | effect= 0.0333 | q= 0.999 v= 1.000 r= 0.994
+73jzhE8R1TQ$_$14 | segment= 0 | effect= 0.0252 | q= 0.993 v= 1.000 r= 0.999
+IumbAb8q2dM$_$18 | segment= 0 | effect= 0.0632 | q= 1.000 v= 1.000 r= 0.992
+G-xst2euQUc$_$7 | segment= 3 | effect= -0.0271 | q= 0.996 v= -1.000 r= 0.996
+2WGyTLYerpo$_$47 | segment= 0 | effect= 0.0456 | q= 1.000 v= 1.000 r= 0.991
+Af8D0E4ZXaw$_$4 | segment= 3 | effect= 0.0253 | q= 0.994 v= 1.000 r= 0.997
+2WGyTLYerpo$_$8 | segment= 3 | effect= -0.0240 | q= 0.992 v= -1.000 r= 0.999
+
+OUTPUT: data/evidence/mosi_av_evidence.pt
+AUDIT: data/evidence/mosi_av_evidence_audit.json

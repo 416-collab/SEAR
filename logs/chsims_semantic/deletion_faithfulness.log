@@ -1,0 +1,208 @@
+DEVICE: cuda:0
+
+======================================================================
+PHYSICAL DELETION SEED: 1
+seed=1 faithfulness=50
+seed=1 faithfulness=100
+seed=1 faithfulness=150
+seed=1 faithfulness=200
+{
+  "seed": 1,
+  "eligible_samples": 203,
+  "skipped_fewer_than_two_nodes": 236,
+  "skipped_equal_strength": 18,
+  "mean_top_prediction_change": 0.21072198318666205,
+  "mean_bottom_prediction_change": 0.09010856826170324,
+  "top_bottom_change_ratio": 2.3385343619561243,
+  "fraction_top_gt_bottom": 0.7586206896551724,
+  "fraction_top_ge_bottom": 0.7635467980295566,
+  "paired_change_difference": {
+    "mean_difference": 0.1206134149249588,
+    "ci95_low": 0.08185018712082381,
+    "ci95_high": 0.1603222997226577
+  },
+  "direction_evaluable_samples": 203,
+  "top_deletion_direction_agreement": 0.9458128078817734,
+  "qvr_vs_physical_deletion_effect_corr": 0.9689586254716829,
+  "mean_top_error_change": 0.05713423745009332,
+  "mean_bottom_error_change": 0.01671240779713457,
+  "mean_top_token_count": 2.3497536945812807,
+  "mean_bottom_token_count": 2.2364532019704435,
+  "maximum_reproduction_difference": 1.7583370208740234e-06
+}
+
+======================================================================
+PHYSICAL DELETION SEED: 42
+seed=42 faithfulness=50
+seed=42 faithfulness=100
+seed=42 faithfulness=150
+seed=42 faithfulness=200
+{
+  "seed": 42,
+  "eligible_samples": 205,
+  "skipped_fewer_than_two_nodes": 236,
+  "skipped_equal_strength": 16,
+  "mean_top_prediction_change": 0.21739761462298834,
+  "mean_bottom_prediction_change": 0.08589688052491444,
+  "top_bottom_change_ratio": 2.5309139667759184,
+  "fraction_top_gt_bottom": 0.751219512195122,
+  "fraction_top_ge_bottom": 0.7560975609756098,
+  "paired_change_difference": {
+    "mean_difference": 0.13150073409807392,
+    "ci95_low": 0.09586564716224263,
+    "ci95_high": 0.1716321690344229
+  },
+  "direction_evaluable_samples": 204,
+  "top_deletion_direction_agreement": 0.946078431372549,
+  "qvr_vs_physical_deletion_effect_corr": 0.9736605088486184,
+  "mean_top_error_change": 0.058123826435426386,
+  "mean_bottom_error_change": 0.018578395465525185,
+  "mean_top_token_count": 2.3560975609756096,
+  "mean_bottom_token_count": 2.234146341463415,
+  "maximum_reproduction_difference": 1.7285346984863281e-06
+}
+
+======================================================================
+PHYSICAL DELETION SEED: 2026
+seed=2026 faithfulness=50
+seed=2026 faithfulness=100
+seed=2026 faithfulness=150
+seed=2026 faithfulness=200
+{
+  "seed": 2026,
+  "eligible_samples": 203,
+  "skipped_fewer_than_two_nodes": 236,
+  "skipped_equal_strength": 18,
+  "mean_top_prediction_change": 0.19899725420354622,
+  "mean_bottom_prediction_change": 0.08738119101950101,
+  "top_bottom_change_ratio": 2.277346553437749,
+  "fraction_top_gt_bottom": 0.7536945812807881,
+  "fraction_top_ge_bottom": 0.7586206896551724,
+  "paired_change_difference": {
+    "mean_difference": 0.11161606318404522,
+    "ci95_low": 0.07535901462356445,
+    "ci95_high": 0.15012221508682358
+  },
+  "direction_evaluable_samples": 201,
+  "top_deletion_direction_agreement": 0.945273631840796,
+  "qvr_vs_physical_deletion_effect_corr": 0.9716332869232874,
+  "mean_top_error_change": 0.05257798821247857,
+  "mean_bottom_error_change": 0.015595592540032758,
+  "mean_top_token_count": 2.3300492610837438,
+  "mean_bottom_token_count": 2.251231527093596,
+  "maximum_reproduction_difference": 1.7881393432617188e-06
+}
+
+======================================================================
+CH-SIMS INDEPENDENT DELETION FAITHFULNESS
+{
+  "dataset": "chsims",
+  "protocol": "independent_physical_semantic_span_deletion",
+  "ranking": "seed_specific_frozen_evidence_strength_q_times_r",
+  "independence": "physical character-span deletion was not used to construct q/v/r; q/v/r used mask, unk, and attention-drop perturbations",
+  "selection": "highest-strength versus lowest-strength distinct node within each eligible test sample",
+  "test_used_for_model_selection": false,
+  "seeds": {
+    "1": {
+      "seed": 1,
+      "eligible_samples": 203,
+      "skipped_fewer_than_two_nodes": 236,
+      "skipped_equal_strength": 18,
+      "mean_top_prediction_change": 0.21072198318666205,
+      "mean_bottom_prediction_change": 0.09010856826170324,
+      "top_bottom_change_ratio": 2.3385343619561243,
+      "fraction_top_gt_bottom": 0.7586206896551724,
+      "fraction_top_ge_bottom": 0.7635467980295566,
+      "paired_change_difference": {
+        "mean_difference": 0.1206134149249588,
+        "ci95_low": 0.08185018712082381,
+        "ci95_high": 0.1603222997226577
+      },
+      "direction_evaluable_samples": 203,
+      "top_deletion_direction_agreement": 0.9458128078817734,
+      "qvr_vs_physical_deletion_effect_corr": 0.9689586254716829,
+      "mean_top_error_change": 0.05713423745009332,
+      "mean_bottom_error_change": 0.01671240779713457,
+      "mean_top_token_count": 2.3497536945812807,
+      "mean_bottom_token_count": 2.2364532019704435,
+      "maximum_reproduction_difference": 1.7583370208740234e-06
+    },
+    "42": {
+      "seed": 42,
+      "eligible_samples": 205,
+      "skipped_fewer_than_two_nodes": 236,
+      "skipped_equal_strength": 16,
+      "mean_top_prediction_change": 0.21739761462298834,
+      "mean_bottom_prediction_change": 0.08589688052491444,
+      "top_bottom_change_ratio": 2.5309139667759184,
+      "fraction_top_gt_bottom": 0.751219512195122,
+      "fraction_top_ge_bottom": 0.7560975609756098,
+      "paired_change_difference": {
+        "mean_difference": 0.13150073409807392,
+        "ci95_low": 0.09586564716224263,
+        "ci95_high": 0.1716321690344229
+      },
+      "direction_evaluable_samples": 204,
+      "top_deletion_direction_agreement": 0.946078431372549,
+      "qvr_vs_physical_deletion_effect_corr": 0.9736605088486184,
+      "mean_top_error_change": 0.058123826435426386,
+      "mean_bottom_error_change": 0.018578395465525185,
+      "mean_top_token_count": 2.3560975609756096,
+      "mean_bottom_token_count": 2.234146341463415,
+      "maximum_reproduction_difference": 1.7285346984863281e-06
+    },
+    "2026": {
+      "seed": 2026,
+      "eligible_samples": 203,
+      "skipped_fewer_than_two_nodes": 236,
+      "skipped_equal_strength": 18,
+      "mean_top_prediction_change": 0.19899725420354622,
+      "mean_bottom_prediction_change": 0.08738119101950101,
+      "top_bottom_change_ratio": 2.277346553437749,
+      "fraction_top_gt_bottom": 0.7536945812807881,
+      "fraction_top_ge_bottom": 0.7586206896551724,
+      "paired_change_difference": {
+        "mean_difference": 0.11161606318404522,
+        "ci95_low": 0.07535901462356445,
+        "ci95_high": 0.15012221508682358
+      },
+      "direction_evaluable_samples": 201,
+      "top_deletion_direction_agreement": 0.945273631840796,
+      "qvr_vs_physical_deletion_effect_corr": 0.9716332869232874,
+      "mean_top_error_change": 0.05257798821247857,
+      "mean_bottom_error_change": 0.015595592540032758,
+      "mean_top_token_count": 2.3300492610837438,
+      "mean_bottom_token_count": 2.251231527093596,
+      "maximum_reproduction_difference": 1.7881393432617188e-06
+    }
+  },
+  "aggregate": {
+    "mean_top_prediction_change": {
+      "mean": 0.2090389506710655,
+      "std": 0.009314921616833897
+    },
+    "mean_bottom_prediction_change": {
+      "mean": 0.08779554660203955,
+      "std": 0.002136199033245719
+    },
+    "top_bottom_change_ratio": {
+      "mean": 2.3822649607232638,
+      "std": 0.13231924360482084
+    },
+    "fraction_top_gt_bottom": {
+      "mean": 0.7545115943770275,
+      "std": 0.0037676238862656606
+    },
+    "top_deletion_direction_agreement": {
+      "mean": 0.9457216236983728,
+      "std": 0.00041007497857618505
+    },
+    "qvr_vs_physical_deletion_effect_corr": {
+      "mean": 0.9714174737478629,
+      "std": 0.0023583592426920114
+    }
+  }
+}
+
+OUTPUT: /home/insuper/CSER-Net/outputs/chsims_semantic/deletion_faithfulness/three_seed_summary.json
+NO MODEL SELECTION WAS PERFORMED.

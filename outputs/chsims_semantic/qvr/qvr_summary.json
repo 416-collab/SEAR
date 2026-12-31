@@ -1,0 +1,561 @@
+{
+  "dataset": "chsims",
+  "protocol": "frozen_v3_semantic_nodes_plus_three_perturbation_final_predictor_consensus",
+  "candidate_rules": "frozen_v3_train_only",
+  "perturbations": [
+    "mask",
+    "unk",
+    "attention_drop"
+  ],
+  "effect_definition": "original_final_prediction_minus_perturbed_final_prediction",
+  "tau_source": "train_median_robust_absolute_effect",
+  "q_definition": "1-exp(-robust_abs/tau)",
+  "v_definition": "tanh(robust_effect/tau)",
+  "r_definition": "perturbation_sign_magnitude_stability",
+  "reliability_active_threshold": 0.01,
+  "base_checkpoint": "/home/insuper/CSER-Net/outputs/chsims_oof/base_seed_42/full_train_checkpoint.pt",
+  "base_train_epochs": 10,
+  "residual_seeds": [
+    1,
+    42,
+    2026
+  ],
+  "split_stats": {
+    "train": {
+      "samples": 1368,
+      "alignment_counts": {
+        "exact": 1367,
+        "documented_source_suffix_mismatch": 1
+      },
+      "unaligned_nodes": 10,
+      "samples_with_evidence": 1105,
+      "sample_coverage": 0.8077485380116959,
+      "mean_nodes_per_sample": 1.5913742690058479,
+      "median_nodes_per_sample": 1.0,
+      "maximum_nodes_per_sample": 7
+    },
+    "valid": {
+      "samples": 456,
+      "alignment_counts": {
+        "exact": 456
+      },
+      "unaligned_nodes": 0,
+      "samples_with_evidence": 375,
+      "sample_coverage": 0.8223684210526315,
+      "mean_nodes_per_sample": 1.6491228070175439,
+      "median_nodes_per_sample": 2.0,
+      "maximum_nodes_per_sample": 7
+    },
+    "test": {
+      "samples": 457,
+      "alignment_counts": {
+        "exact": 457
+      },
+      "unaligned_nodes": 0,
+      "samples_with_evidence": 364,
+      "sample_coverage": 0.7964989059080962,
+      "mean_nodes_per_sample": 1.5908096280087527,
+      "median_nodes_per_sample": 1.0,
+      "maximum_nodes_per_sample": 8
+    }
+  },
+  "frozen_test_reproduction": {
+    "1": {
+      "max_abs_difference": 1.4901161193847656e-06,
+      "pass": true
+    },
+    "42": {
+      "max_abs_difference": 1.5497207641601562e-06,
+      "pass": true
+    },
+    "2026": {
+      "max_abs_difference": 1.4901161193847656e-06,
+      "pass": true
+    }
+  },
+  "seeds": {
+    "1": {
+      "tau": 0.028531551361083984,
+      "train_robust_abs_mean": 0.08124448884651578,
+      "train_robust_abs_median": 0.028531551361083984,
+      "train_fraction_robust_abs_ge_001": 0.6440055121727147,
+      "qvr_stats": {
+        "train": {
+          "mean_q": 0.5345154215449525,
+          "mean_abs_v": 0.5572539878012004,
+          "mean_r": 0.5008574851408265,
+          "median_r": 0.5677704215049744
+        },
+        "valid": {
+          "mean_q": 0.7243533254145308,
+          "mean_abs_v": 0.7495470476458146,
+          "mean_r": 0.6434390256379513,
+          "median_r": 0.8213082551956177
+        },
+        "test": {
+          "mean_q": 0.7321786222956368,
+          "mean_abs_v": 0.7518611838336537,
+          "mean_r": 0.6365949520444115,
+          "median_r": 0.8207612037658691
+        }
+      },
+      "strongest_train_examples": [
+        {
+          "id": "video_0032$_$0012",
+          "text": "你要不想说，我也不跟你废话。",
+          "type": "content",
+          "surface": "废话",
+          "q": 0.9999999403953552,
+          "v": 1.0,
+          "r": 0.9998025298118591,
+          "strength": 0.9998024702072144,
+          "signed_contribution": 0.9998024702072144
+        },
+        {
+          "id": "video_0054$_$0030",
+          "text": "还挺难的，我说怎么感觉",
+          "type": "content",
+          "surface": "感觉",
+          "q": 1.0,
+          "v": 1.0,
+          "r": 0.9986811280250549,
+          "strength": 0.9986811280250549,
+          "signed_contribution": 0.9986811280250549
+        },
+        {
+          "id": "video_0012$_$0025",
+          "text": "你没有想到，本侯爷也有今天吧",
+          "type": "content",
+          "surface": "本侯爷",
+          "q": 0.9991467595100403,
+          "v": -0.9999985694885254,
+          "r": 0.9994307160377502,
+          "strength": 0.9985779523849487,
+          "signed_contribution": -0.9985765218734741
+        },
+        {
+          "id": "video_0012$_$0032",
+          "text": "我真希望可以停在看你跳舞的那天晚上。",
+          "type": "appraisal",
+          "surface": "真希望",
+          "q": 0.9981150031089783,
+          "v": 0.9999929070472717,
+          "r": 0.9987115263938904,
+          "strength": 0.9968289732933044,
+          "signed_contribution": 0.9968218803405762
+        },
+        {
+          "id": "video_0054$_$0071",
+          "text": "憨就全部都流到眼睛里了，我真的很心疼",
+          "type": "appraisal",
+          "surface": "真的很心疼",
+          "q": 1.0,
+          "v": -1.0,
+          "r": 0.9967228174209595,
+          "strength": 0.9967228174209595,
+          "signed_contribution": -0.9967228174209595
+        },
+        {
+          "id": "video_0034$_$0023",
+          "text": "无论环境是好是坏",
+          "type": "appraisal",
+          "surface": "坏",
+          "q": 0.998966634273529,
+          "v": -0.9999978542327881,
+          "r": 0.9974626898765564,
+          "strength": 0.9964319467544556,
+          "signed_contribution": -0.9964298009872437
+        },
+        {
+          "id": "video_0018$_$0003",
+          "text": "到了补给站，你自己回吧",
+          "type": "content",
+          "surface": "补给站",
+          "q": 0.997718870639801,
+          "v": 0.9999895691871643,
+          "r": 0.9983366131782532,
+          "strength": 0.9960592985153198,
+          "signed_contribution": 0.9960489273071289
+        },
+        {
+          "id": "video_0030$_$0040",
+          "text": "游家班的班主病了，没有力气吹百鸟朝凤",
+          "type": "content",
+          "surface": "力气",
+          "q": 0.9976409077644348,
+          "v": -0.999988853931427,
+          "r": 0.9981992840766907,
+          "strength": 0.9958444237709045,
+          "signed_contribution": -0.9958333373069763
+        },
+        {
+          "id": "video_0037$_$0009",
+          "text": "这个奖不是属于我的，是属于大家的",
+          "type": "content",
+          "surface": "奖",
+          "q": 0.9999954700469971,
+          "v": 1.0,
+          "r": 0.995367169380188,
+          "strength": 0.9953626394271851,
+          "signed_contribution": 0.9953626394271851
+        },
+        {
+          "id": "video_0018$_$0002",
+          "text": "这些衣服不干净，他们报案等于自首",
+          "type": "content",
+          "surface": "报案",
+          "q": 0.999984622001648,
+          "v": 1.0,
+          "r": 0.9951412081718445,
+          "strength": 0.9951258897781372,
+          "signed_contribution": 0.9951258897781372
+        },
+        {
+          "id": "video_0029$_$0017",
+          "text": "这是罐区，你找死呢",
+          "type": "content",
+          "surface": "罐区",
+          "q": 1.0,
+          "v": 1.0,
+          "r": 0.9943710565567017,
+          "strength": 0.9943710565567017,
+          "signed_contribution": 0.9943710565567017
+        },
+        {
+          "id": "video_0045$_$0099",
+          "text": "但是只要我坚持自己的道路获得的成功比那样的成功要大得多，快乐也大得多",
+          "type": "appraisal",
+          "surface": "快乐",
+          "q": 0.9995570182800293,
+          "v": 0.9999995827674866,
+          "r": 0.9929385781288147,
+          "strength": 0.9924986958503723,
+          "signed_contribution": 0.9924982786178589
+        }
+      ],
+      "output": "/home/insuper/CSER-Net/outputs/chsims_semantic/qvr/seed_1.pt"
+    },
+    "42": {
+      "tau": 0.02872645854949951,
+      "train_robust_abs_mean": 0.08311131954976847,
+      "train_robust_abs_median": 0.02872645854949951,
+      "train_fraction_robust_abs_ge_001": 0.641708773541571,
+      "qvr_stats": {
+        "train": {
+          "mean_q": 0.5350021544431512,
+          "mean_abs_v": 0.5570641017278994,
+          "mean_r": 0.4943826681445321,
+          "median_r": 0.5475647449493408
+        },
+        "valid": {
+          "mean_q": 0.720217765011686,
+          "mean_abs_v": 0.7449080276023101,
+          "mean_r": 0.6386923322137049,
+          "median_r": 0.8212476968765259
+        },
+        "test": {
+          "mean_q": 0.7406183118013437,
+          "mean_abs_v": 0.7612708593642485,
+          "mean_r": 0.6476771301158193,
+          "median_r": 0.8207892179489136
+        }
+      },
+      "strongest_train_examples": [
+        {
+          "id": "video_0038$_$0031",
+          "text": "谁也联系不上",
+          "type": "content",
+          "surface": "联系",
+          "q": 1.0,
+          "v": 1.0,
+          "r": 1.0,
+          "strength": 1.0,
+          "signed_contribution": 1.0
+        },
+        {
+          "id": "video_0032$_$0012",
+          "text": "你要不想说，我也不跟你废话。",
+          "type": "content",
+          "surface": "废话",
+          "q": 1.0,
+          "v": 1.0,
+          "r": 0.9997995495796204,
+          "strength": 0.9997995495796204,
+          "signed_contribution": 0.9997995495796204
+        },
+        {
+          "id": "video_0054$_$0030",
+          "text": "还挺难的，我说怎么感觉",
+          "type": "content",
+          "surface": "感觉",
+          "q": 1.0,
+          "v": 1.0,
+          "r": 0.9986810088157654,
+          "strength": 0.9986810088157654,
+          "signed_contribution": 0.9986810088157654
+        },
+        {
+          "id": "video_0012$_$0025",
+          "text": "你没有想到，本侯爷也有今天吧",
+          "type": "content",
+          "surface": "本侯爷",
+          "q": 0.9986855387687683,
+          "v": -0.999996542930603,
+          "r": 0.99944669008255,
+          "strength": 0.9981329441070557,
+          "signed_contribution": -0.9981294870376587
+        },
+        {
+          "id": "video_0034$_$0023",
+          "text": "无论环境是好是坏",
+          "type": "appraisal",
+          "surface": "坏",
+          "q": 0.9999902844429016,
+          "v": -1.0,
+          "r": 0.9968810677528381,
+          "strength": 0.9968714118003845,
+          "signed_contribution": -0.9968714118003845
+        },
+        {
+          "id": "video_0053$_$0002",
+          "text": "我喜欢你的性格",
+          "type": "content",
+          "surface": "性格",
+          "q": 0.9968653321266174,
+          "v": -0.9999803304672241,
+          "r": 1.0,
+          "strength": 0.9968653321266174,
+          "signed_contribution": -0.9968457221984863
+        },
+        {
+          "id": "video_0012$_$0032",
+          "text": "我真希望可以停在看你跳舞的那天晚上。",
+          "type": "appraisal",
+          "surface": "真希望",
+          "q": 0.998063862323761,
+          "v": 0.9999924898147583,
+          "r": 0.9987131953239441,
+          "strength": 0.9967795610427856,
+          "signed_contribution": 0.996772050857544
+        },
+        {
+          "id": "video_0054$_$0071",
+          "text": "憨就全部都流到眼睛里了，我真的很心疼",
+          "type": "appraisal",
+          "surface": "真的很心疼",
+          "q": 1.0,
+          "v": -1.0,
+          "r": 0.9965741634368896,
+          "strength": 0.9965741634368896,
+          "signed_contribution": -0.9965741634368896
+        },
+        {
+          "id": "video_0018$_$0003",
+          "text": "到了补给站，你自己回吧",
+          "type": "content",
+          "surface": "补给站",
+          "q": 0.997612714767456,
+          "v": 0.9999886155128479,
+          "r": 0.998336672782898,
+          "strength": 0.995953381061554,
+          "signed_contribution": 0.9959420561790466
+        },
+        {
+          "id": "video_0030$_$0040",
+          "text": "游家班的班主病了，没有力气吹百鸟朝凤",
+          "type": "content",
+          "surface": "力气",
+          "q": 0.9975292086601257,
+          "v": -0.999987781047821,
+          "r": 0.9981999397277832,
+          "strength": 0.9957336187362671,
+          "signed_contribution": -0.9957214593887329
+        },
+        {
+          "id": "video_0037$_$0009",
+          "text": "这个奖不是属于我的，是属于大家的",
+          "type": "content",
+          "surface": "奖",
+          "q": 0.9999964237213135,
+          "v": 1.0,
+          "r": 0.9954720735549927,
+          "strength": 0.9954684972763062,
+          "signed_contribution": 0.9954684972763062
+        },
+        {
+          "id": "video_0018$_$0002",
+          "text": "这些衣服不干净，他们报案等于自首",
+          "type": "content",
+          "surface": "报案",
+          "q": 0.9999890327453613,
+          "v": 1.0,
+          "r": 0.995225727558136,
+          "strength": 0.9952148199081421,
+          "signed_contribution": 0.9952148199081421
+        }
+      ],
+      "output": "/home/insuper/CSER-Net/outputs/chsims_semantic/qvr/seed_42.pt"
+    },
+    "2026": {
+      "tau": 0.025547683238983154,
+      "train_robust_abs_mean": 0.07741925602806171,
+      "train_robust_abs_median": 0.025547683238983154,
+      "train_fraction_robust_abs_ge_001": 0.6113918236104732,
+      "qvr_stats": {
+        "train": {
+          "mean_q": 0.5230260854967702,
+          "mean_abs_v": 0.5412465744252074,
+          "mean_r": 0.4715910175345499,
+          "median_r": 0.47110310196876526
+        },
+        "valid": {
+          "mean_q": 0.7081725273202074,
+          "mean_abs_v": 0.7293162562567345,
+          "mean_r": 0.6107388948229082,
+          "median_r": 0.7783620059490204
+        },
+        "test": {
+          "mean_q": 0.7256570578113383,
+          "mean_abs_v": 0.7439590611919745,
+          "mean_r": 0.6185122670034431,
+          "median_r": 0.8036854863166809
+        }
+      },
+      "strongest_train_examples": [
+        {
+          "id": "video_0032$_$0012",
+          "text": "你要不想说，我也不跟你废话。",
+          "type": "content",
+          "surface": "废话",
+          "q": 1.0,
+          "v": 1.0,
+          "r": 0.9997283220291138,
+          "strength": 0.9997283220291138,
+          "signed_contribution": 0.9997283220291138
+        },
+        {
+          "id": "video_0012$_$0025",
+          "text": "你没有想到，本侯爷也有今天吧",
+          "type": "content",
+          "surface": "本侯爷",
+          "q": 0.9996381998062134,
+          "v": -0.9999997615814209,
+          "r": 0.9994297027587891,
+          "strength": 0.9990680813789368,
+          "signed_contribution": -0.9990678429603577
+        },
+        {
+          "id": "video_0054$_$0030",
+          "text": "还挺难的，我说怎么感觉",
+          "type": "content",
+          "surface": "感觉",
+          "q": 1.0,
+          "v": 1.0,
+          "r": 0.9986810684204102,
+          "strength": 0.9986810684204102,
+          "signed_contribution": 0.9986810684204102
+        },
+        {
+          "id": "video_0012$_$0032",
+          "text": "我真希望可以停在看你跳舞的那天晚上。",
+          "type": "appraisal",
+          "surface": "真希望",
+          "q": 0.9990890622138977,
+          "v": 0.9999983310699463,
+          "r": 0.9987109899520874,
+          "strength": 0.9978012442588806,
+          "signed_contribution": 0.9977995753288269
+        },
+        {
+          "id": "video_0030$_$0040",
+          "text": "游家班的班主病了，没有力气吹百鸟朝凤",
+          "type": "content",
+          "surface": "力气",
+          "q": 0.9988358616828918,
+          "v": -0.9999973177909851,
+          "r": 0.9981994032859802,
+          "strength": 0.9970373511314392,
+          "signed_contribution": -0.9970346689224243
+        },
+        {
+          "id": "video_0034$_$0023",
+          "text": "无论环境是好是坏",
+          "type": "appraisal",
+          "surface": "坏",
+          "q": 0.9999966621398926,
+          "v": -1.0,
+          "r": 0.9970192313194275,
+          "strength": 0.9970158934593201,
+          "signed_contribution": -0.9970158934593201
+        },
+        {
+          "id": "video_0033$_$0007",
+          "text": "又是厨师沙拉，每天晚上吃不烦呐",
+          "type": "content",
+          "surface": "厨师沙拉",
+          "q": 0.9965673089027405,
+          "v": 0.9999764561653137,
+          "r": 1.0,
+          "strength": 0.9965673089027405,
+          "signed_contribution": 0.996543824672699
+        },
+        {
+          "id": "video_0054$_$0071",
+          "text": "憨就全部都流到眼睛里了，我真的很心疼",
+          "type": "appraisal",
+          "surface": "真的很心疼",
+          "q": 1.0,
+          "v": -1.0,
+          "r": 0.9963608980178833,
+          "strength": 0.9963608980178833,
+          "signed_contribution": -0.9963608980178833
+        },
+        {
+          "id": "video_0051$_$0045",
+          "text": "我可以演得很好，你们可以信任我",
+          "type": "appraisal",
+          "surface": "很好",
+          "q": 0.9998337030410767,
+          "v": 0.9999999403953552,
+          "r": 0.9956659078598022,
+          "strength": 0.9955003261566162,
+          "signed_contribution": 0.9955002665519714
+        },
+        {
+          "id": "video_0018$_$0002",
+          "text": "这些衣服不干净，他们报案等于自首",
+          "type": "content",
+          "surface": "报案",
+          "q": 0.9999973773956299,
+          "v": 1.0,
+          "r": 0.995227575302124,
+          "strength": 0.9952249526977539,
+          "signed_contribution": 0.9952249526977539
+        },
+        {
+          "id": "video_0037$_$0009",
+          "text": "这个奖不是属于我的，是属于大家的",
+          "type": "content",
+          "surface": "奖",
+          "q": 0.9999913573265076,
+          "v": 1.0,
+          "r": 0.9946759343147278,
+          "strength": 0.9946673512458801,
+          "signed_contribution": 0.9946673512458801
+        },
+        {
+          "id": "video_0029$_$0017",
+          "text": "这是罐区，你找死呢",
+          "type": "content",
+          "surface": "罐区",
+          "q": 1.0,
+          "v": 1.0,
+          "r": 0.99434894323349,
+          "strength": 0.99434894323349,
+          "signed_contribution": 0.99434894323349
+        }
+      ],
+      "output": "/home/insuper/CSER-Net/outputs/chsims_semantic/qvr/seed_2026.pt"
+    }
+  }
+}

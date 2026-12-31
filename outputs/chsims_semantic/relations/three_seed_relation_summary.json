@@ -1,0 +1,254 @@
+{
+  "dataset": "chsims",
+  "protocol": "MOSEI categorical semantic relation rule transferred unchanged",
+  "threshold_derivation": "seed-specific TRAIN-only 25th percentile of positive evidence strength and positive absolute valence",
+  "test_used_for_threshold_selection": false,
+  "relation_rule": {
+    "IRRELEVANT": "q*r <= train relevance threshold",
+    "NEUTRAL": "|v| <= train neutral threshold",
+    "SUPPORT": "v * frozen prediction > 0",
+    "CONTRADICT": "remaining non-neutral relevant evidence"
+  },
+  "seeds": {
+    "1": {
+      "seed": 1,
+      "relevance_threshold": 0.30073051899671555,
+      "neutral_threshold": 0.6142209321260452,
+      "split_stats": {
+        "train": {
+          "nodes": 2177,
+          "counts": {
+            "IRRELEVANT": 1078,
+            "NEUTRAL": 40,
+            "SUPPORT": 737,
+            "CONTRADICT": 322
+          },
+          "proportions": {
+            "IRRELEVANT": 0.49517684887459806,
+            "NEUTRAL": 0.018373909049150206,
+            "SUPPORT": 0.33853927423059255,
+            "CONTRADICT": 0.14790996784565916
+          }
+        },
+        "valid": {
+          "nodes": 752,
+          "counts": {
+            "IRRELEVANT": 252,
+            "NEUTRAL": 20,
+            "SUPPORT": 278,
+            "CONTRADICT": 202
+          },
+          "proportions": {
+            "IRRELEVANT": 0.3351063829787234,
+            "NEUTRAL": 0.026595744680851064,
+            "SUPPORT": 0.3696808510638298,
+            "CONTRADICT": 0.26861702127659576
+          }
+        },
+        "test": {
+          "nodes": 727,
+          "counts": {
+            "IRRELEVANT": 256,
+            "NEUTRAL": 11,
+            "SUPPORT": 266,
+            "CONTRADICT": 194
+          },
+          "proportions": {
+            "IRRELEVANT": 0.35213204951856947,
+            "NEUTRAL": 0.015130674002751032,
+            "SUPPORT": 0.3658872077028886,
+            "CONTRADICT": 0.2668500687757909
+          }
+        }
+      },
+      "output": "/home/insuper/CSER-Net/outputs/chsims_semantic/relations/seed_1_relations.pt"
+    },
+    "42": {
+      "seed": 42,
+      "relevance_threshold": 0.3060508668422699,
+      "neutral_threshold": 0.6302433013916016,
+      "split_stats": {
+        "train": {
+          "nodes": 2177,
+          "counts": {
+            "IRRELEVANT": 1093,
+            "NEUTRAL": 41,
+            "SUPPORT": 731,
+            "CONTRADICT": 312
+          },
+          "proportions": {
+            "IRRELEVANT": 0.5020670647680294,
+            "NEUTRAL": 0.018833256775378962,
+            "SUPPORT": 0.33578318787322003,
+            "CONTRADICT": 0.14331649058337162
+          }
+        },
+        "valid": {
+          "nodes": 752,
+          "counts": {
+            "IRRELEVANT": 256,
+            "NEUTRAL": 21,
+            "SUPPORT": 275,
+            "CONTRADICT": 200
+          },
+          "proportions": {
+            "IRRELEVANT": 0.3404255319148936,
+            "NEUTRAL": 0.027925531914893616,
+            "SUPPORT": 0.36569148936170215,
+            "CONTRADICT": 0.26595744680851063
+          }
+        },
+        "test": {
+          "nodes": 727,
+          "counts": {
+            "IRRELEVANT": 249,
+            "NEUTRAL": 11,
+            "SUPPORT": 266,
+            "CONTRADICT": 201
+          },
+          "proportions": {
+            "IRRELEVANT": 0.3425034387895461,
+            "NEUTRAL": 0.015130674002751032,
+            "SUPPORT": 0.3658872077028886,
+            "CONTRADICT": 0.2764786795048143
+          }
+        }
+      },
+      "output": "/home/insuper/CSER-Net/outputs/chsims_semantic/relations/seed_42_relations.pt"
+    },
+    "2026": {
+      "seed": 2026,
+      "relevance_threshold": 0.3125752806663513,
+      "neutral_threshold": 0.6621785312891006,
+      "split_stats": {
+        "train": {
+          "nodes": 2177,
+          "counts": {
+            "IRRELEVANT": 1139,
+            "NEUTRAL": 34,
+            "SUPPORT": 698,
+            "CONTRADICT": 306
+          },
+          "proportions": {
+            "IRRELEVANT": 0.5231970601745521,
+            "NEUTRAL": 0.015617822691777675,
+            "SUPPORT": 0.3206247129076711,
+            "CONTRADICT": 0.14056040422599908
+          }
+        },
+        "valid": {
+          "nodes": 752,
+          "counts": {
+            "IRRELEVANT": 280,
+            "NEUTRAL": 13,
+            "SUPPORT": 266,
+            "CONTRADICT": 193
+          },
+          "proportions": {
+            "IRRELEVANT": 0.3723404255319149,
+            "NEUTRAL": 0.017287234042553192,
+            "SUPPORT": 0.3537234042553192,
+            "CONTRADICT": 0.2566489361702128
+          }
+        },
+        "test": {
+          "nodes": 727,
+          "counts": {
+            "IRRELEVANT": 270,
+            "NEUTRAL": 11,
+            "SUPPORT": 256,
+            "CONTRADICT": 190
+          },
+          "proportions": {
+            "IRRELEVANT": 0.3713892709766162,
+            "NEUTRAL": 0.015130674002751032,
+            "SUPPORT": 0.35213204951856947,
+            "CONTRADICT": 0.2613480055020633
+          }
+        }
+      },
+      "output": "/home/insuper/CSER-Net/outputs/chsims_semantic/relations/seed_2026_relations.pt"
+    }
+  },
+  "thresholds": {
+    "relevance": {
+      "mean": 0.3064522221684456,
+      "std": 0.005932571898089849
+    },
+    "neutral": {
+      "mean": 0.6355475882689158,
+      "std": 0.024414840237624115
+    }
+  },
+  "agreement": {
+    "train": {
+      "nodes": 2177,
+      "all_3_same_fraction": 0.8507119889756546,
+      "at_least_2_of_3_same_fraction": 0.9958658704639411,
+      "all_3_different_fraction": 0.004134129536058797,
+      "pairwise_relation_agreement": {
+        "1_vs_42": 0.911805236564079,
+        "1_vs_2026": 0.8902158934313276,
+        "42_vs_2026": 0.8952687184198438
+      },
+      "exact_3_of_3_category_counts": {
+        "IRRELEVANT": 1012,
+        "NEUTRAL": 18,
+        "SUPPORT": 589,
+        "CONTRADICT": 233
+      }
+    },
+    "valid": {
+      "nodes": 752,
+      "all_3_same_fraction": 0.8563829787234043,
+      "at_least_2_of_3_same_fraction": 0.9906914893617021,
+      "all_3_different_fraction": 0.009308510638297872,
+      "pairwise_relation_agreement": {
+        "1_vs_42": 0.9242021276595744,
+        "1_vs_2026": 0.9055851063829787,
+        "42_vs_2026": 0.8736702127659575
+      },
+      "exact_3_of_3_category_counts": {
+        "IRRELEVANT": 236,
+        "NEUTRAL": 11,
+        "SUPPORT": 235,
+        "CONTRADICT": 162
+      }
+    },
+    "test": {
+      "nodes": 727,
+      "all_3_same_fraction": 0.8885832187070152,
+      "at_least_2_of_3_same_fraction": 0.9958734525447043,
+      "all_3_different_fraction": 0.0041265474552957355,
+      "pairwise_relation_agreement": {
+        "1_vs_42": 0.9491059147180193,
+        "1_vs_2026": 0.9133425034387895,
+        "42_vs_2026": 0.9105914718019257
+      },
+      "exact_3_of_3_category_counts": {
+        "IRRELEVANT": 237,
+        "NEUTRAL": 6,
+        "SUPPORT": 237,
+        "CONTRADICT": 166
+      }
+    }
+  },
+  "aggregate_test_relation_distribution": {
+    "IRRELEVANT": {
+      "mean": 0.3553415864282439,
+      "std": 0.014707945834337858
+    },
+    "NEUTRAL": {
+      "mean": 0.015130674002751032,
+      "std": 0.0
+    },
+    "SUPPORT": {
+      "mean": 0.3613021549747822,
+      "std": 0.00794154428046252
+    },
+    "CONTRADICT": {
+      "mean": 0.26822558459422285,
+      "std": 0.007658547954374171
+    }
+  }
+}

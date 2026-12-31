@@ -1,0 +1,24 @@
+{
+  "seed": 1,
+  "eligible_samples": 203,
+  "skipped_fewer_than_two_nodes": 236,
+  "skipped_equal_strength": 18,
+  "mean_top_prediction_change": 0.21072198318666205,
+  "mean_bottom_prediction_change": 0.09010856826170324,
+  "top_bottom_change_ratio": 2.3385343619561243,
+  "fraction_top_gt_bottom": 0.7586206896551724,
+  "fraction_top_ge_bottom": 0.7635467980295566,
+  "paired_change_difference": {
+    "mean_difference": 0.1206134149249588,
+    "ci95_low": 0.08185018712082381,
+    "ci95_high": 0.1603222997226577
+  },
+  "direction_evaluable_samples": 203,
+  "top_deletion_direction_agreement": 0.9458128078817734,
+  "qvr_vs_physical_deletion_effect_corr": 0.9689586254716829,
+  "mean_top_error_change": 0.05713423745009332,
+  "mean_bottom_error_change": 0.01671240779713457,
+  "mean_top_token_count": 2.3497536945812807,
+  "mean_bottom_token_count": 2.2364532019704435,
+  "maximum_reproduction_difference": 1.7583370208740234e-06
+}

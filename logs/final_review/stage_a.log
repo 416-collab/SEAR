@@ -1,0 +1,270 @@
+######## 00_inspect_schema
+== predictions.csv head
+id,label,base_prediction,vision_seed_1,vision_seed_42,vision_seed_2026
+video_0003$_$0006,-1.0,-0.1686479151248932,-0.0011733174324035645,-0.010145008563995361,0.05373118817806244
+video_0010$_$0038,-0.800000011920929,-0.8608506917953491,-0.925463080406189,-0.9863232374191284,-1.0
+
+== outputs/chsims_semantic/qvr/seed_1.pt
+root: dict[13] keys=['dataset', 'seed', 'protocol', 'candidate_protocol', 'perturbations', 'tau_source', 'tau', 'q_definition', 'v_definition', 'r_definition', 'scalar_feature_order', 'type_mapping', 'splits']
+  dataset: str = 'chsims'
+  seed: int = 1
+  protocol: str = 'three_perturbation_consensus_on_frozen_final_predictor'
+  candidate_protocol: str = 'frozen_v3'
+  perturbations: list[3]
+    [0]: str = 'mask'
+  tau_source: str = 'train_median_robust_absolute_effect'
+== outputs/chsims_semantic/relations/seed_1_relations.pt
+root: dict[8] keys=['dataset', 'seed', 'protocol', 'threshold_source', 'relevance_threshold', 'neutral_threshold', 'relation_rule', 'splits']
+  dataset: str = 'chsims'
+  seed: int = 1
+  protocol: str = 'mosei_relation_rule_transferred_unchanged'
+  threshold_source: str = 'seed_specific_train_only'
+  relevance_threshold: float = 0.30073051899671555
+  neutral_threshold: float = 0.6142209321260452
+== outputs/chsims_semantic/qvr/qvr_summary.json
+root: dict[16] keys=['dataset', 'protocol', 'candidate_rules', 'perturbations', 'effect_definition', 'tau_source', 'q_definition', 'v_definition', 'r_definition', 'reliability_active_threshold', 'base_checkpoint', 'base_train_epochs', 'residual_seeds', 'split_stats', 'frozen_test_reproduction']
+  dataset: str = 'chsims'
+  protocol: str = 'frozen_v3_semantic_nodes_plus_three_perturbation_final_predictor_consensus'
+  candidate_rules: str = 'frozen_v3_train_only'
+  perturbations: list[3]
+    [0]: str = 'mask'
+  effect_definition: str = 'original_final_prediction_minus_perturbed_final_prediction'
+  tau_source: str = 'train_median_robust_absolute_effect'
+== outputs/cser_frozen_vision/mosei/five_seed_summary.json
+root: dict[5] keys=['dataset', 'seeds', 'baseline', 'frozen_vision', 'gain']
+  dataset: str = 'mosei'
+  seeds: list[5]
+    [0]: int = 1
+  baseline: dict[7] keys=['mae', 'corr', 'acc2_nonzero', 'f1_nonzero', 'acc2_all', 'f1_all', 'acc7']
+    mae: dict[2] keys=['mean', 'std']
+      mean: float = 0.5326728357287592
+      std: float = 0.0038975448225067426
+    corr: dict[2] keys=['mean', 'std']
+      mean: float = 0.7704991068381585
+      std: float = 0.005975396151365479
+    acc2_nonzero: dict[2] keys=['mean', 'std']
+      mean: float = 0.8565767749036874
+      std: float = 0.004873851990668896
+    f1_nonzero: dict[2] keys=['mean', 'std']
+      mean: float = 0.8557526602377731
+      std: float = 0.004964790883541279
+    acc2_all: dict[2] keys=['mean', 'std']
+      mean: float = 0.8218501824425843
+      std: float = 0.007219956296009501
+    f1_all: dict[2] keys=['mean', 'std']
+      mean: float = 0.8257589319326432
+      std: float = 0.006478066195976962
+  frozen_vision: dict[7] keys=['mae', 'corr', 'acc2_nonzero', 'f1_nonzero', 'acc2_all', 'f1_all', 'acc7']
+    mae: dict[2] keys=['mean', 'std']
+      mean: float = 0.5284868430263943
+      std: float = 0.0009021614216203767
+    corr: dict[2] keys=['mean', 'std']
+      mean: float = 0.774181057297414
+      std: float = 0.00327431906626348
+    acc2_nonzero: dict[2] keys=['mean', 'std']
+      mean: float = 0.8586130985140341
+      std: float = 0.0021350759208883883
+    f1_nonzero: dict[2] keys=['mean', 'std']
+      mean: float = 0.858312602378972
+      std: float = 0.0021067288744194973
+    acc2_all: dict[2] keys=['mean', 'std']
+      mean: float = 0.8190169564284181
+      std: float = 0.006025949736365517
+    f1_all: dict[2] keys=['mean', 'std']
+      mean: float = 0.8237983953753206
+      std: float = 0.005546970928667147
+  gain: dict[4] keys=['validation_mae', 'test_mae', 'validation_wins', 'test_wins']
+    validation_mae: dict[2] keys=['mean', 'std']
+      mean: float = 0.002514592054778375
+      std: float = 0.0028248556899292065
+    test_mae: dict[2] keys=['mean', 'std']
+      mean: float = 0.004185992702364994
+      std: float = 0.004351651990522722
+    validation_wins: int = 4
+    test_wins: int = 5
+== outputs/mosei_crossfit/crossfit_summary.json
+root: dict[14] keys=['protocol', 'architecture_changed', 'test_samples', 'baseline_ensemble', 'vision_ensemble', 'ensemble_mae_gain', 'fold_validation_gains', 'fold_test_gains', 'validation_wins', 'test_wins', 'mean_fold_test_gain', 'std_fold_test_gain', 'paired_sample_bootstrap', 'decision']
+  protocol: str = 'five_fold_video_grouped_crossfit_calibration_ensemble'
+  architecture_changed: bool = False
+  test_samples: int = 4659
+  baseline_ensemble: dict[7] keys=['mae', 'corr', 'acc2_nonzero', 'f1_nonzero', 'acc2_all', 'f1_all', 'acc7']
+    mae: float = 0.5162007325680407
+    corr: float = 0.7851208585063509
+    acc2_nonzero: float = 0.8599339570720969
+    f1_nonzero: float = 0.8601510118927274
+    acc2_all: float = 0.8214209057737712
+    f1_all: float = 0.8266157487247147
+  vision_ensemble: dict[7] keys=['mae', 'corr', 'acc2_nonzero', 'f1_nonzero', 'acc2_all', 'f1_all', 'acc7']
+    mae: float = 0.517429079208563
+    corr: float = 0.786088673270861
+    acc2_nonzero: float = 0.8626857457347276
+    f1_nonzero: float = 0.8618578106015861
+    acc2_all: float = 0.8319381841596909
+    f1_all: float = 0.8352616866289312
+  ensemble_mae_gain: float = -0.0012283466405222931
+== outputs/mosei_semantic_explanations/five_seed_semantic_summary.json
+root: dict[11] keys=['dataset', 'seeds', 'protocol', 'architecture_changed', 'test_used_for_architecture_selection', 'relation_claim_scope', 'thresholds', 'relation_distribution', 'cross_seed_stability', 'faithfulness', 'decision_diagnostics']
+  dataset: str = 'mosei'
+  seeds: list[5]
+    [0]: int = 1
+  protocol: str = 'robust_semantic_qvr_with_independent_phrase_deletion'
+  architecture_changed: bool = False
+  test_used_for_architecture_selection: bool = False
+  relation_claim_scope: str = 'operational_model_conditioned_not_semantic_ground_truth'
+--- scripts/chsims_semantic_utils_frozen_v3.py
+def normalize_text(text)
+def encode_with_offsets(tokenizer, text, max_length)
+def align_to_stored(raw_text, stored, tokenizer)
+def segmented_pieces(text)
+def is_punctuation(word)
+def adjective_is_appraisal(word)
+def piece_is_appraisal(piece)
+def phrase_appraisals(text)
+def piece_appraisals(text, pieces)
+def noun_like(piece)
+def content_noun_phrases(text, pieces)
+def overlaps(left, right)
+def deduplicate_appraisals(nodes)
+def extract_candidates(text)
+def attach_token_indices(candidates, offsets, stored)
+--- scripts/build_chsims_final_qvr.py
+def clean_text(value)
+def reliability_from_effects(effects)
+def load_base_model(dataset, device)
+def load_residual(seed, device)
+def encode_original_tokens(model, stored, device)
+def make_variants(stored, nodes, mask_id, unk_id)
+def predict_b0_variants(model, item, variants, device)
+def final_predictions(residual_model, residual_checkpoint, base_predictions, raw_vision, raw_mask, device)
+def build_span_embeddings(projected_tokens, nodes)
+def make_effect_rows(nodes, mapping, predictions)
+def process_split(split, raw_data, tokenizer, base_model, residual_models, residual_checkpoints, device)
+def add_qvr(samples, tau)
+def verify_frozen_test(seed_outputs)
+def strongest_train_examples(samples, limit=12)
+def main()
+--- scripts/train_chsims_oof_vision_residual.py
+def seed_everything(seed)
+def vision_features(dataset)
+def fit_normalizer(train_features, train_mask)
+def normalize_features(features, mask, mean, std)
+class ResidualDataset
+    def __init__(self, base, labels, vision, vision_mask)
+    def __len__(self)
+    def __getitem__(self, index)
+class SelectiveVisionResidual
+    def __init__(self, feature_dim, hidden_dim=128, dropout=0.2)
+    def forward(self, base, vision, vision_mask)
+def metrics(labels, predictions)
+def evaluate(model, loader, device)
+def null_invariance(model, dataset, device)
+def main()
+--- scripts/evaluate_chsims_deletion_faithfulness.py
+def encode_text(tokenizer, text, max_length)
+def delete_span(text, start, end)
+def correlation(x, y)
+def bootstrap_mean_difference(top, bottom, seed, n_boot=5000)
+def mean_std(values)
+def make_cache_map(cache)
+def choose_top_bottom(metadata)
+def evaluate_seed(seed, dataset, cache_map, tokenizer, base_model, residual_model, residual_checkpoint, raw_vision_features, raw_vision_masks, device)
+def write_rows(path, rows)
+def main()
+--- scripts/evaluate_mosei_semantic_seed.py
+def seed_all(seed)
+def clean_text(value)
+def cache_path(seed)
+def checkpoint_path(seed)
+def output_dir(seed)
+def load_model(dataset, seed, device)
+def derive_thresholds(train_samples)
+def relation_label(strength, valence, prediction, relevance_threshold, neutral_threshold)
+def tokenize_text(tokenizer, text, sequence_length)
+def delete_span(text, start, end)
+def node_key(sample_id, node)
+def flush_variants(buffer, model, device, faithfulness_rows)
+def summarise_faithfulness(rows)
+def analyse_split(split, seed, model, tokenizer, raw_data, robust_samples, relevance_threshold, neutral_threshold, device, variant_batch_size)
+def main()
+--- data/loaders/mmsa_pickle.py
+class MMSAPickleDataset
+    def __init__(self, path, split)
+    def __len__(self)
+    def __getitem__(self, idx)
+--- models/bert_tav_regression.py
+class SequenceEncoder
+    def __init__(self, input_dim, hidden_dim, out_dim, dropout)
+    def forward(self, x, lengths)
+class BertTAVRegression
+    def __init__(self, bert_path, audio_dim, vision_dim, av_hidden=64, av_out=128, text_out=256, fusion_dim=256, dropout=0.3)
+    def forward(self, text_bert, audio, vision, audio_lengths, vision_lengths)
+== B0 checkpoints
+seed_1: ['checkpoint.pt', 'predictions.csv', 'metrics.json']
+seed_111: ['checkpoint.pt', 'predictions.csv', 'metrics.json']
+seed_111_cap20_backup: ['checkpoint.pt', 'predictions.csv', 'metrics.json']
+seed_12: ['checkpoint.pt', 'predictions.csv', 'metrics.json']
+seed_2026: ['checkpoint.pt', 'predictions.csv', 'metrics.json']
+seed_42: ['checkpoint.pt', 'predictions.csv', 'metrics.json']
+WROTE /home/insuper/CSER-Net/logs/final_review/schema.txt
+######## 01_chsims_paired_bootstrap
+SAVED: /home/insuper/CSER-Net/outputs/final_review/chsims_paired_bootstrap.json
+BASE {'MAE': 0.4218892874603753, 'Corr': 0.5957750951463835, 'Acc2': 0.7724288840262582, 'Acc3': 0.6433260393873085, 'Acc5': 0.42669584245076586, 'Acc2_zero_positive': 0.7133479212253829, 'F1': 0.7756335503143514, 'F1_zero_positive': 0.7063727707096008}
+1 MAE-gain 0.0117 CI[-0.0004,0.0237] Acc2 d=0.0131 McNemar p=0.451
+42 MAE-gain 0.0161 CI[0.0043,0.0280] Acc2 d=0.0261 McNemar p=0.073
+2026 MAE-gain 0.0117 CI[-0.0042,0.0279] Acc2 d=0.0152 McNemar p=0.401
+mean_of_seeds MAE-gain 0.0161 CI[0.0044,0.0280] Acc2 d=0.0218 McNemar p=0.143
+######## 03_saturation_and_stability
+SAVED: /home/insuper/CSER-Net/outputs/final_review/chsims_saturation_stability.json
+{'1': {'frac_|v|>0.99': 0.4250343878954608, 'frac_q>0.99': 0.2640990371389271, 'frac_r>0.99': 0.0577716643741403, 'mean_|v|': 0.7518611838336537}, '42': {'frac_|v|>0.99': 0.4305364511691884, 'frac_q>0.99': 0.25997248968363135, 'frac_r>0.99': 0.059147180192572216, 'mean_|v|': 0.7612708593642485}, '2026': {'frac_|v|>0.99': 0.437414030261348, 'frac_q>0.99': 0.2751031636863824, 'frac_r>0.99': 0.0577716643741403, 'mean_|v|': 0.7439590611919745}}
+{'q': {'pearson_mean': 0.900055772423111, 'spearman_mean': 0.9624764539996962, 'icc21': 0.8977022452475187, 'mad_mean': 0.05081124045552599, 'pearson_mean_unsaturated': 0.8180845411594198}, 'v': {'pearson_mean': 0.9804061965460341, 'spearman_mean': 0.9875454182926138, 'icc21': 0.9804229002139377, 'mad_mean': 0.05102706847328937, 'pearson_mean_unsaturated': 0.9480898725586618}, 'r': {'pearson_mean': 0.8678412922881694, 'spearman_mean': 0.8672234479007964, 'icc21': 0.8654849123953253, 'mad_mean': 0.04759465979906683, 'pearson_mean_unsaturated': 0.7718791039903495}, 'S': {'pearson_mean': 0.9317294569395119, 'spearman_mean': 0.935890264347556, 'icc21': 0.9308665950140493, 'mad_mean': 0.04084391945737668, 'pearson_mean_unsaturated': 0.823593375430521}, 'C': {'pearson_mean': 0.9805773040252511, 'spearman_mean': 0.9799164049471839, 'icc21': 0.980575968230289, 'mad_mean': 0.0389154831643538, 'pearson_mean_unsaturated': 0.9133438108954098}}
+{'all_seed_agreement': 0.9683631361760661, 'fleiss_kappa': 0.9566695229440847}
+######## 04_eligibility_bias
+seed 1 eligible 203 / 457
+seed 42 eligible 205 / 457
+seed 2026 eligible 203 / 457
+SAVED: /home/insuper/CSER-Net/outputs/final_review/chsims_eligibility_bias.json
+seed_1 eligible 203 frac_zero 0.207 baseMAE 0.4196
+seed_1 non_eligible 254 frac_zero 0.106 baseMAE 0.4237
+seed_1 {'mannwhitney_label_p': 9.214191648942862e-06, 'ks_label_p': 5.2596953803684264e-05, 'mannwhitney_base_abs_err_p': 0.5750362285314741}
+seed_42 eligible 205 frac_zero 0.205 baseMAE 0.4182
+seed_42 non_eligible 252 frac_zero 0.107 baseMAE 0.4249
+seed_42 {'mannwhitney_label_p': 1.1082637334026805e-05, 'ks_label_p': 3.3912712917170315e-05, 'mannwhitney_base_abs_err_p': 0.5984393699095543}
+seed_2026 eligible 203 frac_zero 0.207 baseMAE 0.4115
+seed_2026 non_eligible 254 frac_zero 0.106 baseMAE 0.4302
+seed_2026 {'mannwhitney_label_p': 5.4042741766499313e-05, 'ks_label_p': 0.0002796769144136113, 'mannwhitney_base_abs_err_p': 0.9934592724682119}
+######## 05_mosei_vision_story
+== outputs/cser_frozen_vision/mosei/five_seed_summary.json
+  /gain/validation_mae/mean = 0.002514592054778375
+  /gain/validation_mae/std = 0.0028248556899292065
+  /gain/test_mae/mean = 0.004185992702364994
+  /gain/test_mae/std = 0.004351651990522722
+  /gain/validation_wins = 4
+  /gain/test_wins = 5
+== outputs/mosei_crossfit/crossfit_summary.json
+  /ensemble_mae_gain = -0.0012283466405222931
+  /validation_wins = 4
+  /test_wins = 5
+  /mean_fold_test_gain = 0.0038735842862871904
+  /std_fold_test_gain = 0.0038810158715055798
+  /paired_sample_bootstrap/probability_gain_gt_zero = 0.1078
+  /decision = CROSSFIT_FAIL
+== outputs/mosei_crossfit/final_crossfit_diagnosis.json
+  /test_fold_wins = 5
+  /mean_member_mae_gain = 0.0038735842862871904
+  /ensemble_mae_gain = -0.0012283466405222931
+  /validation_test_gain_correlation = 0.98927017901954
+  /sample_level_member_bootstrap/probability_gain_gt_zero = 0.99995
+  /sample_level_member_bootstrap/fraction_samples_positive_mean_gain = 0.5299420476497102
+  /decision = MEMBER_LEVEL_SUPPORT_ENSEMBLE_UNSTABLE
+
+RULE (same as CH-SIMS): retain if mean validation MAE gain >= 0.001 and >= 2/3 seeds win.
+MOSEI validation: gain 0.0025, 4/5 wins -> PASSES on validation alone.
+Crossfit then FAILED and a TEST bootstrap flipped the decision -> test-based, not allowed.
+FRAMING (pick ONE and state it in Methods):
+ (a) B0 (0.5327 MAE / 0.7705 Acc2) = main MOSEI model; B0+vision (0.5285 / 0.7742) = EXPLORATORY
+     side experiment; say crossfit disagreed with validation and no decision used test data.
+ (b) Retain vision on MOSEI by the pre-declared rule and report 0.5285/0.7742.
+Remove the sentence saying the residual 'did not satisfy validation criteria'.
+######## 07_final_manifest
+SAVED: /home/insuper/CSER-Net/outputs/final_review/manifest.json
+319 files hashed

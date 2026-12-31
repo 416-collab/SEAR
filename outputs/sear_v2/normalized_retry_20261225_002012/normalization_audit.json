@@ -1,0 +1,62 @@
+{
+  "audio": {
+    "train_frames": 217258,
+    "original_std_min": 0.07850844085443438,
+    "original_std_max": 126.44706226849296,
+    "splits": {
+      "train": {
+        "shape": [
+          1368,
+          400,
+          33
+        ],
+        "max_absolute_value": 9.331076622009277,
+        "padding_preserved": true
+      },
+      "valid": {
+        "shape": [
+          456,
+          400,
+          33
+        ],
+        "max_absolute_value": 8.684250831604004,
+        "padding_preserved": true
+      }
+    },
+    "normalized_train": {
+      "max_absolute_mean": 4.714106093078289e-09,
+      "std_min": 0.9999999925618175,
+      "std_max": 1.00000000801818
+    }
+  },
+  "vision": {
+    "train_frames": 30339,
+    "original_std_min": 0.10018631011890829,
+    "original_std_max": 4122668.7031230293,
+    "splits": {
+      "train": {
+        "shape": [
+          1368,
+          55,
+          709
+        ],
+        "max_absolute_value": 44.80895233154297,
+        "padding_preserved": true
+      },
+      "valid": {
+        "shape": [
+          456,
+          55,
+          709
+        ],
+        "max_absolute_value": 22.76268768310547,
+        "padding_preserved": true
+      }
+    },
+    "normalized_train": {
+      "max_absolute_mean": 3.649259455230179e-08,
+      "std_min": 0.9999999671437707,
+      "std_max": 1.000000032304585
+    }
+  }
+}

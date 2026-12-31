@@ -1,0 +1,445 @@
+===== FROZEN MODEL REVIEW =====
+PINNED COMMIT: PASS
+EXACT FILES: 6
+LINE ENDINGS ONLY: 67
+TOTAL VERIFIED: 73
+ACTUAL CONTENT CHANGES: 0
+PINNED REPOSITORY: PASS
+ORIGINAL A/V FUNCTIONS: VERIFIED
+A/V FUNCTION HASH: 5c4aec1c2f74a1545f8e2b1a6abfb53af7d596ad8d85d7e964b1899f60c37f7a
+MMSA NAMESPACE SETUP: PASS
+--- /home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/trains/multiTask/SELF_MM.py
++++ controlled_trainer
+@@ -106,10 +106,10 @@
+                 'valid': [],
+                 'test': []
+             }
+-        min_or_max = 'min' if self.args.KeyEval in ['Loss'] else 'max'
++        min_or_max = 'min' if self.args.KeyEval in ['Loss', 'MAE'] else 'max'
+         best_valid = 1e8 if min_or_max == 'min' else 0
+         # loop util earlystop
+-        while True: 
++        while epochs < self.args.max_epochs: 
+             epochs += 1
+             # train
+             y_pred = {'M': [], 'T': [], 'A': [], 'V': []}
+@@ -150,6 +150,8 @@
+                         loss += self.weighted_loss(outputs[m], self.label_map[self.name_map[m]][indexes], \
+                                                     indexes=indexes, mode=self.name_map[m])
+                     # backward
++                    if not torch.isfinite(loss).item():
++                        raise FloatingPointError('Nonfinite loss')
+                     loss.backward()
+                     train_loss += loss.item()
+                     # update features
+@@ -168,8 +170,8 @@
+                         # update
+                         optimizer.step()
+                         left_epochs = self.args.update_epochs
+-                if not left_epochs:
+-                    # update
++                if left_epochs != self.args.update_epochs:
++                    # flush incomplete group
+                     optimizer.step()
+             train_loss = train_loss / len(dataloader['train'])
+             
+
+--- /home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/trains/singleTask/ALMT.py
++++ controlled_trainer
+@@ -28,10 +28,10 @@
+                 'valid': [],
+                 'test': []
+             }
+-        min_or_max = 'min' if self.args.KeyEval in ['Loss'] else 'max'
++        min_or_max = 'min' if self.args.KeyEval in ['Loss', 'MAE'] else 'max'
+         best_valid = 1e8 if min_or_max == 'min' else 0
+ 
+-        while True: 
++        while epochs < self.args.max_epochs: 
+             epochs += 1
+             y_pred, y_true = [], []
+             model.train()
+@@ -48,6 +48,8 @@
+                     outputs = model(text,audio,vision)
+                     logits = outputs
+                     loss += self.criterion(logits, labels)
++                    if not torch.isfinite(loss).item():
++                        raise FloatingPointError('Nonfinite loss')
+                     loss.backward()
+                     optimizer.step()
+                     logits = logits.detach().cpu()
+
+VERIFIED INFERENCE FUNCTIONS: REUSED
+RANKING AND COALITION UNIT TESTS: PASS
+
+===== VALIDATION DATASET: sims =====
+READING CACHE: /home/insuper/CSER-Net/outputs/chsims_semantic/qvr/seed_1.pt
+READING CACHE: /home/insuper/CSER-Net/outputs/chsims_semantic/qvr/seed_42.pt
+READING CACHE: /home/insuper/CSER-Net/outputs/chsims_semantic/qvr/seed_2026.pt
+COHORT: {"dataset": "sims", "validation_samples": 456, "aligned_samples": 374, "ranking_samples": 231, "coalition_eligible": 231, "excluded": {"no_nodes": 81, "invalid_node_alignment": 1}}
+FIXED PILOT IDS: ['video_0038$_$0028', 'video_0036$_$0009']
+
+SEMANTIC PILOT: b0 sims 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  11%|█         | 21/199 [00:00<00:01, 120.15it/s]Loading weights:  19%|█▉        | 38/199 [00:00<00:01, 119.59it/s]Loading weights:  29%|██▉       | 58/199 [00:00<00:01, 123.92it/s]Loading weights:  41%|████      | 82/199 [00:00<00:00, 133.31it/s]Loading weights:  48%|████▊     | 96/199 [00:01<00:03, 32.30it/s] Loading weights:  53%|█████▎    | 105/199 [00:02<00:02, 32.29it/s]Loading weights:  59%|█████▉    | 118/199 [00:02<00:02, 40.21it/s]Loading weights:  67%|██████▋   | 134/199 [00:02<00:01, 52.36it/s]Loading weights:  72%|███████▏  | 144/199 [00:02<00:00, 58.64it/s]Loading weights:  77%|███████▋  | 154/199 [00:02<00:00, 47.05it/s]Loading weights: 100%|██████████| 199/199 [00:02<00:00, 67.12it/s]
+SEMANTIC PILOT PASS: 1 /27
+
+SEMANTIC PILOT: b0 sims 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4837.05it/s]
+SEMANTIC PILOT PASS: 2 /27
+
+SEMANTIC PILOT: b0 sims 2026
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5433.89it/s]
+SEMANTIC PILOT PASS: 3 /27
+
+SEMANTIC PILOT: self_mm sims 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4730.30it/s]
+SEMANTIC PILOT PASS: 4 /27
+
+SEMANTIC PILOT: self_mm sims 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4025.85it/s]
+SEMANTIC PILOT PASS: 5 /27
+
+SEMANTIC PILOT: self_mm sims 2026
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5217.61it/s]
+SEMANTIC PILOT PASS: 6 /27
+
+SEMANTIC PILOT: almt sims 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5650.40it/s]
+SEMANTIC PILOT PASS: 7 /27
+
+SEMANTIC PILOT: almt sims 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4960.07it/s]
+SEMANTIC PILOT PASS: 8 /27
+
+SEMANTIC PILOT: almt sims 2026
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4840.98it/s]
+SEMANTIC PILOT PASS: 9 /27
+
+===== VALIDATION DATASET: mosi =====
+READING CACHE: /home/insuper/CSER-Net/data/evidence/mosi_robust_evidence.pt
+COHORT: {"dataset": "mosi", "validation_samples": 229, "aligned_samples": 212, "ranking_samples": 141, "coalition_eligible": 138, "excluded": {"no_nodes": 17}}
+FIXED PILOT IDS: ['WKA5OygbEKI$_$21', 'c5xsKMxpXnc$_$8']
+
+SEMANTIC PILOT: b0 mosi 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:   6%|▌         | 12/199 [00:00<00:04, 42.63it/s]Loading weights:  13%|█▎        | 26/199 [00:00<00:06, 27.71it/s]Loading weights:  15%|█▌        | 30/199 [00:01<00:05, 28.63it/s]Loading weights:  19%|█▊        | 37/199 [00:01<00:06, 24.28it/s]Loading weights:  20%|██        | 40/199 [00:01<00:07, 21.33it/s]Loading weights:  24%|██▍       | 48/199 [00:01<00:06, 23.34it/s]Loading weights:  26%|██▌       | 51/199 [00:02<00:06, 23.79it/s]Loading weights:  28%|██▊       | 55/199 [00:02<00:06, 22.43it/s]Loading weights:  29%|██▉       | 58/199 [00:02<00:06, 22.43it/s]Loading weights:  33%|███▎      | 66/199 [00:02<00:05, 25.51it/s]Loading weights:  35%|███▍      | 69/199 [00:02<00:05, 21.75it/s]Loading weights:  44%|████▎     | 87/199 [00:02<00:02, 44.94it/s]Loading weights:  49%|████▉     | 98/199 [00:03<00:01, 54.96it/s]Loading weights:  53%|█████▎    | 106/199 [00:03<00:02, 45.12it/s]Loading weights:  56%|█████▋    | 112/199 [00:03<00:02, 40.07it/s]Loading weights:  59%|█████▉    | 117/199 [00:03<00:02, 35.16it/s]Loading weights:  61%|██████▏   | 122/199 [00:03<00:02, 33.16it/s]Loading weights:  63%|██████▎   | 126/199 [00:04<00:03, 18.88it/s]Loading weights:  68%|██████▊   | 135/199 [00:04<00:02, 25.39it/s]Loading weights:  70%|███████   | 140/199 [00:04<00:02, 28.05it/s]Loading weights:  72%|███████▏  | 144/199 [00:05<00:02, 24.73it/s]Loading weights:  85%|████████▌ | 170/199 [00:05<00:00, 61.79it/s]Loading weights:  93%|█████████▎| 186/199 [00:05<00:00, 62.80it/s]Loading weights: 100%|██████████| 199/199 [00:05<00:00, 36.64it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SEMANTIC PILOT PASS: 10 /27
+
+SEMANTIC PILOT: b0 mosi 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5687.13it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SEMANTIC PILOT PASS: 11 /27
+
+SEMANTIC PILOT: b0 mosi 2026
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5149.47it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SEMANTIC PILOT PASS: 12 /27
+
+SEMANTIC PILOT: self_mm mosi 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5087.88it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SEMANTIC PILOT PASS: 13 /27
+
+SEMANTIC PILOT: self_mm mosi 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5631.04it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SEMANTIC PILOT PASS: 14 /27
+
+SEMANTIC PILOT: self_mm mosi 2026
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4193.63it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SEMANTIC PILOT PASS: 15 /27
+
+SEMANTIC PILOT: almt mosi 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4613.43it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SEMANTIC PILOT PASS: 16 /27
+
+SEMANTIC PILOT: almt mosi 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5379.25it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SEMANTIC PILOT PASS: 17 /27
+
+SEMANTIC PILOT: almt mosi 2026
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4542.72it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SEMANTIC PILOT PASS: 18 /27
+
+===== VALIDATION DATASET: mosei =====
+READING CACHE: /home/insuper/CSER-Net/data/evidence/mosei/seed_1/robust.pt
+READING CACHE: /home/insuper/CSER-Net/data/evidence/mosei/seed_42/robust.pt
+READING CACHE: /home/insuper/CSER-Net/data/evidence/mosei/seed_2026/robust.pt
+COHORT: {"dataset": "mosei", "validation_samples": 1871, "aligned_samples": 1791, "ranking_samples": 1596, "coalition_eligible": 1460, "excluded": {"no_nodes": 80}}
+FIXED PILOT IDS: ['--qXJuDtHPw$_$5', 'zk2jTlAtvSU$_$5']
+
+SEMANTIC PILOT: b0 mosei 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5110.96it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SEMANTIC PILOT PASS: 19 /27
+
+SEMANTIC PILOT: b0 mosei 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6556.84it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SEMANTIC PILOT PASS: 20 /27
+
+SEMANTIC PILOT: b0 mosei 2026
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4467.09it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SEMANTIC PILOT PASS: 21 /27
+
+SEMANTIC PILOT: self_mm mosei 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4961.31it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SEMANTIC PILOT PASS: 22 /27
+
+SEMANTIC PILOT: self_mm mosei 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5767.58it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SEMANTIC PILOT PASS: 23 /27
+
+SEMANTIC PILOT: self_mm mosei 2026
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5148.26it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SEMANTIC PILOT PASS: 24 /27
+
+SEMANTIC PILOT: almt mosei 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5430.84it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SEMANTIC PILOT PASS: 25 /27
+
+SEMANTIC PILOT: almt mosei 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3927.25it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SEMANTIC PILOT PASS: 26 /27
+
+SEMANTIC PILOT: almt mosei 2026
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8598.25it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SEMANTIC PILOT PASS: 27 /27
+
+===== SEMANTIC VALIDATION COMPLETE =====
+SEMANTIC SPAN ALIGNMENT: PASS
+TEXT PHYSICAL DELETION: PASS
+SEAR OPERATORS: PASS
+OCCLUSION: PASS
+EXACT SHAPLEY: PASS
+LIME: PASS
+NO TRAINING
+NO TEST EVALUATION
+SAVED: /home/insuper/CSER-Net/outputs/cross_arch_audit/semantic_pilot_20261227_233411

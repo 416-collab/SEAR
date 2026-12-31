@@ -1,0 +1,609 @@
+===== MOSEI IG PRE-FLIGHT =====
+[OK] /home/insuper/CSER-Net/outputs/baseline_bert/mosei/seed_1/checkpoint.pt
+[OK] /home/insuper/CSER-Net/data/evidence/mosei/seed_1/robust.pt
+[OK] outputs/final_review/mosei_transfer_20261224_175231/nodes_seed_1.csv
+[OK] /home/insuper/CSER-Net/outputs/baseline_bert/mosei/seed_12/checkpoint.pt
+[OK] /home/insuper/CSER-Net/data/evidence/mosei/seed_12/robust.pt
+[OK] outputs/final_review/mosei_transfer_20261224_175231/nodes_seed_12.csv
+[OK] /home/insuper/CSER-Net/outputs/baseline_bert/mosei/seed_42/checkpoint.pt
+[OK] /home/insuper/CSER-Net/data/evidence/mosei/seed_42/robust.pt
+[OK] outputs/final_review/mosei_transfer_20261224_175231/nodes_seed_42.csv
+[OK] /home/insuper/CSER-Net/outputs/baseline_bert/mosei/seed_111/checkpoint.pt
+[OK] /home/insuper/CSER-Net/data/evidence/mosei/seed_111/robust.pt
+[OK] outputs/final_review/mosei_transfer_20261224_175231/nodes_seed_111.csv
+[OK] /home/insuper/CSER-Net/outputs/baseline_bert/mosei/seed_2026/checkpoint.pt
+[OK] /home/insuper/CSER-Net/data/evidence/mosei/seed_2026/robust.pt
+[OK] outputs/final_review/mosei_transfer_20261224_175231/nodes_seed_2026.csv
+
+===== MOSEI IG SEED 1 =====
+[OK] All 19093 cached nodes matched
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4474.85it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+seed=1 | utterances=4/4483 | nodes=22 | max_error=3.576e-07
+seed=1 | utterances=204/4483 | nodes=725 | max_error=1.192e-06
+seed=1 | utterances=404/4483 | nodes=1505 | max_error=1.788e-06
+seed=1 | utterances=604/4483 | nodes=2278 | max_error=1.788e-06
+seed=1 | utterances=804/4483 | nodes=2994 | max_error=1.788e-06
+seed=1 | utterances=1004/4483 | nodes=3647 | max_error=2.384e-06
+seed=1 | utterances=1204/4483 | nodes=4414 | max_error=2.384e-06
+seed=1 | utterances=1404/4483 | nodes=5302 | max_error=2.384e-06
+seed=1 | utterances=1604/4483 | nodes=6100 | max_error=2.384e-06
+seed=1 | utterances=1804/4483 | nodes=6916 | max_error=2.384e-06
+seed=1 | utterances=2004/4483 | nodes=7835 | max_error=2.384e-06
+seed=1 | utterances=2204/4483 | nodes=8726 | max_error=2.384e-06
+seed=1 | utterances=2404/4483 | nodes=9655 | max_error=2.384e-06
+seed=1 | utterances=2604/4483 | nodes=10726 | max_error=2.384e-06
+seed=1 | utterances=2804/4483 | nodes=11682 | max_error=2.384e-06
+seed=1 | utterances=3004/4483 | nodes=12611 | max_error=2.384e-06
+seed=1 | utterances=3204/4483 | nodes=13507 | max_error=2.384e-06
+seed=1 | utterances=3404/4483 | nodes=14445 | max_error=2.384e-06
+seed=1 | utterances=3604/4483 | nodes=15242 | max_error=2.384e-06
+seed=1 | utterances=3804/4483 | nodes=16149 | max_error=2.384e-06
+seed=1 | utterances=4004/4483 | nodes=17007 | max_error=2.384e-06
+seed=1 | utterances=4204/4483 | nodes=17901 | max_error=2.384e-06
+seed=1 | utterances=4404/4483 | nodes=18767 | max_error=2.384e-06
+{
+  "seed": 1,
+  "test_utterances": 4659,
+  "utterances_with_nodes": 4483,
+  "ranking_utterances": 3922,
+  "nodes": 19093,
+  "max_reproduction_error": 2.384185791015625e-06,
+  "methods": {
+    "a": {
+      "concordance": 0.7891599581666174,
+      "concordance_n": 3922,
+      "top1": 0.7626211116777154,
+      "top1_n": 3922
+    },
+    "q": {
+      "concordance": 0.7891486260798136,
+      "concordance_n": 3922,
+      "top1": 0.7623661397246303,
+      "top1_n": 3922
+    },
+    "r": {
+      "concordance": 0.660075567489552,
+      "concordance_n": 3922,
+      "top1": 0.4901835798062213,
+      "top1_n": 3922
+    },
+    "S": {
+      "concordance": 0.7441901961519054,
+      "concordance_n": 3922,
+      "top1": 0.6737633860275369,
+      "top1_n": 3922
+    },
+    "occlusion": {
+      "concordance": 0.7304505483084839,
+      "concordance_n": 3922,
+      "top1": 0.6912289648138705,
+      "top1_n": 3922
+    },
+    "ig": {
+      "concordance": 0.6204318113419113,
+      "concordance_n": 3922,
+      "top1": 0.4979602243753187,
+      "top1_n": 3922
+    }
+  },
+  "paired_a_vs_ig": {
+    "concordance": {
+      "n": 3922,
+      "mean_difference": 0.16872814682470622,
+      "ci95": [
+        0.15837292315615012,
+        0.17927792526654904
+      ]
+    },
+    "top1": {
+      "n": 3922,
+      "mean_difference": 0.26466088730239673,
+      "ci95": [
+        0.24681285058643548,
+        0.28276389597144314
+      ]
+    }
+  },
+  "training": false,
+  "direction_shared": {
+    "n": 19093,
+    "mu": 0.8283140417954225,
+    "ig": 0.6788351751950977
+  },
+  "ig_completeness_diagnostic": {
+    "mean_absolute_error": 0.8508269554957625,
+    "median_absolute_error": 0.5525148510932922
+  }
+}
+
+===== MOSEI IG SEED 12 =====
+[OK] All 19093 cached nodes matched
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4607.83it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+seed=12 | utterances=4/4483 | nodes=22 | max_error=9.537e-07
+seed=12 | utterances=204/4483 | nodes=725 | max_error=1.490e-06
+seed=12 | utterances=404/4483 | nodes=1505 | max_error=5.409e-06
+seed=12 | utterances=604/4483 | nodes=2278 | max_error=5.409e-06
+seed=12 | utterances=804/4483 | nodes=2994 | max_error=5.409e-06
+seed=12 | utterances=1004/4483 | nodes=3647 | max_error=5.409e-06
+seed=12 | utterances=1204/4483 | nodes=4414 | max_error=5.409e-06
+seed=12 | utterances=1404/4483 | nodes=5302 | max_error=5.409e-06
+seed=12 | utterances=1604/4483 | nodes=6100 | max_error=8.523e-06
+seed=12 | utterances=1804/4483 | nodes=6916 | max_error=8.523e-06
+seed=12 | utterances=2004/4483 | nodes=7835 | max_error=8.523e-06
+seed=12 | utterances=2204/4483 | nodes=8726 | max_error=8.523e-06
+seed=12 | utterances=2404/4483 | nodes=9655 | max_error=8.523e-06
+seed=12 | utterances=2604/4483 | nodes=10726 | max_error=8.523e-06
+seed=12 | utterances=2804/4483 | nodes=11682 | max_error=8.523e-06
+seed=12 | utterances=3004/4483 | nodes=12611 | max_error=8.523e-06
+seed=12 | utterances=3204/4483 | nodes=13507 | max_error=8.523e-06
+seed=12 | utterances=3404/4483 | nodes=14445 | max_error=8.523e-06
+seed=12 | utterances=3604/4483 | nodes=15242 | max_error=8.523e-06
+seed=12 | utterances=3804/4483 | nodes=16149 | max_error=8.523e-06
+seed=12 | utterances=4004/4483 | nodes=17007 | max_error=8.523e-06
+seed=12 | utterances=4204/4483 | nodes=17901 | max_error=8.523e-06
+seed=12 | utterances=4404/4483 | nodes=18767 | max_error=8.523e-06
+{
+  "seed": 12,
+  "test_utterances": 4659,
+  "utterances_with_nodes": 4483,
+  "ranking_utterances": 3922,
+  "nodes": 19093,
+  "max_reproduction_error": 8.52346420288086e-06,
+  "methods": {
+    "a": {
+      "concordance": 0.7832232473797401,
+      "concordance_n": 3922,
+      "top1": 0.7514023457419684,
+      "top1_n": 3922
+    },
+    "q": {
+      "concordance": 0.7830614616047469,
+      "concordance_n": 3922,
+      "top1": 0.7509348971613122,
+      "top1_n": 3922
+    },
+    "r": {
+      "concordance": 0.6657765572443708,
+      "concordance_n": 3922,
+      "top1": 0.48580656127825944,
+      "top1_n": 3922
+    },
+    "S": {
+      "concordance": 0.7384844306819889,
+      "concordance_n": 3922,
+      "top1": 0.6579126296107428,
+      "top1_n": 3922
+    },
+    "occlusion": {
+      "concordance": 0.7160660058440304,
+      "concordance_n": 3922,
+      "top1": 0.6779704232534421,
+      "top1_n": 3922
+    },
+    "ig": {
+      "concordance": 0.6279284773568903,
+      "concordance_n": 3922,
+      "top1": 0.5033146353901071,
+      "top1_n": 3922
+    }
+  },
+  "paired_a_vs_ig": {
+    "concordance": {
+      "n": 3922,
+      "mean_difference": 0.15529477002284994,
+      "ci95": [
+        0.1447394734903753,
+        0.1659682453474074
+      ]
+    },
+    "top1": {
+      "n": 3922,
+      "mean_difference": 0.2480877103518613,
+      "ci95": [
+        0.2297233554309026,
+        0.26568077511473737
+      ]
+    }
+  },
+  "training": false,
+  "direction_shared": {
+    "n": 19093,
+    "mu": 0.8236002723511234,
+    "ig": 0.691981354423087
+  },
+  "ig_completeness_diagnostic": {
+    "mean_absolute_error": 0.5203207817413503,
+    "median_absolute_error": 0.3365877866744995
+  }
+}
+
+===== MOSEI IG SEED 42 =====
+[OK] All 19093 cached nodes matched
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5233.28it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+seed=42 | utterances=4/4483 | nodes=22 | max_error=1.788e-07
+seed=42 | utterances=204/4483 | nodes=725 | max_error=3.427e-06
+seed=42 | utterances=404/4483 | nodes=1505 | max_error=3.427e-06
+seed=42 | utterances=604/4483 | nodes=2278 | max_error=3.427e-06
+seed=42 | utterances=804/4483 | nodes=2994 | max_error=3.427e-06
+seed=42 | utterances=1004/4483 | nodes=3647 | max_error=3.427e-06
+seed=42 | utterances=1204/4483 | nodes=4414 | max_error=3.427e-06
+seed=42 | utterances=1404/4483 | nodes=5302 | max_error=3.427e-06
+seed=42 | utterances=1604/4483 | nodes=6100 | max_error=3.427e-06
+seed=42 | utterances=1804/4483 | nodes=6916 | max_error=3.427e-06
+seed=42 | utterances=2004/4483 | nodes=7835 | max_error=3.427e-06
+seed=42 | utterances=2204/4483 | nodes=8726 | max_error=3.427e-06
+seed=42 | utterances=2404/4483 | nodes=9655 | max_error=3.427e-06
+seed=42 | utterances=2604/4483 | nodes=10726 | max_error=3.427e-06
+seed=42 | utterances=2804/4483 | nodes=11682 | max_error=3.427e-06
+seed=42 | utterances=3004/4483 | nodes=12611 | max_error=3.427e-06
+seed=42 | utterances=3204/4483 | nodes=13507 | max_error=3.427e-06
+seed=42 | utterances=3404/4483 | nodes=14445 | max_error=3.427e-06
+seed=42 | utterances=3604/4483 | nodes=15242 | max_error=3.427e-06
+seed=42 | utterances=3804/4483 | nodes=16149 | max_error=3.427e-06
+seed=42 | utterances=4004/4483 | nodes=17007 | max_error=3.427e-06
+seed=42 | utterances=4204/4483 | nodes=17901 | max_error=3.427e-06
+seed=42 | utterances=4404/4483 | nodes=18767 | max_error=3.427e-06
+{
+  "seed": 42,
+  "test_utterances": 4659,
+  "utterances_with_nodes": 4483,
+  "ranking_utterances": 3922,
+  "nodes": 19093,
+  "max_reproduction_error": 3.427267074584961e-06,
+  "methods": {
+    "a": {
+      "concordance": 0.7944158025179112,
+      "concordance_n": 3922,
+      "top1": 0.7728199898011219,
+      "top1_n": 3922
+    },
+    "q": {
+      "concordance": 0.7944478763707399,
+      "concordance_n": 3922,
+      "top1": 0.7723525412204657,
+      "top1_n": 3922
+    },
+    "r": {
+      "concordance": 0.6640391102114187,
+      "concordance_n": 3922,
+      "top1": 0.5112187659357471,
+      "top1_n": 3922
+    },
+    "S": {
+      "concordance": 0.749875314887801,
+      "concordance_n": 3922,
+      "top1": 0.6820499745028047,
+      "top1_n": 3922
+    },
+    "occlusion": {
+      "concordance": 0.7377839781890837,
+      "concordance_n": 3922,
+      "top1": 0.7136664966853646,
+      "top1_n": 3922
+    },
+    "ig": {
+      "concordance": 0.658001107726413,
+      "concordance_n": 3922,
+      "top1": 0.5617032126466088,
+      "top1_n": 3922
+    }
+  },
+  "paired_a_vs_ig": {
+    "concordance": {
+      "n": 3922,
+      "mean_difference": 0.13641469479149834,
+      "ci95": [
+        0.12591043957296733,
+        0.1467408351371309
+      ]
+    },
+    "top1": {
+      "n": 3922,
+      "mean_difference": 0.211116777154513,
+      "ci95": [
+        0.19352371239163693,
+        0.22819989801121876
+      ]
+    }
+  },
+  "training": false,
+  "direction_shared": {
+    "n": 19093,
+    "mu": 0.8255905305609386,
+    "ig": 0.7131933169224323
+  },
+  "ig_completeness_diagnostic": {
+    "mean_absolute_error": 0.6317636381575895,
+    "median_absolute_error": 0.31184709072113037
+  }
+}
+
+===== MOSEI IG SEED 111 =====
+[OK] All 19093 cached nodes matched
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3774.50it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+seed=111 | utterances=4/4483 | nodes=22 | max_error=3.576e-07
+seed=111 | utterances=204/4483 | nodes=725 | max_error=1.431e-06
+seed=111 | utterances=404/4483 | nodes=1505 | max_error=2.265e-06
+seed=111 | utterances=604/4483 | nodes=2278 | max_error=2.265e-06
+seed=111 | utterances=804/4483 | nodes=2994 | max_error=2.414e-06
+seed=111 | utterances=1004/4483 | nodes=3647 | max_error=4.016e-06
+seed=111 | utterances=1204/4483 | nodes=4414 | max_error=4.016e-06
+seed=111 | utterances=1404/4483 | nodes=5302 | max_error=4.016e-06
+seed=111 | utterances=1604/4483 | nodes=6100 | max_error=4.016e-06
+seed=111 | utterances=1804/4483 | nodes=6916 | max_error=4.016e-06
+seed=111 | utterances=2004/4483 | nodes=7835 | max_error=4.016e-06
+seed=111 | utterances=2204/4483 | nodes=8726 | max_error=4.016e-06
+seed=111 | utterances=2404/4483 | nodes=9655 | max_error=4.016e-06
+seed=111 | utterances=2604/4483 | nodes=10726 | max_error=4.016e-06
+seed=111 | utterances=2804/4483 | nodes=11682 | max_error=4.016e-06
+seed=111 | utterances=3004/4483 | nodes=12611 | max_error=4.016e-06
+seed=111 | utterances=3204/4483 | nodes=13507 | max_error=4.016e-06
+seed=111 | utterances=3404/4483 | nodes=14445 | max_error=4.016e-06
+seed=111 | utterances=3604/4483 | nodes=15242 | max_error=4.016e-06
+seed=111 | utterances=3804/4483 | nodes=16149 | max_error=4.016e-06
+seed=111 | utterances=4004/4483 | nodes=17007 | max_error=4.016e-06
+seed=111 | utterances=4204/4483 | nodes=17901 | max_error=4.016e-06
+seed=111 | utterances=4404/4483 | nodes=18767 | max_error=4.016e-06
+{
+  "seed": 111,
+  "test_utterances": 4659,
+  "utterances_with_nodes": 4483,
+  "ranking_utterances": 3922,
+  "nodes": 19093,
+  "max_reproduction_error": 4.015862941741943e-06,
+  "methods": {
+    "a": {
+      "concordance": 0.7990487746897292,
+      "concordance_n": 3922,
+      "top1": 0.7863335033146354,
+      "top1_n": 3922
+    },
+    "q": {
+      "concordance": 0.7981647707396874,
+      "concordance_n": 3922,
+      "top1": 0.7845486996430393,
+      "top1_n": 3922
+    },
+    "r": {
+      "concordance": 0.6902699509150675,
+      "concordance_n": 3922,
+      "top1": 0.5284293727689954,
+      "top1_n": 3922
+    },
+    "S": {
+      "concordance": 0.7684105931650327,
+      "concordance_n": 3922,
+      "top1": 0.7176185619581846,
+      "top1_n": 3922
+    },
+    "occlusion": {
+      "concordance": 0.7237426522498664,
+      "concordance_n": 3922,
+      "top1": 0.691993880673126,
+      "top1_n": 3922
+    },
+    "ig": {
+      "concordance": 0.6493195483983497,
+      "concordance_n": 3922,
+      "top1": 0.5466598674145844,
+      "top1_n": 3922
+    }
+  },
+  "paired_a_vs_ig": {
+    "concordance": {
+      "n": 3922,
+      "mean_difference": 0.14972922629137947,
+      "ci95": [
+        0.13914707102158547,
+        0.15995018057878768
+      ]
+    },
+    "top1": {
+      "n": 3922,
+      "mean_difference": 0.239673635900051,
+      "ci95": [
+        0.22233554309026007,
+        0.25675675675675674
+      ]
+    }
+  },
+  "training": false,
+  "direction_shared": {
+    "n": 19093,
+    "mu": 0.8157963651600063,
+    "ig": 0.7075891688053213
+  },
+  "ig_completeness_diagnostic": {
+    "mean_absolute_error": 0.3553243423873376,
+    "median_absolute_error": 0.22097289562225342
+  }
+}
+
+===== MOSEI IG SEED 2026 =====
+[OK] All 19093 cached nodes matched
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5486.43it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+seed=2026 | utterances=4/4483 | nodes=22 | max_error=5.960e-07
+seed=2026 | utterances=204/4483 | nodes=725 | max_error=3.040e-06
+seed=2026 | utterances=404/4483 | nodes=1505 | max_error=3.040e-06
+seed=2026 | utterances=604/4483 | nodes=2278 | max_error=3.040e-06
+seed=2026 | utterances=804/4483 | nodes=2994 | max_error=7.018e-06
+seed=2026 | utterances=1004/4483 | nodes=3647 | max_error=7.018e-06
+seed=2026 | utterances=1204/4483 | nodes=4414 | max_error=7.018e-06
+seed=2026 | utterances=1404/4483 | nodes=5302 | max_error=7.018e-06
+seed=2026 | utterances=1604/4483 | nodes=6100 | max_error=7.018e-06
+seed=2026 | utterances=1804/4483 | nodes=6916 | max_error=7.018e-06
+seed=2026 | utterances=2004/4483 | nodes=7835 | max_error=7.018e-06
+seed=2026 | utterances=2204/4483 | nodes=8726 | max_error=7.018e-06
+seed=2026 | utterances=2404/4483 | nodes=9655 | max_error=7.018e-06
+seed=2026 | utterances=2604/4483 | nodes=10726 | max_error=7.018e-06
+seed=2026 | utterances=2804/4483 | nodes=11682 | max_error=7.018e-06
+seed=2026 | utterances=3004/4483 | nodes=12611 | max_error=7.018e-06
+seed=2026 | utterances=3204/4483 | nodes=13507 | max_error=7.018e-06
+seed=2026 | utterances=3404/4483 | nodes=14445 | max_error=7.018e-06
+seed=2026 | utterances=3604/4483 | nodes=15242 | max_error=7.018e-06
+seed=2026 | utterances=3804/4483 | nodes=16149 | max_error=7.018e-06
+seed=2026 | utterances=4004/4483 | nodes=17007 | max_error=7.018e-06
+seed=2026 | utterances=4204/4483 | nodes=17901 | max_error=7.018e-06
+seed=2026 | utterances=4404/4483 | nodes=18767 | max_error=7.018e-06
+{
+  "seed": 2026,
+  "test_utterances": 4659,
+  "utterances_with_nodes": 4483,
+  "ranking_utterances": 3922,
+  "nodes": 19093,
+  "max_reproduction_error": 7.018446922302246e-06,
+  "methods": {
+    "a": {
+      "concordance": 0.7778419918763981,
+      "concordance_n": 3922,
+      "top1": 0.7442631310555838,
+      "top1_n": 3922
+    },
+    "q": {
+      "concordance": 0.7776765636449321,
+      "concordance_n": 3922,
+      "top1": 0.7436681964983851,
+      "top1_n": 3922
+    },
+    "r": {
+      "concordance": 0.6544476247292562,
+      "concordance_n": 3922,
+      "top1": 0.4765425803161652,
+      "top1_n": 3922
+    },
+    "S": {
+      "concordance": 0.7294318791668959,
+      "concordance_n": 3922,
+      "top1": 0.6560428352881184,
+      "top1_n": 3922
+    },
+    "occlusion": {
+      "concordance": 0.7022733431251744,
+      "concordance_n": 3922,
+      "top1": 0.6593574706782254,
+      "top1_n": 3922
+    },
+    "ig": {
+      "concordance": 0.6306878201273317,
+      "concordance_n": 3922,
+      "top1": 0.5040795512493625,
+      "top1_n": 3922
+    }
+  },
+  "paired_a_vs_ig": {
+    "concordance": {
+      "n": 3922,
+      "mean_difference": 0.1471541717490663,
+      "ci95": [
+        0.13660128145103176,
+        0.15786506028459413
+      ]
+    },
+    "top1": {
+      "n": 3922,
+      "mean_difference": 0.24018357980622132,
+      "ci95": [
+        0.22233554309026007,
+        0.2575216726160122
+      ]
+    }
+  },
+  "training": false,
+  "direction_shared": {
+    "n": 19093,
+    "mu": 0.8065259519195517,
+    "ig": 0.6652176190226785
+  },
+  "ig_completeness_diagnostic": {
+    "mean_absolute_error": 0.5056428554194257,
+    "median_absolute_error": 0.3763343095779419
+  }
+}
+
+===== FINAL MOSEI IG COMPARISON =====
+a            concordance  0.788738 +/- 0.008483
+a            top1         0.763488 +/- 0.016774
+q            concordance  0.788500 +/- 0.008306
+q            top1         0.762774 +/- 0.016365
+r            concordance  0.666922 +/- 0.013759
+r            top1         0.498436 +/- 0.021035
+S            concordance  0.746078 +/- 0.014590
+S            top1         0.677477 +/- 0.024941
+occlusion    concordance  0.722063 +/- 0.013674
+occlusion    top1         0.686843 +/- 0.019997
+ig           concordance  0.637274 +/- 0.015725
+ig           top1         0.522743 +/- 0.029283
+
+===== PAIRED A VS IG =====
+1 {"concordance": {"n": 3922, "mean_difference": 0.16872814682470622, "ci95": [0.15837292315615012, 0.17927792526654904]}, "top1": {"n": 3922, "mean_difference": 0.26466088730239673, "ci95": [0.24681285058643548, 0.28276389597144314]}}
+12 {"concordance": {"n": 3922, "mean_difference": 0.15529477002284994, "ci95": [0.1447394734903753, 0.1659682453474074]}, "top1": {"n": 3922, "mean_difference": 0.2480877103518613, "ci95": [0.2297233554309026, 0.26568077511473737]}}
+42 {"concordance": {"n": 3922, "mean_difference": 0.13641469479149834, "ci95": [0.12591043957296733, 0.1467408351371309]}, "top1": {"n": 3922, "mean_difference": 0.211116777154513, "ci95": [0.19352371239163693, 0.22819989801121876]}}
+111 {"concordance": {"n": 3922, "mean_difference": 0.14972922629137947, "ci95": [0.13914707102158547, 0.15995018057878768]}, "top1": {"n": 3922, "mean_difference": 0.239673635900051, "ci95": [0.22233554309026007, 0.25675675675675674]}}
+2026 {"concordance": {"n": 3922, "mean_difference": 0.1471541717490663, "ci95": [0.13660128145103176, 0.15786506028459413]}, "top1": {"n": 3922, "mean_difference": 0.24018357980622132, "ci95": [0.22233554309026007, 0.2575216726160122]}}
+SAVED: /home/insuper/CSER-Net/outputs/final_review/mosei_ig_20261225_194633
+NO TRAINING OR MODEL SELECTION PERFORMED

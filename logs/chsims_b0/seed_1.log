@@ -1,0 +1,30 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5211.39it/s]
+epoch=001 train_loss=0.196471 val_mae=0.461239 val_corr=0.588384 val_acc2=0.793282
+epoch=002 train_loss=0.112297 val_mae=0.427174 val_corr=0.598569 val_acc2=0.798450
+epoch=003 train_loss=0.072251 val_mae=0.432847 val_corr=0.586782 val_acc2=0.762274
+epoch=004 train_loss=0.047498 val_mae=0.428926 val_corr=0.586973 val_acc2=0.782946
+epoch=005 train_loss=0.036700 val_mae=0.463546 val_corr=0.562552 val_acc2=0.749354
+epoch=006 train_loss=0.028475 val_mae=0.429637 val_corr=0.585983 val_acc2=0.780362
+epoch=007 train_loss=0.020933 val_mae=0.434244 val_corr=0.578369 val_acc2=0.770026
+
+BEST EPOCH: 2
+VALIDATION: {
+  "mae": 0.42717428886731923,
+  "corr": 0.5985685913583924,
+  "acc2_nonzero": 0.7984496124031008,
+  "f1_nonzero": 0.7935787096380394,
+  "acc2_all": 0.7390350877192983,
+  "f1_all": 0.7299899580601334,
+  "acc7": 0.6008771929824561
+}
+TEST: {
+  "mae": 0.4394677208580639,
+  "corr": 0.5818879605094032,
+  "acc2_nonzero": 0.7809278350515464,
+  "f1_nonzero": 0.7748930400392118,
+  "acc2_all": 0.6914660831509847,
+  "f1_all": 0.6753589790754394,
+  "acc7": 0.5754923413566739
+}
+DELTA SCALE: 0.09784789383411407
+OUTPUT: /home/insuper/CSER-Net/outputs/baseline_bert/chsims/seed_1

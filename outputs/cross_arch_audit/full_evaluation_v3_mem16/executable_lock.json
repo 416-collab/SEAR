@@ -1,0 +1,29 @@
+{
+  "status": "VERIFIED",
+  "protocol_sha256": "f72f77b6b6c0116c594645388ccd167ff0f9b323ace7f62c5ec709fb39c651aa",
+  "executables": {
+    "full_runner.py": "f759fc980d87a452e658d24eb933772a81acb24aa0ef3a35da35b77806b5fa2b",
+    "statistics_core.py": "c58fe506b60a60f0ab0999e366fc954d95265b41d59269ee24f0aea8c5c04e53",
+    "launch.sh": "bf9bc98ee383d8b5f4390e36085caf5d3ed18f18f1b62a78543a24614a77b5ff"
+  },
+  "validation_records": 54,
+  "verified_checkpoints": 27,
+  "timings": {
+    "sims": {
+      "records": 18,
+      "mean_base_seconds": 0.8389787160687976,
+      "mean_three_modality_ig_seconds": 15.069506003624863
+    },
+    "mosi": {
+      "records": 18,
+      "mean_base_seconds": 0.21476837827099693,
+      "mean_three_modality_ig_seconds": 7.7350827099548445
+    },
+    "mosei": {
+      "records": 18,
+      "mean_base_seconds": 0.5338610408620702,
+      "mean_three_modality_ig_seconds": 12.664248621505168
+    }
+  },
+  "elapsed_seconds": 2832.5191841050982
+}

@@ -1,0 +1,92 @@
+{
+  "per_seed": {
+    "1": {
+      "utterances": 3588,
+      "signed_interaction": {
+        "n": 3588,
+        "mean": 0.012151024415294786,
+        "median": 0.013657420873641968,
+        "std": 0.2036129488177889
+      },
+      "absolute_nonadditivity": {
+        "n": 3588,
+        "mean": 0.10709867628570023,
+        "median": 0.056591544300317764,
+        "std": 0.1735874342422471
+      },
+      "fraction_abs_interaction_ge_001": 0.8932552954292085,
+      "fraction_abs_interaction_ge_005": 0.540133779264214
+    },
+    "12": {
+      "utterances": 3588,
+      "signed_interaction": {
+        "n": 3588,
+        "mean": 0.010165010577762331,
+        "median": 0.008792713284492493,
+        "std": 0.22615038913649022
+      },
+      "absolute_nonadditivity": {
+        "n": 3588,
+        "mean": 0.11523944466338995,
+        "median": 0.05837823450565338,
+        "std": 0.19484230252208434
+      },
+      "fraction_abs_interaction_ge_001": 0.8899108138238573,
+      "fraction_abs_interaction_ge_005": 0.5518394648829431
+    },
+    "42": {
+      "utterances": 3588,
+      "signed_interaction": {
+        "n": 3588,
+        "mean": 0.006101974322218677,
+        "median": 0.0062659308314323425,
+        "std": 0.21152942357498095
+      },
+      "absolute_nonadditivity": {
+        "n": 3588,
+        "mean": 0.10870358141096581,
+        "median": 0.05245760828256607,
+        "std": 0.1815548915590568
+      },
+      "fraction_abs_interaction_ge_001": 0.8784838350055741,
+      "fraction_abs_interaction_ge_005": 0.5181159420289855
+    },
+    "111": {
+      "utterances": 3588,
+      "signed_interaction": {
+        "n": 3588,
+        "mean": 0.022518138725537942,
+        "median": 0.015697360038757324,
+        "std": 0.19959894258645994
+      },
+      "absolute_nonadditivity": {
+        "n": 3588,
+        "mean": 0.10729119976878129,
+        "median": 0.052553579211235046,
+        "std": 0.16980086886541954
+      },
+      "fraction_abs_interaction_ge_001": 0.8843366778149386,
+      "fraction_abs_interaction_ge_005": 0.5167224080267558
+    },
+    "2026": {
+      "utterances": 3588,
+      "signed_interaction": {
+        "n": 3588,
+        "mean": 0.03199212528000001,
+        "median": 0.024749833159148693,
+        "std": 0.23591116530465442
+      },
+      "absolute_nonadditivity": {
+        "n": 3588,
+        "mean": 0.12662421214423342,
+        "median": 0.06652411818504333,
+        "std": 0.20159290236631783
+      },
+      "fraction_abs_interaction_ge_001": 0.915273132664437,
+      "fraction_abs_interaction_ge_005": 0.605072463768116
+    }
+  },
+  "coverage_of_ranking_cohort": 0.9148393676695563,
+  "ranking": "raw attribution a",
+  "operator": "joint MASK, not physical deletion"
+}

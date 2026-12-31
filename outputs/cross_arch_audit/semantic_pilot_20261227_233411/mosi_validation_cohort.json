@@ -1,0 +1,5606 @@
+{
+  "report": {
+    "dataset": "mosi",
+    "validation_samples": 229,
+    "aligned_samples": 212,
+    "ranking_samples": 141,
+    "coalition_eligible": 138,
+    "excluded": {
+      "no_nodes": 17
+    }
+  },
+  "samples": [
+    {
+      "index": 0,
+      "id": "WKA5OygbEKI$_$20",
+      "text": "I DEFINITELY WILL BUY IT",
+      "nodes": [
+        [
+          2,
+          12,
+          [
+            2
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 1,
+      "id": "WKA5OygbEKI$_$21",
+      "text": "BUT UH IT WAS WORTH THE FREE MOVIE PASSES THAT I USED ON IT",
+      "nodes": [
+        [
+          14,
+          19,
+          [
+            5
+          ]
+        ],
+        [
+          24,
+          28,
+          [
+            7
+          ]
+        ],
+        [
+          29,
+          34,
+          [
+            8
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 2,
+      "id": "WKA5OygbEKI$_$22",
+      "text": "AND THANKS FOR LISTENING TO ME RAMBLE",
+      "nodes": [
+        [
+          4,
+          10,
+          [
+            2
+          ]
+        ],
+        [
+          31,
+          37,
+          [
+            7,
+            8
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 3,
+      "id": "WKA5OygbEKI$_$1",
+      "text": "UH I REALLY ENJOYED DOING THEM FOR THE PHILLY D MOVIE CLUB SO I THOUGHT OH WHY NOT",
+      "nodes": [
+        [
+          39,
+          53,
+          [
+            9,
+            10,
+            11,
+            12
+          ]
+        ],
+        [
+          54,
+          58,
+          [
+            13
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 4,
+      "id": "WKA5OygbEKI$_$3",
+      "text": "UM I I LIKED A LOT OF THE MOVIE",
+      "nodes": [
+        [
+          26,
+          31,
+          [
+            9
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 5,
+      "id": "WKA5OygbEKI$_$2",
+      "text": "UH RANGO IS A REALLY CUTE MOVIE",
+      "nodes": [
+        [
+          3,
+          8,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          21,
+          25,
+          [
+            7
+          ]
+        ],
+        [
+          26,
+          31,
+          [
+            8
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 6,
+      "id": "WKA5OygbEKI$_$5",
+      "text": "UM I PRETTY MUCH WILL GO SEE ANY MOVIE THAT KIND OF HAS AN INTERESTING PLOT IF HES IN IT",
+      "nodes": [
+        [
+          33,
+          38,
+          [
+            9
+          ]
+        ],
+        [
+          59,
+          70,
+          [
+            15
+          ]
+        ],
+        [
+          71,
+          75,
+          [
+            16
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 7,
+      "id": "WKA5OygbEKI$_$4",
+      "text": "I WILL ADMIT IM A BIG JOHNNY DEPP FAN",
+      "nodes": [
+        [
+          22,
+          37,
+          [
+            7,
+            8,
+            9,
+            10
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 8,
+      "id": "WKA5OygbEKI$_$7",
+      "text": "I MEAN CORPSE BRIDE HES REALLY GOOD IN CORPSE BRIDE",
+      "nodes": [
+        [
+          31,
+          35,
+          [
+            8
+          ]
+        ],
+        [
+          39,
+          45,
+          [
+            10
+          ]
+        ],
+        [
+          46,
+          51,
+          [
+            11
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 9,
+      "id": "WKA5OygbEKI$_$6",
+      "text": "UM ITS NOT HIS BEST",
+      "nodes": [
+        [
+          15,
+          19,
+          [
+            5
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 10,
+      "id": "WKA5OygbEKI$_$9",
+      "text": "WELL ITS A JOHNNY DEPP MOVIE SO ITS ENTERTAINING",
+      "nodes": [
+        [
+          11,
+          17,
+          [
+            4
+          ]
+        ],
+        [
+          18,
+          28,
+          [
+            5,
+            6,
+            7
+          ]
+        ],
+        [
+          36,
+          48,
+          [
+            10
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 11,
+      "id": "WKA5OygbEKI$_$8",
+      "text": "AND RANGO KIND OF FALLS INTO THAT",
+      "nodes": [
+        [
+          4,
+          9,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          10,
+          14,
+          [
+            4
+          ]
+        ],
+        [
+          18,
+          23,
+          [
+            6
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 14,
+      "id": "WKA5OygbEKI$_$13",
+      "text": "OH IT HAS SOME REALLY GOOD REFERENCES OF PAST JOHNNY DEPP FILMS IN IT LIKE WHILE THE CHAMELEONS GETTING BOUNCED ALONG THE HIGHWAY YOU RUN INTO HENRY S THOMPSON",
+      "nodes": [
+        [
+          22,
+          26,
+          [
+            6
+          ]
+        ],
+        [
+          27,
+          37,
+          [
+            7
+          ]
+        ],
+        [
+          41,
+          45,
+          [
+            9
+          ]
+        ],
+        [
+          46,
+          63,
+          [
+            10,
+            11,
+            12,
+            13
+          ]
+        ],
+        [
+          70,
+          74,
+          [
+            16
+          ]
+        ],
+        [
+          85,
+          95,
+          [
+            19,
+            20,
+            21,
+            22
+          ]
+        ],
+        [
+          104,
+          111,
+          [
+            24
+          ]
+        ],
+        [
+          122,
+          129,
+          [
+            27
+          ]
+        ],
+        [
+          143,
+          159,
+          [
+            31,
+            32,
+            33
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 15,
+      "id": "WKA5OygbEKI$_$12",
+      "text": "UNLESS YOU HAVE LITTLE KIDS TO BRING WITH YOU",
+      "nodes": [
+        [
+          23,
+          27,
+          [
+            5
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 16,
+      "id": "WKA5OygbEKI$_$15",
+      "text": "I MEAN JOHNNY DEPPS A WONDERFUL VOICE ACTOR SO UM HE HES I DO HES AN INCREDIBLE VOICE ACTOR",
+      "nodes": [
+        [
+          22,
+          31,
+          [
+            7
+          ]
+        ],
+        [
+          69,
+          79,
+          [
+            20
+          ]
+        ],
+        [
+          80,
+          91,
+          [
+            21,
+            22
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 17,
+      "id": "WKA5OygbEKI$_$14",
+      "text": "UH HES SUPER ENTERTAINING AS THE CHAMELEON",
+      "nodes": [
+        [
+          7,
+          12,
+          [
+            4
+          ]
+        ],
+        [
+          13,
+          25,
+          [
+            5
+          ]
+        ],
+        [
+          33,
+          42,
+          [
+            8,
+            9,
+            10
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 18,
+      "id": "WKA5OygbEKI$_$17",
+      "text": "AND BE THIS REALLY QUIRKY LITTLE CHAMELEON",
+      "nodes": [
+        [
+          26,
+          42,
+          [
+            7,
+            8,
+            9,
+            10
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 19,
+      "id": "WKA5OygbEKI$_$16",
+      "text": "LIKE THATS REALLY THE BEST PART OF THE MOVIE IS LISTENING TO HIM UH PULL OFF ALL THESE DIFFERENT VOICES",
+      "nodes": [
+        [
+          39,
+          44,
+          [
+            10
+          ]
+        ],
+        [
+          97,
+          103,
+          [
+            21
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 20,
+      "id": "WKA5OygbEKI$_$19",
+      "text": "BUT IF YOU DONT REALLY HAVE ANY SMALL FRIENDS UH THAT SOUNDED REALLY PERVERTED SMALL CHILDREN THAT YOU ARE RELATED TO UM TO TAKE TO THE MOVIES UH I WOULDNT GO SEE IT BY MYSELF",
+      "nodes": [
+        [
+          38,
+          45,
+          [
+            10
+          ]
+        ],
+        [
+          85,
+          93,
+          [
+            18
+          ]
+        ],
+        [
+          136,
+          142,
+          [
+            29
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 21,
+      "id": "WKA5OygbEKI$_$18",
+      "text": "UM I I WOULD YEAH I WOULD RECOMMEND IT IF YOU HAVE LITTLE KIDS",
+      "nodes": [
+        [
+          26,
+          35,
+          [
+            8
+          ]
+        ],
+        [
+          51,
+          62,
+          [
+            13,
+            14
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 22,
+      "id": "X3j2zQgwYgE$_$11",
+      "text": "OKAY AND NOW ITS LATE",
+      "nodes": [
+        [
+          17,
+          21,
+          [
+            5
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 23,
+      "id": "X3j2zQgwYgE$_$10",
+      "text": "CHUCKLE BE FOREWARNED LOW EXPECTATIONS",
+      "nodes": [
+        [
+          0,
+          7,
+          [
+            1
+          ]
+        ],
+        [
+          22,
+          25,
+          [
+            6
+          ]
+        ],
+        [
+          26,
+          38,
+          [
+            7
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 24,
+      "id": "X3j2zQgwYgE$_$1",
+      "text": "NOT GREAT",
+      "nodes": [
+        [
+          0,
+          9,
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 26,
+      "id": "X3j2zQgwYgE$_$2",
+      "text": "SIGH I REALLY THINK WHAT THIS WAS MISSING WAS THAT HUMOR AND THAT WIT THAT THAN THE OTHER SHREK MOVIES",
+      "nodes": [
+        [
+          0,
+          4,
+          [
+            1
+          ]
+        ],
+        [
+          51,
+          56,
+          [
+            11
+          ]
+        ],
+        [
+          66,
+          69,
+          [
+            14
+          ]
+        ],
+        [
+          96,
+          102,
+          [
+            21
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 28,
+      "id": "X3j2zQgwYgE$_$4",
+      "text": "ITS OKAY",
+      "nodes": [
+        [
+          4,
+          8,
+          [
+            2
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 29,
+      "id": "X3j2zQgwYgE$_$7",
+      "text": "THERE ARENT A LOT OF KIDS MOVIES OUT RIGHT NOW SO",
+      "nodes": [
+        [
+          21,
+          25,
+          [
+            7
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 31,
+      "id": "X3j2zQgwYgE$_$9",
+      "text": "BUT LACK YOU KNOW VERY LACKLUSTER",
+      "nodes": [
+        [
+          4,
+          8,
+          [
+            2
+          ]
+        ],
+        [
+          23,
+          33,
+          [
+            6,
+            7,
+            8
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 32,
+      "id": "X3j2zQgwYgE$_$8",
+      "text": "AND I GUESS NORMALLY SHREK IS FOR ADULTS",
+      "nodes": [
+        [
+          12,
+          20,
+          [
+            4
+          ]
+        ],
+        [
+          34,
+          40,
+          [
+            9
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 33,
+      "id": "ZAIRrfG22O0$_$1",
+      "text": "SAVE YOUR MONEY WAIT TIL IT COMES OUT ON RENTAL",
+      "nodes": [
+        [
+          10,
+          15,
+          [
+            3
+          ]
+        ],
+        [
+          41,
+          47,
+          [
+            10
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 34,
+      "id": "ZAIRrfG22O0$_$3",
+      "text": "THERE WERE A FEW FUNNY LINES",
+      "nodes": [
+        [
+          17,
+          28,
+          [
+            5,
+            6
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 35,
+      "id": "ZAIRrfG22O0$_$2",
+      "text": "FOR ME IT WAS A WASTE OF TIME",
+      "nodes": [
+        [
+          16,
+          21,
+          [
+            6
+          ]
+        ],
+        [
+          25,
+          29,
+          [
+            8
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 36,
+      "id": "ZAIRrfG22O0$_$5",
+      "text": "THE MOVIE THEATRE GAVE ME CREDIT TO A FUTURE MOVIE SO THAT I APPRECIATE IT",
+      "nodes": [
+        [
+          4,
+          9,
+          [
+            2
+          ]
+        ],
+        [
+          10,
+          17,
+          [
+            3
+          ]
+        ],
+        [
+          26,
+          32,
+          [
+            6
+          ]
+        ],
+        [
+          38,
+          44,
+          [
+            9
+          ]
+        ],
+        [
+          45,
+          50,
+          [
+            10
+          ]
+        ],
+        [
+          51,
+          71,
+          [
+            11,
+            12,
+            13,
+            14
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 37,
+      "id": "ZAIRrfG22O0$_$4",
+      "text": "BUT AFTER AN HOUR I JUST SAID ENOUGH I HAD TO WALK OUT",
+      "nodes": [
+        [
+          13,
+          17,
+          [
+            4
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 38,
+      "id": "ZAIRrfG22O0$_$7",
+      "text": "UH IF YOU DIDNT LIKE THAT TYPE OF MOVIE THEN I REALLY DONT THINK YOURE GONNA LIKE THIS AT ALL",
+      "nodes": [
+        [
+          16,
+          20,
+          [
+            6
+          ]
+        ],
+        [
+          26,
+          30,
+          [
+            8
+          ]
+        ],
+        [
+          34,
+          39,
+          [
+            10
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 39,
+      "id": "ZAIRrfG22O0$_$6",
+      "text": "UH IF YOU LIKE THE KIND OF MOVIE THAT BEN STILLER DID A NIGHT AT THE MUSEUM THEN YOU PROBABLY WOULD LIKE SOMETHING UH LIKE THIS",
+      "nodes": [
+        [
+          10,
+          14,
+          [
+            4
+          ]
+        ],
+        [
+          19,
+          23,
+          [
+            6
+          ]
+        ],
+        [
+          27,
+          32,
+          [
+            8
+          ]
+        ],
+        [
+          38,
+          49,
+          [
+            10,
+            11,
+            12
+          ]
+        ],
+        [
+          56,
+          61,
+          [
+            15
+          ]
+        ],
+        [
+          69,
+          75,
+          [
+            18
+          ]
+        ],
+        [
+          100,
+          104,
+          [
+            23
+          ]
+        ],
+        [
+          118,
+          122,
+          [
+            26
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 40,
+      "id": "ZAIRrfG22O0$_$9",
+      "text": "BUT UH THERES DEFINITELY FAR BETTER MOVIES THAT YOU CAN UH GO SEE THAN UM TONGUE CLICKING THAN ZOOKEEPER",
+      "nodes": [
+        [
+          29,
+          35,
+          [
+            7
+          ]
+        ],
+        [
+          36,
+          42,
+          [
+            8
+          ]
+        ],
+        [
+          74,
+          89,
+          [
+            17,
+            18
+          ]
+        ],
+        [
+          95,
+          104,
+          [
+            20,
+            21
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 41,
+      "id": "ZAIRrfG22O0$_$8",
+      "text": "AND YOURE BETTER OFF SAVING YOUR MONEY UH AND MAYBE RENTING IT WHEN IT COMES OUT ON UH VIDEO SO",
+      "nodes": [
+        [
+          10,
+          16,
+          [
+            4
+          ]
+        ],
+        [
+          33,
+          38,
+          [
+            8
+          ]
+        ],
+        [
+          87,
+          92,
+          [
+            21
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 42,
+      "id": "ZUXBRvtny7o$_$24",
+      "text": "THE PICTURE QUALITY WAS REALLY GREAT",
+      "nodes": [
+        [
+          4,
+          19,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          31,
+          36,
+          [
+            6
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 43,
+      "id": "ZUXBRvtny7o$_$25",
+      "text": "I WILL EVEN PICK UP THIS MOVIE ON BLURAY",
+      "nodes": [
+        [
+          25,
+          30,
+          [
+            7
+          ]
+        ],
+        [
+          34,
+          40,
+          [
+            9,
+            10
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 44,
+      "id": "ZUXBRvtny7o$_$26",
+      "text": "I WILL EVEN PICK UP THIS MOVIE ON BLURAY UM ANYWAYS UM THE MOVIE FOR ME IS THREE STARTS OUT OF FIVE STARS THREE SOLID STARS",
+      "nodes": [
+        [
+          25,
+          30,
+          [
+            7
+          ]
+        ],
+        [
+          59,
+          64,
+          [
+            16
+          ]
+        ],
+        [
+          81,
+          87,
+          [
+            21
+          ]
+        ],
+        [
+          112,
+          123,
+          [
+            27,
+            28
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 45,
+      "id": "ZUXBRvtny7o$_$27",
+      "text": "CAUSE I HAD A GOOD TIME",
+      "nodes": [
+        [
+          14,
+          18,
+          [
+            5
+          ]
+        ],
+        [
+          19,
+          23,
+          [
+            6
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 46,
+      "id": "ZUXBRvtny7o$_$20",
+      "text": "UM THE ENDING IS OPEN FOR A SEQUEL",
+      "nodes": [
+        [
+          7,
+          13,
+          [
+            3
+          ]
+        ],
+        [
+          17,
+          21,
+          [
+            5
+          ]
+        ],
+        [
+          28,
+          34,
+          [
+            8
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 47,
+      "id": "ZUXBRvtny7o$_$21",
+      "text": "AND UH I AM LOOKING FORWARD TO SEE A SEQUEL OF THIS MOVIE",
+      "nodes": [
+        [
+          37,
+          43,
+          [
+            10
+          ]
+        ],
+        [
+          52,
+          57,
+          [
+            13
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 48,
+      "id": "ZUXBRvtny7o$_$22",
+      "text": "BECAUSE I REALLY DIG THIS MOVIE",
+      "nodes": [
+        [
+          26,
+          31,
+          [
+            6
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 49,
+      "id": "ZUXBRvtny7o$_$23",
+      "text": "I REALLY DIG THIS MOVIE",
+      "nodes": [
+        [
+          18,
+          23,
+          [
+            5
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 50,
+      "id": "ZUXBRvtny7o$_$28",
+      "text": "AND UH THIS MOVIE I WAS NOT LOOKING FORWARD TO SEE THIS MOVIE",
+      "nodes": [
+        [
+          12,
+          17,
+          [
+            4
+          ]
+        ],
+        [
+          36,
+          43,
+          [
+            9
+          ]
+        ],
+        [
+          56,
+          61,
+          [
+            13
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 51,
+      "id": "ZUXBRvtny7o$_$29",
+      "text": "BUT IT WAS REALLY GOOD",
+      "nodes": [
+        [
+          18,
+          22,
+          [
+            5
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 52,
+      "id": "ZUXBRvtny7o$_$1",
+      "text": "NINE NINETY SCREENING PLUS I AM NUMBER FOUR YOU CANT GO WRONG WITH THAT",
+      "nodes": [
+        [
+          5,
+          11,
+          [
+            2
+          ]
+        ],
+        [
+          32,
+          38,
+          [
+            7
+          ]
+        ],
+        [
+          56,
+          61,
+          [
+            13
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 53,
+      "id": "ZUXBRvtny7o$_$3",
+      "text": "BUT I WENT AND I DIG THIS MOVIE",
+      "nodes": [
+        [
+          26,
+          31,
+          [
+            8
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 54,
+      "id": "ZUXBRvtny7o$_$2",
+      "text": "I WAS NOT LOOKING FORWARD TO SEE THIS MOVIE",
+      "nodes": [
+        [
+          38,
+          43,
+          [
+            9
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 55,
+      "id": "ZUXBRvtny7o$_$5",
+      "text": "PLUS I HAD A GOOD TIME",
+      "nodes": [
+        [
+          13,
+          17,
+          [
+            5
+          ]
+        ],
+        [
+          18,
+          22,
+          [
+            6
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 56,
+      "id": "ZUXBRvtny7o$_$4",
+      "text": "I WAS HAPPY TO SEE IT",
+      "nodes": [
+        [
+          6,
+          11,
+          [
+            3
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 57,
+      "id": "ZUXBRvtny7o$_$7",
+      "text": "THE SOUNDTRACK IS GOOD ITS REALLY GOOD SOME REALLY GREAT SONGS",
+      "nodes": [
+        [
+          4,
+          14,
+          [
+            2
+          ]
+        ],
+        [
+          18,
+          22,
+          [
+            4
+          ]
+        ],
+        [
+          34,
+          38,
+          [
+            7
+          ]
+        ],
+        [
+          51,
+          56,
+          [
+            10
+          ]
+        ],
+        [
+          57,
+          62,
+          [
+            11
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 58,
+      "id": "ZUXBRvtny7o$_$6",
+      "text": "IM WANTING TO TALK ABOUT THE GOOD THINGS ABOUT THIS MOVIE",
+      "nodes": [
+        [
+          3,
+          10,
+          [
+            2
+          ]
+        ],
+        [
+          14,
+          18,
+          [
+            4
+          ]
+        ],
+        [
+          29,
+          33,
+          [
+            7
+          ]
+        ],
+        [
+          52,
+          57,
+          [
+            11
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 59,
+      "id": "ZUXBRvtny7o$_$9",
+      "text": "UM ANYWAYS THE MUSIC IS GOOD",
+      "nodes": [
+        [
+          15,
+          20,
+          [
+            5
+          ]
+        ],
+        [
+          24,
+          28,
+          [
+            7
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 60,
+      "id": "ZUXBRvtny7o$_$8",
+      "text": "AND THE BEST THING ABOUT THAT IS THAT ALL TWO SONGS UM WELL NOT ALL OF THEM BUT SOME OF THE SONGS ARE NOT WELL WELL CONNECTED WITH THE SCENES",
+      "nodes": [
+        [
+          92,
+          97,
+          [
+            22
+          ]
+        ],
+        [
+          135,
+          141,
+          [
+            30
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 61,
+      "id": "ZUXBRvtny7o$_$11",
+      "text": "I REALLY DIG THE SPECIAL EFFECTS OF THIS MOVIE",
+      "nodes": [
+        [
+          17,
+          24,
+          [
+            5
+          ]
+        ],
+        [
+          25,
+          32,
+          [
+            6
+          ]
+        ],
+        [
+          41,
+          46,
+          [
+            9
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 62,
+      "id": "ZUXBRvtny7o$_$10",
+      "text": "ITS STUTTERING THAT IS A GOOD THING",
+      "nodes": [
+        [
+          4,
+          14,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          25,
+          29,
+          [
+            7
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 63,
+      "id": "ZUXBRvtny7o$_$13",
+      "text": "AMAZING SPECIAL EFFECTS",
+      "nodes": [
+        [
+          0,
+          7,
+          [
+            1
+          ]
+        ],
+        [
+          8,
+          15,
+          [
+            2
+          ]
+        ],
+        [
+          16,
+          23,
+          [
+            3
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 64,
+      "id": "ZUXBRvtny7o$_$12",
+      "text": "LIKE IN THE MIDDLE OF THE MOVIE IT STARTS WITH REALLY GREAT ACTION SEQUENCES",
+      "nodes": [
+        [
+          0,
+          4,
+          [
+            1
+          ]
+        ],
+        [
+          12,
+          18,
+          [
+            4
+          ]
+        ],
+        [
+          26,
+          31,
+          [
+            7
+          ]
+        ],
+        [
+          54,
+          59,
+          [
+            12
+          ]
+        ],
+        [
+          60,
+          76,
+          [
+            13,
+            14
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 65,
+      "id": "ZUXBRvtny7o$_$15",
+      "text": "ITS IT WAS MY FAVORITE PART OF THE MOVIE",
+      "nodes": [
+        [
+          14,
+          22,
+          [
+            5
+          ]
+        ],
+        [
+          35,
+          40,
+          [
+            9
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 66,
+      "id": "ZUXBRvtny7o$_$14",
+      "text": "AND THE ENDING WAS REALLY REALLY GREAT TOO",
+      "nodes": [
+        [
+          8,
+          14,
+          [
+            3
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 67,
+      "id": "ZUXBRvtny7o$_$17",
+      "text": "I MEAN THE BLOOD IS LIKE TWILIGHT WITH SOME SCIFI WITH SOME ACTION AND WITH LIKABLE CHARACTERS AND THAT THAT IS IMPORTANT GUYS",
+      "nodes": [
+        [
+          11,
+          16,
+          [
+            4
+          ]
+        ],
+        [
+          25,
+          33,
+          [
+            7
+          ]
+        ],
+        [
+          44,
+          49,
+          [
+            10,
+            11
+          ]
+        ],
+        [
+          60,
+          66,
+          [
+            14
+          ]
+        ],
+        [
+          76,
+          94,
+          [
+            17,
+            18,
+            19,
+            20
+          ]
+        ],
+        [
+          112,
+          121,
+          [
+            25
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 68,
+      "id": "ZUXBRvtny7o$_$16",
+      "text": "THE MAIN PROBLEM OF THIS MOVIE IS THAT THIS MOVIE IS SO CHEESY",
+      "nodes": [
+        [
+          4,
+          8,
+          [
+            2
+          ]
+        ],
+        [
+          9,
+          16,
+          [
+            3
+          ]
+        ],
+        [
+          25,
+          30,
+          [
+            6
+          ]
+        ],
+        [
+          44,
+          49,
+          [
+            10
+          ]
+        ],
+        [
+          56,
+          62,
+          [
+            13,
+            14,
+            15
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 69,
+      "id": "ZUXBRvtny7o$_$19",
+      "text": "NOT LIKE THE CHARACTERS OF OF TWILIGHT",
+      "nodes": [
+        [
+          0,
+          8,
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          13,
+          23,
+          [
+            4
+          ]
+        ],
+        [
+          30,
+          38,
+          [
+            7
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 70,
+      "id": "ZUXBRvtny7o$_$18",
+      "text": "THE CHARACTERS OF I AM NUMBER FOUR ARE LIKABLE",
+      "nodes": [
+        [
+          4,
+          14,
+          [
+            2
+          ]
+        ],
+        [
+          23,
+          29,
+          [
+            6
+          ]
+        ],
+        [
+          39,
+          46,
+          [
+            9,
+            10,
+            11
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 71,
+      "id": "ZUXBRvtny7o$_$31",
+      "text": "THE LIKABLE CHARACTERS MAKE THIS MOVIE A REALLY GOOD MOVIE",
+      "nodes": [
+        [
+          4,
+          22,
+          [
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        [
+          33,
+          38,
+          [
+            8
+          ]
+        ],
+        [
+          48,
+          52,
+          [
+            11
+          ]
+        ],
+        [
+          53,
+          58,
+          [
+            12
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 72,
+      "id": "ZUXBRvtny7o$_$30",
+      "text": "THE ACTING IS ITS NORMAL ITS NOT BAD ITS NOT BAD AT ALL",
+      "nodes": [
+        [
+          4,
+          10,
+          [
+            2
+          ]
+        ],
+        [
+          18,
+          24,
+          [
+            5
+          ]
+        ],
+        [
+          29,
+          36,
+          [
+            7,
+            8
+          ]
+        ],
+        [
+          41,
+          48,
+          [
+            10,
+            11
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 73,
+      "id": "ZUXBRvtny7o$_$34",
+      "text": "SO YEAH IF YOU WANT TO HAVE FUN THIS WEEKEND GO WATCH IT WATCH THIS MOVIE",
+      "nodes": [
+        [
+          28,
+          31,
+          [
+            8
+          ]
+        ],
+        [
+          68,
+          73,
+          [
+            16
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 74,
+      "id": "ZUXBRvtny7o$_$33",
+      "text": "CAUSE ITS WORTH IT",
+      "nodes": [
+        [
+          10,
+          15,
+          [
+            3
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 75,
+      "id": "ZUXBRvtny7o$_$32",
+      "text": "IM WILLING TO GO WITH FRIENDS ALONE WITH FAMILY TO WATCH ON A RAINY DAY AND IF YOU CAN WATCH IT AT HALF PRICE AT A MIDNIGHT SHOW SCREENING",
+      "nodes": [
+        [
+          3,
+          10,
+          [
+            2
+          ]
+        ],
+        [
+          22,
+          29,
+          [
+            6
+          ]
+        ],
+        [
+          41,
+          47,
+          [
+            9
+          ]
+        ],
+        [
+          62,
+          67,
+          [
+            14
+          ]
+        ],
+        [
+          68,
+          71,
+          [
+            15
+          ]
+        ],
+        [
+          99,
+          103,
+          [
+            23
+          ]
+        ],
+        [
+          104,
+          109,
+          [
+            24
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 76,
+      "id": "_dI--eQ6qVU$_$24",
+      "text": "BUT THEY TOOK A NEW SPIN ON IT",
+      "nodes": [
+        [
+          20,
+          24,
+          [
+            6
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 77,
+      "id": "_dI--eQ6qVU$_$25",
+      "text": "AND I JUST LOVED IT",
+      "nodes": [
+        [
+          11,
+          16,
+          [
+            4
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 78,
+      "id": "_dI--eQ6qVU$_$26",
+      "text": "AND I FEEL LIKE EVEN THOUGH THE FIGHTING SEQUENCES WERE A LITTLE BIT LONG IN SOME PLACES T",
+      "nodes": [
+        [
+          32,
+          50,
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          82,
+          90,
+          [
+            17,
+            18
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 79,
+      "id": "_dI--eQ6qVU$_$27",
+      "text": "SO I MEANT IF I WAS WEARING 3D GLASSES AND WAS SEEING THIS IN 3D I WOULDVE ENJOYED IT A LOT MORE",
+      "nodes": [
+        [
+          28,
+          30,
+          [
+            8
+          ]
+        ],
+        [
+          31,
+          38,
+          [
+            9
+          ]
+        ],
+        [
+          62,
+          64,
+          [
+            15
+          ]
+        ],
+        [
+          67,
+          74,
+          [
+            17,
+            18
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 81,
+      "id": "_dI--eQ6qVU$_$21",
+      "text": "IT ENGAGES THE AUDIENCE MORE",
+      "nodes": [
+        [
+          15,
+          23,
+          [
+            4
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 82,
+      "id": "_dI--eQ6qVU$_$22",
+      "text": "AND I JUST REALLY ENJOYED IT",
+      "nodes": [
+        [
+          18,
+          25,
+          [
+            5
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 83,
+      "id": "_dI--eQ6qVU$_$23",
+      "text": "THE GREEN HORNET DID SOMETHING SIMILAR",
+      "nodes": [
+        [
+          4,
+          9,
+          [
+            2
+          ]
+        ],
+        [
+          10,
+          16,
+          [
+            3
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 84,
+      "id": "_dI--eQ6qVU$_$28",
+      "text": "AND I WOULD WANT THE SEQUENCES TO BE EVEN LONGER RATHER THAN SHORTER",
+      "nodes": [
+        [
+          21,
+          30,
+          [
+            6
+          ]
+        ],
+        [
+          61,
+          68,
+          [
+            13
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 85,
+      "id": "_dI--eQ6qVU$_$1",
+      "text": "BUT I CAN SAFELY ASSURE YOU THAT EVEN IF THEY DIDNT IT WOULD STILL BE A HIT",
+      "nodes": [
+        [
+          72,
+          75,
+          [
+            18
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 86,
+      "id": "_dI--eQ6qVU$_$3",
+      "text": "I DONT KNOW IF FANS OF THE COMIC WOULD BE AS INCLINED TO SAY THE SAME BECAUSE I DONT KNOW HOW MUCH IT DIFFERS FROM THE COMIC OR RADIO PROGRAM THAT PEOPLE LIKE SO MUCH",
+      "nodes": [
+        [
+          15,
+          19,
+          [
+            6
+          ]
+        ],
+        [
+          27,
+          32,
+          [
+            9
+          ]
+        ],
+        [
+          45,
+          53,
+          [
+            13
+          ]
+        ],
+        [
+          134,
+          141,
+          [
+            32
+          ]
+        ],
+        [
+          154,
+          158,
+          [
+            35
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 87,
+      "id": "_dI--eQ6qVU$_$2",
+      "text": "AND I LOVED IT",
+      "nodes": [
+        [
+          6,
+          11,
+          [
+            3
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 88,
+      "id": "_dI--eQ6qVU$_$5",
+      "text": "AND I WOULD TELL YOU RIGHT NOW IT WAS HILARIOUS",
+      "nodes": [
+        [
+          38,
+          47,
+          [
+            10
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 89,
+      "id": "_dI--eQ6qVU$_$4",
+      "text": "BUT JUST GOING INTO THIS A AS AN OBSERVER AND SOMEONE WHO HAS NO IDEA IT WAS A FANTASTIC FILM IT WAS SO MUCH FUN",
+      "nodes": [
+        [
+          33,
+          41,
+          [
+            9
+          ]
+        ],
+        [
+          65,
+          69,
+          [
+            15
+          ]
+        ],
+        [
+          79,
+          88,
+          [
+            19
+          ]
+        ],
+        [
+          89,
+          93,
+          [
+            20
+          ]
+        ],
+        [
+          109,
+          112,
+          [
+            25
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 90,
+      "id": "_dI--eQ6qVU$_$7",
+      "text": "AND MOST OF YOU KNOW HES A PRETTY FUNNY GUY",
+      "nodes": [
+        [
+          27,
+          33,
+          [
+            9
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 92,
+      "id": "_dI--eQ6qVU$_$9",
+      "text": "SO THAT DOESNT SURPRISE ME",
+      "nodes": [
+        [
+          0,
+          23,
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 93,
+      "id": "_dI--eQ6qVU$_$8",
+      "text": "AND HE FUNNIED UP THIS MOVIE BIG TIME TOTALLY",
+      "nodes": [
+        [
+          23,
+          28,
+          [
+            8
+          ]
+        ],
+        [
+          33,
+          45,
+          [
+            10,
+            11
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 94,
+      "id": "_dI--eQ6qVU$_$11",
+      "text": "I FEEL LIKE IF THEY WOUDLNT HAVE INSERTED THE HUMOR INTO THIS MOVIE IT WOULDVE BEEN JUST TOO SERIOUS AND KIND OF BORING IN A SENSE",
+      "nodes": [
+        [
+          20,
+          27,
+          [
+            6,
+            7,
+            8,
+            9
+          ]
+        ],
+        [
+          46,
+          51,
+          [
+            13
+          ]
+        ],
+        [
+          62,
+          67,
+          [
+            16
+          ]
+        ],
+        [
+          71,
+          78,
+          [
+            18,
+            19
+          ]
+        ],
+        [
+          113,
+          119,
+          [
+            27
+          ]
+        ],
+        [
+          125,
+          130,
+          [
+            30
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 95,
+      "id": "_dI--eQ6qVU$_$10",
+      "text": "AND THE HUMOR IT WAS KIND OF NECESSARY",
+      "nodes": [
+        [
+          8,
+          13,
+          [
+            3
+          ]
+        ],
+        [
+          29,
+          38,
+          [
+            8
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 96,
+      "id": "_dI--eQ6qVU$_$13",
+      "text": "AND THE ACTION SEQUENCES IN THIS MOVIE ARE TENSED",
+      "nodes": [
+        [
+          8,
+          24,
+          [
+            3,
+            4
+          ]
+        ],
+        [
+          33,
+          38,
+          [
+            7
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 98,
+      "id": "_dI--eQ6qVU$_$15",
+      "text": "WHEN THEY JUST COME UP WITH THESE TOTALLY COMPLETELY NEW STYLIZED WAYS OF DEVELOPING ACTION SEQUENCES",
+      "nodes": [
+        [
+          85,
+          101,
+          [
+            15,
+            16
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 99,
+      "id": "_dI--eQ6qVU$_$14",
+      "text": "I LOVE WHEN PEOPLE DO THIS",
+      "nodes": [
+        [
+          2,
+          6,
+          [
+            2
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 101,
+      "id": "_dI--eQ6qVU$_$16",
+      "text": "COZ SURE ITS FUN TO SEE A SUPER HERO GO ROUND AND KICK BAD GUY BUTT YOU KNOW PUNCH KICK WHATEVER BAM",
+      "nodes": [
+        [
+          13,
+          16,
+          [
+            5
+          ]
+        ],
+        [
+          26,
+          31,
+          [
+            9
+          ]
+        ],
+        [
+          40,
+          45,
+          [
+            12
+          ]
+        ],
+        [
+          55,
+          67,
+          [
+            15,
+            16,
+            17
+          ]
+        ],
+        [
+          97,
+          100,
+          [
+            23
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 102,
+      "id": "_dI--eQ6qVU$_$19",
+      "text": "THAT MAKES IT MORE VISUALLY TRULY APPEALING",
+      "nodes": [
+        [
+          34,
+          43,
+          [
+            7
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 103,
+      "id": "_dI--eQ6qVU$_$18",
+      "text": "AND ADD SOMETHING LIKE AN EXTRA SPARK IN THERE",
+      "nodes": [
+        [
+          26,
+          37,
+          [
+            6,
+            7
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 104,
+      "id": "aiEXnCPZubE$_$24",
+      "text": "THE ACTING COULD BE BETTER AND IS VERY MEDIO",
+      "nodes": [
+        [
+          4,
+          10,
+          [
+            2
+          ]
+        ],
+        [
+          20,
+          26,
+          [
+            5
+          ]
+        ],
+        [
+          34,
+          44,
+          [
+            8,
+            9,
+            10
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 105,
+      "id": "aiEXnCPZubE$_$25",
+      "text": "THERE IS SOME SORT OF GREATNESS TO SUCKER PUNCH THOUGH",
+      "nodes": [
+        [
+          14,
+          18,
+          [
+            4
+          ]
+        ],
+        [
+          22,
+          31,
+          [
+            6,
+            7
+          ]
+        ],
+        [
+          42,
+          47,
+          [
+            10
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 106,
+      "id": "aiEXnCPZubE$_$26",
+      "text": "FIRST THE VISUAL EFFECTS HERE ARE STELLAR",
+      "nodes": [
+        [
+          10,
+          16,
+          [
+            3
+          ]
+        ],
+        [
+          17,
+          24,
+          [
+            4
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 107,
+      "id": "aiEXnCPZubE$_$27",
+      "text": "THEY ARE UNIQUE",
+      "nodes": [
+        [
+          9,
+          15,
+          [
+            3
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 108,
+      "id": "aiEXnCPZubE$_$20",
+      "text": "BUT THEY YOU KNOW THEY THEY BRING NOTHING TO THIS TABLE",
+      "nodes": [
+        [
+          50,
+          55,
+          [
+            11
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 109,
+      "id": "aiEXnCPZubE$_$21",
+      "text": "AND WHICH HURTS THE FILM DRASTICALLY",
+      "nodes": [
+        [
+          20,
+          36,
+          [
+            5,
+            6
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 110,
+      "id": "aiEXnCPZubE$_$22",
+      "text": "BECAUSE THEY ARE INTERESTING CHARACTERS",
+      "nodes": [
+        [
+          17,
+          28,
+          [
+            4
+          ]
+        ],
+        [
+          29,
+          39,
+          [
+            5
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 111,
+      "id": "aiEXnCPZubE$_$23",
+      "text": "AND COULD HAVE INTERESTING BACK STORIES",
+      "nodes": [
+        [
+          15,
+          26,
+          [
+            4
+          ]
+        ],
+        [
+          32,
+          39,
+          [
+            6
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 112,
+      "id": "aiEXnCPZubE$_$28",
+      "text": "INCREDIBLE ICANDY",
+      "nodes": [
+        [
+          0,
+          10,
+          [
+            1
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 113,
+      "id": "aiEXnCPZubE$_$29",
+      "text": "AND JUST OVERALL SUPERB",
+      "nodes": [
+        [
+          9,
+          16,
+          [
+            3
+          ]
+        ],
+        [
+          17,
+          23,
+          [
+            4
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 114,
+      "id": "aiEXnCPZubE$_$1",
+      "text": "BROWNING IS MEDIOCRE ROLE",
+      "nodes": [
+        [
+          0,
+          8,
+          [
+            1
+          ]
+        ],
+        [
+          12,
+          25,
+          [
+            3,
+            4,
+            5,
+            6
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 116,
+      "id": "aiEXnCPZubE$_$2",
+      "text": "THERES NEVER A FEELING OF STAR QUALITY WITH HER",
+      "nodes": [
+        [
+          15,
+          22,
+          [
+            5
+          ]
+        ],
+        [
+          26,
+          38,
+          [
+            7,
+            8
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 117,
+      "id": "aiEXnCPZubE$_$5",
+      "text": "LIKE THE AVERAGE HORROR FILM THE UNINVITED",
+      "nodes": [
+        [
+          9,
+          16,
+          [
+            3
+          ]
+        ],
+        [
+          17,
+          28,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          33,
+          42,
+          [
+            7,
+            8,
+            9,
+            10
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 118,
+      "id": "aiEXnCPZubE$_$4",
+      "text": "BUT QUITE FRANKLY SHE IS IMPLAUSIBLE",
+      "nodes": [
+        [
+          25,
+          36,
+          [
+            6,
+            7,
+            8
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 119,
+      "id": "aiEXnCPZubE$_$7",
+      "text": "AND I DONT KNOW WHY PEOPLE ARE HATING ON THE FILM BECAUSE I REALLY DO LOVE IT",
+      "nodes": [
+        [
+          45,
+          49,
+          [
+            12
+          ]
+        ],
+        [
+          70,
+          74,
+          [
+            17
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 120,
+      "id": "aiEXnCPZubE$_$6",
+      "text": "AND VISUALLY STUNNING",
+      "nodes": [
+        [
+          4,
+          12,
+          [
+            2
+          ]
+        ],
+        [
+          13,
+          21,
+          [
+            3
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 121,
+      "id": "aiEXnCPZubE$_$9",
+      "text": "AND IS UPSTAGED BY MANY OTHER PERFORMANCES IN THE FILM",
+      "nodes": [
+        [
+          30,
+          42,
+          [
+            9
+          ]
+        ],
+        [
+          50,
+          54,
+          [
+            12
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 122,
+      "id": "aiEXnCPZubE$_$8",
+      "text": "OVERALL BROWNING IS JUST FAILS TO DELIVER",
+      "nodes": [
+        [
+          0,
+          7,
+          [
+            1
+          ]
+        ],
+        [
+          8,
+          16,
+          [
+            2
+          ]
+        ],
+        [
+          25,
+          30,
+          [
+            5
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 123,
+      "id": "aiEXnCPZubE$_$11",
+      "text": "THE HITS INCLUDE OSCAR ISAAK AS THE MAIN VILLAIN LIKE I SAID BLUE JENA MALONE IS THE SOFT SPOKEN ROCKET AND THE STEALING ABBY CORNISH IS SWEET PEA A TROUBLED AND RELUCTANT YOUNG WOMAN IN THE PACK",
+      "nodes": [
+        [
+          4,
+          16,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          17,
+          22,
+          [
+            4
+          ]
+        ],
+        [
+          36,
+          40,
+          [
+            9
+          ]
+        ],
+        [
+          41,
+          48,
+          [
+            10
+          ]
+        ],
+        [
+          61,
+          77,
+          [
+            14,
+            15,
+            16
+          ]
+        ],
+        [
+          85,
+          89,
+          [
+            19
+          ]
+        ],
+        [
+          90,
+          103,
+          [
+            20,
+            21
+          ]
+        ],
+        [
+          112,
+          133,
+          [
+            24,
+            25,
+            26
+          ]
+        ],
+        [
+          137,
+          142,
+          [
+            28
+          ]
+        ],
+        [
+          149,
+          157,
+          [
+            31
+          ]
+        ],
+        [
+          172,
+          177,
+          [
+            34
+          ]
+        ],
+        [
+          178,
+          183,
+          [
+            35
+          ]
+        ],
+        [
+          191,
+          195,
+          [
+            38
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 124,
+      "id": "aiEXnCPZubE$_$10",
+      "text": "THE SUPPORTING CAST IS EITHER HIT OR MISS",
+      "nodes": [
+        [
+          15,
+          19,
+          [
+            3
+          ]
+        ],
+        [
+          30,
+          33,
+          [
+            6
+          ]
+        ],
+        [
+          37,
+          41,
+          [
+            8
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 125,
+      "id": "aiEXnCPZubE$_$13",
+      "text": "WHO DOESNT HAVE ANY PRESENTS OR GREATNESS AT ALL",
+      "nodes": [
+        [
+          20,
+          28,
+          [
+            6
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 126,
+      "id": "aiEXnCPZubE$_$12",
+      "text": "THE MISSES INCLUDE YOU KNOW VANESSA HUDGENS",
+      "nodes": [
+        [
+          4,
+          10,
+          [
+            2
+          ]
+        ],
+        [
+          28,
+          35,
+          [
+            6
+          ]
+        ],
+        [
+          36,
+          43,
+          [
+            7,
+            8,
+            9
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 127,
+      "id": "aiEXnCPZubE$_$15",
+      "text": "WHOS ACCENT IS SO AWEFUL",
+      "nodes": [
+        [
+          0,
+          11,
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          18,
+          24,
+          [
+            6,
+            7
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 128,
+      "id": "aiEXnCPZubE$_$14",
+      "text": "AND THE OTHER HORRIBLE I MEAN ABSOLUTELY ATROCIOUS CARLA GUGINO AS DOCTOR VERA GORSKI",
+      "nodes": [
+        [
+          14,
+          22,
+          [
+            4
+          ]
+        ],
+        [
+          41,
+          50,
+          [
+            8,
+            9,
+            10
+          ]
+        ],
+        [
+          51,
+          63,
+          [
+            11,
+            12,
+            13,
+            14
+          ]
+        ],
+        [
+          67,
+          85,
+          [
+            16,
+            17,
+            18,
+            19,
+            20
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 129,
+      "id": "aiEXnCPZubE$_$17",
+      "text": "AND HER CHARACTER IS ALSO UNDEVELOPED AND WEAK",
+      "nodes": [
+        [
+          8,
+          17,
+          [
+            3
+          ]
+        ],
+        [
+          26,
+          37,
+          [
+            6
+          ]
+        ],
+        [
+          42,
+          46,
+          [
+            8
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 130,
+      "id": "aiEXnCPZubE$_$16",
+      "text": "AND WHOS IS RIDICULOUS",
+      "nodes": [
+        [
+          4,
+          8,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          12,
+          22,
+          [
+            5
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 131,
+      "id": "aiEXnCPZubE$_$19",
+      "text": "AND THEY COULD HAVE GREAT BACK STORIES",
+      "nodes": [
+        [
+          20,
+          25,
+          [
+            5
+          ]
+        ],
+        [
+          31,
+          38,
+          [
+            7
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 132,
+      "id": "aiEXnCPZubE$_$18",
+      "text": "JON HAMM AND SCOTT GLENN COULD BRING YOU KNOW THEY COULD BE INTERESTING CHARACTERS",
+      "nodes": [
+        [
+          0,
+          8,
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          13,
+          24,
+          [
+            5,
+            6
+          ]
+        ],
+        [
+          60,
+          71,
+          [
+            14
+          ]
+        ],
+        [
+          72,
+          82,
+          [
+            15
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 133,
+      "id": "aiEXnCPZubE$_$30",
+      "text": "AND THE ACTION IN THE MOVIE IS SO WELL USED",
+      "nodes": [
+        [
+          8,
+          14,
+          [
+            3
+          ]
+        ],
+        [
+          22,
+          27,
+          [
+            6
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 134,
+      "id": "atnd_PF-Lbs$_$11",
+      "text": "NOW LET JUST GET INTO TWO THINGS THAT WILL POSSIBLY ATTRACT YOU TO THIS FILM THE VIOLENCE AND THE 3D",
+      "nodes": [
+        [
+          72,
+          76,
+          [
+            15
+          ]
+        ],
+        [
+          81,
+          89,
+          [
+            17
+          ]
+        ],
+        [
+          98,
+          100,
+          [
+            20
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 136,
+      "id": "atnd_PF-Lbs$_$13",
+      "text": "THE VIOLENCE HERE IS PRETTY BAD",
+      "nodes": [
+        [
+          4,
+          12,
+          [
+            2
+          ]
+        ],
+        [
+          21,
+          27,
+          [
+            5
+          ]
+        ],
+        [
+          28,
+          31,
+          [
+            6
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 137,
+      "id": "atnd_PF-Lbs$_$12",
+      "text": "VIEWERS PLEASE RESIST FROM THESE TWO",
+      "nodes": [
+        [
+          0,
+          7,
+          [
+            1
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 138,
+      "id": "atnd_PF-Lbs$_$15",
+      "text": "THE TIRE DECAPITATION MIGHT NOT SOUND ALL THAT UNIQUE",
+      "nodes": [
+        [
+          4,
+          21,
+          [
+            2,
+            3,
+            4,
+            5
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 139,
+      "id": "atnd_PF-Lbs$_$14",
+      "text": "THERERE ABOUT TWO CREATIVE SCENES IN HERE UM ONE BEING IN INTESTINAL JOURNEY THROUGH THE RECTUM IN A SWIMMING POOL DRAIN AND A TIRE DECAPITATION THAT",
+      "nodes": [
+        [
+          18,
+          26,
+          [
+            5
+          ]
+        ],
+        [
+          27,
+          33,
+          [
+            6
+          ]
+        ],
+        [
+          58,
+          76,
+          [
+            13,
+            14,
+            15
+          ]
+        ],
+        [
+          89,
+          95,
+          [
+            18,
+            19
+          ]
+        ],
+        [
+          101,
+          120,
+          [
+            22,
+            23,
+            24
+          ]
+        ],
+        [
+          127,
+          144,
+          [
+            27,
+            28,
+            29,
+            30
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 140,
+      "id": "atnd_PF-Lbs$_$17",
+      "text": "I MEAN NOT THE SICK LIKE OH MY GOD THAT WAS AWESOME",
+      "nodes": [
+        [
+          15,
+          19,
+          [
+            5
+          ]
+        ],
+        [
+          20,
+          24,
+          [
+            6
+          ]
+        ],
+        [
+          31,
+          34,
+          [
+            9
+          ]
+        ],
+        [
+          44,
+          51,
+          [
+            12
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 141,
+      "id": "atnd_PF-Lbs$_$16",
+      "text": "BUT THE WAY ITS PULLED OFF ITS LIKE WOW THAT WAS SICK",
+      "nodes": [
+        [
+          16,
+          22,
+          [
+            5
+          ]
+        ],
+        [
+          31,
+          35,
+          [
+            8
+          ]
+        ],
+        [
+          36,
+          39,
+          [
+            9
+          ]
+        ],
+        [
+          49,
+          53,
+          [
+            12
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 142,
+      "id": "atnd_PF-Lbs$_$19",
+      "text": "THERES MANY DIFFERENT WAYS OF SAYING SICK NOWADAYS",
+      "nodes": [
+        [
+          37,
+          41,
+          [
+            8
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 143,
+      "id": "atnd_PF-Lbs$_$18",
+      "text": "NO SICK IN THE OH MY GOD THAT WAS CRAZY THAT KIND OF SICK",
+      "nodes": [
+        [
+          3,
+          7,
+          [
+            2
+          ]
+        ],
+        [
+          21,
+          24,
+          [
+            7
+          ]
+        ],
+        [
+          34,
+          39,
+          [
+            10
+          ]
+        ],
+        [
+          45,
+          49,
+          [
+            12
+          ]
+        ],
+        [
+          53,
+          57,
+          [
+            14
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 144,
+      "id": "atnd_PF-Lbs$_$20",
+      "text": "BUT UM YEAH WOW AGH SAY THAT IN TWO SHEE TWO SCENES DEATH ISNT EVEN NEARLY UNIQUE IS A BIT HARSH",
+      "nodes": [
+        [
+          12,
+          15,
+          [
+            4
+          ]
+        ],
+        [
+          16,
+          19,
+          [
+            5,
+            6
+          ]
+        ],
+        [
+          36,
+          40,
+          [
+            11,
+            12
+          ]
+        ],
+        [
+          68,
+          74,
+          [
+            19
+          ]
+        ],
+        [
+          75,
+          81,
+          [
+            20
+          ]
+        ],
+        [
+          87,
+          90,
+          [
+            23
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 145,
+      "id": "atnd_PF-Lbs$_$1",
+      "text": "ITS BAD",
+      "nodes": [
+        [
+          4,
+          7,
+          [
+            2
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 146,
+      "id": "atnd_PF-Lbs$_$3",
+      "text": "IM NOT EVEN GONNA GO TO THE LOWS TO MAKE A WHOLE NIGHT VIDEO ABOUT THIS MOVIE",
+      "nodes": [
+        [
+          28,
+          32,
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          49,
+          60,
+          [
+            14,
+            15
+          ]
+        ],
+        [
+          72,
+          77,
+          [
+            18
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 147,
+      "id": "atnd_PF-Lbs$_$2",
+      "text": "OH GOD THIS IS BAD",
+      "nodes": [
+        [
+          3,
+          6,
+          [
+            2
+          ]
+        ],
+        [
+          15,
+          18,
+          [
+            5
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 148,
+      "id": "atnd_PF-Lbs$_$5",
+      "text": "I HATE IT",
+      "nodes": [
+        [
+          2,
+          6,
+          [
+            2
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 149,
+      "id": "atnd_PF-Lbs$_$4",
+      "text": "SO NO NOW KNOW THIS I AM NOT A FAN OF THE FINAL DESTINATION SERIES",
+      "nodes": [
+        [
+          31,
+          34,
+          [
+            10
+          ]
+        ],
+        [
+          42,
+          66,
+          [
+            13,
+            14,
+            15
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 150,
+      "id": "atnd_PF-Lbs$_$7",
+      "text": "BUT AS FAR AS IM CONCERNED THIS SERIES IS GARBAGE",
+      "nodes": [
+        [
+          17,
+          26,
+          [
+            6
+          ]
+        ],
+        [
+          32,
+          38,
+          [
+            8
+          ]
+        ],
+        [
+          42,
+          49,
+          [
+            10
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 151,
+      "id": "atnd_PF-Lbs$_$6",
+      "text": "I MIGHT HAVE TO WATCH THE FIRST TWO AGAIN OR MAYBE JUST THE FIRST ONE TO STABILIZE MY THOUGHTS ON THE SERIES",
+      "nodes": [
+        [
+          86,
+          94,
+          [
+            19
+          ]
+        ],
+        [
+          102,
+          108,
+          [
+            22
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 152,
+      "id": "atnd_PF-Lbs$_$9",
+      "text": "NOW I WONT EVEN TALK ABOUT ACTING COZ ITS JUST SO BAD",
+      "nodes": [
+        [
+          16,
+          20,
+          [
+            6
+          ]
+        ],
+        [
+          50,
+          53,
+          [
+            14
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 153,
+      "id": "atnd_PF-Lbs$_$8",
+      "text": "YOU CAN SENSE MY EXCITEMENT WHEN I HEARD THIS WAS BEING RELEASED",
+      "nodes": [
+        [
+          17,
+          27,
+          [
+            5
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 154,
+      "id": "atnd_PF-Lbs$_$21",
+      "text": "THE RACE STADIUM SCENE AND THE MALL SCENES IN THE BEGINNING AND THE END WHERE MASSIVE AMOUNTS OF PEOPLE DIE IN THE CRAZIEST WAYS ARE PRETTY GOOD FOR LATE NIGHT BUDDY VIEWING YOU SEE YOU KNOW WHAT I MEAN BY LATE NIGHT BUDDY VIEWINGS",
+      "nodes": [
+        [
+          4,
+          22,
+          [
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          31,
+          35,
+          [
+            7
+          ]
+        ],
+        [
+          50,
+          59,
+          [
+            11
+          ]
+        ],
+        [
+          68,
+          71,
+          [
+            14
+          ]
+        ],
+        [
+          78,
+          85,
+          [
+            16
+          ]
+        ],
+        [
+          133,
+          139,
+          [
+            28
+          ]
+        ],
+        [
+          140,
+          144,
+          [
+            29
+          ]
+        ],
+        [
+          149,
+          153,
+          [
+            31
+          ]
+        ],
+        [
+          154,
+          165,
+          [
+            32,
+            33
+          ]
+        ],
+        [
+          206,
+          210,
+          [
+            43
+          ]
+        ],
+        [
+          211,
+          231,
+          [
+            44,
+            45,
+            46,
+            47
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 155,
+      "id": "bOL9jKpeJRs$_$24",
+      "text": "SO IT WAS JUST A LITTLE AWKWARD",
+      "nodes": [
+        [
+          24,
+          31,
+          [
+            7
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 156,
+      "id": "bOL9jKpeJRs$_$25",
+      "text": "SO IT WAS JUST A LITTLE AWKWARD",
+      "nodes": [
+        [
+          24,
+          31,
+          [
+            7
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 158,
+      "id": "bOL9jKpeJRs$_$27",
+      "text": "YOU KNOW A LOT OF PEOPLE HAVE BEEN TALKING ABOUT THE EXPENDABLES EVEN THOUGH IT CAME OUT SUCH A LONG TIME AGAO",
+      "nodes": [
+        [
+          53,
+          64,
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ],
+        [
+          96,
+          100,
+          [
+            23
+          ]
+        ],
+        [
+          101,
+          105,
+          [
+            24
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 159,
+      "id": "bOL9jKpeJRs$_$20",
+      "text": "MY BOYFRIEND GOT REALLY EXCITED WHEN I TOLD HIM WE WERE GONNA GO SEE THE EXPANDABLES",
+      "nodes": [
+        [
+          3,
+          12,
+          [
+            2
+          ]
+        ],
+        [
+          73,
+          84,
+          [
+            16,
+            17,
+            18
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 160,
+      "id": "bOL9jKpeJRs$_$21",
+      "text": "AND THAN UM WHEN I WENT TO BLOCKBUSTER AND I PICKED IT UP AND I BROUGHT IT BACK HOME HE GOT REALLY DISAPPOINTED",
+      "nodes": [
+        [
+          27,
+          38,
+          [
+            8
+          ]
+        ],
+        [
+          99,
+          111,
+          [
+            23
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 161,
+      "id": "bOL9jKpeJRs$_$22",
+      "text": "I THINK ITS BECAUSE IT WAS SUCH A MOVING FILM",
+      "nodes": [
+        [
+          34,
+          45,
+          [
+            9,
+            10
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 162,
+      "id": "bOL9jKpeJRs$_$23",
+      "text": "AND I DONT THINK HE KNOWS HOW TO HANDLE HIS EMOTIONS IN THAT DEPARTMENT",
+      "nodes": [
+        [
+          44,
+          52,
+          [
+            12
+          ]
+        ],
+        [
+          61,
+          71,
+          [
+            15
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 163,
+      "id": "bOL9jKpeJRs$_$28",
+      "text": "THERES BEEN A LOT OF BUZZ ABOUT IT LATELY AND EVERYONES YOU KNOW A LOT OF CONTROVERSY OVER IT",
+      "nodes": [
+        [
+          21,
+          25,
+          [
+            7
+          ]
+        ],
+        [
+          35,
+          41,
+          [
+            10
+          ]
+        ],
+        [
+          74,
+          85,
+          [
+            19
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 164,
+      "id": "bOL9jKpeJRs$_$29",
+      "text": "EVERYONES BEEN SAYING ITS REALLY INTENSE",
+      "nodes": [
+        [
+          0,
+          9,
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          33,
+          40,
+          [
+            7
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 165,
+      "id": "bOL9jKpeJRs$_$1",
+      "text": "AND I WAS UNBELIEVABLY SHOCKED HOW MUCH I LOVED IT",
+      "nodes": [
+        [
+          23,
+          30,
+          [
+            9
+          ]
+        ],
+        [
+          42,
+          47,
+          [
+            13
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 166,
+      "id": "bOL9jKpeJRs$_$3",
+      "text": "GREAT DIALOGUE",
+      "nodes": [
+        [
+          0,
+          5,
+          [
+            1
+          ]
+        ],
+        [
+          6,
+          14,
+          [
+            2
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 167,
+      "id": "bOL9jKpeJRs$_$2",
+      "text": "IT WAS FULL OF ACTION",
+      "nodes": [
+        [
+          15,
+          21,
+          [
+            5
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 168,
+      "id": "bOL9jKpeJRs$_$5",
+      "text": "ITS REALLY JUST A HEART WARMING STORY",
+      "nodes": [
+        [
+          18,
+          37,
+          [
+            5,
+            6,
+            7
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 169,
+      "id": "bOL9jKpeJRs$_$4",
+      "text": "THE CHARACTERS WERE SO GREAT AND WELL DEVELOPED",
+      "nodes": [
+        [
+          4,
+          14,
+          [
+            2
+          ]
+        ],
+        [
+          20,
+          28,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          38,
+          47,
+          [
+            8
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 170,
+      "id": "bOL9jKpeJRs$_$7",
+      "text": "ITS NOT THAT VIOLENT",
+      "nodes": [
+        [
+          13,
+          20,
+          [
+            4
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 171,
+      "id": "bOL9jKpeJRs$_$6",
+      "text": "ITS A GREAT MOVIE TO SEE OVER AND OVER AGAIN YOUR WHOLE FAMILY CAN SEE IT",
+      "nodes": [
+        [
+          6,
+          11,
+          [
+            3
+          ]
+        ],
+        [
+          12,
+          17,
+          [
+            4
+          ]
+        ],
+        [
+          56,
+          62,
+          [
+            13
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 172,
+      "id": "bOL9jKpeJRs$_$9",
+      "text": "I REALLY REALY FELT FOR THE DAD IN THE EXPENDABLES",
+      "nodes": [
+        [
+          28,
+          31,
+          [
+            8
+          ]
+        ],
+        [
+          39,
+          50,
+          [
+            11,
+            12,
+            13,
+            14
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 173,
+      "id": "bOL9jKpeJRs$_$8",
+      "text": "XXX IT IS A TEENYTINY BIT VIOLENT AND NOT ENOUGH SO YOU CAN BRING YOUR 5 YEAR OLD",
+      "nodes": [
+        [
+          26,
+          33,
+          [
+            10
+          ]
+        ],
+        [
+          73,
+          77,
+          [
+            20
+          ]
+        ],
+        [
+          78,
+          81,
+          [
+            21
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 174,
+      "id": "bOL9jKpeJRs$_$11",
+      "text": "THE DAD WAS JUST REALLY PROTECTIVE",
+      "nodes": [
+        [
+          4,
+          7,
+          [
+            2
+          ]
+        ],
+        [
+          24,
+          34,
+          [
+            6
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 175,
+      "id": "bOL9jKpeJRs$_$10",
+      "text": "BECAUSE HE WAS PROTECTING OVER HIS FAMILY AND AFTER THEY WENT MISSING EVEN THOUGH THEYRE A BEND OF OUTSIDERS AND THAY HAVE ALL THOSE POWERS",
+      "nodes": [
+        [
+          35,
+          41,
+          [
+            7
+          ]
+        ],
+        [
+          91,
+          95,
+          [
+            18
+          ]
+        ],
+        [
+          99,
+          108,
+          [
+            20
+          ]
+        ],
+        [
+          113,
+          117,
+          [
+            22,
+            23
+          ]
+        ],
+        [
+          133,
+          139,
+          [
+            27
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 176,
+      "id": "bOL9jKpeJRs$_$13",
+      "text": "VERY HEART WARMING",
+      "nodes": [
+        [
+          5,
+          18,
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 177,
+      "id": "bOL9jKpeJRs$_$12",
+      "text": "AND HE MADE SURE THAT HES WHOLE FAMILY WAS SAFE",
+      "nodes": [
+        [
+          12,
+          16,
+          [
+            4
+          ]
+        ],
+        [
+          32,
+          38,
+          [
+            9
+          ]
+        ],
+        [
+          43,
+          47,
+          [
+            11
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 178,
+      "id": "bOL9jKpeJRs$_$15",
+      "text": "BRAD BIRD IS A GREAT WRITER AND DIRECTOR",
+      "nodes": [
+        [
+          0,
+          4,
+          [
+            1
+          ]
+        ],
+        [
+          15,
+          20,
+          [
+            5
+          ]
+        ],
+        [
+          21,
+          27,
+          [
+            6
+          ]
+        ],
+        [
+          32,
+          40,
+          [
+            8
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 179,
+      "id": "bOL9jKpeJRs$_$14",
+      "text": "VERY TOUCHING",
+      "nodes": [
+        [
+          5,
+          13,
+          [
+            2
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 180,
+      "id": "bOL9jKpeJRs$_$17",
+      "text": "IT WAS SO CUTE",
+      "nodes": [
+        [
+          10,
+          14,
+          [
+            4
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 181,
+      "id": "bOL9jKpeJRs$_$16",
+      "text": "UM I THINK THAT MY FAVORITE PART OF THE ENTIRE MOVIE WAS WHEN YOU FIND OUT AT THE END THAT THE LITTLE BABY HAD POWERS",
+      "nodes": [
+        [
+          19,
+          27,
+          [
+            6
+          ]
+        ],
+        [
+          40,
+          46,
+          [
+            10
+          ]
+        ],
+        [
+          47,
+          52,
+          [
+            11
+          ]
+        ],
+        [
+          82,
+          85,
+          [
+            19
+          ]
+        ],
+        [
+          95,
+          106,
+          [
+            22,
+            23
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 182,
+      "id": "bOL9jKpeJRs$_$19",
+      "text": "I REALLY RECOMMEND YOU ALL SEE THE EXPENDABLES",
+      "nodes": [
+        [
+          35,
+          46,
+          [
+            8,
+            9,
+            10,
+            11
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 183,
+      "id": "bOL9jKpeJRs$_$18",
+      "text": "JUST THE GREAT GREAT MOVIE",
+      "nodes": [
+        [
+          9,
+          14,
+          [
+            3
+          ]
+        ],
+        [
+          15,
+          20,
+          [
+            4
+          ]
+        ],
+        [
+          21,
+          26,
+          [
+            5
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 184,
+      "id": "bOL9jKpeJRs$_$31",
+      "text": "THERE ARE PARTS THAT ARE VERY INTENSE",
+      "nodes": [
+        [
+          10,
+          15,
+          [
+            3
+          ]
+        ],
+        [
+          25,
+          37,
+          [
+            6,
+            7
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 186,
+      "id": "bOL9jKpeJRs$_$34",
+      "text": "I KNOW YOU GUYS ARE GONNA LOVE IT",
+      "nodes": [
+        [
+          11,
+          15,
+          [
+            4
+          ]
+        ],
+        [
+          26,
+          30,
+          [
+            7
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 187,
+      "id": "bOL9jKpeJRs$_$33",
+      "text": "SO GO SEE THE EXPENDABLES",
+      "nodes": [
+        [
+          14,
+          25,
+          [
+            5,
+            6,
+            7,
+            8
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 188,
+      "id": "bOL9jKpeJRs$_$32",
+      "text": "BUT FOR THE MOST PART IT IS A FAMILY FRIENDLY WARM AND FUZZY MOVIEVOOVIE",
+      "nodes": [
+        [
+          30,
+          50,
+          [
+            9,
+            10,
+            11
+          ]
+        ],
+        [
+          55,
+          72,
+          [
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 189,
+      "id": "bvLlb-M3UXU$_$24",
+      "text": "IT JUST IT FELT KIND OF CUT AND DRY",
+      "nodes": [
+        [
+          24,
+          27,
+          [
+            7
+          ]
+        ],
+        [
+          32,
+          35,
+          [
+            9
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 190,
+      "id": "bvLlb-M3UXU$_$25",
+      "text": "WHICH WOULD START THE PLANNING THAT I WISH IT HAS HAPPENED EARLIER IN THEIR CAREERS",
+      "nodes": [
+        [
+          22,
+          30,
+          [
+            5
+          ]
+        ],
+        [
+          76,
+          83,
+          [
+            15
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 191,
+      "id": "bvLlb-M3UXU$_$20",
+      "text": "AND I DONT KNOW IF THIS SCENE TOOK PLACE FEFTEEN TWENTY YEARS AGO WHEN THOSE GUYS WERE ABSOLUTELY PRIME IT WOULDVE BEEN JUST UM ABSOLUTELY BREATH TAKING MONUMENTAL MOMENT IN CINEMATIC HISTORY",
+      "nodes": [
+        [
+          24,
+          29,
+          [
+            8
+          ]
+        ],
+        [
+          35,
+          40,
+          [
+            10
+          ]
+        ],
+        [
+          87,
+          97,
+          [
+            21
+          ]
+        ],
+        [
+          98,
+          103,
+          [
+            22
+          ]
+        ],
+        [
+          128,
+          145,
+          [
+            29,
+            30
+          ]
+        ],
+        [
+          153,
+          163,
+          [
+            32
+          ]
+        ],
+        [
+          164,
+          170,
+          [
+            33
+          ]
+        ],
+        [
+          174,
+          191,
+          [
+            35,
+            36
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 192,
+      "id": "bvLlb-M3UXU$_$21",
+      "text": "BUT SEEING IT TODAY NOW WHEN IT WAS REALLY NOTHING MORE THAN JUST A ONE XXX SHIP",
+      "nodes": [
+        [
+          72,
+          80,
+          [
+            16,
+            17,
+            18
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 193,
+      "id": "bvLlb-M3UXU$_$22",
+      "text": "IT LOST A LOT OF FEELING",
+      "nodes": [
+        [
+          17,
+          24,
+          [
+            6
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 194,
+      "id": "bvLlb-M3UXU$_$23",
+      "text": "IT WASNT THE FINAL YOU KNOW FINALLY HAPPENED U UNITING THAT WE ALL COME TO EXPECT",
+      "nodes": [
+        [
+          13,
+          18,
+          [
+            5
+          ]
+        ],
+        [
+          28,
+          46,
+          [
+            8,
+            9,
+            10
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 196,
+      "id": "bvLlb-M3UXU$_$3",
+      "text": "THERES LITTLE TO NO CHARACTER DEVELOPMENT ALL MOVIE",
+      "nodes": [
+        [
+          20,
+          41,
+          [
+            6,
+            7
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 197,
+      "id": "bvLlb-M3UXU$_$2",
+      "text": "ITS NOT A COMPELLING NARRATIVE BY ANY MEANS",
+      "nodes": [
+        [
+          10,
+          20,
+          [
+            4
+          ]
+        ],
+        [
+          21,
+          30,
+          [
+            5
+          ]
+        ],
+        [
+          38,
+          43,
+          [
+            8
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 198,
+      "id": "bvLlb-M3UXU$_$5",
+      "text": "AND REALLY THERES NO HUMONGOUS TALE TO THESE GUYS",
+      "nodes": [
+        [
+          21,
+          30,
+          [
+            6,
+            7,
+            8
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 199,
+      "id": "bvLlb-M3UXU$_$4",
+      "text": "AND YET THIS MOVIE IS INCREDIBLY ENJOYABLE FOR ACTION FANS",
+      "nodes": [
+        [
+          13,
+          18,
+          [
+            4
+          ]
+        ],
+        [
+          22,
+          32,
+          [
+            6
+          ]
+        ],
+        [
+          33,
+          42,
+          [
+            7
+          ]
+        ],
+        [
+          47,
+          58,
+          [
+            9,
+            10
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 200,
+      "id": "bvLlb-M3UXU$_$7",
+      "text": "BUT YOU KNOW WHAT YOU DONT NEED A COMPLECATED FORMULA FOR AN ACTION MOVIE",
+      "nodes": [
+        [
+          34,
+          45,
+          [
+            10,
+            11,
+            12
+          ]
+        ],
+        [
+          46,
+          53,
+          [
+            13
+          ]
+        ],
+        [
+          61,
+          73,
+          [
+            16,
+            17
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 201,
+      "id": "bvLlb-M3UXU$_$6",
+      "text": "NOT A COMPLICATED STORY",
+      "nodes": [
+        [
+          18,
+          23,
+          [
+            4
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 202,
+      "id": "bvLlb-M3UXU$_$9",
+      "text": "THIS MOVIE ESSENTIALLY WAS MADE FOR THREE REASONS IN MY OPINION",
+      "nodes": [
+        [
+          56,
+          63,
+          [
+            11
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 203,
+      "id": "bvLlb-M3UXU$_$8",
+      "text": "THERES A BAD GUY GUY GO TAKE HIM DOWN THATS REALLY ALL YOU NEED",
+      "nodes": [
+        [
+          9,
+          12,
+          [
+            4
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 204,
+      "id": "bvLlb-M3UXU$_$11",
+      "text": "AND THATS YOU KNOW ALL THATS ALL YOU REALLY NEEDED TO DO",
+      "nodes": [
+        [
+          4,
+          9,
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 205,
+      "id": "bvLlb-M3UXU$_$10",
+      "text": "THE FIRST REASON IS THE OBVIOUS JUST TO MAKE AN EXCITING ENJOYABLE ACTION FILM",
+      "nodes": [
+        [
+          24,
+          31,
+          [
+            6
+          ]
+        ],
+        [
+          48,
+          56,
+          [
+            11
+          ]
+        ],
+        [
+          57,
+          66,
+          [
+            12
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 206,
+      "id": "bvLlb-M3UXU$_$13",
+      "text": "THE SECOND REASON THIS MOVIE WAS MADE AND IN MY OPINION THE REAL REASON IT WAS MADE AGAIN ITS SILVESTRE STALONE TELLING HIMSELF I STILL GOT IT",
+      "nodes": [
+        [
+          4,
+          10,
+          [
+            2
+          ]
+        ],
+        [
+          23,
+          28,
+          [
+            5
+          ]
+        ],
+        [
+          48,
+          55,
+          [
+            11
+          ]
+        ],
+        [
+          60,
+          64,
+          [
+            13
+          ]
+        ],
+        [
+          94,
+          111,
+          [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 207,
+      "id": "bvLlb-M3UXU$_$12",
+      "text": "AND DEFINATELLY COMES THROUGH ON THAT",
+      "nodes": [
+        [
+          4,
+          15,
+          [
+            2,
+            3,
+            4
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 208,
+      "id": "bvLlb-M3UXU$_$15",
+      "text": "HES IN TERRIFIC SHAPE FOR A MAN TWICE MY AGE WHO LOOKS SIGNIFICANTLY BETTER THAN ME",
+      "nodes": [
+        [
+          7,
+          15,
+          [
+            4
+          ]
+        ],
+        [
+          28,
+          31,
+          [
+            8
+          ]
+        ],
+        [
+          55,
+          75,
+          [
+            14,
+            15
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 209,
+      "id": "bvLlb-M3UXU$_$14",
+      "text": "UM IVE GOT TO GIVE HIM CREDIT",
+      "nodes": [
+        [
+          23,
+          29,
+          [
+            8
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 210,
+      "id": "bvLlb-M3UXU$_$17",
+      "text": "BUT HEY WHATEVER AND IS SHOWING YEAH MAYBE HES NOT WHAT HE WAS TWENTY TWENTY FIVE YEARS AGO BUT HE STILL HAS EVERY RIGHT TO BE BILLED AS AN ACTION STAR",
+      "nodes": [
+        [
+          43,
+          46,
+          [
+            9,
+            10
+          ]
+        ],
+        [
+          115,
+          120,
+          [
+            25
+          ]
+        ],
+        [
+          140,
+          151,
+          [
+            31,
+            32
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 211,
+      "id": "bvLlb-M3UXU$_$16",
+      "text": "THATS KIND OF MADE ME FEEL DEPRESSED",
+      "nodes": [
+        [
+          27,
+          36,
+          [
+            8
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 212,
+      "id": "bvLlb-M3UXU$_$19",
+      "text": "BECAUSE YOU KNOW ITS BASICALLY IT WAS STALONE KNOWING THESE GUYS ARENT IN THE SHAPE THEY WERE TWENTY TWENTY FIVE YEARS AGO",
+      "nodes": [
+        [
+          21,
+          30,
+          [
+            5
+          ]
+        ],
+        [
+          38,
+          45,
+          [
+            8,
+            9,
+            10
+          ]
+        ],
+        [
+          60,
+          70,
+          [
+            13,
+            14,
+            15
+          ]
+        ],
+        [
+          78,
+          83,
+          [
+            18
+          ]
+        ],
+        [
+          113,
+          122,
+          [
+            24,
+            25
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 213,
+      "id": "bvLlb-M3UXU$_$18",
+      "text": "THERES ACTUALLY YEAH YEAH SCENES TRIPLE STAND OFF WITH SILVESTRE ARNOLD SWARZENEGER BRUCE WILLIS AND YEAH ACTUALLY IN A WAY KIND OF FELL HOLLOW",
+      "nodes": [
+        [
+          7,
+          15,
+          [
+            3
+          ]
+        ],
+        [
+          26,
+          32,
+          [
+            6
+          ]
+        ],
+        [
+          33,
+          39,
+          [
+            7
+          ]
+        ],
+        [
+          40,
+          45,
+          [
+            8
+          ]
+        ],
+        [
+          55,
+          64,
+          [
+            11,
+            12,
+            13
+          ]
+        ],
+        [
+          106,
+          114,
+          [
+            23
+          ]
+        ],
+        [
+          120,
+          128,
+          [
+            26,
+            27
+          ]
+        ],
+        [
+          132,
+          143,
+          [
+            29,
+            30
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 214,
+      "id": "c5xsKMxpXnc$_$11",
+      "text": "I MEAN YOU DONT SEE WHY THESE TWO PEOPLE LOVE EACH OTHER",
+      "nodes": [
+        [
+          41,
+          45,
+          [
+            11
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 215,
+      "id": "c5xsKMxpXnc$_$10",
+      "text": "AND IT IS VERY RUSHED",
+      "nodes": [
+        [
+          10,
+          21,
+          [
+            4,
+            5
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 216,
+      "id": "c5xsKMxpXnc$_$13",
+      "text": "LIKE THEY HAVE THEIR OWN SEPARATE CHARACTER DEVELOPMENT BUT NONE WHERE THESE TWO SHOULD BE TOGETHER",
+      "nodes": [
+        [
+          25,
+          33,
+          [
+            6
+          ]
+        ],
+        [
+          34,
+          55,
+          [
+            7,
+            8
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 218,
+      "id": "c5xsKMxpXnc$_$15",
+      "text": "YOU DONT SEE WHY THEY SHOULD LIKE EACH OTHER CAUSE THEY DONT SHOW IT IN THE MOVIE",
+      "nodes": [
+        [
+          29,
+          33,
+          [
+            8
+          ]
+        ],
+        [
+          76,
+          81,
+          [
+            19
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 220,
+      "id": "c5xsKMxpXnc$_$1",
+      "text": "AND I THOUGHT THIS MOVIE WAS GONNA BE REALLY GOOD BECAUSE MATT DAMON WAS IN IT",
+      "nodes": [
+        [
+          19,
+          24,
+          [
+            5
+          ]
+        ],
+        [
+          45,
+          49,
+          [
+            10
+          ]
+        ],
+        [
+          58,
+          68,
+          [
+            12,
+            13
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 221,
+      "id": "c5xsKMxpXnc$_$3",
+      "text": "LIKE THEY TALK FOR LIKE FIVE MINUTES AND INSTANTLY KISS WHICH IS DUMB",
+      "nodes": [
+        [
+          29,
+          36,
+          [
+            7
+          ]
+        ],
+        [
+          41,
+          55,
+          [
+            9,
+            10
+          ]
+        ],
+        [
+          65,
+          69,
+          [
+            13
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 222,
+      "id": "c5xsKMxpXnc$_$2",
+      "text": "AND I WAS REALLY DISAPPOINTED",
+      "nodes": [
+        [
+          17,
+          29,
+          [
+            5
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 224,
+      "id": "c5xsKMxpXnc$_$4",
+      "text": "WHAT I LIKED ABOUT THIS MOVIE WAS THE CONCEPT WAS COOL",
+      "nodes": [
+        [
+          24,
+          29,
+          [
+            6
+          ]
+        ],
+        [
+          38,
+          45,
+          [
+            9
+          ]
+        ],
+        [
+          50,
+          54,
+          [
+            11
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 225,
+      "id": "c5xsKMxpXnc$_$7",
+      "text": "THIS MOVIE IS TERRIBLE FOR THESE REASONS",
+      "nodes": [
+        [
+          5,
+          10,
+          [
+            2
+          ]
+        ],
+        [
+          14,
+          22,
+          [
+            4
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 226,
+      "id": "c5xsKMxpXnc$_$6",
+      "text": "AND THEY LEFT A LOT OF PLOT HOLES",
+      "nodes": [
+        [
+          23,
+          27,
+          [
+            7
+          ]
+        ],
+        [
+          28,
+          33,
+          [
+            8
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    },
+    {
+      "index": 227,
+      "id": "c5xsKMxpXnc$_$9",
+      "text": "YOU DONT FEEL THAT THESE TWO PEOPLE LOVE EACH OTHER",
+      "nodes": [
+        [
+          36,
+          40,
+          [
+            9
+          ]
+        ]
+      ],
+      "coalition_eligible": false
+    },
+    {
+      "index": 228,
+      "id": "c5xsKMxpXnc$_$8",
+      "text": "NUMBER ONE BECAUSE THE LOVE IS FORCED",
+      "nodes": [
+        [
+          0,
+          6,
+          [
+            1
+          ]
+        ],
+        [
+          23,
+          27,
+          [
+            5
+          ]
+        ],
+        [
+          31,
+          37,
+          [
+            7
+          ]
+        ]
+      ],
+      "coalition_eligible": true
+    }
+  ]
+}

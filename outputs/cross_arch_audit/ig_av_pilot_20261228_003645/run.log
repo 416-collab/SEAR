@@ -1,0 +1,677 @@
+===== FROZEN MODEL REVIEW =====
+PINNED COMMIT: PASS
+EXACT FILES: 6
+LINE ENDINGS ONLY: 67
+TOTAL VERIFIED: 73
+ACTUAL CONTENT CHANGES: 0
+PINNED REPOSITORY: PASS
+ORIGINAL A/V FUNCTIONS: VERIFIED
+A/V FUNCTION HASH: 5c4aec1c2f74a1545f8e2b1a6abfb53af7d596ad8d85d7e964b1899f60c37f7a
+MMSA NAMESPACE SETUP: PASS
+--- /home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/trains/multiTask/SELF_MM.py
++++ controlled_trainer
+@@ -106,10 +106,10 @@
+                 'valid': [],
+                 'test': []
+             }
+-        min_or_max = 'min' if self.args.KeyEval in ['Loss'] else 'max'
++        min_or_max = 'min' if self.args.KeyEval in ['Loss', 'MAE'] else 'max'
+         best_valid = 1e8 if min_or_max == 'min' else 0
+         # loop util earlystop
+-        while True: 
++        while epochs < self.args.max_epochs: 
+             epochs += 1
+             # train
+             y_pred = {'M': [], 'T': [], 'A': [], 'V': []}
+@@ -150,6 +150,8 @@
+                         loss += self.weighted_loss(outputs[m], self.label_map[self.name_map[m]][indexes], \
+                                                     indexes=indexes, mode=self.name_map[m])
+                     # backward
++                    if not torch.isfinite(loss).item():
++                        raise FloatingPointError('Nonfinite loss')
+                     loss.backward()
+                     train_loss += loss.item()
+                     # update features
+@@ -168,8 +170,8 @@
+                         # update
+                         optimizer.step()
+                         left_epochs = self.args.update_epochs
+-                if not left_epochs:
+-                    # update
++                if left_epochs != self.args.update_epochs:
++                    # flush incomplete group
+                     optimizer.step()
+             train_loss = train_loss / len(dataloader['train'])
+             
+
+--- /home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/trains/singleTask/ALMT.py
++++ controlled_trainer
+@@ -28,10 +28,10 @@
+                 'valid': [],
+                 'test': []
+             }
+-        min_or_max = 'min' if self.args.KeyEval in ['Loss'] else 'max'
++        min_or_max = 'min' if self.args.KeyEval in ['Loss', 'MAE'] else 'max'
+         best_valid = 1e8 if min_or_max == 'min' else 0
+ 
+-        while True: 
++        while epochs < self.args.max_epochs: 
+             epochs += 1
+             y_pred, y_true = [], []
+             model.train()
+@@ -48,6 +48,8 @@
+                     outputs = model(text,audio,vision)
+                     logits = outputs
+                     loss += self.criterion(logits, labels)
++                    if not torch.isfinite(loss).item():
++                        raise FloatingPointError('Nonfinite loss')
+                     loss.backward()
+                     optimizer.step()
+                     logits = logits.detach().cpu()
+
+VERIFIED INFERENCE FUNCTIONS: REUSED
+RANKING AND COALITION UNIT TESTS: PASS
+VERIFIED FUNCTIONS: REUSED
+SEMANTIC PILOT RECORDS: REUSED
+
+===== VALIDATION: sims =====
+
+IG/A-V PILOT: b0 sims 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4780.26it/s]
+SAMPLE: video_0038$_$0028
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 0.5243917512671771, "prediction_change": 0.29319915920495987, "absolute_residual": 0.2311925920622172, "relative_residual": 0.7885172409399811}, "64": {"attribution_sum": 0.2769937930051772, "prediction_change": 0.29319915920495987, "absolute_residual": 0.01620536619978269, "relative_residual": 0.05527084812836855}, "baseline_prediction": 0.0618971511721611, "original_prediction": 0.35509631037712097, "integration_difference_l1": 5.689162428639005}
+audio PASS {"16": {"attribution_sum": -0.01289477813866595, "prediction_change": -0.0007082819938659668, "absolute_residual": 0.012186496144799983, "relative_residual": null}, "64": {"attribution_sum": 0.0020513711410123482, "prediction_change": -0.0007082819938659668, "absolute_residual": 0.002759653134878315, "relative_residual": null}, "baseline_prediction": 0.35580459237098694, "original_prediction": 0.35509631037712097, "integration_difference_l1": 0.030264608739425485}
+vision PASS {"16": {"attribution_sum": -0.023183281024746365, "prediction_change": 0.014285087585449219, "absolute_residual": 0.03746836861019558, "relative_residual": 2.6229008668004834}, "64": {"attribution_sum": -0.0032496568088686093, "prediction_change": 0.014285087585449219, "absolute_residual": 0.017534744394317826, "relative_residual": 1.2274859562064362}, "baseline_prediction": 0.34081122279167175, "original_prediction": 0.35509631037712097, "integration_difference_l1": 3.1964623773606666}
+SAMPLE: video_0036$_$0009
+TEXT IG RESIDUALS: {"16": {"attribution_sum": -0.9442212314176645, "prediction_change": -0.8253737464547157, "absolute_residual": 0.11884748496294872, "relative_residual": 0.14399232526287933}, "64": {"attribution_sum": -0.8606203288047091, "prediction_change": -0.8253737464547157, "absolute_residual": 0.03524658234999334, "relative_residual": 0.04270378419642058}, "baseline_prediction": -0.01579120010137558, "original_prediction": -0.8411649465560913, "integration_difference_l1": 3.6924143468980724}
+audio PASS {"16": {"attribution_sum": -0.02262588515805892, "prediction_change": 0.0007264018058776855, "absolute_residual": 0.023352286963936604, "relative_residual": null}, "64": {"attribution_sum": -7.536927057204875e-05, "prediction_change": 0.0007264018058776855, "absolute_residual": 0.0008017710764497343, "relative_residual": null}, "baseline_prediction": -0.841891348361969, "original_prediction": -0.8411649465560913, "integration_difference_l1": 0.04735451134841068}
+vision PASS {"16": {"attribution_sum": 8.223618186309345e-05, "prediction_change": 0.011662304401397705, "absolute_residual": 0.011580068219534612, "relative_residual": 0.9929485478141663}, "64": {"attribution_sum": 0.0025858532031021904, "prediction_change": 0.011662304401397705, "absolute_residual": 0.009076451198295515, "relative_residual": 0.7782725339605884}, "baseline_prediction": -0.852827250957489, "original_prediction": -0.8411649465560913, "integration_difference_l1": 2.8967960821911998}
+TECHNICAL CHECKS COMPLETE: 1 /27
+
+IG/A-V PILOT: b0 sims 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5264.41it/s]
+SAMPLE: video_0038$_$0028
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 0.4134726979300255, "prediction_change": 0.07297147810459137, "absolute_residual": 0.34050121982543413, "relative_residual": 4.666223415913097}, "64": {"attribution_sum": 0.07154762364625289, "prediction_change": 0.07297147810459137, "absolute_residual": 0.0014238544583384805, "relative_residual": 0.019512479331960954}, "baseline_prediction": 0.1575160026550293, "original_prediction": 0.23048748075962067, "integration_difference_l1": 0.9668289668613932}
+audio PASS {"16": {"attribution_sum": -0.04080509940797179, "prediction_change": 0.004401892423629761, "absolute_residual": 0.04520699183160155, "relative_residual": null}, "64": {"attribution_sum": -0.0005811846428430455, "prediction_change": 0.004401892423629761, "absolute_residual": 0.004983077066472806, "relative_residual": null}, "baseline_prediction": 0.2260855883359909, "original_prediction": 0.23048748075962067, "integration_difference_l1": 0.06878155505038819}
+vision PASS {"16": {"attribution_sum": -0.23489276100598108, "prediction_change": -0.014289021492004395, "absolute_residual": 0.2206037395139767, "relative_residual": 15.4386876412369}, "64": {"attribution_sum": -0.06235419027238636, "prediction_change": -0.014289021492004395, "absolute_residual": 0.048065168780381966, "relative_residual": 3.3637830839065814}, "baseline_prediction": 0.24477650225162506, "original_prediction": 0.23048748075962067, "integration_difference_l1": 3.6479963179240382}
+SAMPLE: video_0036$_$0009
+TEXT IG RESIDUALS: {"16": {"attribution_sum": -0.8231397705474645, "prediction_change": -0.8147837072610855, "absolute_residual": 0.008356063286378945, "relative_residual": 0.010255560109894745}, "64": {"attribution_sum": -0.8510791717536902, "prediction_change": -0.8147837072610855, "absolute_residual": 0.03629546449260468, "relative_residual": 0.044546134353388986}, "baseline_prediction": 0.12355835735797882, "original_prediction": -0.6912253499031067, "integration_difference_l1": 0.734169670328672}
+audio PASS {"16": {"attribution_sum": -0.08329499660180976, "prediction_change": -0.009991943836212158, "absolute_residual": 0.0733030527655976, "relative_residual": 7.33621545188609}, "64": {"attribution_sum": -0.020901573923745528, "prediction_change": -0.009991943836212158, "absolute_residual": 0.01090963008753337, "relative_residual": 1.0918426150470735}, "baseline_prediction": -0.6812334060668945, "original_prediction": -0.6912253499031067, "integration_difference_l1": 0.10982912316711033}
+vision PASS {"16": {"attribution_sum": -0.37807139644613696, "prediction_change": -0.010222434997558594, "absolute_residual": 0.36784896144857837, "relative_residual": 35.984475473449436}, "64": {"attribution_sum": -0.0950995647240046, "prediction_change": -0.010222434997558594, "absolute_residual": 0.08487712972644601, "relative_residual": 8.303024645959312}, "baseline_prediction": -0.6810029149055481, "original_prediction": -0.6912253499031067, "integration_difference_l1": 4.7000621048499935}
+TECHNICAL CHECKS COMPLETE: 2 /27
+
+IG/A-V PILOT: b0 sims 2026
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5663.25it/s]
+SAMPLE: video_0038$_$0028
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 0.2544543500296199, "prediction_change": 0.17465583980083466, "absolute_residual": 0.07979851022878526, "relative_residual": 0.45689002050994637}, "64": {"attribution_sum": 0.24149279181569677, "prediction_change": 0.17465583980083466, "absolute_residual": 0.06683695201486212, "relative_residual": 0.38267802606015533}, "baseline_prediction": -0.06868912279605865, "original_prediction": 0.105966717004776, "integration_difference_l1": 0.49894261616319435}
+audio PASS {"16": {"attribution_sum": -0.03765352847468315, "prediction_change": -0.02589753270149231, "absolute_residual": 0.011755995773190843, "relative_residual": 0.45394269441402885}, "64": {"attribution_sum": -0.0200052096003487, "prediction_change": -0.02589753270149231, "absolute_residual": 0.005892323101143609, "relative_residual": 0.2275244969882429}, "baseline_prediction": 0.1318642497062683, "original_prediction": 0.105966717004776, "integration_difference_l1": 0.04798708893915975}
+vision PASS {"16": {"attribution_sum": -0.051366288851239165, "prediction_change": -0.0030163079500198364, "absolute_residual": 0.04834998090121933, "relative_residual": null}, "64": {"attribution_sum": -0.013931603073457052, "prediction_change": -0.0030163079500198364, "absolute_residual": 0.010915295123437216, "relative_residual": null}, "baseline_prediction": 0.10898302495479584, "original_prediction": 0.105966717004776, "integration_difference_l1": 3.2865016305169714}
+SAMPLE: video_0036$_$0009
+TEXT IG RESIDUALS: {"16": {"attribution_sum": -0.27377906747496566, "prediction_change": -0.7550306022167206, "absolute_residual": 0.4812515347417549, "relative_residual": 0.6373934160136447}, "64": {"attribution_sum": -0.7634773772136769, "prediction_change": -0.7550306022167206, "absolute_residual": 0.008446774996956341, "relative_residual": 0.011187327999894522}, "baseline_prediction": -0.12602785229682922, "original_prediction": -0.8810584545135498, "integration_difference_l1": 1.460015738238245}
+audio PASS {"16": {"attribution_sum": -0.052310290936813976, "prediction_change": -0.01295846700668335, "absolute_residual": 0.039351823930130626, "relative_residual": 3.036765375860807}, "64": {"attribution_sum": -0.009838247232118779, "prediction_change": -0.01295846700668335, "absolute_residual": 0.003120219774564571, "relative_residual": 0.24078618041434321}, "baseline_prediction": -0.8680999875068665, "original_prediction": -0.8810584545135498, "integration_difference_l1": 0.06450889857299869}
+vision PASS {"16": {"attribution_sum": -0.23289632998222445, "prediction_change": -0.006291031837463379, "absolute_residual": 0.22660529814476107, "relative_residual": 36.02037058457029}, "64": {"attribution_sum": -0.056348844018061464, "prediction_change": -0.006291031837463379, "absolute_residual": 0.050057812180598085, "relative_residual": 7.957011421004349}, "baseline_prediction": -0.8747674226760864, "original_prediction": -0.8810584545135498, "integration_difference_l1": 3.268096971138994}
+TECHNICAL CHECKS COMPLETE: 3 /27
+
+IG/A-V PILOT: self_mm sims 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4819.76it/s]
+SAMPLE: video_0038$_$0028
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 0.3148816498499677, "prediction_change": -0.0358985960483551, "absolute_residual": 0.3507802458983228, "relative_residual": 9.77141962392693}, "64": {"attribution_sum": 0.32634558492134386, "prediction_change": -0.0358985960483551, "absolute_residual": 0.36224418096969896, "relative_residual": 10.090761780259015}, "baseline_prediction": 0.19913721084594727, "original_prediction": 0.16323861479759216, "integration_difference_l1": 1.541158166211872}
+audio PASS {"16": {"attribution_sum": 0.0012323492030403432, "prediction_change": 0.0013164877891540527, "absolute_residual": 8.413858611370953e-05, "relative_residual": null}, "64": {"attribution_sum": 0.00131360370373504, "prediction_change": 0.0013164877891540527, "absolute_residual": 2.8840854190126646e-06, "relative_residual": null}, "baseline_prediction": 0.1619221270084381, "original_prediction": 0.16323861479759216, "integration_difference_l1": 8.698499607647501e-05}
+vision PASS {"16": {"attribution_sum": -0.0028771399139151353, "prediction_change": 0.0002830326557159424, "absolute_residual": 0.0031601725696310777, "relative_residual": null}, "64": {"attribution_sum": -0.0005704130934859604, "prediction_change": 0.0002830326557159424, "absolute_residual": 0.0008534457492019028, "relative_residual": null}, "baseline_prediction": 0.16295558214187622, "original_prediction": 0.16323861479759216, "integration_difference_l1": 0.0024429953817030245}
+SAMPLE: video_0036$_$0009
+TEXT IG RESIDUALS: {"16": {"attribution_sum": -0.7611053642479232, "prediction_change": -0.9069288149476051, "absolute_residual": 0.14582345069968194, "relative_residual": 0.16078819891515567}, "64": {"attribution_sum": -0.8624227096371068, "prediction_change": -0.9069288149476051, "absolute_residual": 0.04450610531049837, "relative_residual": 0.049073427348396204}, "baseline_prediction": 0.11579928547143936, "original_prediction": -0.7911295294761658, "integration_difference_l1": 1.901663866598904}
+audio PASS {"16": {"attribution_sum": 0.0001849745965236643, "prediction_change": 0.00011390447616577148, "absolute_residual": 7.107012035789282e-05, "relative_residual": null}, "64": {"attribution_sum": 0.00011188075424006825, "prediction_change": 0.00011390447616577148, "absolute_residual": 2.023721925703236e-06, "relative_residual": null}, "baseline_prediction": -0.7912434339523315, "original_prediction": -0.7911295294761658, "integration_difference_l1": 0.00011479176997992168}
+vision PASS {"16": {"attribution_sum": -0.03423529126093832, "prediction_change": -0.0012775063514709473, "absolute_residual": 0.03295778490946737, "relative_residual": null}, "64": {"attribution_sum": -0.008437295585974428, "prediction_change": -0.0012775063514709473, "absolute_residual": 0.007159789234503481, "relative_residual": null}, "baseline_prediction": -0.7898520231246948, "original_prediction": -0.7911295294761658, "integration_difference_l1": 0.026003686266784287}
+TECHNICAL CHECKS COMPLETE: 4 /27
+
+IG/A-V PILOT: self_mm sims 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4192.47it/s]
+SAMPLE: video_0038$_$0028
+TEXT IG RESIDUALS: {"16": {"attribution_sum": -0.588890448522539, "prediction_change": -0.31724993884563446, "absolute_residual": 0.27164050967690456, "relative_residual": 0.8562350261289656}, "64": {"attribution_sum": -0.2611631679203379, "prediction_change": -0.31724993884563446, "absolute_residual": 0.05608677092529657, "relative_residual": 0.17679048616802706}, "baseline_prediction": 0.425505667924881, "original_prediction": 0.10825572907924652, "integration_difference_l1": 1.288115230021045}
+audio PASS {"16": {"attribution_sum": -0.0006403223569544539, "prediction_change": -0.0006503164768218994, "absolute_residual": 9.994119867445545e-06, "relative_residual": null}, "64": {"attribution_sum": -0.000648242933652428, "prediction_change": -0.0006503164768218994, "absolute_residual": 2.073543169471429e-06, "relative_residual": null}, "baseline_prediction": 0.10890604555606842, "original_prediction": 0.10825572907924652, "integration_difference_l1": 1.024102937712898e-05}
+vision PASS {"16": {"attribution_sum": -0.012288131638949852, "prediction_change": 0.00021028518676757812, "absolute_residual": 0.01249841682571743, "relative_residual": null}, "64": {"attribution_sum": -0.003030137952036616, "prediction_change": 0.00021028518676757812, "absolute_residual": 0.003240423138804194, "relative_residual": null}, "baseline_prediction": 0.10804544389247894, "original_prediction": 0.10825572907924652, "integration_difference_l1": 0.009318836770480284}
+SAMPLE: video_0036$_$0009
+TEXT IG RESIDUALS: {"16": {"attribution_sum": -2.089822503881504, "prediction_change": -1.0975301414728165, "absolute_residual": 0.9922923624086875, "relative_residual": 0.9041139964293768}, "64": {"attribution_sum": -1.010670129395647, "prediction_change": -1.0975301414728165, "absolute_residual": 0.08686001207716942, "relative_residual": 0.07914134545827484}, "baseline_prediction": 0.18145568668842316, "original_prediction": -0.9160744547843933, "integration_difference_l1": 3.3748309809302026}
+audio PASS {"16": {"attribution_sum": -0.0002357563375152778, "prediction_change": -0.0002377629280090332, "absolute_residual": 2.0065904937554082e-06, "relative_residual": null}, "64": {"attribution_sum": -0.00023661505947821554, "prediction_change": -0.0002377629280090332, "absolute_residual": 1.1478685308176676e-06, "relative_residual": null}, "baseline_prediction": -0.9158366918563843, "original_prediction": -0.9160744547843933, "integration_difference_l1": 1.1367310167100554e-05}
+vision PASS {"16": {"attribution_sum": -0.03389185433637531, "prediction_change": -0.00024199485778808594, "absolute_residual": 0.03364985947858722, "relative_residual": null}, "64": {"attribution_sum": -0.008346817842697342, "prediction_change": -0.00024199485778808594, "absolute_residual": 0.008104822984909256, "relative_residual": null}, "baseline_prediction": -0.9158324599266052, "original_prediction": -0.9160744547843933, "integration_difference_l1": 0.026343863642279756}
+TECHNICAL CHECKS COMPLETE: 5 /27
+
+IG/A-V PILOT: self_mm sims 2026
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4583.01it/s]
+SAMPLE: video_0038$_$0028
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 0.24681784207830032, "prediction_change": -0.08481666445732117, "absolute_residual": 0.3316345065356215, "relative_residual": 3.9100158990866283}, "64": {"attribution_sum": -0.2536839179216813, "prediction_change": -0.08481666445732117, "absolute_residual": 0.16886725346436016, "relative_residual": 1.9909678663363652}, "baseline_prediction": 0.3096686899662018, "original_prediction": 0.22485202550888062, "integration_difference_l1": 5.688161381432128}
+audio PASS {"16": {"attribution_sum": -0.002591250398280941, "prediction_change": -0.0029457807540893555, "absolute_residual": 0.00035453035580841445, "relative_residual": null}, "64": {"attribution_sum": -0.002932287403067164, "prediction_change": -0.0029457807540893555, "absolute_residual": 1.349335102219162e-05, "relative_residual": null}, "baseline_prediction": 0.22779780626296997, "original_prediction": 0.22485202550888062, "integration_difference_l1": 0.0007437254958478826}
+vision PASS {"16": {"attribution_sum": -0.0005150902794547731, "prediction_change": 0.0008822977542877197, "absolute_residual": 0.0013973880337424928, "relative_residual": null}, "64": {"attribution_sum": -0.00026178094886663574, "prediction_change": 0.0008822977542877197, "absolute_residual": 0.0011440787031543555, "relative_residual": null}, "baseline_prediction": 0.2239697277545929, "original_prediction": 0.22485202550888062, "integration_difference_l1": 0.020844403201572357}
+SAMPLE: video_0036$_$0009
+TEXT IG RESIDUALS: {"16": {"attribution_sum": -1.1957301184854512, "prediction_change": -0.7223614677786827, "absolute_residual": 0.4733686507067685, "relative_residual": 0.655307172131445}, "64": {"attribution_sum": -0.762771426206829, "prediction_change": -0.7223614677786827, "absolute_residual": 0.04040995842814632, "relative_residual": 0.0559414645307841}, "baseline_prediction": -0.10810724645853043, "original_prediction": -0.8304687142372131, "integration_difference_l1": 1.9435068732077205}
+audio PASS {"16": {"attribution_sum": -0.0035624188267603003, "prediction_change": -0.0027454495429992676, "absolute_residual": 0.0008169692837610328, "relative_residual": null}, "64": {"attribution_sum": -0.002692937468864632, "prediction_change": -0.0027454495429992676, "absolute_residual": 5.2512074134635715e-05, "relative_residual": null}, "baseline_prediction": -0.8277232646942139, "original_prediction": -0.8304687142372131, "integration_difference_l1": 0.001511790902431717}
+vision PASS {"16": {"attribution_sum": 0.027852816636110708, "prediction_change": -0.0016204118728637695, "absolute_residual": 0.029473228508974478, "relative_residual": null}, "64": {"attribution_sum": 0.005431717893226778, "prediction_change": -0.0016204118728637695, "absolute_residual": 0.007052129766090548, "relative_residual": null}, "baseline_prediction": -0.8288483023643494, "original_prediction": -0.8304687142372131, "integration_difference_l1": 0.0617102801247727}
+TECHNICAL CHECKS COMPLETE: 6 /27
+
+IG/A-V PILOT: almt sims 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4197.24it/s]
+SAMPLE: video_0038$_$0028
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 1.1796067110830148, "prediction_change": 0.2981717139482498, "absolute_residual": 0.881434997134765, "relative_residual": 2.9561321745219113}, "64": {"attribution_sum": 0.4523817690503245, "prediction_change": 0.2981717139482498, "absolute_residual": 0.1542100551020747, "relative_residual": 0.5171853931417489}, "baseline_prediction": -0.1177539974451065, "original_prediction": 0.1804177165031433, "integration_difference_l1": 3.7999479525656277}
+audio PASS {"16": {"attribution_sum": -0.03403956440939878, "prediction_change": -0.02887749671936035, "absolute_residual": 0.0051620676900384285, "relative_residual": 0.17875745048834588}, "64": {"attribution_sum": -0.028985232186338816, "prediction_change": -0.02887749671936035, "absolute_residual": 0.000107735466978464, "relative_residual": 0.0037307758364745957}, "baseline_prediction": 0.20929521322250366, "original_prediction": 0.1804177165031433, "integration_difference_l1": 0.00857919132121569}
+vision PASS {"16": {"attribution_sum": -0.0007956438245220656, "prediction_change": -0.004652917385101318, "absolute_residual": 0.0038572735605792528, "relative_residual": null}, "64": {"attribution_sum": -0.004363661094491543, "prediction_change": -0.004652917385101318, "absolute_residual": 0.0002892562906097757, "relative_residual": null}, "baseline_prediction": 0.18507063388824463, "original_prediction": 0.1804177165031433, "integration_difference_l1": 0.23835709448930498}
+SAMPLE: video_0036$_$0009
+TEXT IG RESIDUALS: {"16": {"attribution_sum": -0.9989428604990188, "prediction_change": -0.7890307307243347, "absolute_residual": 0.2099121297746841, "relative_residual": 0.2660379648102978}, "64": {"attribution_sum": -0.80276997255282, "prediction_change": -0.7890307307243347, "absolute_residual": 0.013739241828485294, "relative_residual": 0.017412809531350687}, "baseline_prediction": -0.16693538427352905, "original_prediction": -0.9559661149978638, "integration_difference_l1": 2.64550966916994}
+audio PASS {"16": {"attribution_sum": -0.1117940393322798, "prediction_change": -0.07022935152053833, "absolute_residual": 0.04156468781174147, "relative_residual": 0.5918421131880454}, "64": {"attribution_sum": -0.07184738702414199, "prediction_change": -0.07022935152053833, "absolute_residual": 0.0016180355036036626, "relative_residual": 0.023039305768478777}, "baseline_prediction": -0.8857367634773254, "original_prediction": -0.9559661149978638, "integration_difference_l1": 0.0456792056041361}
+vision PASS {"16": {"attribution_sum": -0.04510169805073269, "prediction_change": 0.005988001823425293, "absolute_residual": 0.051089699874157984, "relative_residual": 8.532011408929957}, "64": {"attribution_sum": 0.0015552593100583542, "prediction_change": 0.005988001823425293, "absolute_residual": 0.004432742513366939, "relative_residual": 0.7402707353938806}, "baseline_prediction": -0.9619541168212891, "original_prediction": -0.9559661149978638, "integration_difference_l1": 0.37400354167996946}
+TECHNICAL CHECKS COMPLETE: 7 /27
+
+IG/A-V PILOT: almt sims 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5990.53it/s]
+SAMPLE: video_0038$_$0028
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 0.5462660322760238, "prediction_change": 0.001064389944076538, "absolute_residual": 0.5452016423319472, "relative_residual": null}, "64": {"attribution_sum": 0.20593006297641156, "prediction_change": 0.001064389944076538, "absolute_residual": 0.20486567303233502, "relative_residual": null}, "baseline_prediction": 0.21750536561012268, "original_prediction": 0.21856975555419922, "integration_difference_l1": 1.510265009870993}
+audio PASS {"16": {"attribution_sum": 0.0013836609156869578, "prediction_change": 0.010746672749519348, "absolute_residual": 0.00936301183383239, "relative_residual": 0.871247506280598}, "64": {"attribution_sum": 0.010222559950382988, "prediction_change": 0.010746672749519348, "absolute_residual": 0.0005241127991363597, "relative_residual": 0.04876977380369203}, "baseline_prediction": 0.20782308280467987, "original_prediction": 0.21856975555419922, "integration_difference_l1": 0.013088299305063902}
+vision PASS {"16": {"attribution_sum": -0.05828768794367657, "prediction_change": -0.027905434370040894, "absolute_residual": 0.03038225357363568, "relative_residual": 1.0887575936196099}, "64": {"attribution_sum": -0.02912331151840465, "prediction_change": -0.027905434370040894, "absolute_residual": 0.001217877148363758, "relative_residual": 0.04364300989599587}, "baseline_prediction": 0.2464751899242401, "original_prediction": 0.21856975555419922, "integration_difference_l1": 0.165708040932581}
+SAMPLE: video_0036$_$0009
+TEXT IG RESIDUALS: {"16": {"attribution_sum": -6.336157466836258, "prediction_change": -0.8577619194984436, "absolute_residual": 5.478395547337814, "relative_residual": 6.386848638071015}, "64": {"attribution_sum": -1.6800740311615312, "prediction_change": -0.8577619194984436, "absolute_residual": 0.8223121116630876, "relative_residual": 0.9586717397572458}, "baseline_prediction": 0.0639534592628479, "original_prediction": -0.7938084602355957, "integration_difference_l1": 16.412295345529646}
+audio PASS {"16": {"attribution_sum": -0.0853990738917136, "prediction_change": -0.026914596557617188, "absolute_residual": 0.05848447733409641, "relative_residual": 2.1729650380935963}, "64": {"attribution_sum": -0.029529722383663314, "prediction_change": -0.026914596557617188, "absolute_residual": 0.0026151258260461267, "relative_residual": 0.09716385012302967}, "baseline_prediction": -0.7668938636779785, "original_prediction": -0.7938084602355957, "integration_difference_l1": 0.060783825832825863}
+vision PASS {"16": {"attribution_sum": -0.15126283497520346, "prediction_change": -0.06961309909820557, "absolute_residual": 0.08164973587699789, "relative_residual": 1.1729076414456399}, "64": {"attribution_sum": -0.07393319551462345, "prediction_change": -0.06961309909820557, "absolute_residual": 0.004320096416417882, "relative_residual": 0.06205867103148755}, "baseline_prediction": -0.7241953611373901, "original_prediction": -0.7938084602355957, "integration_difference_l1": 0.3379181600373163}
+TECHNICAL CHECKS COMPLETE: 8 /27
+
+IG/A-V PILOT: almt sims 2026
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3821.12it/s]
+SAMPLE: video_0038$_$0028
+TEXT IG RESIDUALS: {"16": {"attribution_sum": -0.11525190986940133, "prediction_change": -0.6604883465915918, "absolute_residual": 0.5452364367221905, "relative_residual": 0.8255050063121454}, "64": {"attribution_sum": -0.8811088481599092, "prediction_change": -0.6604883465915918, "absolute_residual": 0.22062050156831736, "relative_residual": 0.33402633476701815}, "baseline_prediction": 0.6708017587661743, "original_prediction": 0.010313412174582481, "integration_difference_l1": 3.116908952878356}
+audio PASS {"16": {"attribution_sum": 0.019361771643495767, "prediction_change": 0.01559719443321228, "absolute_residual": 0.0037645772102834867, "relative_residual": 0.24136245953742097}, "64": {"attribution_sum": 0.01567933466336114, "prediction_change": 0.01559719443321228, "absolute_residual": 8.214023014885968e-05, "relative_residual": 0.005266346489465587}, "baseline_prediction": -0.005283782258629799, "original_prediction": 0.010313412174582481, "integration_difference_l1": 0.006597269355572479}
+vision PASS {"16": {"attribution_sum": -0.01689598104665945, "prediction_change": -0.002976834774017334, "absolute_residual": 0.013919146272642118, "relative_residual": null}, "64": {"attribution_sum": -0.004007468973700183, "prediction_change": -0.002976834774017334, "absolute_residual": 0.0010306341996828491, "relative_residual": null}, "baseline_prediction": 0.013290246948599815, "original_prediction": 0.010313412174582481, "integration_difference_l1": 0.16553485386640002}
+SAMPLE: video_0036$_$0009
+TEXT IG RESIDUALS: {"16": {"attribution_sum": -0.8833762686716788, "prediction_change": -1.4771294593811035, "absolute_residual": 0.5937531907094247, "relative_residual": 0.40196421981740105}, "64": {"attribution_sum": -1.3786034120846404, "prediction_change": -1.4771294593811035, "absolute_residual": 0.09852604729646308, "relative_residual": 0.06670102384779741}, "baseline_prediction": 0.6841546297073364, "original_prediction": -0.7929748296737671, "integration_difference_l1": 2.716670885115304}
+audio PASS {"16": {"attribution_sum": 0.004214673399515458, "prediction_change": 0.006333470344543457, "absolute_residual": 0.0021187969450279986, "relative_residual": 0.3345396488440857}, "64": {"attribution_sum": 0.006001763944276889, "prediction_change": 0.006333470344543457, "absolute_residual": 0.00033170640026656834, "relative_residual": 0.05237356176339358}, "baseline_prediction": -0.7993083000183105, "original_prediction": -0.7929748296737671, "integration_difference_l1": 0.014940219134101013}
+vision PASS {"16": {"attribution_sum": -0.03264604404712985, "prediction_change": -0.007607102394104004, "absolute_residual": 0.025038941653025844, "relative_residual": 3.291521574947202}, "64": {"attribution_sum": -0.00976450869251825, "prediction_change": -0.007607102394104004, "absolute_residual": 0.0021574062984142453, "relative_residual": 0.2836042144097304}, "baseline_prediction": -0.7853677272796631, "original_prediction": -0.7929748296737671, "integration_difference_l1": 0.3261036049827445}
+TECHNICAL CHECKS COMPLETE: 9 /27
+
+===== VALIDATION: mosi =====
+
+IG/A-V PILOT: b0 mosi 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5228.95it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SAMPLE: WKA5OygbEKI$_$21
+TAIL DIAGNOSTIC: b0 WKA5OygbEKI$_$21 vision nonzero: 720 zero_tail_effect: 0.0
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 2.200322314910761, "prediction_change": 1.6045051012188196, "absolute_residual": 0.5958172136919413, "relative_residual": 0.3713401803704735}, "64": {"attribution_sum": 1.692942597739998, "prediction_change": 1.6045051012188196, "absolute_residual": 0.08843749652117827, "relative_residual": 0.05511823954563876}, "baseline_prediction": 0.0033592786639928818, "original_prediction": 1.6078643798828125, "integration_difference_l1": 1.7172037841059808}
+audio PASS {"16": {"attribution_sum": 0.004890701500144632, "prediction_change": 0.00489044189453125, "absolute_residual": 2.5960561338220917e-07, "relative_residual": null}, "64": {"attribution_sum": 0.0048904668938849274, "prediction_change": 0.00489044189453125, "absolute_residual": 2.4999353677446212e-08, "relative_residual": null}, "baseline_prediction": 1.6029739379882812, "original_prediction": 1.6078643798828125, "integration_difference_l1": 1.2263131512638556e-06}
+vision PASS {"16": {"attribution_sum": 0.0010442485363254014, "prediction_change": 0.001044154167175293, "absolute_residual": 9.43691501084469e-08, "relative_residual": null}, "64": {"attribution_sum": 0.0010441877348091602, "prediction_change": 0.001044154167175293, "absolute_residual": 3.3567633867187877e-08, "relative_residual": null}, "baseline_prediction": 1.6068202257156372, "original_prediction": 1.6078643798828125, "integration_difference_l1": 8.092641489183682e-07}
+SAMPLE: c5xsKMxpXnc$_$8
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 0.4955201678047562, "prediction_change": -0.5205182284116745, "absolute_residual": 1.0160383962164308, "relative_residual": 1.951974668239385}, "64": {"attribution_sum": -0.6553366711775588, "prediction_change": -0.5205182284116745, "absolute_residual": 0.13481844276588428, "relative_residual": 0.2590081103927397}, "baseline_prediction": 0.09014357626438141, "original_prediction": -0.4303746521472931, "integration_difference_l1": 3.7252603747069637}
+audio PASS {"16": {"attribution_sum": 0.0022642744708689477, "prediction_change": 0.0022625327110290527, "absolute_residual": 1.741759839894979e-06, "relative_residual": null}, "64": {"attribution_sum": 0.0022626555667144108, "prediction_change": 0.0022625327110290527, "absolute_residual": 1.2285568535804273e-07, "relative_residual": null}, "baseline_prediction": -0.43263718485832214, "original_prediction": -0.4303746521472931, "integration_difference_l1": 3.4339966141817083e-06}
+vision PASS {"16": {"attribution_sum": -0.0034182638789304154, "prediction_change": -0.003419160842895508, "absolute_residual": 8.969639650924406e-07, "relative_residual": null}, "64": {"attribution_sum": -0.003419103276533661, "prediction_change": -0.003419160842895508, "absolute_residual": 5.756636184666569e-08, "relative_residual": null}, "baseline_prediction": -0.4269554913043976, "original_prediction": -0.4303746521472931, "integration_difference_l1": 1.414185778748455e-06}
+TECHNICAL CHECKS COMPLETE: 10 /27
+
+IG/A-V PILOT: b0 mosi 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4665.86it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SAMPLE: WKA5OygbEKI$_$21
+TAIL DIAGNOSTIC: b0 WKA5OygbEKI$_$21 vision nonzero: 720 zero_tail_effect: 0.0
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 1.7266848773311598, "prediction_change": 2.043643891811371, "absolute_residual": 0.316959014480211, "relative_residual": 0.15509503184494458}, "64": {"attribution_sum": 1.5238711946665706, "prediction_change": 2.043643891811371, "absolute_residual": 0.5197726971448002, "relative_residual": 0.254336236967441}, "baseline_prediction": -0.39068859815597534, "original_prediction": 1.6529552936553955, "integration_difference_l1": 1.5137384097434459}
+audio PASS {"16": {"attribution_sum": -0.0025339433335836705, "prediction_change": -0.0025347471237182617, "absolute_residual": 8.037901345911772e-07, "relative_residual": null}, "64": {"attribution_sum": -0.0025346453971548067, "prediction_change": -0.0025347471237182617, "absolute_residual": 1.0172656345498049e-07, "relative_residual": null}, "baseline_prediction": 1.6554900407791138, "original_prediction": 1.6529552936553955, "integration_difference_l1": 1.2431192314552959e-06}
+vision PASS {"16": {"attribution_sum": 0.016991041869404477, "prediction_change": 0.016991615295410156, "absolute_residual": 5.734260056788898e-07, "relative_residual": 3.374758642480482e-05}, "64": {"attribution_sum": 0.016991632755643065, "prediction_change": 0.016991615295410156, "absolute_residual": 1.7460232908800277e-08, "relative_residual": 1.0275793445910176e-06}, "baseline_prediction": 1.6359636783599854, "original_prediction": 1.6529552936553955, "integration_difference_l1": 4.762217549284478e-06}
+SAMPLE: c5xsKMxpXnc$_$8
+TEXT IG RESIDUALS: {"16": {"attribution_sum": -1.4125498960946872, "prediction_change": -0.6047469079494476, "absolute_residual": 0.8078029881452395, "relative_residual": 1.33577034876343}, "64": {"attribution_sum": -0.522166257130844, "prediction_change": -0.6047469079494476, "absolute_residual": 0.08258065081860366, "relative_residual": 0.1365540687072133}, "baseline_prediction": -0.2862401306629181, "original_prediction": -0.8909870386123657, "integration_difference_l1": 2.6104743655329137}
+audio PASS {"16": {"attribution_sum": 0.08129117216587212, "prediction_change": 0.08134835958480835, "absolute_residual": 5.7187418936233136e-05, "relative_residual": 0.0007029941258571215}, "64": {"attribution_sum": 0.08134475961327457, "prediction_change": 0.08134835958480835, "absolute_residual": 3.599971533777002e-06, "relative_residual": 4.425376924809299e-05}, "baseline_prediction": -0.9723353981971741, "original_prediction": -0.8909870386123657, "integration_difference_l1": 5.460264016067607e-05}
+vision PASS {"16": {"attribution_sum": -0.05443518991044417, "prediction_change": -0.05445319414138794, "absolute_residual": 1.800423094376613e-05, "relative_residual": 0.00033063681989008896}, "64": {"attribution_sum": -0.05445206362989514, "prediction_change": -0.05445319414138794, "absolute_residual": 1.130511492801467e-06, "relative_residual": 2.0761160307071965e-05}, "baseline_prediction": -0.8365338444709778, "original_prediction": -0.8909870386123657, "integration_difference_l1": 2.8824639955784512e-05}
+TECHNICAL CHECKS COMPLETE: 11 /27
+
+IG/A-V PILOT: b0 mosi 2026
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4638.04it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SAMPLE: WKA5OygbEKI$_$21
+TAIL DIAGNOSTIC: b0 WKA5OygbEKI$_$21 vision nonzero: 720 zero_tail_effect: 0.0
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 2.3554356449106897, "prediction_change": 2.5916136503219604, "absolute_residual": 0.23617800541127076, "relative_residual": 0.09113164123901338}, "64": {"attribution_sum": 1.8783292313354165, "prediction_change": 2.5916136503219604, "absolute_residual": 0.7132844189865439, "relative_residual": 0.275227914044183}, "baseline_prediction": -0.6068676710128784, "original_prediction": 1.984745979309082, "integration_difference_l1": 1.5442594341074969}
+audio PASS {"16": {"attribution_sum": 0.007841184327914258, "prediction_change": 0.007838010787963867, "absolute_residual": 3.1735399503903666e-06, "relative_residual": 0.0004048909903599123}, "64": {"attribution_sum": 0.007838184184246609, "prediction_change": 0.007838010787963867, "absolute_residual": 1.733962827418778e-07, "relative_residual": 2.212248584910689e-05}, "baseline_prediction": 1.9769079685211182, "original_prediction": 1.984745979309082, "integration_difference_l1": 3.676133459669497e-06}
+vision PASS {"16": {"attribution_sum": 0.025680164018538575, "prediction_change": 0.025688886642456055, "absolute_residual": 8.722623917479383e-06, "relative_residual": 0.00033954853859113893}, "64": {"attribution_sum": 0.025688225958756968, "prediction_change": 0.025688886642456055, "absolute_residual": 6.606836990864784e-07, "relative_residual": 2.5718658355343654e-05}, "baseline_prediction": 1.959057092666626, "original_prediction": 1.984745979309082, "integration_difference_l1": 1.1289869830405958e-05}
+SAMPLE: c5xsKMxpXnc$_$8
+TEXT IG RESIDUALS: {"16": {"attribution_sum": -1.80805016924487, "prediction_change": -0.6242406070232391, "absolute_residual": 1.183809562221631, "relative_residual": 1.8963994794679548}, "64": {"attribution_sum": -0.43487262700559937, "prediction_change": -0.6242406070232391, "absolute_residual": 0.18936798001763977, "relative_residual": 0.3033573559411043}, "baseline_prediction": -0.4114479124546051, "original_prediction": -1.0356885194778442, "integration_difference_l1": 4.0087193299561825}
+audio PASS {"16": {"attribution_sum": 0.04030945432074813, "prediction_change": 0.04034078121185303, "absolute_residual": 3.132689110489639e-05, "relative_residual": 0.0007765563819991628}, "64": {"attribution_sum": 0.04033883145269277, "prediction_change": 0.04034078121185303, "absolute_residual": 1.949759160256581e-06, "relative_residual": 4.833221126822646e-05}, "baseline_prediction": -1.0760293006896973, "original_prediction": -1.0356885194778442, "integration_difference_l1": 3.1099169931794854e-05}
+vision PASS {"16": {"attribution_sum": -0.008716319694683516, "prediction_change": -0.008720755577087402, "absolute_residual": 4.435882403886621e-06, "relative_residual": 0.0005086580359551984}, "64": {"attribution_sum": -0.008720387747753328, "prediction_change": -0.008720755577087402, "absolute_residual": 3.6782933407475404e-07, "relative_residual": 4.217860835833715e-05}, "baseline_prediction": -1.0269677639007568, "original_prediction": -1.0356885194778442, "integration_difference_l1": 9.53747125726253e-06}
+TECHNICAL CHECKS COMPLETE: 12 /27
+
+IG/A-V PILOT: self_mm mosi 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4741.72it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SAMPLE: WKA5OygbEKI$_$21
+TAIL DIAGNOSTIC: self_mm WKA5OygbEKI$_$21 vision nonzero: 720 zero_tail_effect: 0.0
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 2.1103025400367894, "prediction_change": 1.43088299036026, "absolute_residual": 0.6794195496765294, "relative_residual": 0.47482537304148736}, "64": {"attribution_sum": 1.4957452864296656, "prediction_change": 1.43088299036026, "absolute_residual": 0.06486229606940563, "relative_residual": 0.045330258662921806}, "baseline_prediction": 0.22850865125656128, "original_prediction": 1.6593916416168213, "integration_difference_l1": 2.9393563874153865}
+audio PASS {"16": {"attribution_sum": -0.00011774600308990802, "prediction_change": -0.00011777877807617188, "absolute_residual": 3.277498626385884e-08, "relative_residual": null}, "64": {"attribution_sum": -0.00011774586671388734, "prediction_change": -0.00011777877807617188, "absolute_residual": 3.291136228453749e-08, "relative_residual": null}, "baseline_prediction": 1.6595094203948975, "original_prediction": 1.6593916416168213, "integration_difference_l1": 7.490982798636697e-09}
+vision PASS {"16": {"attribution_sum": 0.02935685306100281, "prediction_change": 0.029208660125732422, "absolute_residual": 0.0001481929352703873, "relative_residual": 0.005073595797700812}, "64": {"attribution_sum": 0.029150593729561962, "prediction_change": 0.029208660125732422, "absolute_residual": 5.806639617046e-05, "relative_residual": 0.001987985615242389}, "baseline_prediction": 1.6301829814910889, "original_prediction": 1.6593916416168213, "integration_difference_l1": 0.0005346319860758462}
+SAMPLE: c5xsKMxpXnc$_$8
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 3.4404385816643437, "prediction_change": -1.203323595225811, "absolute_residual": 4.643762176890155, "relative_residual": 3.859113371759925}, "64": {"attribution_sum": -1.1529296264431346, "prediction_change": -1.203323595225811, "absolute_residual": 0.050393968782676435, "relative_residual": 0.041878983328021334}, "baseline_prediction": -0.08161056786775589, "original_prediction": -1.284934163093567, "integration_difference_l1": 11.97931595429435}
+audio PASS {"16": {"attribution_sum": 0.0005963431856112845, "prediction_change": 0.0005964040756225586, "absolute_residual": 6.089001127406683e-08, "relative_residual": null}, "64": {"attribution_sum": 0.0005963719922352506, "prediction_change": 0.0005964040756225586, "absolute_residual": 3.208338730797955e-08, "relative_residual": null}, "baseline_prediction": -1.2855305671691895, "original_prediction": -1.284934163093567, "integration_difference_l1": 3.234345044167853e-08}
+vision PASS {"16": {"attribution_sum": 0.0019987735980088366, "prediction_change": 0.0019854307174682617, "absolute_residual": 1.3342880540574871e-05, "relative_residual": null}, "64": {"attribution_sum": 0.0019863835450443963, "prediction_change": 0.0019854307174682617, "absolute_residual": 9.528275761346017e-07, "relative_residual": null}, "baseline_prediction": -1.2869195938110352, "original_prediction": -1.284934163093567, "integration_difference_l1": 3.173524634564783e-05}
+TECHNICAL CHECKS COMPLETE: 13 /27
+
+IG/A-V PILOT: self_mm mosi 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4669.57it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SAMPLE: WKA5OygbEKI$_$21
+TAIL DIAGNOSTIC: self_mm WKA5OygbEKI$_$21 vision nonzero: 720 zero_tail_effect: 0.0
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 1.8641638564942267, "prediction_change": 1.955430805683136, "absolute_residual": 0.09126694918890932, "relative_residual": 0.04667357644344}, "64": {"attribution_sum": 2.0051912448712454, "prediction_change": 1.955430805683136, "absolute_residual": 0.04976043918810946, "relative_residual": 0.025447302478558167}, "baseline_prediction": -0.43209677934646606, "original_prediction": 1.52333402633667, "integration_difference_l1": 3.4921745077100605}
+audio PASS {"16": {"attribution_sum": 0.0038467375062302997, "prediction_change": 0.00384676456451416, "absolute_residual": 2.7058283860476734e-08, "relative_residual": null}, "64": {"attribution_sum": 0.0038466591213683365, "prediction_change": 0.00384676456451416, "absolute_residual": 1.0544314582366585e-07, "relative_residual": null}, "baseline_prediction": 1.5194872617721558, "original_prediction": 1.52333402633667, "integration_difference_l1": 1.612191127896775e-07}
+vision PASS {"16": {"attribution_sum": 0.012558473831910503, "prediction_change": 0.012475013732910156, "absolute_residual": 8.34600990003466e-05, "relative_residual": 0.006690180931839112}, "64": {"attribution_sum": 0.01248004924688894, "prediction_change": 0.012475013732910156, "absolute_residual": 5.035513978783601e-06, "relative_residual": 0.0004036479707833494}, "baseline_prediction": 1.5108590126037598, "original_prediction": 1.52333402633667, "integration_difference_l1": 0.00014853308319899184}
+SAMPLE: c5xsKMxpXnc$_$8
+TEXT IG RESIDUALS: {"16": {"attribution_sum": -0.352055742725811, "prediction_change": -0.5824953615665436, "absolute_residual": 0.23043961884073255, "relative_residual": 0.3956076460780665}, "64": {"attribution_sum": -0.49537424149961623, "prediction_change": -0.5824953615665436, "absolute_residual": 0.08712112006692735, "relative_residual": 0.14956534560657567}, "baseline_prediction": -0.49634918570518494, "original_prediction": -1.0788445472717285, "integration_difference_l1": 1.4674282101335467}
+audio PASS {"16": {"attribution_sum": -0.0024043388578311223, "prediction_change": -0.002404451370239258, "absolute_residual": 1.1251240813548238e-07, "relative_residual": null}, "64": {"attribution_sum": -0.002404397971376473, "prediction_change": -0.002404451370239258, "absolute_residual": 5.3398862784673207e-08, "relative_residual": null}, "baseline_prediction": -1.0764400959014893, "original_prediction": -1.0788445472717285, "integration_difference_l1": 6.22615022366134e-08}
+vision PASS {"16": {"attribution_sum": -0.0036891558167019087, "prediction_change": -0.0037076473236083984, "absolute_residual": 1.8491506906489694e-05, "relative_residual": null}, "64": {"attribution_sum": -0.003706566981492697, "prediction_change": -0.0037076473236083984, "absolute_residual": 1.0803421157013111e-06, "relative_residual": null}, "baseline_prediction": -1.0751368999481201, "original_prediction": -1.0788445472717285, "integration_difference_l1": 4.468805743897607e-05}
+TECHNICAL CHECKS COMPLETE: 14 /27
+
+IG/A-V PILOT: self_mm mosi 2026
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3973.35it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SAMPLE: WKA5OygbEKI$_$21
+TAIL DIAGNOSTIC: self_mm WKA5OygbEKI$_$21 vision nonzero: 720 zero_tail_effect: 0.0
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 2.0133846699600904, "prediction_change": 2.0329730808734894, "absolute_residual": 0.019588410913399024, "relative_residual": 0.009635351838983843}, "64": {"attribution_sum": 2.08912307715582, "prediction_change": 2.0329730808734894, "absolute_residual": 0.05614999628233042, "relative_residual": 0.027619645734908084}, "baseline_prediction": -0.4349285662174225, "original_prediction": 1.598044514656067, "integration_difference_l1": 1.0666162541032347}
+audio PASS {"16": {"attribution_sum": 0.020488469449137032, "prediction_change": 0.02049398422241211, "absolute_residual": 5.514773275077517e-06, "relative_residual": 0.0002690922963162327}, "64": {"attribution_sum": 0.02049343865599168, "prediction_change": 0.02049398422241211, "absolute_residual": 5.455664204290223e-07, "relative_residual": 2.6620808062904322e-05}, "baseline_prediction": 1.5775505304336548, "original_prediction": 1.598044514656067, "integration_difference_l1": 3.01646654682089e-05}
+vision PASS {"16": {"attribution_sum": 0.0028109154169203548, "prediction_change": 0.0027810335159301758, "absolute_residual": 2.9881900990178997e-05, "relative_residual": null}, "64": {"attribution_sum": 0.002770952100329875, "prediction_change": 0.0027810335159301758, "absolute_residual": 1.0081415600300594e-05, "relative_residual": null}, "baseline_prediction": 1.5952634811401367, "original_prediction": 1.598044514656067, "integration_difference_l1": 6.424846123018149e-05}
+SAMPLE: c5xsKMxpXnc$_$8
+TEXT IG RESIDUALS: {"16": {"attribution_sum": -1.1491944412322381, "prediction_change": -1.0140120387077332, "absolute_residual": 0.13518240252450497, "relative_residual": 0.13331439604679915}, "64": {"attribution_sum": -1.5079857283961045, "prediction_change": -1.0140120387077332, "absolute_residual": 0.4939736896883713, "relative_residual": 0.4871477564683514}, "baseline_prediction": -0.2572614550590515, "original_prediction": -1.2712734937667847, "integration_difference_l1": 1.0289941331559305}
+audio PASS {"16": {"attribution_sum": -0.0029669712466685485, "prediction_change": -0.0029478073120117188, "absolute_residual": 1.916393465682979e-05, "relative_residual": null}, "64": {"attribution_sum": -0.002956952464928769, "prediction_change": -0.0029478073120117188, "absolute_residual": 9.14515291705045e-06, "relative_residual": null}, "baseline_prediction": -1.268325686454773, "original_prediction": -1.2712734937667847, "integration_difference_l1": 1.1897644365105008e-05}
+vision PASS {"16": {"attribution_sum": -0.013845199053336883, "prediction_change": -0.014035940170288086, "absolute_residual": 0.0001907411169512034, "relative_residual": 0.013589479196767514}, "64": {"attribution_sum": -0.01402438151546955, "prediction_change": -0.014035940170288086, "absolute_residual": 1.1558654818536254e-05, "relative_residual": 0.000823504138540298}, "baseline_prediction": -1.2572375535964966, "original_prediction": -1.2712734937667847, "integration_difference_l1": 0.0006106053641585945}
+TECHNICAL CHECKS COMPLETE: 15 /27
+
+IG/A-V PILOT: almt mosi 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4017.11it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SAMPLE: WKA5OygbEKI$_$21
+TAIL DIAGNOSTIC: almt WKA5OygbEKI$_$21 vision nonzero: 720 zero_tail_effect: -0.0004686117172241211
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 4.564503247117214, "prediction_change": 2.860588312149048, "absolute_residual": 1.7039149349681662, "relative_residual": 0.5956519250713437}, "64": {"attribution_sum": 2.641646057714814, "prediction_change": 2.860588312149048, "absolute_residual": 0.21894225443423387, "relative_residual": 0.0765374917825037}, "baseline_prediction": -1.0740736722946167, "original_prediction": 1.7865146398544312, "integration_difference_l1": 5.086368590262663}
+audio PASS {"16": {"attribution_sum": -0.005674821746330603, "prediction_change": -0.005678892135620117, "absolute_residual": 4.070389289513934e-06, "relative_residual": 0.000716757633761512}, "64": {"attribution_sum": -0.005678588940738849, "prediction_change": -0.005678892135620117, "absolute_residual": 3.0319488126834965e-07, "relative_residual": 5.3389793999889335e-05}, "baseline_prediction": 1.7921935319900513, "original_prediction": 1.7865146398544312, "integration_difference_l1": 4.4466426955068e-06}
+vision PASS {"16": {"attribution_sum": 0.00013098715144666006, "prediction_change": 0.0001310110092163086, "absolute_residual": 2.3857769648532798e-08, "relative_residual": null}, "64": {"attribution_sum": 0.0001309883517190397, "prediction_change": 0.0001310110092163086, "absolute_residual": 2.2657497268890707e-08, "relative_residual": null}, "baseline_prediction": 1.7863836288452148, "original_prediction": 1.7865146398544312, "integration_difference_l1": 7.687720208610278e-09}
+SAMPLE: c5xsKMxpXnc$_$8
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 3.6035852563513107, "prediction_change": 0.3380741477012634, "absolute_residual": 3.2655111086500472, "relative_residual": 9.659156521886999}, "64": {"attribution_sum": 0.047133679185233826, "prediction_change": 0.3380741477012634, "absolute_residual": 0.2909404685160296, "relative_residual": 0.8605818294426845}, "baseline_prediction": -1.1479735374450684, "original_prediction": -0.8098993897438049, "integration_difference_l1": 9.750340766398239}
+audio PASS {"16": {"attribution_sum": -6.925183414704873e-05, "prediction_change": -7.12275505065918e-05, "absolute_residual": 1.9757163595430626e-06, "relative_residual": null}, "64": {"attribution_sum": -7.116157362388551e-05, "prediction_change": -7.12275505065918e-05, "absolute_residual": 6.597688270628538e-08, "relative_residual": null}, "baseline_prediction": -0.8098281621932983, "original_prediction": -0.8098993897438049, "integration_difference_l1": 2.174234402692532e-06}
+vision PASS {"16": {"attribution_sum": -0.0016503785149236758, "prediction_change": -0.0016505122184753418, "absolute_residual": 1.3370355166596182e-07, "relative_residual": null}, "64": {"attribution_sum": -0.001650404620508384, "prediction_change": -0.0016505122184753418, "absolute_residual": 1.0759796695769194e-07, "relative_residual": null}, "baseline_prediction": -0.8082488775253296, "original_prediction": -0.8098993897438049, "integration_difference_l1": 3.425360881176943e-08}
+TECHNICAL CHECKS COMPLETE: 16 /27
+
+IG/A-V PILOT: almt mosi 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4067.38it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SAMPLE: WKA5OygbEKI$_$21
+TAIL DIAGNOSTIC: almt WKA5OygbEKI$_$21 vision nonzero: 720 zero_tail_effect: 6.401538848876953e-05
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 3.6260710427097163, "prediction_change": 3.335725784301758, "absolute_residual": 0.29034525840795844, "relative_residual": 0.08704110504956696}, "64": {"attribution_sum": 3.261248578065646, "prediction_change": 3.335725784301758, "absolute_residual": 0.07447720623611165, "relative_residual": 0.022327136896746265}, "baseline_prediction": -1.7628082036972046, "original_prediction": 1.5729175806045532, "integration_difference_l1": 2.6887738319934322}
+audio PASS {"16": {"attribution_sum": -0.01166494541646777, "prediction_change": -0.011668205261230469, "absolute_residual": 3.2598447626992766e-06, "relative_residual": 0.00027937842107823103}, "64": {"attribution_sum": -0.011668002228654408, "prediction_change": -0.011668205261230469, "absolute_residual": 2.0303257606060776e-07, "relative_residual": 1.7400497464268725e-05}, "baseline_prediction": 1.5845857858657837, "original_prediction": 1.5729175806045532, "integration_difference_l1": 7.92215126560495e-06}
+vision PASS {"16": {"attribution_sum": 8.23509473318735e-06, "prediction_change": 8.463859558105469e-06, "absolute_residual": 2.287648249181182e-07, "relative_residual": null}, "64": {"attribution_sum": 8.236414622447873e-06, "prediction_change": 8.463859558105469e-06, "absolute_residual": 2.274449356575955e-07, "relative_residual": null}, "baseline_prediction": 1.5729091167449951, "original_prediction": 1.5729175806045532, "integration_difference_l1": 8.309304317724596e-09}
+SAMPLE: c5xsKMxpXnc$_$8
+TEXT IG RESIDUALS: {"16": {"attribution_sum": -0.6925743169715074, "prediction_change": 0.4827561378479004, "absolute_residual": 1.1753304548194077, "relative_residual": 2.4346256063340066}, "64": {"attribution_sum": 0.7749112358491655, "prediction_change": 0.4827561378479004, "absolute_residual": 0.29215509800126516, "relative_residual": 0.6051815297547041}, "baseline_prediction": -1.6569877862930298, "original_prediction": -1.1742316484451294, "integration_difference_l1": 5.335374986407269}
+audio PASS {"16": {"attribution_sum": 0.002100070810959946, "prediction_change": 0.0020998716354370117, "absolute_residual": 1.9917552293406693e-07, "relative_residual": null}, "64": {"attribution_sum": 0.0021001360232443377, "prediction_change": 0.0020998716354370117, "absolute_residual": 2.6438780732600253e-07, "relative_residual": null}, "baseline_prediction": -1.1763315200805664, "original_prediction": -1.1742316484451294, "integration_difference_l1": 4.751184233474354e-06}
+vision PASS {"16": {"attribution_sum": -0.002943028543125519, "prediction_change": -0.0029430389404296875, "absolute_residual": 1.0397304168671684e-08, "relative_residual": null}, "64": {"attribution_sum": -0.0029430560356930417, "prediction_change": -0.0029430389404296875, "absolute_residual": 1.7095263354222068e-08, "relative_residual": null}, "baseline_prediction": -1.1712886095046997, "original_prediction": -1.1742316484451294, "integration_difference_l1": 3.39182666188129e-08}
+TECHNICAL CHECKS COMPLETE: 17 /27
+
+IG/A-V PILOT: almt mosi 2026
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4347.11it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SAMPLE: WKA5OygbEKI$_$21
+TAIL DIAGNOSTIC: almt WKA5OygbEKI$_$21 vision nonzero: 720 zero_tail_effect: 0.000977158546447754
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 7.1508436013521415, "prediction_change": 2.341368079185486, "absolute_residual": 4.809475522166656, "relative_residual": 2.054130473940592}, "64": {"attribution_sum": 2.9851782334745374, "prediction_change": 2.341368079185486, "absolute_residual": 0.6438101542890515, "relative_residual": 0.2749717825285377}, "baseline_prediction": -1.0033663511276245, "original_prediction": 1.3380017280578613, "integration_difference_l1": 10.557673626941865}
+audio PASS {"16": {"attribution_sum": -0.005309832604573725, "prediction_change": -0.005312681198120117, "absolute_residual": 2.8485935463923306e-06, "relative_residual": 0.000536187555805212}, "64": {"attribution_sum": -0.005312237093918811, "prediction_change": -0.005312681198120117, "absolute_residual": 4.441042013060559e-07, "relative_residual": 8.359323376362228e-05}, "baseline_prediction": 1.3433144092559814, "original_prediction": 1.3380017280578613, "integration_difference_l1": 2.844970929047867e-06}
+vision PASS {"16": {"attribution_sum": 0.0005917837325085161, "prediction_change": 0.0005916357040405273, "absolute_residual": 1.4802846798876203e-07, "relative_residual": null}, "64": {"attribution_sum": 0.0005917930332504991, "prediction_change": 0.0005916357040405273, "absolute_residual": 1.5732920997176165e-07, "relative_residual": null}, "baseline_prediction": 1.3374100923538208, "original_prediction": 1.3380017280578613, "integration_difference_l1": 1.6087587723427185e-08}
+SAMPLE: c5xsKMxpXnc$_$8
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 2.5859985364691718, "prediction_change": 0.5525312721729279, "absolute_residual": 2.033467264296244, "relative_residual": 3.6802754282110963}, "64": {"attribution_sum": 0.29195813056551423, "prediction_change": 0.5525312721729279, "absolute_residual": 0.2605731416074136, "relative_residual": 0.47159890259724707}, "baseline_prediction": -0.9828341007232666, "original_prediction": -0.43030282855033875, "integration_difference_l1": 6.344269683659211}
+audio PASS {"16": {"attribution_sum": -0.001179164154614317, "prediction_change": -0.0011799633502960205, "absolute_residual": 7.99195681703592e-07, "relative_residual": null}, "64": {"attribution_sum": -0.001179921251041158, "prediction_change": -0.0011799633502960205, "absolute_residual": 4.20992548625862e-08, "relative_residual": null}, "baseline_prediction": -0.4291228652000427, "original_prediction": -0.43030282855033875, "integration_difference_l1": 1.0591141456739493e-06}
+vision PASS {"16": {"attribution_sum": -5.9847722938999895e-05, "prediction_change": -5.984306335449219e-05, "absolute_residual": 4.659584507707383e-09, "relative_residual": null}, "64": {"attribution_sum": -5.985322980971337e-05, "prediction_change": -5.984306335449219e-05, "absolute_residual": 1.0166455221183486e-08, "relative_residual": null}, "baseline_prediction": -0.43024298548698425, "original_prediction": -0.43030282855033875, "integration_difference_l1": 3.4629072641226144e-08}
+TECHNICAL CHECKS COMPLETE: 18 /27
+
+===== VALIDATION: mosei =====
+NONZERO VISUAL TAILS: 350
+
+IG/A-V PILOT: b0 mosei 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4805.86it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SAMPLE: --qXJuDtHPw$_$5
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 1.6053532800170722, "prediction_change": 1.498048558831215, "absolute_residual": 0.10730472118585732, "relative_residual": 0.07162966817949948}, "64": {"attribution_sum": 1.7237726126951047, "prediction_change": 1.498048558831215, "absolute_residual": 0.22572405386388983, "relative_residual": 0.150678729693516}, "baseline_prediction": -0.2182854562997818, "original_prediction": 1.279763102531433, "integration_difference_l1": 1.099967301406286}
+audio PASS {"16": {"attribution_sum": -0.024813680260123063, "prediction_change": -0.03724014759063721, "absolute_residual": 0.012426467330514144, "relative_residual": 0.33368469607350226}, "64": {"attribution_sum": -0.035182260442319084, "prediction_change": -0.03724014759063721, "absolute_residual": 0.002057887148318123, "relative_residual": 0.05525990849820128}, "baseline_prediction": 1.3170032501220703, "original_prediction": 1.279763102531433, "integration_difference_l1": 0.031018650807153415}
+vision PASS {"16": {"attribution_sum": -0.07936397966167483, "prediction_change": -0.07865869998931885, "absolute_residual": 0.0007052796723559795, "relative_residual": 0.008966327595698254}, "64": {"attribution_sum": -0.07870261272028822, "prediction_change": -0.07865869998931885, "absolute_residual": 4.3912730969375424e-05, "relative_residual": 0.000558269218476003}, "baseline_prediction": 1.358421802520752, "original_prediction": 1.279763102531433, "integration_difference_l1": 0.0015128606759040113}
+SAMPLE: zk2jTlAtvSU$_$5
+TEXT IG RESIDUALS: {"16": {"attribution_sum": -0.36254533788178167, "prediction_change": 0.15256116911768913, "absolute_residual": 0.5151065069994708, "relative_residual": 3.376393285254035}, "64": {"attribution_sum": 0.5681749337907919, "prediction_change": 0.15256116911768913, "absolute_residual": 0.41561376467310274, "relative_residual": 2.7242434433134743}, "baseline_prediction": -0.009152140468358994, "original_prediction": 0.14340902864933014, "integration_difference_l1": 5.14831525526588}
+audio PASS {"16": {"attribution_sum": -0.01556513728379286, "prediction_change": -0.025121957063674927, "absolute_residual": 0.009556819779882066, "relative_residual": 0.38041700953707713}, "64": {"attribution_sum": -0.025389547026225916, "prediction_change": -0.025121957063674927, "absolute_residual": 0.00026758996255098894, "relative_residual": 0.010651636808101644}, "baseline_prediction": 0.16853098571300507, "original_prediction": 0.14340902864933014, "integration_difference_l1": 0.021851658702136012}
+vision PASS {"16": {"attribution_sum": 0.03645696214754704, "prediction_change": 0.0366591140627861, "absolute_residual": 0.00020215191523906273, "relative_residual": 0.005514369902470555}, "64": {"attribution_sum": 0.036645821511839524, "prediction_change": 0.0366591140627861, "absolute_residual": 1.3292550946578108e-05, "relative_residual": 0.0003625988048650587}, "baseline_prediction": 0.10674991458654404, "original_prediction": 0.14340902864933014, "integration_difference_l1": 0.0012474324338101455}
+FULL TAIL SENSITIVITY
+TAIL SUMMARY: {"n": 350, "mean_abs_effect": 0.0, "median_abs_effect": 0.0, "max_abs_effect": 0.0, "fraction_ge_005": 0.0, "fraction_ge_01": 0.0}
+TECHNICAL CHECKS COMPLETE: 19 /27
+
+IG/A-V PILOT: b0 mosei 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4788.16it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SAMPLE: --qXJuDtHPw$_$5
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 1.5108153444241674, "prediction_change": 1.6321152448654175, "absolute_residual": 0.12129990044125005, "relative_residual": 0.07432067117984203}, "64": {"attribution_sum": 1.5145285361729799, "prediction_change": 1.6321152448654175, "absolute_residual": 0.11758670869243759, "relative_residual": 0.07204559179406088}, "baseline_prediction": -0.4461756944656372, "original_prediction": 1.1859395503997803, "integration_difference_l1": 0.5612750031372636}
+audio PASS {"16": {"attribution_sum": -0.023458874125878985, "prediction_change": -0.05689370632171631, "absolute_residual": 0.03343483219583732, "relative_residual": 0.5876718947922586}, "64": {"attribution_sum": -0.05384407374770761, "prediction_change": -0.05689370632171631, "absolute_residual": 0.0030496325740086982, "relative_residual": 0.053602283471636904}, "baseline_prediction": 1.2428332567214966, "original_prediction": 1.1859395503997803, "integration_difference_l1": 0.03677441052541369}
+vision PASS {"16": {"attribution_sum": -0.10959173071654693, "prediction_change": -0.10924911499023438, "absolute_residual": 0.0003426157263125562, "relative_residual": 0.003136096126208273}, "64": {"attribution_sum": -0.10927021911085624, "prediction_change": -0.10924911499023438, "absolute_residual": 2.1104120621867617e-05, "relative_residual": 0.0001931742936659403}, "baseline_prediction": 1.2951886653900146, "original_prediction": 1.1859395503997803, "integration_difference_l1": 0.0011605236896117025}
+SAMPLE: zk2jTlAtvSU$_$5
+TEXT IG RESIDUALS: {"16": {"attribution_sum": -0.24906256434998714, "prediction_change": 0.3673681616783142, "absolute_residual": 0.6164307260283013, "relative_residual": 1.6779644790450803}, "64": {"attribution_sum": 0.3443459660651197, "prediction_change": 0.3673681616783142, "absolute_residual": 0.023022195613194518, "relative_residual": 0.06266791196062846}, "baseline_prediction": -0.2145828902721405, "original_prediction": 0.1527852714061737, "integration_difference_l1": 3.0813699653967745}
+audio PASS {"16": {"attribution_sum": -0.03763717500804445, "prediction_change": -0.0908847451210022, "absolute_residual": 0.05324757011295775, "relative_residual": 0.5858801721022044}, "64": {"attribution_sum": -0.08198592306259936, "prediction_change": -0.0908847451210022, "absolute_residual": 0.008898822058402839, "relative_residual": 0.09791326417381838}, "baseline_prediction": 0.2436700165271759, "original_prediction": 0.1527852714061737, "integration_difference_l1": 0.05327916406422172}
+vision PASS {"16": {"attribution_sum": 0.0690187765329825, "prediction_change": 0.06895691156387329, "absolute_residual": 6.186496910920436e-05, "relative_residual": 0.0008971540010445535}, "64": {"attribution_sum": 0.0689603649450307, "prediction_change": 0.06895691156387329, "absolute_residual": 3.4533811574116724e-06, "relative_residual": 5.008027591567642e-05}, "baseline_prediction": 0.08382835984230042, "original_prediction": 0.1527852714061737, "integration_difference_l1": 0.0012634485381209269}
+FULL TAIL SENSITIVITY
+TAIL SUMMARY: {"n": 350, "mean_abs_effect": 0.0, "median_abs_effect": 0.0, "max_abs_effect": 0.0, "fraction_ge_005": 0.0, "fraction_ge_01": 0.0}
+TECHNICAL CHECKS COMPLETE: 20 /27
+
+IG/A-V PILOT: b0 mosei 2026
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4462.60it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SAMPLE: --qXJuDtHPw$_$5
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 2.0491243144726186, "prediction_change": 2.2329525351524353, "absolute_residual": 0.18382822067981675, "relative_residual": 0.08232518057857754}, "64": {"attribution_sum": 2.395538757398683, "prediction_change": 2.2329525351524353, "absolute_residual": 0.16258622224624775, "relative_residual": 0.07281221597267341}, "baseline_prediction": -0.9001016020774841, "original_prediction": 1.3328509330749512, "integration_difference_l1": 1.7217137475262159}
+audio PASS {"16": {"attribution_sum": -0.03489054611413575, "prediction_change": -0.04781508445739746, "absolute_residual": 0.01292453834326171, "relative_residual": 0.27030253088389466}, "64": {"attribution_sum": -0.04644413550733515, "prediction_change": -0.04781508445739746, "absolute_residual": 0.0013709489500623104, "relative_residual": 0.028671892262028854}, "baseline_prediction": 1.3806660175323486, "original_prediction": 1.3328509330749512, "integration_difference_l1": 0.03184245562456592}
+vision PASS {"16": {"attribution_sum": -0.1470506958207965, "prediction_change": -0.14647579193115234, "absolute_residual": 0.0005749038896441516, "relative_residual": 0.003924907195001699}, "64": {"attribution_sum": -0.14651118697086407, "prediction_change": -0.14647579193115234, "absolute_residual": 3.539503971172753e-05, "relative_residual": 0.0002416442966108978}, "baseline_prediction": 1.4793267250061035, "original_prediction": 1.3328509330749512, "integration_difference_l1": 0.0014043950960571615}
+SAMPLE: zk2jTlAtvSU$_$5
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 1.0120340085169213, "prediction_change": 0.9898508563637733, "absolute_residual": 0.022183152153147923, "relative_residual": 0.02241060055717681}, "64": {"attribution_sum": 1.0076690901340075, "prediction_change": 0.9898508563637733, "absolute_residual": 0.01781823377023417, "relative_residual": 0.018000927771775258}, "baseline_prediction": -0.8664517998695374, "original_prediction": 0.12339905649423599, "integration_difference_l1": 0.7237174590816117}
+audio PASS {"16": {"attribution_sum": -0.067721632996662, "prediction_change": -0.057860784232616425, "absolute_residual": 0.009860848764045582, "relative_residual": 0.17042369706574026}, "64": {"attribution_sum": -0.05544730927013236, "prediction_change": -0.057860784232616425, "absolute_residual": 0.0024134749624840635, "relative_residual": 0.04171175684002525}, "baseline_prediction": 0.18125984072685242, "original_prediction": 0.12339905649423599, "integration_difference_l1": 0.023653971167964007}
+vision PASS {"16": {"attribution_sum": 0.029576669132193575, "prediction_change": 0.029549486935138702, "absolute_residual": 2.7182197054873014e-05, "relative_residual": 0.0009198872763692343}, "64": {"attribution_sum": 0.02955126777777441, "prediction_change": 0.029549486935138702, "absolute_residual": 1.7808426357075746e-06, "relative_residual": 6.026644860591098e-05}, "baseline_prediction": 0.09384956955909729, "original_prediction": 0.12339905649423599, "integration_difference_l1": 0.0009051584861634645}
+FULL TAIL SENSITIVITY
+TAIL SUMMARY: {"n": 350, "mean_abs_effect": 0.0, "median_abs_effect": 0.0, "max_abs_effect": 0.0, "fraction_ge_005": 0.0, "fraction_ge_01": 0.0}
+TECHNICAL CHECKS COMPLETE: 21 /27
+
+IG/A-V PILOT: self_mm mosei 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4466.13it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SAMPLE: --qXJuDtHPw$_$5
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 1.453932481239247, "prediction_change": 1.526131510734558, "absolute_residual": 0.0721990294953112, "relative_residual": 0.04730852419170636}, "64": {"attribution_sum": 1.4140252491687746, "prediction_change": 1.526131510734558, "absolute_residual": 0.11210626156578352, "relative_residual": 0.07345779887070446}, "baseline_prediction": -0.22753465175628662, "original_prediction": 1.2985968589782715, "integration_difference_l1": 1.342516376459571}
+audio PASS {"16": {"attribution_sum": 0.0033420382770826744, "prediction_change": 0.0017696619033813477, "absolute_residual": 0.0015723763737013267, "relative_residual": null}, "64": {"attribution_sum": 0.001916525002404028, "prediction_change": 0.0017696619033813477, "absolute_residual": 0.00014686309902268036, "relative_residual": null}, "baseline_prediction": 1.2968271970748901, "original_prediction": 1.2985968589782715, "integration_difference_l1": 0.0016213317960188907}
+vision PASS {"16": {"attribution_sum": -0.07505673385332229, "prediction_change": -0.07510781288146973, "absolute_residual": 5.1079028147438255e-05, "relative_residual": 0.0006800760957857722}, "64": {"attribution_sum": -0.07510458642202898, "prediction_change": -0.07510781288146973, "absolute_residual": 3.2264594407444003e-06, "relative_residual": 4.295770728720578e-05}, "baseline_prediction": 1.3737046718597412, "original_prediction": 1.2985968589782715, "integration_difference_l1": 0.00011325350714983665}
+SAMPLE: zk2jTlAtvSU$_$5
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 1.0745238213133008, "prediction_change": 0.822066992521286, "absolute_residual": 0.2524568287920148, "relative_residual": 0.30710006737738943}, "64": {"attribution_sum": 1.0696522971325073, "prediction_change": 0.822066992521286, "absolute_residual": 0.2475853046112213, "relative_residual": 0.3011741218947074}, "baseline_prediction": -0.5210831165313721, "original_prediction": 0.30098387598991394, "integration_difference_l1": 0.8291032583022884}
+audio PASS {"16": {"attribution_sum": 0.0031293963171926667, "prediction_change": -0.0016095340251922607, "absolute_residual": 0.004738930342384927, "relative_residual": null}, "64": {"attribution_sum": -0.0010706078966980727, "prediction_change": -0.0016095340251922607, "absolute_residual": 0.0005389261284941881, "relative_residual": null}, "baseline_prediction": 0.3025934100151062, "original_prediction": 0.30098387598991394, "integration_difference_l1": 0.00436588314253726}
+vision PASS {"16": {"attribution_sum": 0.07456772264746168, "prediction_change": 0.07478071749210358, "absolute_residual": 0.00021299484464189222, "relative_residual": 0.0028482589066410506}, "64": {"attribution_sum": 0.07476499459492551, "prediction_change": 0.07478071749210358, "absolute_residual": 1.5722897178063744e-05, "relative_residual": 0.0002102533608309387}, "baseline_prediction": 0.22620315849781036, "original_prediction": 0.30098387598991394, "integration_difference_l1": 0.0008302893565368126}
+FULL TAIL SENSITIVITY
+TAIL SUMMARY: {"n": 350, "mean_abs_effect": 0.0, "median_abs_effect": 0.0, "max_abs_effect": 0.0, "fraction_ge_005": 0.0, "fraction_ge_01": 0.0}
+TECHNICAL CHECKS COMPLETE: 22 /27
+
+IG/A-V PILOT: self_mm mosei 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4434.43it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SAMPLE: --qXJuDtHPw$_$5
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 5.542656674545843, "prediction_change": 2.438404142856598, "absolute_residual": 3.1042525316892453, "relative_residual": 1.2730672808210555}, "64": {"attribution_sum": 3.098218623508638, "prediction_change": 2.438404142856598, "absolute_residual": 0.6598144806520403, "relative_residual": 0.2705927491900771}, "baseline_prediction": -0.9034251570701599, "original_prediction": 1.534978985786438, "integration_difference_l1": 6.904062304633307}
+audio PASS {"16": {"attribution_sum": 0.011731557307857193, "prediction_change": 0.029743075370788574, "absolute_residual": 0.01801151806293138, "relative_residual": 0.6055701314807865}, "64": {"attribution_sum": 0.026081669771451373, "prediction_change": 0.029743075370788574, "absolute_residual": 0.003661405599337201, "relative_residual": 0.12310111021448575}, "baseline_prediction": 1.5052359104156494, "original_prediction": 1.534978985786438, "integration_difference_l1": 0.02541842485216646}
+vision PASS {"16": {"attribution_sum": -0.0424561302014298, "prediction_change": -0.04249095916748047, "absolute_residual": 3.482896605067065e-05, "relative_residual": 0.0008196794502423528}, "64": {"attribution_sum": -0.042488859198895966, "prediction_change": -0.04249095916748047, "absolute_residual": 2.0999685845027316e-06, "relative_residual": 4.942153873781924e-05}, "baseline_prediction": 1.5774699449539185, "original_prediction": 1.534978985786438, "integration_difference_l1": 9.088395174378104e-05}
+SAMPLE: zk2jTlAtvSU$_$5
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 0.7072959984838797, "prediction_change": 1.293432891368866, "absolute_residual": 0.5861368928849863, "relative_residual": 0.45316374494285966}, "64": {"attribution_sum": 1.7347907275839058, "prediction_change": 1.293432891368866, "absolute_residual": 0.4413578362150399, "relative_residual": 0.3412297917891527}, "baseline_prediction": -1.1588220596313477, "original_prediction": 0.1346108317375183, "integration_difference_l1": 3.711016811642981}
+audio PASS {"16": {"attribution_sum": -0.00220934908608592, "prediction_change": 0.03149530291557312, "absolute_residual": 0.03370465200165904, "relative_residual": 1.0701485263376682}, "64": {"attribution_sum": 0.021286235132810444, "prediction_change": 0.03149530291557312, "absolute_residual": 0.010209067782762676, "relative_residual": 0.3241457245269013}, "baseline_prediction": 0.10311552882194519, "original_prediction": 0.1346108317375183, "integration_difference_l1": 0.03477852775560692}
+vision PASS {"16": {"attribution_sum": 0.1277465465885534, "prediction_change": 0.12842807546257973, "absolute_residual": 0.0006815288740263381, "relative_residual": 0.005306696931894118}, "64": {"attribution_sum": 0.12840827163305304, "prediction_change": 0.12842807546257973, "absolute_residual": 1.980382952668225e-05, "relative_residual": 0.00015420171528189347}, "baseline_prediction": 0.006182756274938583, "original_prediction": 0.1346108317375183, "integration_difference_l1": 0.0016054279414893279}
+FULL TAIL SENSITIVITY
+TAIL SUMMARY: {"n": 350, "mean_abs_effect": 0.0, "median_abs_effect": 0.0, "max_abs_effect": 0.0, "fraction_ge_005": 0.0, "fraction_ge_01": 0.0}
+TECHNICAL CHECKS COMPLETE: 23 /27
+
+IG/A-V PILOT: self_mm mosei 2026
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3811.31it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SAMPLE: --qXJuDtHPw$_$5
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 1.3801300235900027, "prediction_change": 1.2495488598942757, "absolute_residual": 0.13058116369572703, "relative_residual": 0.10450264722483561}, "64": {"attribution_sum": 1.412605505438739, "prediction_change": 1.2495488598942757, "absolute_residual": 0.1630566455444633, "relative_residual": 0.13049241272426876}, "baseline_prediction": -0.0045972540974617004, "original_prediction": 1.244951605796814, "integration_difference_l1": 0.4831721616062902}
+audio PASS {"16": {"attribution_sum": 0.00021104651669493456, "prediction_change": 0.0073397159576416016, "absolute_residual": 0.007128669440946667, "relative_residual": 0.9712459558499389}, "64": {"attribution_sum": 0.007040424338934149, "prediction_change": 0.0073397159576416016, "absolute_residual": 0.0002992916187074526, "relative_residual": 0.04077700287513865}, "baseline_prediction": 1.2376118898391724, "original_prediction": 1.244951605796814, "integration_difference_l1": 0.009181444752693384}
+vision PASS {"16": {"attribution_sum": -0.052795104542068774, "prediction_change": -0.05280792713165283, "absolute_residual": 1.2822589584057797e-05, "relative_residual": 0.00024281562031568544}, "64": {"attribution_sum": -0.05280706027910725, "prediction_change": -0.05280792713165283, "absolute_residual": 8.668525455848841e-07, "relative_residual": 1.6415197351408566e-05}, "baseline_prediction": 1.2977595329284668, "original_prediction": 1.244951605796814, "integration_difference_l1": 0.00010036354828360706}
+SAMPLE: zk2jTlAtvSU$_$5
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 0.7237769207961753, "prediction_change": 0.41585128754377365, "absolute_residual": 0.30792563325240163, "relative_residual": 0.7404705539597218}, "64": {"attribution_sum": 0.15840800723407422, "prediction_change": 0.41585128754377365, "absolute_residual": 0.25744328030969943, "relative_residual": 0.6190753474163531}, "baseline_prediction": -0.3385436534881592, "original_prediction": 0.07730763405561447, "integration_difference_l1": 2.673652707515951}
+audio PASS {"16": {"attribution_sum": -0.008197022281655926, "prediction_change": 9.253621101379395e-05, "absolute_residual": 0.00828955849266972, "relative_residual": null}, "64": {"attribution_sum": -0.0007146556359763864, "prediction_change": 9.253621101379395e-05, "absolute_residual": 0.0008071918469901803, "relative_residual": null}, "baseline_prediction": 0.07721509784460068, "original_prediction": 0.07730763405561447, "integration_difference_l1": 0.008311300495244122}
+vision PASS {"16": {"attribution_sum": -0.010775123666121822, "prediction_change": -0.01069214940071106, "absolute_residual": 8.297426541076236e-05, "relative_residual": 0.007760297981362319}, "64": {"attribution_sum": -0.01069062436599547, "prediction_change": -0.01069214940071106, "absolute_residual": 1.5250347155902622e-06, "relative_residual": 0.0001426312576112005}, "baseline_prediction": 0.08799978345632553, "original_prediction": 0.07730763405561447, "integration_difference_l1": 0.000388865679965874}
+FULL TAIL SENSITIVITY
+TAIL SUMMARY: {"n": 350, "mean_abs_effect": 0.0, "median_abs_effect": 0.0, "max_abs_effect": 0.0, "fraction_ge_005": 0.0, "fraction_ge_01": 0.0}
+TECHNICAL CHECKS COMPLETE: 24 /27
+
+IG/A-V PILOT: almt mosei 1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4548.81it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SAMPLE: --qXJuDtHPw$_$5
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 2.0755417640572738, "prediction_change": 2.617387890815735, "absolute_residual": 0.5418461267584611, "relative_residual": 0.20701789316737054}, "64": {"attribution_sum": 4.576783497932804, "prediction_change": 2.617387890815735, "absolute_residual": 1.9593956071170693, "relative_residual": 0.7486072713916332}, "baseline_prediction": -1.2399753332138062, "original_prediction": 1.3774125576019287, "integration_difference_l1": 6.464311295201861}
+audio PASS {"16": {"attribution_sum": 0.09970184645648347, "prediction_change": 0.10023236274719238, "absolute_residual": 0.00053051629070891, "relative_residual": 0.005292864262284093}, "64": {"attribution_sum": 0.10020073534216038, "prediction_change": 0.10023236274719238, "absolute_residual": 3.1627405032000344e-05, "relative_residual": 0.00031554085093026766}, "baseline_prediction": 1.2771801948547363, "original_prediction": 1.3774125576019287, "integration_difference_l1": 0.001420762356981089}
+vision PASS {"16": {"attribution_sum": -0.1458580333282331, "prediction_change": -0.14591586589813232, "absolute_residual": 5.783256989921881e-05, "relative_residual": 0.0003963418888223796}, "64": {"attribution_sum": -0.145912085989093, "prediction_change": -0.14591586589813232, "absolute_residual": 3.7799090393253465e-06, "relative_residual": 2.5904715817292957e-05}, "baseline_prediction": 1.523328423500061, "original_prediction": 1.3774125576019287, "integration_difference_l1": 9.483379765160536e-05}
+SAMPLE: zk2jTlAtvSU$_$5
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 0.05751395535203947, "prediction_change": 0.9074272066354752, "absolute_residual": 0.8499132512834356, "relative_residual": 0.9366186566465341}, "64": {"attribution_sum": 0.9294546651870712, "prediction_change": 0.9074272066354752, "absolute_residual": 0.022027458551596046, "relative_residual": 0.024274628742143006}, "baseline_prediction": -0.7656937837600708, "original_prediction": 0.14173342287540436, "integration_difference_l1": 5.532416300133476}
+audio PASS {"16": {"attribution_sum": 0.04987356781510986, "prediction_change": 0.05028035491704941, "absolute_residual": 0.0004067871019395458, "relative_residual": 0.008090378490976198}, "64": {"attribution_sum": 0.050253487556052495, "prediction_change": 0.05028035491704941, "absolute_residual": 2.686736099691278e-05, "relative_residual": 0.0005343510609906696}, "baseline_prediction": 0.09145306795835495, "original_prediction": 0.14173342287540436, "integration_difference_l1": 0.004377250973755311}
+vision PASS {"16": {"attribution_sum": 0.07850857850951642, "prediction_change": 0.07851486653089523, "absolute_residual": 6.288021378808573e-06, "relative_residual": 8.008701608547301e-05}, "64": {"attribution_sum": 0.0785145037018906, "prediction_change": 0.07851486653089523, "absolute_residual": 3.6282900463258105e-07, "relative_residual": 4.6211503714371024e-06}, "baseline_prediction": 0.06321855634450912, "original_prediction": 0.14173342287540436, "integration_difference_l1": 0.0002744184721115876}
+FULL TAIL SENSITIVITY
+TAIL SUMMARY: {"n": 350, "mean_abs_effect": 0.03170560410246253, "median_abs_effect": 0.015450924634933472, "max_abs_effect": 0.4560926705598831, "fraction_ge_005": 0.7142857142857143, "fraction_ge_01": 0.6028571428571429}
+TECHNICAL CHECKS COMPLETE: 25 /27
+
+IG/A-V PILOT: almt mosei 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4145.21it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SAMPLE: --qXJuDtHPw$_$5
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 1.8742707139793862, "prediction_change": 2.5496037006378174, "absolute_residual": 0.6753329866584312, "relative_residual": 0.2648776303899652}, "64": {"attribution_sum": 3.503842127339856, "prediction_change": 2.5496037006378174, "absolute_residual": 0.9542384267020387, "relative_residual": 0.3742693134871601}, "baseline_prediction": -1.1135348081588745, "original_prediction": 1.4360688924789429, "integration_difference_l1": 5.18194229710835}
+audio PASS {"16": {"attribution_sum": -0.015519497299373358, "prediction_change": -0.015254497528076172, "absolute_residual": 0.000264999771297186, "relative_residual": 0.01737191086166222}, "64": {"attribution_sum": -0.015269053769357738, "prediction_change": -0.015254497528076172, "absolute_residual": 1.4556241281566545e-05, "relative_residual": 0.0009542262047488307}, "baseline_prediction": 1.451323390007019, "original_prediction": 1.4360688924789429, "integration_difference_l1": 0.0017165234536147263}
+vision PASS {"16": {"attribution_sum": -0.16024190816921702, "prediction_change": -0.16028904914855957, "absolute_residual": 4.714097934255257e-05, "relative_residual": 0.0002940998127630118}, "64": {"attribution_sum": -0.160286182983355, "prediction_change": -0.16028904914855957, "absolute_residual": 2.8661652045625097e-06, "relative_residual": 1.7881229065786535e-05}, "baseline_prediction": 1.5963579416275024, "original_prediction": 1.4360688924789429, "integration_difference_l1": 9.04368089483943e-05}
+SAMPLE: zk2jTlAtvSU$_$5
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 0.6487125430320332, "prediction_change": 0.5494402647018433, "absolute_residual": 0.09927227833018992, "relative_residual": 0.1806789285529712}, "64": {"attribution_sum": 0.3689088921513251, "prediction_change": 0.5494402647018433, "absolute_residual": 0.18053137255051815, "relative_residual": 0.3285732483557325}, "baseline_prediction": -0.2027236819267273, "original_prediction": 0.34671658277511597, "integration_difference_l1": 2.4347922893548164}
+audio PASS {"16": {"attribution_sum": -0.10821325761820125, "prediction_change": -0.10723340511322021, "absolute_residual": 0.0009798525049810325, "relative_residual": 0.009137567756488522}, "64": {"attribution_sum": -0.10727922439965201, "prediction_change": -0.10723340511322021, "absolute_residual": 4.5819286431797446e-05, "relative_residual": 0.00042728556818111}, "baseline_prediction": 0.4539499878883362, "original_prediction": 0.34671658277511597, "integration_difference_l1": 0.005077325750175193}
+vision PASS {"16": {"attribution_sum": 0.0978206649655545, "prediction_change": 0.09782472252845764, "absolute_residual": 4.05756290314252e-06, "relative_residual": 4.1477888188869196e-05}, "64": {"attribution_sum": 0.09782434903684066, "prediction_change": 0.09782472252845764, "absolute_residual": 3.7349161698119193e-07, "relative_residual": 3.817967557971264e-06}, "baseline_prediction": 0.24889186024665833, "original_prediction": 0.34671658277511597, "integration_difference_l1": 0.00025215489103699287}
+FULL TAIL SENSITIVITY
+TAIL SUMMARY: {"n": 350, "mean_abs_effect": 0.027248934911830086, "median_abs_effect": 0.013871666043996811, "max_abs_effect": 0.4497617483139038, "fraction_ge_005": 0.6914285714285714, "fraction_ge_01": 0.5685714285714286}
+TECHNICAL CHECKS COMPLETE: 26 /27
+
+IG/A-V PILOT: almt mosei 2026
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4643.67it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SAMPLE: --qXJuDtHPw$_$5
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 1.7712452243540544, "prediction_change": 1.549758791923523, "absolute_residual": 0.22148643243053145, "relative_residual": 0.1429167129651369}, "64": {"attribution_sum": 2.071542893454614, "prediction_change": 1.549758791923523, "absolute_residual": 0.5217841015310909, "relative_residual": 0.33668729885601434}, "baseline_prediction": -0.6040931940078735, "original_prediction": 0.9456655979156494, "integration_difference_l1": 1.1318529819564518}
+audio PASS {"16": {"attribution_sum": 0.024399987277302096, "prediction_change": 0.02422398328781128, "absolute_residual": 0.00017600398949081664, "relative_residual": 0.007265691500843138}, "64": {"attribution_sum": 0.02423470448905511, "prediction_change": 0.02422398328781128, "absolute_residual": 1.0721201243832357e-05, "relative_residual": 0.00044258622194587283}, "baseline_prediction": 0.9214416146278381, "original_prediction": 0.9456655979156494, "integration_difference_l1": 0.001539573722802771}
+vision PASS {"16": {"attribution_sum": -0.10905025658793133, "prediction_change": -0.10908699035644531, "absolute_residual": 3.673376851398569e-05, "relative_residual": 0.0003367383076016388}, "64": {"attribution_sum": -0.10908486684884727, "prediction_change": -0.10908699035644531, "absolute_residual": 2.123507598039698e-06, "relative_residual": 1.9466185574476545e-05}, "baseline_prediction": 1.0547525882720947, "original_prediction": 0.9456655979156494, "integration_difference_l1": 0.00011832689046157151}
+SAMPLE: zk2jTlAtvSU$_$5
+TEXT IG RESIDUALS: {"16": {"attribution_sum": 1.2629877286425994, "prediction_change": 1.1202485859394073, "absolute_residual": 0.1427391427031921, "relative_residual": 0.1274173826191401}, "64": {"attribution_sum": 1.0643548403964196, "prediction_change": 1.1202485859394073, "absolute_residual": 0.05589374554298776, "relative_residual": 0.049894055876997086}, "baseline_prediction": -0.710141658782959, "original_prediction": 0.41010692715644836, "integration_difference_l1": 3.4197668359234084}
+audio PASS {"16": {"attribution_sum": -0.010956451593520093, "prediction_change": -0.011398762464523315, "absolute_residual": 0.00044231087100322225, "relative_residual": 0.03880341154400214}, "64": {"attribution_sum": -0.011372664397786825, "prediction_change": -0.011398762464523315, "absolute_residual": 2.609806673649004e-05, "relative_residual": 0.002289552643781794}, "baseline_prediction": 0.4215056896209717, "original_prediction": 0.41010692715644836, "integration_difference_l1": 0.0038305102143689884}
+vision PASS {"16": {"attribution_sum": 0.12928543224876732, "prediction_change": 0.129330575466156, "absolute_residual": 4.514321738868787e-05, "relative_residual": 0.0003490529383788385}, "64": {"attribution_sum": 0.12932808875935214, "prediction_change": 0.129330575466156, "absolute_residual": 2.486706803861427e-06, "relative_residual": 1.9227524465103485e-05}, "baseline_prediction": 0.28077635169029236, "original_prediction": 0.41010692715644836, "integration_difference_l1": 0.00027388200789919235}
+FULL TAIL SENSITIVITY
+TAIL SUMMARY: {"n": 350, "mean_abs_effect": 0.02462167631302561, "median_abs_effect": 0.011960372561588883, "max_abs_effect": 0.3900501877069473, "fraction_ge_005": 0.6914285714285714, "fraction_ge_01": 0.5485714285714286}
+TECHNICAL CHECKS COMPLETE: 27 /27
+
+===== VALIDATION PILOT COMPLETE =====
+IG GRADIENT COMPATIBILITY: PASS
+IG ENDPOINT REPRODUCTION: PASS
+IG CONVERGENCE: REVIEW RESIDUALS
+A/V BASELINE PILOT: COMPLETE
+MOSEI TAIL DIAGNOSTICS: COMPLETE
+NO TRAINING
+NO TEST EVALUATION
+SAVED: /home/insuper/CSER-Net/outputs/cross_arch_audit/ig_av_pilot_20261228_003645

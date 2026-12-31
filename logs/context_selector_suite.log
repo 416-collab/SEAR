@@ -1,0 +1,55 @@
+CONTEXT NULL-INVARIANCE
+max_no_context_vs_reference_diff= 0.000000000000
+PASSED= True
+
+========================================================================
+CONTEXT SEED: 1
+========================================================================
+seed=1 epoch=01 train=0.022030 val=0.651728 reference=0.651707 gain=-0.000021 dw=0.005122 adj=0.4822 scale=0.05443
+seed=1 epoch=02 train=0.021661 val=0.651977 reference=0.651707 gain=-0.000270 dw=0.036328 adj=2.9396 scale=0.06091
+seed=1 epoch=03 train=0.020433 val=0.653033 reference=0.651707 gain=-0.001326 dw=0.117167 adj=7.8739 scale=0.06827
+seed=1 epoch=04 train=0.018428 val=0.655516 reference=0.651707 gain=-0.003810 dw=0.237357 adj=13.6940 scale=0.07495
+seed=1 epoch=05 train=0.016613 val=0.657514 reference=0.651707 gain=-0.005807 dw=0.292834 adj=15.8360 scale=0.07987
+seed=1 epoch=06 train=0.015571 val=0.658372 reference=0.651707 gain=-0.006665 dw=0.265246 adj=14.1442 scale=0.08342
+
+========================================================================
+CONTEXT SEED: 42
+========================================================================
+seed=42 epoch=01 train=0.022024 val=0.651735 reference=0.651707 gain=-0.000028 dw=0.004759 adj=0.4472 scale=0.05442
+seed=42 epoch=02 train=0.021737 val=0.651951 reference=0.651707 gain=-0.000244 dw=0.031665 adj=2.5798 scale=0.06078
+seed=42 epoch=03 train=0.020810 val=0.652783 reference=0.651707 gain=-0.001077 dw=0.100624 adj=6.8743 scale=0.06800
+seed=42 epoch=04 train=0.018968 val=0.654742 reference=0.651707 gain=-0.003036 dw=0.208030 adj=12.1356 scale=0.07484
+seed=42 epoch=05 train=0.017179 val=0.656185 reference=0.651707 gain=-0.004478 dw=0.271422 adj=14.5877 scale=0.08022
+seed=42 epoch=06 train=0.015959 val=0.657882 reference=0.651707 gain=-0.006175 dw=0.276400 adj=14.4087 scale=0.08428
+
+========================================================================
+CONTEXT SEED: 2026
+========================================================================
+seed=2026 epoch=01 train=0.022022 val=0.651737 reference=0.651707 gain=-0.000030 dw=0.005984 adj=0.5616 scale=0.05449
+seed=2026 epoch=02 train=0.021635 val=0.652018 reference=0.651707 gain=-0.000311 dw=0.038274 adj=3.0917 scale=0.06087
+seed=2026 epoch=03 train=0.020412 val=0.653166 reference=0.651707 gain=-0.001459 dw=0.120902 adj=8.1307 scale=0.06804
+seed=2026 epoch=04 train=0.018400 val=0.655684 reference=0.651707 gain=-0.003977 dw=0.238588 adj=13.8175 scale=0.07463
+seed=2026 epoch=05 train=0.016799 val=0.656809 reference=0.651707 gain=-0.005102 dw=0.282256 adj=15.4089 scale=0.07915
+seed=2026 epoch=06 train=0.015625 val=0.657894 reference=0.651707 gain=-0.006187 dw=0.268953 adj=14.3937 scale=0.08272
+
+========================================================================
+CONTEXT SELECTOR DECISION
+========================================================================
+seed=1 reference=0.651707 context=0.651728 gain=-0.000021 epoch=1
+seed=42 reference=0.651707 context=0.651735 gain=-0.000028 epoch=1
+seed=2026 reference=0.651707 context=0.651737 gain=-0.000030 epoch=1
+MEAN GAIN: -0.000026
+STD GAIN: 0.000005
+WINS: 0/3
+GAINS >= 0.001: 0/3
+KEEP CONTEXT: False
+
+BEST-SEED SOURCE ABLATION
+seed: 1
+all             MAE=0.651728 reference=0.651707 gain=-0.000021 weight_change=0.005122
+semantic_only   MAE=0.651726 reference=0.651707 gain=-0.000020 weight_change=0.005210
+recent_only     MAE=0.651695 reference=0.651707 gain=+0.000012 weight_change=0.004218
+no_context      MAE=0.651707 reference=0.651707 gain=+0.000000 weight_change=0.000000
+
+TEST EVALUATED: False
+OUTPUT: outputs/cser_context_selector/mosi/context_selector_suite.json

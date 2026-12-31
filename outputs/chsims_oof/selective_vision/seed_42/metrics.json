@@ -1,0 +1,45 @@
+{
+  "dataset": "chsims",
+  "seed": 42,
+  "protocol": "clean_oof_selective_vision_validation_only",
+  "test_touched": false,
+  "best_epoch": 20,
+  "null_invariance": {
+    "before_training_max_abs_diff": 0.0,
+    "after_training_max_abs_diff": 0.0
+  },
+  "train_oof": {
+    "mae": 0.3438549358915124,
+    "corr": 0.7222867720432109,
+    "acc2_nonzero": 0.8268733850129198,
+    "base_mae": 0.41374108457171266,
+    "base_corr": 0.616033534516751,
+    "base_acc2_nonzero": 0.7950043066322137,
+    "mae_gain": 0.06988614868020027,
+    "mean_abs_correction": 0.1397758966283049,
+    "mean_vision_weight": 0.9778145392539731,
+    "mean_null_weight": 0.022185461747288738
+  },
+  "validation": {
+    "mae": 0.3982326580914097,
+    "corr": 0.6323331697758161,
+    "acc2_nonzero": 0.7932816537467701,
+    "base_mae": 0.41419812851164717,
+    "base_corr": 0.6037099853855036,
+    "base_acc2_nonzero": 0.7855297157622739,
+    "mae_gain": 0.015965470420237493,
+    "mean_abs_correction": 0.1341168149964161,
+    "mean_vision_weight": 0.9726613645927915,
+    "mean_null_weight": 0.027338635910158223
+  },
+  "correction_scale": 0.15850339829921722,
+  "training": {
+    "seed": 42,
+    "gpu": 1,
+    "epochs": 100,
+    "patience": 12,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001
+  }
+}

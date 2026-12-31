@@ -1,0 +1,79 @@
+TRAIN UTTERANCES: 1284
+CONTENT PHRASES BEFORE EMBEDDING: 381
+PHRASES WITH CONTEXTUAL EMBEDDINGS: 381
+
+K=8 silhouette=0.280013 min_cluster=34 mean_center_sim=0.947393
+0 [n=39] good | good ; fun ; really ; enjoy ; interesting ; good job
+1 [n=66] little | little ; dont ; most ; plot ; bad ; much
+2 [n=42] movie | movie ; whole ; other ; so ; theres ; film
+3 [n=34] disappointed | disappointed ; off ; isnt ; whole movie ; at ; disappointment
+4 [n=54] new | new ; real ; youre ; story ; few ; me
+5 [n=51] it | it ; actually ; pretty ; um ; action ; him
+6 [n=40] great | great ; cool ; love ; favorite ; recommend ; awesome
+7 [n=55] like | like ; more ; same ; first ; thats ; better
+
+K=12 silhouette=0.255507 min_cluster=7 mean_center_sim=0.953679
+0 [n=37] like | like ; dont ; bad ; whole ; most ; acting
+1 [n=38] actually | actually ; pretty ; um ; him ; action ; book
+2 [n=36] new | new ; youre ; different ; me ; gonna ; true
+3 [n=39] good | good ; fun ; love ; enjoy ; good job ; interesting
+4 [n=17] so | so ; my opinion ; deep ; myself ; worth ; very hard
+5 [n=35] little | little ; plot ; scared ; less ; weird ; that much
+6 [n=34] disappointed | disappointed ; at ; whole movie ; disappointment ; stupid ; that great
+7 [n=31] movie | movie ; first ; other ; character ; story ; theres
+8 [n=37] great | great ; cool ; favorite ; recommend ; awesome ; perfect
+9 [n=22] it | it ; really ; probably ; 3d ; funny ; moment
+10 [n=48] more | more ; same ; thats ; better ; little bit ; she
+11 [n=7] terrible | terrible ; waste ; literally ; stand movie ; disappoint ; two hour
+
+K=16 silhouette=0.227800 min_cluster=7 mean_center_sim=0.957061
+0 [n=31] little | little ; she ; little bit ; reboot ; only ; background
+1 [n=21] movie | movie ; it ; probably ; 3d ; character ; funny
+2 [n=16] plot | plot ; boring ; less ; scared ; theyre ; low
+3 [n=7] really | really ; very good ; theater ; ive ; teriffic ; good movie
+4 [n=28] different | different ; me ; jump ; true ; youll ; thor
+5 [n=36] good | good ; fun ; enjoy ; interesting ; good job ; scene
+6 [n=27] like | like ; more ; same ; thats ; there ; better
+7 [n=22] gonna | gonna ; not like ; green ; alien ; worried ; surprised
+8 [n=29] first | first ; other ; story ; real ; few ; theres
+9 [n=42] actually | actually ; pretty ; him ; um ; action ; book
+10 [n=7] terrible | terrible ; waste ; literally ; stand movie ; disappoint ; two hour
+11 [n=36] great | great ; cool ; love ; favorite ; recommend ; awesome
+12 [n=19] whole | whole ; bad ; film ; acting ; end ; original
+13 [n=26] disappointed | disappointed ; at ; whole movie ; off ; disappointment ; isnt
+14 [n=25] dont | dont ; most ; time ; doesnt ; face ; im
+15 [n=9] so | so ; very good movie ; very hard ; deep ; good time ; writer
+
+FINAL SUMMARY
+{
+  "dataset": "mosi",
+  "source_split": "train_only",
+  "representation": "contextual_phrase_tokens_from_frozen_b0_task_finetuned_bert",
+  "phrase_policy": "content_nouns_appraisal_adjectives_evaluative_verbs",
+  "min_frequency": 2,
+  "n_train_utterances": 1284,
+  "n_contextualized_phrases": 381,
+  "tested_k": [
+    {
+      "k": 8,
+      "silhouette_cosine": 0.28001341223716736,
+      "minimum_cluster_size": 34,
+      "mean_assigned_centroid_similarity": 0.9473931193351746
+    },
+    {
+      "k": 12,
+      "silhouette_cosine": 0.2555072009563446,
+      "minimum_cluster_size": 7,
+      "mean_assigned_centroid_similarity": 0.9536786675453186
+    },
+    {
+      "k": 16,
+      "silhouette_cosine": 0.2277999371290207,
+      "minimum_cluster_size": 7,
+      "mean_assigned_centroid_similarity": 0.9570612907409668
+    }
+  ],
+  "selected_k": 8,
+  "selection_rule": "maximum_train_only_cosine_silhouette_subject_to_minimum_cluster_size_5"
+}
+OUTPUT: data/concepts/mosi_v2

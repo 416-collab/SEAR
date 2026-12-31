@@ -1,0 +1,961 @@
+ROOT = Path(__file__).resolve().parents[1]
+DATA_PATH = "/home/insuper/CSER_DATA/processed/MOSI/unaligned_50.pkl"
+BERT_PATH = "/home/insuper/CSER_DATA/pretrained/bert-base-uncased"
+B0_PATH = "outputs/baseline_bert/mosi/seed_42/checkpoint.pt"
+OUT_PATH = Path(
+    "data/evidence/mosi_counterfactual_evidence.pt"
+)
+AUDIT_PATH = Path(
+    "data/evidence/mosi_counterfactual_evidence_audit.json"
+)
+GENERIC_NOUNS = {
+    "thing", "things", "something", "anything",
+    "everything", "nothing", "one", "ones",
+    "way", "fact", "lot", "person", "people",
+    "guy", "guys", "reason"
+}
+ARTIFACTS = {
+    "im", "ive", "id", "ill", "hes", "shes",
+    "weve", "youve", "theyve", "youre",
+    "theyre", "were", "werent", "isnt",
+    "wasnt", "dont", "doesnt", "didnt",
+    "cant", "wont", "wouldnt", "couldnt",
+    "shouldnt", "thats", "theres", "therere",
+    "gonna", "wanna", "gotta", "coz", "cuz",
+    "huh", "uh", "um"
+}
+STRUCTURAL_ADJECTIVES = {
+    "new", "old", "first", "last", "same",
+    "different", "whole", "little", "few",
+    "many", "much", "big", "small", "other",
+    "next", "previous"
+}
+EVALUATIVE_VERBS = {
+    "like", "love", "hate", "dislike",
+    "enjoy", "prefer", "recommend",
+    "appreciate", "disappoint", "bore",
+    "annoy", "impress", "surprise",
+    "amaze", "entertain", "suck"
+}
+INTENSIFIERS = {
+    "very", "really", "extremely",
+    "totally", "absolutely",
+    "quite", "pretty", "so"
+}
+
+##### scripts/build_counterfactual_evidence_cache.py::clean_text
+def clean_text(value):
+    if isinstance(value, bytes):
+        return value.decode(
+            "utf-8",
+            errors="ignore"
+        )
+
+    return str(value)
+
+##### scripts/build_counterfactual_evidence_cache.py::normalize
+def normalize(text):
+    text = text.lower().strip()
+
+    text = re.sub(
+        r"[^a-z0-9'\-\s]",
+        " ",
+        text
+    )
+
+    text = re.sub(
+        r"\s+",
+        " ",
+        text
+    )
+
+    return text.strip()
+
+##### scripts/build_counterfactual_evidence_cache.py::valid_lemma
+def valid_lemma(token):
+    lemma = normalize(
+        token.lemma_
+    )
+
+    if not lemma:
+        return False
+
+    if lemma in ARTIFACTS:
+        return False
+
+    if token.is_stop:
+        return False
+
+    if not any(
+        char.isalpha()
+        for char in lemma
+    ):
+        return False
+
+    return True
+
+##### scripts/build_counterfactual_evidence_cache.py::extract_content
+def extract_content(doc):
+    nodes = []
+
+    for chunk in doc.noun_chunks:
+        head = chunk.root
+
+        if head.pos_ not in {
+            "NOUN",
+            "PROPN"
+        }:
+            continue
+
+        head_lemma = normalize(
+            head.lemma_
+        )
+
+        if (
+            not valid_lemma(head)
+            or head_lemma
+            in GENERIC_NOUNS
+        ):
+            continue
+
+        selected = []
+
+        for token in chunk:
+            if token.i > head.i:
+                continue
+
+            if token == head:
+                selected.append(
+                    token
+                )
+
+            elif (
+                token.dep_ == "compound"
+                and token.pos_
+                in {
+                    "NOUN",
+                    "PROPN"
+                }
+                and valid_lemma(
+                    token
+                )
+            ):
+                selected.append(
+                    token
+                )
+
+        if not selected:
+            continue
+
+        selected = sorted(
+            selected,
+            key=lambda token: token.i
+        )
+
+        lemmas = [
+            normalize(
+                token.lemma_
+            )
+            for token in selected
+        ]
+
+        if any(
+            lemma in ARTIFACTS
+            for lemma in lemmas
+        ):
+            continue
+
+        if len(
+            lemmas
+        ) > 4:
+            continue
+
+        if (
+            len(
+                set(
+                    lemmas
+                )
+            )
+            < len(
+                lemmas
+            )
+            / 2.0
+        ):
+            continue
+
+        canonical = normalize(
+            " ".join(
+                lemmas
+            )
+        )
+
+        if not canonical:
+            continue
+
+        start = min(
+            token.idx
+            for token in selected
+        )
+
+        end = max(
+            token.idx
+            + len(
+                token.text
+            )
+            for token in selected
+        )
+
+        nodes.append(
+            {
+                "type": "content",
+                "canonical": canonical,
+                "surface": doc.text[
+                    start:end
+                ],
+                "start": int(
+                    start
+                ),
+                "end": int(
+                    end
+                )
+            }
+        )
+
+    return nodes
+
+##### scripts/build_counterfactual_evidence_cache.py::extract_appraisal
+def extract_appraisal(doc):
+    nodes = []
+
+    for token in doc:
+        lemma = normalize(
+            token.lemma_
+        )
+
+        adjective = (
+            token.pos_ == "ADJ"
+            and valid_lemma(
+                token
+            )
+            and lemma
+            not in STRUCTURAL_ADJECTIVES
+        )
+
+        evaluation_verb = (
+            token.pos_ == "VERB"
+            and lemma
+            in EVALUATIVE_VERBS
+        )
+
+        if not (
+            adjective
+            or evaluation_verb
+        ):
+            continue
+
+        modifiers = []
+
+        negated = False
+
+        for child in token.children:
+            child_lemma = normalize(
+                child.lemma_
+            )
+
+            if child.dep_ == "neg":
+                modifiers.append(
+                    child
+                )
+
+                negated = True
+
+            elif (
+                child.dep_ == "advmod"
+                and child_lemma
+                in INTENSIFIERS
+            ):
+                modifiers.append(
+                    child
+                )
+
+        selected = sorted(
+            modifiers
+            + [
+                token
+            ],
+            key=lambda item: item.i
+        )
+
+        canonical = (
+            f"not {lemma}"
+            if negated
+            else lemma
+        )
+
+        start = min(
+            item.idx
+            for item in selected
+        )
+
+        end = max(
+            item.idx
+            + len(
+                item.text
+            )
+            for item in selected
+        )
+
+        nodes.append(
+            {
+                "type": "appraisal",
+                "canonical": canonical,
+                "surface": doc.text[
+                    start:end
+                ],
+                "start": int(
+                    start
+                ),
+                "end": int(
+                    end
+                ),
+                "negated": bool(
+                    negated
+                )
+            }
+        )
+
+    return nodes
+
+##### scripts/build_counterfactual_evidence_cache.py::extract_nodes
+def extract_nodes(
+    text,
+    nlp
+):
+    doc = nlp(
+        text
+    )
+
+    nodes = (
+        extract_content(
+            doc
+        )
+        + extract_appraisal(
+            doc
+        )
+    )
+
+    unique = {}
+
+    for node in nodes:
+        key = (
+            node[
+                "type"
+            ],
+            node[
+                "canonical"
+            ],
+            node[
+                "start"
+            ],
+            node[
+                "end"
+            ]
+        )
+
+        unique[
+            key
+        ] = node
+
+    return sorted(
+        unique.values(),
+        key=lambda node: (
+            node[
+                "start"
+            ],
+            node[
+                "end"
+            ],
+            node[
+                "type"
+            ]
+        )
+    )
+
+##### scripts/build_counterfactual_evidence_cache.py::build_train_frequency
+def build_train_frequency(
+    train_texts,
+    nlp
+):
+    frequency = Counter()
+
+    extracted = []
+
+    for text in train_texts:
+        nodes = extract_nodes(
+            text,
+            nlp
+        )
+
+        extracted.append(
+            nodes
+        )
+
+        seen = set()
+
+        for node in nodes:
+            key = (
+                node[
+                    "type"
+                ],
+                node[
+                    "canonical"
+                ]
+            )
+
+            if key in seen:
+                continue
+
+            seen.add(
+                key
+            )
+
+            frequency[
+                key
+            ] += 1
+
+    return extracted, frequency
+ROOT = Path(__file__).resolve().parents[1]
+VISION_CKPT = Path("outputs/cser_text_conditioned/mosi/vision_reference/seed_42/checkpoint.pt")
+TEXT_CACHE = Path("data/evidence/mosi_robust_evidence.pt")
+OUT_DIR = Path("outputs/cser_relation_graph/mosi")
+REL_NAMES = {0: "IRRELEVANT", 1: "NEUTRAL", 2: "SUPPORT", 3: "CONTRADICT"}
+
+##### scripts/run_relation_graph_block.py::load_vision_core
+def load_vision_core(ds, device):
+    core = make_model(ds, device)
+    ckpt = torch.load(VISION_CKPT, map_location=device, weights_only=False)
+    core.load_state_dict(ckpt["model"])
+    core.eval()
+    for p in core.parameters():
+        p.requires_grad = False
+    return core
+
+##### scripts/run_relation_graph_block.py::export_graph
+def export_graph(model, loader, device, path):
+    meta = metadata_map()
+    rows = []
+
+    model.eval()
+
+    with torch.no_grad():
+        for batch in loader:
+            batch = move_batch(
+                batch,
+                device
+            )
+
+            out = model(
+                batch
+            )
+
+            for i, raw_id in enumerate(
+                batch["ids"]
+            ):
+                sid = str(
+                    raw_id
+                )
+
+                count = int(
+                    batch[
+                        "text_mask"
+                    ][
+                        i
+                    ]
+                    .sum()
+                    .cpu()
+                )
+
+                nodes = []
+
+                for j in range(
+                    count
+                ):
+                    item = meta[
+                        sid
+                    ][
+                        j
+                    ]
+
+                    rid = int(
+                        out[
+                            "relation_ids"
+                        ][
+                            i,
+                            j
+                        ].cpu()
+                    )
+
+                    nodes.append(
+                        {
+                            "surface": item[
+                                "surface"
+                            ],
+                            "canonical": item[
+                                "canonical"
+                            ],
+                            "type": item[
+                                "type"
+                            ],
+                            "q": float(
+                                batch[
+                                    "text_qvr"
+                                ][
+                                    i,
+                                    j,
+                                    0
+                                ].cpu()
+                            ),
+                            "v": float(
+                                batch[
+                                    "text_qvr"
+                                ][
+                                    i,
+                                    j,
+                                    1
+                                ].cpu()
+                            ),
+                            "r": float(
+                                batch[
+                                    "text_qvr"
+                                ][
+                                    i,
+                                    j,
+                                    2
+                                ].cpu()
+                            ),
+                            "relation": REL_NAMES[
+                                rid
+                            ],
+                            "graph_contribution": float(
+                                out[
+                                    "node_contribution"
+                                ][
+                                    i,
+                                    j
+                                ].cpu()
+                            ),
+                            "graph_gate": float(
+                                out[
+                                    "node_gate"
+                                ][
+                                    i,
+                                    j
+                                ].cpu()
+                            )
+                        }
+                    )
+
+                rows.append(
+                    {
+                        "id": sid,
+                        "label": float(
+                            batch[
+                                "label"
+                            ][
+                                i
+                            ].cpu()
+                        ),
+                        "vision_reference_prediction": float(
+                            out[
+                                "reference_prediction"
+                            ][
+                                i
+                            ].cpu()
+                        ),
+                        "graph_prediction": float(
+                            out[
+                                "prediction"
+                            ][
+                                i
+                            ].cpu()
+                        ),
+                        "nodes": nodes
+                    }
+                )
+
+    path.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    with path.open(
+        "w"
+    ) as f:
+        json.dump(
+            {
+                "split": "valid",
+                "samples": rows
+            },
+            f,
+            indent=2
+        )
+
+##### scripts/run_relation_graph_block.py::main
+def main():
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument(
+        "--gpu",
+        type=int,
+        default=0
+    )
+
+    parser.add_argument(
+        "--batch-size",
+        type=int,
+        default=32
+    )
+
+    parser.add_argument(
+        "--epochs",
+        type=int,
+        default=20
+    )
+
+    parser.add_argument(
+        "--patience",
+        type=int,
+        default=5
+    )
+
+    parser.add_argument(
+        "--lr",
+        type=float,
+        default=1e-4
+    )
+
+    parser.add_argument(
+        "--weight-decay",
+        type=float,
+        default=1e-4
+    )
+
+    parser.add_argument(
+        "--seeds",
+        type=int,
+        nargs="+",
+        default=[
+            1,
+            42,
+            2026
+        ]
+    )
+
+    args = parser.parse_args()
+
+    device = torch.device(
+        f"cuda:{args.gpu}"
+    )
+
+    train_ds = CSEREvidenceDataset(
+        "train"
+    )
+
+    valid_ds = CSEREvidenceDataset(
+        "valid"
+    )
+
+    collate = make_collate(
+        train_ds.text_dim,
+        train_ds.audio_dim,
+        train_ds.vision_dim
+    )
+
+    rel_thr, neu_thr = thresholds(
+        train_ds
+    )
+
+    print(
+        "TRAIN-DERIVED GRAPH THRESHOLDS"
+    )
+
+    print(
+        "relevance=",
+        f"{rel_thr:.12f}"
+    )
+
+    print(
+        "neutral=",
+        f"{neu_thr:.12f}"
+    )
+
+    results = [
+        train_seed(
+            seed,
+            train_ds,
+            valid_ds,
+            collate,
+            device,
+            args,
+            rel_thr,
+            neu_thr
+        )
+        for seed in args.seeds
+    ]
+
+    gains = np.asarray(
+        [
+            x[
+                "full"
+            ][
+                "reference_mae"
+            ]
+            - x[
+                "full"
+            ][
+                "mae"
+            ]
+            for x in results
+        ],
+        float
+    )
+
+    wins = int(
+        np.sum(
+            gains > 0
+        )
+    )
+
+    meaningful = int(
+        np.sum(
+            gains >= .001
+        )
+    )
+
+    mean_gain = float(
+        gains.mean()
+    )
+
+    std_gain = float(
+        gains.std(
+            ddof=1
+        )
+        if len(
+            gains
+        ) > 1
+        else 0.0
+    )
+
+    keep = bool(
+        mean_gain >= .001
+        and wins >= 2
+    )
+
+    best = min(
+        results,
+        key=lambda x: x[
+            "full"
+        ][
+            "mae"
+        ]
+    )
+
+    OUT_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    summary_path = OUT_DIR / "relation_graph_suite.json"
+
+    with summary_path.open(
+        "w"
+    ) as f:
+        json.dump(
+            {
+                "test_evaluated": False,
+                "relevance_threshold": rel_thr,
+                "neutral_threshold": neu_thr,
+                "mean_gain": mean_gain,
+                "std_gain": std_gain,
+                "wins": wins,
+                "meaningful_wins_ge_0_001": meaningful,
+                "keep_graph_in_predictive_path": keep,
+                "best_seed": best[
+                    "seed"
+                ],
+                "results": results
+            },
+            f,
+            indent=2
+        )
+
+    best_model = RelationGraph(
+        load_vision_core(
+            train_ds,
+            device
+        ),
+        train_ds.text_dim,
+        rel_thr,
+        neu_thr
+    ).to(
+        device
+    )
+
+    ckpt = torch.load(
+        best[
+            "checkpoint"
+        ],
+        map_location=device,
+        weights_only=False
+    )
+
+    best_model.load_state_dict(
+        ckpt[
+            "model"
+        ]
+    )
+
+    valid_loader = DataLoader(
+        valid_ds,
+        batch_size=args.batch_size,
+        shuffle=False,
+        num_workers=0,
+        collate_fn=collate
+    )
+
+    explanation_path = OUT_DIR / "validation_graph_explanations.json"
+
+    export_graph(
+        best_model,
+        valid_loader,
+        device,
+        explanation_path
+    )
+
+    print()
+    print(
+        "=" * 72
+    )
+
+    print(
+        "RELATION GRAPH DECISION"
+    )
+
+    print(
+        "=" * 72
+    )
+
+    for x in results:
+        full = x[
+            "full"
+        ]
+
+        print(
+            f"seed={x['seed']} "
+            f"reference={full['reference_mae']:.6f} "
+            f"graph={full['mae']:.6f} "
+            f"gain={full['reference_mae'] - full['mae']:+.6f} "
+            f"epoch={x['best_epoch']}"
+        )
+
+    print(
+        "MEAN GAIN:",
+        f"{mean_gain:+.6f}"
+    )
+
+    print(
+        "STD GAIN:",
+        f"{std_gain:.6f}"
+    )
+
+    print(
+        "WINS:",
+        f"{wins}/{len(results)}"
+    )
+
+    print(
+        "GAINS >= 0.001:",
+        f"{meaningful}/{len(results)}"
+    )
+
+    print(
+        "KEEP GRAPH:",
+        keep
+    )
+
+    print()
+    print(
+        "BEST-SEED RELATION ABLATION"
+    )
+
+    print(
+        "seed:",
+        best[
+            "seed"
+        ]
+    )
+
+    for key in [
+        "full",
+        "support_only",
+        "contradict_only",
+        "neutral_only"
+    ]:
+        x = best[
+            key
+        ]
+
+        print(
+            f"{key:16s} "
+            f"MAE={x['mae']:.6f} "
+            f"reference={x['reference_mae']:.6f} "
+            f"gain={x['reference_mae'] - x['mae']:+.6f}"
+        )
+
+    print()
+    print(
+        "GRAPH FAITHFULNESS"
+    )
+
+    print(
+        json.dumps(
+            best[
+                "faithfulness"
+            ],
+            indent=2
+        )
+    )
+
+    print()
+    print(
+        "BEST-SEED RELATION COUNTS"
+    )
+
+    print(
+        json.dumps(
+            best[
+                "full"
+            ][
+                "relation_counts"
+            ],
+            indent=2
+        )
+    )
+
+    print()
+    print(
+        "TEST EVALUATED:",
+        False
+    )
+
+    print(
+        "SUMMARY OUTPUT:",
+        summary_path
+    )
+
+    print(
+        "EXPLANATION OUTPUT:",
+        explanation_path
+    )
+
+DONE. NOTHING WAS TRAINED, CHANGED OR SELECTED.

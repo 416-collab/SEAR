@@ -1,0 +1,26 @@
+nohup: ignoring input
+DEVICE: cuda:0
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5510.66it/s]
+Traceback (most recent call last):
+  File "/home/insuper/CSER-Net/scripts/final_review/31_final_predictor_ig.py", line 1072, in <module>
+    main()
+  File "/home/insuper/CSER-Net/scripts/final_review/31_final_predictor_ig.py", line 926, in main
+    base_model, _ = E.load_base_model(
+  File "/home/insuper/CSER-Net/scripts/build_chsims_final_qvr.py", line 214, in load_base_model
+    ).to(
+  File "/home/insuper/miniconda3/envs/cser/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1383, in to
+    return self._apply(convert)
+  File "/home/insuper/miniconda3/envs/cser/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/home/insuper/miniconda3/envs/cser/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/home/insuper/miniconda3/envs/cser/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/home/insuper/miniconda3/envs/cser/lib/python3.10/site-packages/torch/nn/modules/module.py", line 964, in _apply
+    param_applied = fn(param)
+  File "/home/insuper/miniconda3/envs/cser/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1369, in convert
+    return t.to(
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+For more detailed error information, run with CUDA_LOG_FILE=stderr
+

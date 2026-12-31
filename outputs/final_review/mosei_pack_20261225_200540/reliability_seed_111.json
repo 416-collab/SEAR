@@ -1,0 +1,135 @@
+{
+  "seed": 111,
+  "global_train_r_median": 0.7191556394100189,
+  "direction_by_r": {
+    "low_r": {
+      "n": 9695,
+      "direction_agreement": 0.6729241877256318
+    },
+    "high_r": {
+      "n": 9398,
+      "direction_agreement": 0.9631836560970419
+    }
+  },
+  "train_nodes": 64750,
+  "test_nodes": 19093,
+  "direction_evaluable": 19093,
+  "direction_excluded": 0,
+  "train_a_terciles": [
+    0.02920210361480713,
+    0.07694864273071289
+  ],
+  "train_r_median_by_a_stratum": {
+    "low_a": 0.3218836188316345,
+    "medium_a": 0.7524729371070862,
+    "high_a": 0.904222846031189
+  },
+  "direction_by_a_and_r": {
+    "low_a": {
+      "low_r": {
+        "n": 3196,
+        "direction_agreement": 0.5863579474342928
+      },
+      "high_r": {
+        "n": 2951,
+        "direction_agreement": 0.7702473737716028
+      }
+    },
+    "medium_a": {
+      "low_r": {
+        "n": 3234,
+        "direction_agreement": 0.6960420531849103
+      },
+      "high_r": {
+        "n": 3175,
+        "direction_agreement": 0.9467716535433071
+      }
+    },
+    "high_a": {
+      "low_r": {
+        "n": 3382,
+        "direction_agreement": 0.898876404494382
+      },
+      "high_r": {
+        "n": 3155,
+        "direction_agreement": 0.9927099841521395
+      }
+    }
+  },
+  "risk_coverage": {
+    "a": {
+      "100": {
+        "n": 19093,
+        "coverage": 1.0,
+        "direction_agreement": 0.8157963651600063,
+        "risk": 0.1842036348399937,
+        "boundary_tied_total": 1
+      },
+      "80": {
+        "n": 15275,
+        "coverage": 0.8000314251296287,
+        "direction_agreement": 0.8574795417348609,
+        "risk": 0.14252045826513915,
+        "boundary_tied_total": 1
+      },
+      "60": {
+        "n": 11456,
+        "coverage": 0.6000104750432096,
+        "direction_agreement": 0.8962988826815642,
+        "risk": 0.10370111731843579,
+        "boundary_tied_total": 1
+      },
+      "40": {
+        "n": 7638,
+        "coverage": 0.4000419001728382,
+        "direction_agreement": 0.9332285938727416,
+        "risk": 0.0667714061272584,
+        "boundary_tied_total": 1
+      },
+      "20": {
+        "n": 3819,
+        "coverage": 0.2000209500864191,
+        "direction_agreement": 0.9746006808064939,
+        "risk": 0.02539931919350613,
+        "boundary_tied_total": 1
+      }
+    },
+    "r": {
+      "100": {
+        "n": 19093,
+        "coverage": 1.0,
+        "direction_agreement": 0.8157963651600063,
+        "risk": 0.1842036348399937,
+        "boundary_tied_total": 1591
+      },
+      "80": {
+        "n": 15275,
+        "coverage": 0.8000314251296287,
+        "direction_agreement": 0.8724058919803601,
+        "risk": 0.12759410801963988,
+        "boundary_tied_total": 1
+      },
+      "60": {
+        "n": 11456,
+        "coverage": 0.6000104750432096,
+        "direction_agreement": 0.9361906424581006,
+        "risk": 0.06380935754189943,
+        "boundary_tied_total": 1
+      },
+      "40": {
+        "n": 7638,
+        "coverage": 0.4000419001728382,
+        "direction_agreement": 0.9673998428908092,
+        "risk": 0.03260015710919084,
+        "boundary_tied_total": 1
+      },
+      "20": {
+        "n": 3819,
+        "coverage": 0.2000209500864191,
+        "direction_agreement": 0.9719821942916994,
+        "risk": 0.02801780570830059,
+        "boundary_tied_total": 1
+      }
+    }
+  }
+}

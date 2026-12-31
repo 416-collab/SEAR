@@ -1,0 +1,24 @@
+seed 1: rows=203 nodes==2: 110  nodes>=3: 93
+   rand_all, only where rand != top: n=129 ratio=1.82 diff=0.0830 CI=[0.0398,0.1274] top>other=0.760
+   rand_excl_top, nodes>=3: n=93 ratio=2.51 diff=0.1160 CI=[0.0736,0.1638] top>other=0.806
+   rand_excl_top, nodes>=3, rand != bottom: n=54 ratio=2.32 diff=0.1219 CI=[0.0596,0.1922] top>other=0.796
+   pos_first, only where first != top: n=115 ratio=2.72 diff=0.1507 CI=[0.1020,0.2074] top>other=0.765
+   pos_last,  only where last  != top: n=114 ratio=1.76 diff=0.0756 CI=[0.0297,0.1215] top>other=0.746
+   ctrl_len, nodes==2: n=105 ratio=1.64 diff=0.0866 CI=[0.0300,0.1502] top>other=0.676
+   ctrl_len, nodes>=3: n=87 ratio=2.03 diff=0.0907 CI=[0.0513,0.1326] top>other=0.724
+seed 42: rows=205 nodes==2: 111  nodes>=3: 94
+   rand_all, only where rand != top: n=125 ratio=2.50 diff=0.1202 CI=[0.0784,0.1658] top>other=0.808
+   rand_excl_top, nodes>=3: n=94 ratio=2.73 diff=0.1236 CI=[0.0805,0.1734] top>other=0.809
+   rand_excl_top, nodes>=3, rand != bottom: n=50 ratio=2.02 diff=0.0936 CI=[0.0361,0.1537] top>other=0.740
+   pos_first, only where first != top: n=119 ratio=2.76 diff=0.1567 CI=[0.1049,0.2141] top>other=0.756
+   pos_last,  only where last  != top: n=111 ratio=1.98 diff=0.0895 CI=[0.0490,0.1308] top>other=0.748
+   ctrl_len, nodes==2: n=106 ratio=2.04 diff=0.1136 CI=[0.0552,0.1772] top>other=0.736
+   ctrl_len, nodes>=3: n=88 ratio=2.13 diff=0.0963 CI=[0.0552,0.1406] top>other=0.739
+seed 2026: rows=203 nodes==2: 113  nodes>=3: 90
+   rand_all, only where rand != top: n=122 ratio=2.55 diff=0.1255 CI=[0.0829,0.1757] top>other=0.754
+   rand_excl_top, nodes>=3: n=90 ratio=2.93 diff=0.1262 CI=[0.0865,0.1702] top>other=0.800
+   rand_excl_top, nodes>=3, rand != bottom: n=47 ratio=2.28 diff=0.1009 CI=[0.0591,0.1496] top>other=0.766
+   pos_first, only where first != top: n=114 ratio=2.69 diff=0.1412 CI=[0.0953,0.1941] top>other=0.763
+   pos_last,  only where last  != top: n=115 ratio=1.76 diff=0.0734 CI=[0.0285,0.1179] top>other=0.722
+   ctrl_len, nodes==2: n=108 ratio=1.93 diff=0.0977 CI=[0.0475,0.1531] top>other=0.648
+   ctrl_len, nodes>=3: n=84 ratio=1.94 diff=0.0868 CI=[0.0474,0.1304] top>other=0.690

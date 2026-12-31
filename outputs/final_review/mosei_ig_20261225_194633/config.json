@@ -1,0 +1,23 @@
+{
+  "dataset": "MOSEI",
+  "split": "test",
+  "predictor": "existing_frozen_B0",
+  "seeds": [
+    1,
+    12,
+    42,
+    111,
+    2026
+  ],
+  "ig_steps": 16,
+  "sample_batch": 4,
+  "integration": "right_endpoint",
+  "embedding_baseline": "zero_word_embeddings",
+  "audio_vision": "fixed",
+  "prediction_clipping": false,
+  "deletion_reference": "outputs/final_review/mosei_transfer_20261224_175231",
+  "ranking_eligibility": "at_least_two_nodes",
+  "reproduction_tolerance": 1e-05,
+  "training": false,
+  "model_selection": false
+}

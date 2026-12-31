@@ -1,0 +1,52 @@
+{
+  "dataset": "chsims",
+  "base_seed": 42,
+  "protocol": "5_fold_video_grouped_outer_oof_with_inner_grouped_epoch_selection",
+  "test_touched": false,
+  "fold_best_epochs": [
+    7,
+    10,
+    4,
+    18,
+    13
+  ],
+  "full_train_epochs": 10,
+  "oof_train_metrics": {
+    "mae": 0.41374108457171266,
+    "corr": 0.616033534516751,
+    "acc2_nonzero": 0.7950043066322137
+  },
+  "official_validation_base_metrics": {
+    "mae": 0.41419812851164717,
+    "corr": 0.6037099853855036,
+    "acc2_nonzero": 0.7855297157622739
+  },
+  "fold_held_metrics": [
+    {
+      "mae": 0.4393473337130511,
+      "corr": 0.5720666840147721,
+      "acc2_nonzero": 0.7543859649122807
+    },
+    {
+      "mae": 0.40730883896581993,
+      "corr": 0.644542945797346,
+      "acc2_nonzero": 0.8173913043478261
+    },
+    {
+      "mae": 0.4309966079686789,
+      "corr": 0.5954403503961191,
+      "acc2_nonzero": 0.7824267782426778
+    },
+    {
+      "mae": 0.37079531410470223,
+      "corr": 0.6728401081504738,
+      "acc2_nonzero": 0.8185840707964602
+    },
+    {
+      "mae": 0.4202636935036968,
+      "corr": 0.601783262307828,
+      "acc2_nonzero": 0.8025210084033614
+    }
+  ],
+  "checkpoint": "/home/insuper/CSER-Net/outputs/chsims_oof/base_seed_42/full_train_checkpoint.pt"
+}

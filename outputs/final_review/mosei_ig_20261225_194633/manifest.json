@@ -1,0 +1,30 @@
+{
+  "script_sha256": "c0b014183a11dd2204caae439d9219415586a6bcf9ddb0a94dac0c3abeb72aa3",
+  "reference_ig_sha256": "6832cb76618c6e22c96cb813d8bbf669d046afd1259b825b1bd330649ac29ac5",
+  "source_deletion_results": "outputs/final_review/mosei_transfer_20261224_175231",
+  "checkpoint_paths": [
+    "/home/insuper/CSER-Net/outputs/baseline_bert/mosei/seed_1/checkpoint.pt",
+    "/home/insuper/CSER-Net/outputs/baseline_bert/mosei/seed_12/checkpoint.pt",
+    "/home/insuper/CSER-Net/outputs/baseline_bert/mosei/seed_42/checkpoint.pt",
+    "/home/insuper/CSER-Net/outputs/baseline_bert/mosei/seed_111/checkpoint.pt",
+    "/home/insuper/CSER-Net/outputs/baseline_bert/mosei/seed_2026/checkpoint.pt"
+  ],
+  "files": [
+    "__pycache__",
+    "config.json",
+    "mosei_ig_summary.json",
+    "nodes_seed_1.csv",
+    "nodes_seed_111.csv",
+    "nodes_seed_12.csv",
+    "nodes_seed_2026.csv",
+    "nodes_seed_42.csv",
+    "progress.json",
+    "run.log",
+    "run_mosei_ig.py",
+    "summary_seed_1.json",
+    "summary_seed_111.json",
+    "summary_seed_12.json",
+    "summary_seed_2026.json",
+    "summary_seed_42.json"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "mode": "text_only",
+  "best_epoch": 40,
+  "validation": {
+    "mae": 0.6546648095837717,
+    "corr": 0.8206091065641274,
+    "acc2_nonzero": 0.875,
+    "base_mae": 0.6546648118205727,
+    "base_corr": 0.8206090787752905,
+    "base_acc2_nonzero": 0.875,
+    "mean_abs_correction": 8.430769922689483e-07,
+    "mean_abs_text_delta": 1.821251527860022e-05,
+    "mean_abs_audio_delta": 0.0,
+    "mean_abs_vision_delta": 0.0,
+    "mean_audio_reliability": 0.0,
+    "mean_vision_reliability": 0.0
+  },
+  "validation_same_checkpoint_diagnostic": {
+    "text_only": {
+      "mae": 0.6546648095837717,
+      "corr": 0.8206091065641274,
+      "acc2_nonzero": 0.875,
+      "base_mae": 0.6546648118205727,
+      "base_corr": 0.8206090787752905,
+      "base_acc2_nonzero": 0.875,
+      "mean_abs_correction": 8.430769922689483e-07,
+      "mean_abs_text_delta": 1.821251527860022e-05,
+      "mean_abs_audio_delta": 0.0,
+      "mean_abs_vision_delta": 0.0,
+      "mean_audio_reliability": 0.0,
+      "mean_vision_reliability": 0.0
+    },
+    "no_evidence": {
+      "mae": 0.6546648118205727,
+      "corr": 0.8206090787752905,
+      "acc2_nonzero": 0.875,
+      "base_mae": 0.6546648118205727,
+      "base_corr": 0.8206090787752905,
+      "base_acc2_nonzero": 0.875,
+      "mean_abs_correction": 0.0,
+      "mean_abs_text_delta": 0.0,
+      "mean_abs_audio_delta": 0.0,
+      "mean_abs_vision_delta": 0.0,
+      "mean_audio_reliability": 0.0,
+      "mean_vision_reliability": 0.0
+    }
+  },
+  "checkpoint": "outputs/cser_null/mosi/text_only/seed_42/checkpoint.pt"
+}

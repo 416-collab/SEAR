@@ -1,0 +1,32 @@
+===== LOADING TRAIN AND VALIDATION =====
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4976.64it/s]
+
+===== PROPER MODEL TRAINING STARTED =====
+{"epoch": 1, "train_fusion_loss": 0.195570924041564, "train_audio_loss": 0.26602723828533237, "train_vision_loss": 0.25631420113887005, "mae": 0.47658950437816155, "corr": 0.5513144729421128, "acc2": 0.7609649122807017, "f1": 0.7466869623853782, "audio_aux_mae": 0.5960712681377405, "vision_aux_mae": 0.5969480611220525}
+[SAVED] Best checkpoint
+{"epoch": 2, "train_fusion_loss": 0.12409045067969819, "train_audio_loss": 0.24966858092107272, "train_vision_loss": 0.2532293824424521, "mae": 0.4275802199640965, "corr": 0.5960576795200998, "acc2": 0.7631578947368421, "f1": 0.7649570036487809, "audio_aux_mae": 0.5905407346997475, "vision_aux_mae": 0.6039985308848452}
+[SAVED] Best checkpoint
+{"epoch": 3, "train_fusion_loss": 0.07357176833334025, "train_audio_loss": 0.24028498326477252, "train_vision_loss": 0.2473412444542723, "mae": 0.4276534928051804, "corr": 0.5783019925118592, "acc2": 0.7763157894736842, "f1": 0.7733478432924416, "audio_aux_mae": 0.5877859520872957, "vision_aux_mae": 0.5927431974723413}
+{"epoch": 4, "train_fusion_loss": 0.051589299418162884, "train_audio_loss": 0.23767498248850394, "train_vision_loss": 0.2515505753588258, "mae": 0.43989428654190543, "corr": 0.5754018359509551, "acc2": 0.7302631578947368, "f1": 0.7374638325801116, "audio_aux_mae": 0.5842637010000384, "vision_aux_mae": 0.5920154458205951}
+{"epoch": 5, "train_fusion_loss": 0.0319762803309145, "train_audio_loss": 0.23106190779012198, "train_vision_loss": 0.24945521886237185, "mae": 0.44140388465510977, "corr": 0.5740183400345775, "acc2": 0.7258771929824561, "f1": 0.7328948518231823, "audio_aux_mae": 0.5818578321527559, "vision_aux_mae": 0.5880773570633641}
+{"epoch": 6, "train_fusion_loss": 0.027466629528337054, "train_audio_loss": 0.2251768895582846, "train_vision_loss": 0.2390678027394222, "mae": 0.4436567537895028, "corr": 0.5667675083539352, "acc2": 0.7324561403508771, "f1": 0.7397398898477474, "audio_aux_mae": 0.5879739724148653, "vision_aux_mae": 0.5894000235303681}
+{"epoch": 7, "train_fusion_loss": 0.02010135592250099, "train_audio_loss": 0.22463230048006738, "train_vision_loss": 0.2450174620451286, "mae": 0.4493282130718223, "corr": 0.553636711993479, "acc2": 0.7368421052631579, "f1": 0.7409986883671095, "audio_aux_mae": 0.5887806478585526, "vision_aux_mae": 0.5913927436687804}
+EARLY STOPPING
+
+===== FINAL PILOT RESULT =====
+{
+  "best_epoch": 2,
+  "validation": {
+    "mae": 0.4275802199640965,
+    "corr": 0.5960576795200998,
+    "acc2": 0.7631578947368421,
+    "f1": 0.7649570036487809,
+    "audio_aux_mae": 0.5905407346997475,
+    "vision_aux_mae": 0.6039985308848452
+  },
+  "test_evaluated": false
+}
+SAVED: /home/insuper/CSER-Net/outputs/sear_v2/multiseed_aux_20261224_183639/seed_1_aux
+NO TEST-BASED MODEL SELECTION

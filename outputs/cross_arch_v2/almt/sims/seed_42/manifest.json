@@ -1,0 +1,90 @@
+{
+  "status": "COMPLETE",
+  "model": "almt",
+  "dataset": "sims",
+  "seed": 42,
+  "repository_commit": "a94e65d07fa1ae0d44e552390074b29b0898edfd",
+  "runner_sha256": "b24238f14e9fc64cc9d1ab72bdd56a1d4a6afd6947ddb26dea57783bbf2f5494",
+  "config_sha256": "5c862ccb674ad229e74ba36b9df5ee7d59513649d96e4c0ad56ef6ca567dabe6",
+  "dataset_sha256": "c9e20c13ec0454d98bb9c1e520e490c75146bfa2dfeeea78d84de047dbdd442f",
+  "effective_trainer_sha256": "47db0b8abe80b868ee5b320ea5ff16ed4c27aebf4ece27e0d3e77b0984bcbaaf",
+  "train_samples": 1368,
+  "valid_samples": 456,
+  "config": {
+    "featurePath": "SIMS/Processed/unaligned_39.pkl",
+    "seq_lens": [
+      39,
+      400,
+      55
+    ],
+    "feature_dims": [
+      768,
+      33,
+      709
+    ],
+    "train_samples": 1368,
+    "num_classes": 3,
+    "language": "cn",
+    "KeyEval": "MAE",
+    "missing_rate": [
+      0.2,
+      0.2,
+      0.2
+    ],
+    "missing_seed": [
+      1111,
+      1111,
+      1111
+    ],
+    "need_data_aligned": false,
+    "need_model_aligned": false,
+    "need_normalized": false,
+    "use_bert": true,
+    "use_finetune": true,
+    "max_epochs": 200,
+    "early_stop": 32,
+    "transformers": "bert",
+    "pretrained": "/home/insuper/CSER_DATA/pretrained/bert-base-chinese",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "max_grad_norm": 2,
+    "batch_size": 64,
+    "feature_length": [
+      39,
+      400,
+      55
+    ],
+    "dst_feature_dims": 128,
+    "dst_feature_hidden_dims": 128,
+    "dst_embedding_length": 8,
+    "embedding_depth": [
+      1,
+      1,
+      1
+    ],
+    "embedding_heads": [
+      8,
+      8,
+      8
+    ],
+    "l_encoder_heads": 8,
+    "AHL_depth": 3,
+    "h_hyper_layer_heads": 8,
+    "fusion_hidden_d": 128,
+    "fusion_heads": 8,
+    "fusion_layer_depth": 4,
+    "model_name": "almt",
+    "dataset_name": "sims",
+    "train_mode": "regression",
+    "save_labels": false,
+    "device": "cuda:0",
+    "model_save_path": "/home/insuper/CSER-Net/outputs/cross_arch_v2/almt/sims/seed_42/best_checkpoint.pt",
+    "res_save_dir": "/home/insuper/CSER-Net/outputs/cross_arch_v2/almt/sims/seed_42"
+  },
+  "test_evaluated": false,
+  "best_epoch": 24,
+  "epochs_completed": 56,
+  "best_validation_mae": 0.4146587894085729,
+  "reproduced_validation_mae": 0.4146587894085729,
+  "checkpoint_sha256": "6f8d264d8ad74b9866ab7983eb10b998cb0bc5bdad6f6dbb5e5456438851872f"
+}

@@ -1,0 +1,73 @@
+========================================================================
+CH-SIMS B0 TRAINING PROTOCOL AUDIT
+========================================================================
+
+SEED 1
+  best_epoch: 2
+  best_val_mae: 0.42717428886731923
+  epochs: 20
+  patience: 5
+  batch_size: 16
+  weight_decay: 0.0001
+  dropout: 0.3
+  seed: 1
+  dataset: chsims
+
+SEED 12
+  best_epoch: 2
+  best_val_mae: 0.4148529088533108
+  epochs: 20
+  patience: 5
+  batch_size: 16
+  weight_decay: 0.0001
+  dropout: 0.3
+  seed: 12
+  dataset: chsims
+
+SEED 42
+  best_epoch: 2
+  best_val_mae: 0.4278007155843896
+  epochs: 20
+  patience: 5
+  batch_size: 16
+  weight_decay: 0.0001
+  dropout: 0.3
+  seed: 42
+  dataset: chsims
+
+SEED 111
+  best_epoch: 21
+  best_val_mae: 0.41757226720699436
+  epochs: 40
+  patience: 5
+  batch_size: 16
+  weight_decay: 0.0001
+  dropout: 0.3
+  seed: 111
+  dataset: chsims
+
+SEED 2026
+  best_epoch: 13
+  best_val_mae: 0.419106646898415
+  epochs: 20
+  patience: 5
+  batch_size: 16
+  weight_decay: 0.0001
+  dropout: 0.3
+  seed: 2026
+  dataset: chsims
+
+========================================================================
+PROTOCOL CONSISTENCY
+========================================================================
+batch_size           SAME [16, 16, 16, 16, 16]
+dataset              SAME ['chsims', 'chsims', 'chsims', 'chsims', 'chsims']
+dropout              SAME [0.3, 0.3, 0.3, 0.3, 0.3]
+epochs               DIFFERENT [20, 20, 20, 40, 20]
+patience             SAME [5, 5, 5, 5, 5]
+weight_decay         SAME [0.0001, 0.0001, 0.0001, 0.0001, 0.0001]
+
+BEST EPOCHS: [2, 2, 2, 21, 13]
+BEST VAL MAE: [0.42717428886731923, 0.4148529088533108, 0.4278007155843896, 0.41757226720699436, 0.419106646898415]
+
+FINAL: PROTOCOL MISMATCH DETECTED

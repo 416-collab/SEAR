@@ -1,0 +1,62 @@
+
+======================================================================
+FOLD 2
+======================================================================
+B0 epoch=01 loss=0.756054
+B0 epoch=02 loss=0.370286
+B0 epoch=03 loss=0.264393
+B0 epoch=04 loss=0.166831
+B0 epoch=05 loss=0.126753
+B0 epoch=06 loss=0.102206
+B0 epoch=07 loss=0.078096
+B0 epoch=08 loss=0.077391
+B0 epoch=09 loss=0.064609
+B0 epoch=10 loss=0.052907
+B0 epoch=11 loss=0.053497
+B0 epoch=12 loss=0.047425
+B0 epoch=13 loss=0.045985
+B0 epoch=14 loss=0.043605
+B0 epoch=15 loss=0.037700
+CTX epoch=01 loss=0.017608 context_scale=0.057276
+CTX epoch=02 loss=0.016474 context_scale=0.059397
+CTX epoch=03 loss=0.015789 context_scale=0.061775
+CTX epoch=04 loss=0.015145 context_scale=0.064253
+CTX epoch=05 loss=0.014362 context_scale=0.066763
+CTX epoch=06 loss=0.013816 context_scale=0.069047
+CTX epoch=07 loss=0.013344 context_scale=0.070520
+CTX epoch=08 loss=0.012855 context_scale=0.071926
+CTX epoch=09 loss=0.012605 context_scale=0.073569
+CTX epoch=10 loss=0.011856 context_scale=0.075451
+CTX epoch=11 loss=0.011585 context_scale=0.076681
+CTX epoch=12 loss=0.011248 context_scale=0.078074
+CTX epoch=13 loss=0.010981 context_scale=0.079660
+CTX epoch=14 loss=0.010206 context_scale=0.081255
+CTX epoch=15 loss=0.010104 context_scale=0.082186
+
+FOLD STATS:
+{
+  "n_pairs": 1105,
+  "mean": 0.005676220449286079,
+  "std": 0.1384013595927273,
+  "median": 0.01512765884399414,
+  "mean_abs_utility": 0.1121820808072233,
+  "helpful_fraction": 0.5339366515837104,
+  "harmful_fraction": 0.4660633484162896,
+  "strong_helpful_005": 0.39638009049773754,
+  "strong_harmful_005": 0.34570135746606334,
+  "context_scale": 0.08218634128570557
+}
+
+FINAL STATS:
+{
+  "n_pairs": 1105,
+  "mean": 0.005676220449286079,
+  "std": 0.1384013595927273,
+  "median": 0.01512765884399414,
+  "mean_abs_utility": 0.1121820808072233,
+  "helpful_fraction": 0.5339366515837104,
+  "harmful_fraction": 0.4660633484162896,
+  "strong_helpful_005": 0.39638009049773754,
+  "strong_harmful_005": 0.34570135746606334
+}
+OUTPUT: data/context/mosi_oof_context_utility_v2_fold_2.json

@@ -1,0 +1,25 @@
+===== B0 UNIFORM RUN STATUS =====
+== candidate roots ==
+
+== any chsims qvr caches outside base_seed_42 ==
+outputs/baseline_bert/chsims_backup_20261011_174554/seed_111_cap20_backup/checkpoint.pt
+outputs/baseline_bert/chsims_backup_20261011_174554/seed_111/checkpoint.pt
+outputs/baseline_bert/chsims_backup_20261011_174554/seed_12/checkpoint.pt
+outputs/baseline_bert/chsims_backup_20261011_174554/seed_1/checkpoint.pt
+outputs/baseline_bert/chsims_backup_20261011_174554/seed_2026/checkpoint.pt
+outputs/baseline_bert/chsims_backup_20261011_174554/seed_42/checkpoint.pt
+outputs/baseline_bert/chsims/seed_111_cap20_backup/checkpoint.pt
+outputs/baseline_bert/chsims/seed_111/checkpoint.pt
+outputs/baseline_bert/chsims/seed_12/checkpoint.pt
+outputs/baseline_bert/chsims/seed_1/checkpoint.pt
+outputs/baseline_bert/chsims/seed_2026/checkpoint.pt
+outputs/baseline_bert/chsims/seed_42/checkpoint.pt
+outputs/chsims_oof/base_seed_42/full_train_checkpoint.pt
+outputs/chsims_oof/selective_vision/seed_1/checkpoint.pt
+outputs/chsims_oof/selective_vision/seed_2026/checkpoint.pt
+outputs/chsims_oof/selective_vision/seed_42/checkpoint.pt
+outputs/chsims_semantic/relations/seed_1_relations.pt
+outputs/chsims_semantic/relations/seed_2026_relations.pt
+outputs/chsims_semantic/relations/seed_42_relations.pt
+
+DONE

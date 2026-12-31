@@ -1,0 +1,95 @@
+CROSSFIT FOLD AUDIT
+fold= 3
+all_fold_sizes= [3266, 3265, 3265, 3265, 3265]
+all_fold_video_counts= [449, 450, 450, 450, 450]
+b0_train_samples= 13061
+calibration_samples= 3265
+video_overlap= 0
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5212.27it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+B0 fold=3 epoch=01 train=0.284539 val_mae=0.527958 corr=0.726429
+B0 fold=3 epoch=02 train=0.193506 val_mae=0.539390 corr=0.745000
+B0 fold=3 epoch=03 train=0.132907 val_mae=0.536790 corr=0.751152
+B0 fold=3 epoch=04 train=0.088939 val_mae=0.528946 corr=0.741030
+B0 fold=3 epoch=05 train=0.066680 val_mae=0.552013 corr=0.732324
+B0 fold=3 epoch=06 train=0.052682 val_mae=0.541538 corr=0.739209
+B0 BEST EPOCH: 1
+BUILDING CLEAN CALIBRATION FEATURES
+BUILDING VALID FEATURES
+BUILDING TEST FEATURES
+NULL INVARIANCE: 0.000000000000
+VISION fold=3 epoch=01 train=0.243610 val_raw=0.527666 base=0.527958 vision=0.527666 gain=+0.000293
+VISION fold=3 epoch=02 train=0.238312 val_raw=0.527403 base=0.527958 vision=0.527403 gain=+0.000555
+VISION fold=3 epoch=03 train=0.233342 val_raw=0.528541 base=0.527958 vision=0.528541 gain=-0.000582
+VISION fold=3 epoch=04 train=0.227815 val_raw=0.533039 base=0.527958 vision=0.533039 gain=-0.005080
+VISION fold=3 epoch=05 train=0.218900 val_raw=0.537608 base=0.527958 vision=0.537608 gain=-0.009650
+VISION fold=3 epoch=06 train=0.214064 val_raw=0.529081 base=0.527958 vision=0.529081 gain=-0.001122
+VISION fold=3 epoch=07 train=0.204088 val_raw=0.547869 base=0.527958 vision=0.547869 gain=-0.019910
+VISION fold=3 epoch=08 train=0.196426 val_raw=0.551660 base=0.527958 vision=0.551660 gain=-0.023702
+VISION fold=3 epoch=09 train=0.185402 val_raw=0.564085 base=0.527958 vision=0.564085 gain=-0.036126
+VISION fold=3 epoch=10 train=0.174772 val_raw=0.554465 base=0.527958 vision=0.554465 gain=-0.026507
+
+CROSSFIT FOLD RESULT
+{
+  "fold": 3,
+  "protocol": "video_grouped_crossfit_calibration",
+  "b0_train_samples": 13061,
+  "calibration_samples": 3265,
+  "video_overlap": 0,
+  "b0_best_epoch": 1,
+  "vision_best_epoch": 2,
+  "validation": {
+    "base": {
+      "mae": 0.5279584204343026,
+      "corr": 0.7264290404921446,
+      "acc2_nonzero": 0.8442280945757997,
+      "f1_nonzero": 0.8453697072088842,
+      "acc2_all": 0.8033137359700695,
+      "f1_all": 0.8112223407831166,
+      "acc7": 0.549973276322822
+    },
+    "vision": {
+      "mae": 0.5274033626737615,
+      "corr": 0.7226325909079123,
+      "acc2_nonzero": 0.8546592489568846,
+      "f1_nonzero": 0.8545599532520828,
+      "acc2_all": 0.8268305718866916,
+      "f1_all": 0.8317540713367322,
+      "acc7": 0.5419561731694281
+    },
+    "mae_gain": 0.0005550577605411
+  },
+  "test": {
+    "base": {
+      "mae": 0.548066470969127,
+      "corr": 0.7541716914227764,
+      "acc2_nonzero": 0.848651623555311,
+      "f1_nonzero": 0.8496253883211838,
+      "acc2_all": 0.8078986907061602,
+      "f1_all": 0.8145268837431332,
+      "acc7": 0.5290834943120841
+    },
+    "vision": {
+      "mae": 0.5469204515165162,
+      "corr": 0.754417109434773,
+      "acc2_nonzero": 0.8511282333516786,
+      "f1_nonzero": 0.8505170256357213,
+      "acc2_all": 0.8254990341274951,
+      "f1_all": 0.8290860390548465,
+      "acc7": 0.5209272376046362
+    },
+    "mae_gain": 0.0011460194526107248
+  }
+}

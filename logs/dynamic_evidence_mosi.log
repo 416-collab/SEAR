@@ -1,0 +1,79 @@
+{
+  "train": {
+    "samples": 1284,
+    "samples_with_evidence": 1157,
+    "mean_nodes_per_sample": 2.358255451713396,
+    "maximum_nodes_per_sample": 20,
+    "content_nodes": 2295,
+    "appraisal_nodes": 733
+  },
+  "valid": {
+    "samples": 229,
+    "samples_with_evidence": 215,
+    "mean_nodes_per_sample": 2.449781659388646,
+    "maximum_nodes_per_sample": 13,
+    "content_nodes": 413,
+    "appraisal_nodes": 148
+  },
+  "test": {
+    "samples": 686,
+    "samples_with_evidence": 630,
+    "mean_nodes_per_sample": 2.7099125364431487,
+    "maximum_nodes_per_sample": 18,
+    "content_nodes": 1437,
+    "appraisal_nodes": 422
+  }
+}
+TRAIN CONCEPT PRIORS: 1433
+
+0h-zjBukYpk$_$25 | I LIKED THAT SCENE WHERE HE HAD A SWORDS IN THERE AND THERES BUNCH OF PEOPLE THAT ARE GONNA SHOOT HIM BOOM BOOM BOOM BOOM TAKE HIM DOWN TAKE HIM DOWN BAM BAM BAM BAM BAM TAKE THAT WITH MY MAGICAL SWORDS
+  content | SCENE -> scene
+  content | BAM BAM BAM BAM BAM -> bam bam bam bam bam
+  content | MAGICAL -> magical
+
+0h-zjBukYpk$_$20 | OK BUT THE TWO BIG CHARACTER APPEARANCES IN THIS MOVIE ARE EASILY DEADPOOL AND GAMBIT
+  content | BIG CHARACTER APPEARANCES -> big character appearances
+  content | MOVIE -> movie
+  content | EASILY DEADPOOL -> easily deadpool
+  content | GAMBIT -> gambit
+
+0h-zjBukYpk$_$22 | AND I THOUGHT HE MADE A GOOD ACTOR FOR THE DEAD POOR CHARACTER
+  appraisal | GOOD -> good
+  content | ACTOR -> actor
+  appraisal | DEAD -> dead
+  appraisal | POOR -> poor
+  content | CHARACTER -> character
+
+0h-zjBukYpk$_$3 | MY REASON IM A COMIC BOOK FAN
+  content | REASON -> reason
+  content | IM A COMIC -> im comic
+  content | BOOK -> book
+  content | FAN -> fan
+
+0h-zjBukYpk$_$2 | NOW IM NOT EVEN GONNA SUGAR COAT THIS THIS MOVIE FRUSTRATED ME TO SUCH AN EXTREME EXTENT THAT I WAS LOUDLY EXCLAIMING WHY AT THE END OF THE FILM
+  content | IM -> im
+  content | GONNA SUGAR COAT -> gonna sugar coat
+  content | MOVIE -> movie
+  content | EXTREME EXTENT -> extreme extent
+  content | LOUDLY -> loudly
+  content | END -> end
+  content | FILM -> film
+
+0h-zjBukYpk$_$4 | THAT LIKE TO SEE COMIC BOOK CHARACTERS TREATED RESPONSIBLY
+  appraisal | LIKE -> like
+  content | COMIC BOOK CHARACTERS -> comic book character
+  content | RESPONSIBLY -> responsibly
+
+0h-zjBukYpk$_$7 | NOW HUGH JACKMAN WAS ALWAYS THE BEST CHOICE TO PLAY WOLVERINE I WILL ADMIT THAT
+  content | HUGH JACKMAN -> hugh jackman
+  content | BEST CHOICE -> best choice
+  content | WOLVERINE -> wolverine
+
+0h-zjBukYpk$_$6 | STRANGE SINCE ONE OF MY BIGGEST GRAPES WITH THE XMAN SERIES WAS AND ALWAYS IS THE XXX
+  appraisal | STRANGE -> strange
+  appraisal | BIGGEST -> biggest
+  content | GRAPES -> grapes
+  content | XMAN SERIES -> xman series
+  content | XXX -> xxx
+
+OUTPUT: data/evidence/mosi_dynamic_evidence.json

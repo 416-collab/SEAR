@@ -1,0 +1,161 @@
+========================================
+CH-SIMS CLEAN OOF B0
+FOLD: 4
+outer_train: 1093
+outer_held: 275
+inner_train: 929
+inner_valid: 164
+held_video_groups: 11
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4911.39it/s]
+fold=4 selection_epoch=01 train_loss=0.202030 inner_val_mae=0.456542
+fold=4 selection_epoch=02 train_loss=0.112268 inner_val_mae=0.449363
+fold=4 selection_epoch=03 train_loss=0.070054 inner_val_mae=0.450296
+fold=4 selection_epoch=04 train_loss=0.050011 inner_val_mae=0.458854
+fold=4 selection_epoch=05 train_loss=0.035601 inner_val_mae=0.488724
+fold=4 selection_epoch=06 train_loss=0.027324 inner_val_mae=0.462039
+fold=4 selection_epoch=07 train_loss=0.024087 inner_val_mae=0.434612
+fold=4 selection_epoch=08 train_loss=0.018650 inner_val_mae=0.426266
+fold=4 selection_epoch=09 train_loss=0.013735 inner_val_mae=0.448655
+fold=4 selection_epoch=10 train_loss=0.013051 inner_val_mae=0.436132
+fold=4 selection_epoch=11 train_loss=0.011097 inner_val_mae=0.439559
+fold=4 selection_epoch=12 train_loss=0.009858 inner_val_mae=0.428248
+fold=4 selection_epoch=13 train_loss=0.010023 inner_val_mae=0.418057
+fold=4 selection_epoch=14 train_loss=0.009979 inner_val_mae=0.450391
+fold=4 selection_epoch=15 train_loss=0.007989 inner_val_mae=0.435141
+fold=4 selection_epoch=16 train_loss=0.007430 inner_val_mae=0.421388
+fold=4 selection_epoch=17 train_loss=0.006781 inner_val_mae=0.438745
+fold=4 selection_epoch=18 train_loss=0.005877 inner_val_mae=0.427857
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4806.27it/s]
+fold=4 refit_epoch=01/13 loss=0.190585
+fold=4 refit_epoch=02/13 loss=0.111540
+fold=4 refit_epoch=03/13 loss=0.069710
+fold=4 refit_epoch=04/13 loss=0.048664
+fold=4 refit_epoch=05/13 loss=0.034251
+fold=4 refit_epoch=06/13 loss=0.025610
+fold=4 refit_epoch=07/13 loss=0.022467
+fold=4 refit_epoch=08/13 loss=0.016194
+fold=4 refit_epoch=09/13 loss=0.015547
+fold=4 refit_epoch=10/13 loss=0.013321
+fold=4 refit_epoch=11/13 loss=0.009755
+fold=4 refit_epoch=12/13 loss=0.008905
+fold=4 refit_epoch=13/13 loss=0.008251
+
+FOLD RESULT:
+{
+  "fold": 4,
+  "base_seed": 42,
+  "best_epoch": 13,
+  "best_inner_valid_mae": 0.4180570774152307,
+  "outer_train_samples": 1093,
+  "outer_held_samples": 275,
+  "held_groups": [
+    "video_0001",
+    "video_0003",
+    "video_0009",
+    "video_0017",
+    "video_0019",
+    "video_0026",
+    "video_0030",
+    "video_0041",
+    "video_0044",
+    "video_0054",
+    "video_0059"
+  ],
+  "held_metrics": {
+    "mae": 0.4202636935036968,
+    "corr": 0.601783262307828,
+    "acc2_nonzero": 0.8025210084033614
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2020297785188333,
+      "inner_valid_mae": 0.45654235643948
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.11226806486480588,
+      "inner_valid_mae": 0.4493628055533031
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.07005426353415067,
+      "inner_valid_mae": 0.4502958086569135
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.050010875190244296,
+      "inner_valid_mae": 0.4588541862180048
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.03560101105335326,
+      "inner_valid_mae": 0.48872416387539264
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.027324108964291403,
+      "inner_valid_mae": 0.4620389411021478
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.024086653465827158,
+      "inner_valid_mae": 0.43461220629694985
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.018649801073197515,
+      "inner_valid_mae": 0.4262660277876776
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.013734513602998464,
+      "inner_valid_mae": 0.4486554587691477
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.013050938040267987,
+      "inner_valid_mae": 0.4361320202091209
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.01109670527305442,
+      "inner_valid_mae": 0.4395589393608999
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.009857653195601843,
+      "inner_valid_mae": 0.42824825939222627
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.010022579605838503,
+      "inner_valid_mae": 0.4180570774152307
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.009979024733967109,
+      "inner_valid_mae": 0.45039086698032005
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.007989435155943149,
+      "inner_valid_mae": 0.43514128273037805
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.007430333461696673,
+      "inner_valid_mae": 0.421387930360918
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.006781457006065145,
+      "inner_valid_mae": 0.43874497776538723
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.005877208315533765,
+      "inner_valid_mae": 0.42785722809480276
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+DIMS: text= 256 audio= 128 vision= 128
+NULL-INVARIANCE TEST
+max_prediction_diff= 0.000000000000
+max_correction= 0.000000000000
+max_target_shortcut_diff= 0.000000000000
+NULL_TEST_PASSED= True
+
+========================================================================
+TRAINING MODE: text_only
+TRAINABLE PARAMETERS: 595739
+========================================================================
+text_only epoch=01 train_loss=0.030541 val_mae=0.654716 base=0.654665 corr=0.820627 acc2=0.875000 correction=0.00070 scale=0.04766
+text_only epoch=02 train_loss=0.029899 val_mae=0.654677 base=0.654665 corr=0.820615 acc2=0.875000 correction=0.00023 scale=0.04720
+text_only epoch=03 train_loss=0.029862 val_mae=0.654670 base=0.654665 corr=0.820613 acc2=0.875000 correction=0.00012 scale=0.04702
+text_only epoch=04 train_loss=0.029852 val_mae=0.654668 base=0.654665 corr=0.820611 acc2=0.875000 correction=0.00007 scale=0.04690
+text_only epoch=05 train_loss=0.029847 val_mae=0.654667 base=0.654665 corr=0.820611 acc2=0.875000 correction=0.00005 scale=0.04682
+text_only epoch=06 train_loss=0.029845 val_mae=0.654666 base=0.654665 corr=0.820610 acc2=0.875000 correction=0.00003 scale=0.04676
+text_only epoch=07 train_loss=0.029843 val_mae=0.654666 base=0.654665 corr=0.820610 acc2=0.875000 correction=0.00003 scale=0.04671
+text_only epoch=08 train_loss=0.029842 val_mae=0.654665 base=0.654665 corr=0.820610 acc2=0.875000 correction=0.00002 scale=0.04667
+text_only epoch=09 train_loss=0.029842 val_mae=0.654665 base=0.654665 corr=0.820610 acc2=0.875000 correction=0.00002 scale=0.04663
+text_only epoch=10 train_loss=0.029841 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00001 scale=0.04661
+text_only epoch=11 train_loss=0.029841 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00001 scale=0.04658
+text_only epoch=12 train_loss=0.029840 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00001 scale=0.04656
+text_only epoch=13 train_loss=0.029840 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00001 scale=0.04654
+text_only epoch=14 train_loss=0.029840 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00001 scale=0.04652
+text_only epoch=15 train_loss=0.029840 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00001 scale=0.04650
+text_only epoch=16 train_loss=0.029840 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00001 scale=0.04649
+text_only epoch=17 train_loss=0.029840 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00000 scale=0.04647
+text_only epoch=18 train_loss=0.029840 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00000 scale=0.04646
+text_only epoch=19 train_loss=0.029840 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00000 scale=0.04645
+text_only epoch=20 train_loss=0.029840 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00000 scale=0.04644
+text_only epoch=21 train_loss=0.029839 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00000 scale=0.04643
+text_only epoch=22 train_loss=0.029839 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00000 scale=0.04642
+text_only epoch=23 train_loss=0.029839 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00000 scale=0.04641
+text_only epoch=24 train_loss=0.029839 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00000 scale=0.04640
+text_only epoch=25 train_loss=0.029839 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00000 scale=0.04639
+text_only epoch=26 train_loss=0.029839 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00000 scale=0.04638
+text_only epoch=27 train_loss=0.029839 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00000 scale=0.04637
+text_only epoch=28 train_loss=0.029839 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00000 scale=0.04636
+text_only epoch=29 train_loss=0.029839 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00000 scale=0.04636
+text_only epoch=30 train_loss=0.029839 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00000 scale=0.04635
+text_only epoch=31 train_loss=0.029839 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00000 scale=0.04634
+text_only epoch=32 train_loss=0.029839 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00000 scale=0.04634
+text_only epoch=33 train_loss=0.029839 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00000 scale=0.04633
+text_only epoch=34 train_loss=0.029839 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00000 scale=0.04632
+text_only epoch=35 train_loss=0.029839 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00000 scale=0.04632
+text_only epoch=36 train_loss=0.029839 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00000 scale=0.04631
+text_only epoch=37 train_loss=0.029839 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00000 scale=0.04631
+text_only epoch=38 train_loss=0.029839 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00000 scale=0.04630
+text_only epoch=39 train_loss=0.029839 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00000 scale=0.04630
+text_only epoch=40 train_loss=0.029839 val_mae=0.654665 base=0.654665 corr=0.820609 acc2=0.875000 correction=0.00000 scale=0.04629
+
+========================================================================
+TRAINING MODE: av_only
+TRAINABLE PARAMETERS: 595739
+========================================================================
+av_only epoch=01 train_loss=0.019877 val_mae=0.665286 base=0.654665 corr=0.820228 acc2=0.875000 correction=0.14687 scale=0.05318
+av_only epoch=02 train_loss=0.012257 val_mae=0.669092 base=0.654665 corr=0.820037 acc2=0.875000 correction=0.14060 scale=0.05374
+av_only epoch=03 train_loss=0.011846 val_mae=0.669686 base=0.654665 corr=0.820097 acc2=0.875000 correction=0.14055 scale=0.05391
+av_only epoch=04 train_loss=0.011723 val_mae=0.666830 base=0.654665 corr=0.820208 acc2=0.875000 correction=0.13435 scale=0.05375
+av_only epoch=05 train_loss=0.011405 val_mae=0.667112 base=0.654665 corr=0.820216 acc2=0.875000 correction=0.12749 scale=0.05413
+av_only epoch=06 train_loss=0.011385 val_mae=0.664706 base=0.654665 corr=0.820443 acc2=0.875000 correction=0.12377 scale=0.05395
+av_only epoch=07 train_loss=0.011134 val_mae=0.672307 base=0.654665 corr=0.820839 acc2=0.884259 correction=0.16474 scale=0.05427
+av_only epoch=08 train_loss=0.011167 val_mae=0.668353 base=0.654665 corr=0.820243 acc2=0.879630 correction=0.13559 scale=0.05416
+av_only epoch=09 train_loss=0.010934 val_mae=0.670506 base=0.654665 corr=0.820640 acc2=0.879630 correction=0.14779 scale=0.05439
+av_only epoch=10 train_loss=0.010858 val_mae=0.666130 base=0.654665 corr=0.820681 acc2=0.879630 correction=0.13144 scale=0.05450
+av_only epoch=11 train_loss=0.010479 val_mae=0.670116 base=0.654665 corr=0.820723 acc2=0.879630 correction=0.14519 scale=0.05493
+av_only epoch=12 train_loss=0.010077 val_mae=0.676712 base=0.654665 corr=0.820117 acc2=0.875000 correction=0.16239 scale=0.05545
+av_only epoch=13 train_loss=0.010196 val_mae=0.668021 base=0.654665 corr=0.819852 acc2=0.879630 correction=0.12952 scale=0.05533
+av_only epoch=14 train_loss=0.009485 val_mae=0.672654 base=0.654665 corr=0.819996 acc2=0.879630 correction=0.15227 scale=0.05589
+
+========================================================================
+TRAINING MODE: full
+TRAINABLE PARAMETERS: 595739
+========================================================================
+full epoch=01 train_loss=0.020701 val_mae=0.665847 base=0.654665 corr=0.820317 acc2=0.875000 correction=0.15109 scale=0.05156
+full epoch=02 train_loss=0.012312 val_mae=0.669388 base=0.654665 corr=0.820004 acc2=0.875000 correction=0.14105 scale=0.05214
+full epoch=03 train_loss=0.011875 val_mae=0.669639 base=0.654665 corr=0.820086 acc2=0.875000 correction=0.14047 scale=0.05227
+full epoch=04 train_loss=0.011739 val_mae=0.666877 base=0.654665 corr=0.820175 acc2=0.875000 correction=0.13405 scale=0.05211
+full epoch=05 train_loss=0.011423 val_mae=0.667170 base=0.654665 corr=0.820180 acc2=0.875000 correction=0.12734 scale=0.05248
+full epoch=06 train_loss=0.011398 val_mae=0.664600 base=0.654665 corr=0.820436 acc2=0.875000 correction=0.12307 scale=0.05229
+full epoch=07 train_loss=0.011170 val_mae=0.672175 base=0.654665 corr=0.820838 acc2=0.884259 correction=0.16404 scale=0.05261
+full epoch=08 train_loss=0.011187 val_mae=0.668421 base=0.654665 corr=0.820218 acc2=0.879630 correction=0.13593 scale=0.05251
+full epoch=09 train_loss=0.010967 val_mae=0.670524 base=0.654665 corr=0.820622 acc2=0.879630 correction=0.14802 scale=0.05273
+full epoch=10 train_loss=0.010887 val_mae=0.665911 base=0.654665 corr=0.820652 acc2=0.879630 correction=0.13041 scale=0.05282
+full epoch=11 train_loss=0.010502 val_mae=0.670066 base=0.654665 corr=0.820655 acc2=0.879630 correction=0.14485 scale=0.05326
+full epoch=12 train_loss=0.010108 val_mae=0.676773 base=0.654665 corr=0.820017 acc2=0.875000 correction=0.16238 scale=0.05379
+full epoch=13 train_loss=0.010196 val_mae=0.668133 base=0.654665 corr=0.819767 acc2=0.879630 correction=0.12898 scale=0.05369
+full epoch=14 train_loss=0.009523 val_mae=0.672583 base=0.654665 corr=0.819804 acc2=0.879630 correction=0.15031 scale=0.05424
+
+========================================================================
+FINAL NULL-INVARIANT DECISION
+========================================================================
+B0 VAL MAE: 0.654665
+text_only VAL MAE= 0.654665 DIFF VS B0= +0.000000
+av_only VAL MAE= 0.664706 DIFF VS B0= -0.010041
+full VAL MAE= 0.664600 DIFF VS B0= -0.009935
+BEST MODE: text_only
+BEST VAL MAE: 0.654665
+BEST IMPROVEMENT: +0.000000
+FULL IMPROVEMENT: -0.009935
+NULL MAE GAP: 0.000000000000
+STATUS: VALIDATION_IMPROVEMENT
+SELECTED TEST MAE: 0.702755
+SELECTED TEST BASE: 0.702755
+SELECTED TEST CORR: 0.794357
+SELECTED TEST ACC2: 0.850610
+
+FULL CHECKPOINT VALIDATION ABLATION
+full         MAE=0.664600 Corr=0.820436 Acc2=0.875000 Correction=0.123073
+text_only    MAE=0.654738 Corr=0.820636 Acc2=0.875000 Correction=0.000700
+av_only      MAE=0.664761 Corr=0.820407 Acc2=0.875000 Correction=0.123654
+audio_only   MAE=0.657734 Corr=0.819783 Acc2=0.870370 Correction=0.064956
+vision_only  MAE=0.652345 Corr=0.821218 Acc2=0.884259 Correction=0.099508
+no_evidence  MAE=0.654665 Corr=0.820609 Acc2=0.875000 Correction=0.000000
+
+OUTPUT: outputs/cser_null/mosi/null_suite_seed_42.json

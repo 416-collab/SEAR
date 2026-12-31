@@ -1,0 +1,217 @@
+{
+  "dataset": "CH-SIMS",
+  "baseline": "semantic-node mask",
+  "shap": "exact coalition Shapley values",
+  "lime": {
+    "variant": "exhaustive weighted local ridge",
+    "kernel_width": 25.0,
+    "alpha": 1.0
+  },
+  "training": false,
+  "model_selection": false,
+  "per_seed": {
+    "1": {
+      "samples": 203,
+      "metrics": {
+        "a_concordance": 0.7898043375766147,
+        "a_top1": 0.7698019801980198,
+        "S_concordance": 0.7225011786892975,
+        "S_top1": 0.7004950495049505,
+        "occlusion_concordance": 0.7364450730787364,
+        "occlusion_top1": 0.6683168316831684,
+        "IG_concordance": 0.6157472890146157,
+        "IG_top1": 0.5445544554455446,
+        "SHAP_exact_concordance": 0.6716407355021217,
+        "SHAP_exact_top1": 0.6311881188118812,
+        "LIME_exhaustive_concordance": 0.7192126355492693,
+        "LIME_exhaustive_top1": 0.6732673267326733
+      },
+      "a_vs_baselines": {
+        "SHAP_exact_concordance": {
+          "n": 202,
+          "mean_difference": 0.11816360207449317,
+          "ci95": [
+            0.06223273220179161,
+            0.17077056812824135
+          ]
+        },
+        "SHAP_exact_top1": {
+          "n": 202,
+          "mean_difference": 0.13861386138613863,
+          "ci95": [
+            0.06930693069306931,
+            0.20550742574257336
+          ]
+        },
+        "LIME_exhaustive_concordance": {
+          "n": 202,
+          "mean_difference": 0.0705917020273456,
+          "ci95": [
+            0.025174446016030173,
+            0.11548827204148988
+          ]
+        },
+        "LIME_exhaustive_top1": {
+          "n": 202,
+          "mean_difference": 0.09653465346534654,
+          "ci95": [
+            0.039603960396039604,
+            0.15594059405940594
+          ]
+        }
+      }
+    },
+    "42": {
+      "samples": 205,
+      "metrics": {
+        "a_concordance": 0.7786297852474323,
+        "a_top1": 0.7647058823529411,
+        "S_concordance": 0.7116596638655462,
+        "S_top1": 0.6911764705882353,
+        "occlusion_concordance": 0.7231792717086836,
+        "occlusion_top1": 0.6519607843137255,
+        "IG_concordance": 0.6141223155929039,
+        "IG_top1": 0.5490196078431373,
+        "SHAP_exact_concordance": 0.6693043884220355,
+        "SHAP_exact_top1": 0.625,
+        "LIME_exhaustive_concordance": 0.7070961718020543,
+        "LIME_exhaustive_top1": 0.6568627450980392
+      },
+      "a_vs_baselines": {
+        "SHAP_exact_concordance": {
+          "n": 204,
+          "mean_difference": 0.10932539682539684,
+          "ci95": [
+            0.05415441176470589,
+            0.16504639355742293
+          ]
+        },
+        "SHAP_exact_top1": {
+          "n": 204,
+          "mean_difference": 0.13970588235294118,
+          "ci95": [
+            0.07107843137254902,
+            0.20833333333333334
+          ]
+        },
+        "LIME_exhaustive_concordance": {
+          "n": 204,
+          "mean_difference": 0.07153361344537816,
+          "ci95": [
+            0.024146241830065373,
+            0.1200895774976657
+          ]
+        },
+        "LIME_exhaustive_top1": {
+          "n": 204,
+          "mean_difference": 0.10784313725490197,
+          "ci95": [
+            0.049019607843137254,
+            0.16666666666666666
+          ]
+        }
+      }
+    },
+    "2026": {
+      "samples": 203,
+      "metrics": {
+        "a_concordance": 0.786008958038661,
+        "a_top1": 0.7698019801980198,
+        "S_concordance": 0.7082272512965583,
+        "S_top1": 0.6881188118811881,
+        "occlusion_concordance": 0.7409830268741161,
+        "occlusion_top1": 0.6782178217821783,
+        "IG_concordance": 0.6051862329090052,
+        "IG_top1": 0.5396039603960396,
+        "SHAP_exact_concordance": 0.6759311645450259,
+        "SHAP_exact_top1": 0.6336633663366337,
+        "LIME_exhaustive_concordance": 0.7263083451202264,
+        "LIME_exhaustive_top1": 0.6831683168316832
+      },
+      "a_vs_baselines": {
+        "SHAP_exact_concordance": {
+          "n": 202,
+          "mean_difference": 0.11007779349363508,
+          "ci95": [
+            0.05523161244695898,
+            0.16404614568599704
+          ]
+        },
+        "SHAP_exact_top1": {
+          "n": 202,
+          "mean_difference": 0.13613861386138615,
+          "ci95": [
+            0.06683168316831684,
+            0.20297029702970298
+          ]
+        },
+        "LIME_exhaustive_concordance": {
+          "n": 202,
+          "mean_difference": 0.0597006129184347,
+          "ci95": [
+            0.013012435172088648,
+            0.10512641442715684
+          ]
+        },
+        "LIME_exhaustive_top1": {
+          "n": 202,
+          "mean_difference": 0.08663366336633663,
+          "ci95": [
+            0.0297029702970297,
+            0.14356435643564355
+          ]
+        }
+      }
+    }
+  },
+  "aggregate": {
+    "a_concordance": {
+      "mean": 0.7848143602875693,
+      "std": 0.005682248919186304
+    },
+    "a_top1": {
+      "mean": 0.768103280916327,
+      "std": 0.0029422334626728565
+    },
+    "S_concordance": {
+      "mean": 0.714129364617134,
+      "std": 0.007450558177418179
+    },
+    "S_top1": {
+      "mean": 0.6932634439914579,
+      "std": 0.006446658663158533
+    },
+    "occlusion_concordance": {
+      "mean": 0.7335357905538453,
+      "std": 0.009251560306504722
+    },
+    "occlusion_top1": {
+      "mean": 0.6661651459263574,
+      "std": 0.013260102482710322
+    },
+    "IG_concordance": {
+      "mean": 0.6116852791721749,
+      "std": 0.005686680613805638
+    },
+    "IG_top1": {
+      "mean": 0.5443926745615738,
+      "std": 0.00470990806734303
+    },
+    "SHAP_exact_concordance": {
+      "mean": 0.6722920961563944,
+      "std": 0.00336106284864024
+    },
+    "SHAP_exact_top1": {
+      "mean": 0.629950495049505,
+      "std": 0.0044623159349801884
+    },
+    "LIME_exhaustive_concordance": {
+      "mean": 0.71753905082385,
+      "std": 0.009714811643914568
+    },
+    "LIME_exhaustive_top1": {
+      "mean": 0.6710994628874652,
+      "std": 0.013286101809672875
+    }
+  }
+}

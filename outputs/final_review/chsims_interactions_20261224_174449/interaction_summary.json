@@ -1,0 +1,72 @@
+{
+  "dataset": "CH-SIMS",
+  "training": false,
+  "model_selection": false,
+  "per_seed": {
+    "1": {
+      "samples": 221,
+      "pairs": 583,
+      "spearman_signed": 0.41329573466123243,
+      "spearman_magnitude": 0.5569797398812011,
+      "sign_evaluable_pairs": 567,
+      "sign_agreement": 0.6490299823633157,
+      "additive_baseline_mae": 0.07813829643568775,
+      "mask_interaction_mae": 0.08477909514987218,
+      "mean_utterance_mae_improvement": -0.015706592081188898,
+      "mean_absolute_mask_interaction": 0.08035087804302037,
+      "mean_absolute_deletion_interaction": 0.07813829643568775
+    },
+    "42": {
+      "samples": 221,
+      "pairs": 583,
+      "spearman_signed": 0.4228015289143109,
+      "spearman_magnitude": 0.5470455266868841,
+      "sign_evaluable_pairs": 571,
+      "sign_agreement": 0.6339754816112084,
+      "additive_baseline_mae": 0.07803784786862533,
+      "mask_interaction_mae": 0.0845767257744718,
+      "mean_utterance_mae_improvement": -0.017407202328045778,
+      "mean_absolute_mask_interaction": 0.0802943796353929,
+      "mean_absolute_deletion_interaction": 0.07803784786862533
+    },
+    "2026": {
+      "samples": 221,
+      "pairs": 583,
+      "spearman_signed": 0.41109312158047057,
+      "spearman_magnitude": 0.5772773514067239,
+      "sign_evaluable_pairs": 559,
+      "sign_agreement": 0.6404293381037567,
+      "additive_baseline_mae": 0.07535969389612127,
+      "mask_interaction_mae": 0.0811648125094114,
+      "mean_utterance_mae_improvement": -0.01724876251398387,
+      "mean_absolute_mask_interaction": 0.07856952239268844,
+      "mean_absolute_deletion_interaction": 0.07535969389612127
+    }
+  },
+  "aggregate": {
+    "spearman_signed": {
+      "mean": 0.4157301283853379,
+      "std": 0.006222250812748933
+    },
+    "spearman_magnitude": {
+      "mean": 0.5604342059916031,
+      "std": 0.015409114463645056
+    },
+    "sign_agreement": {
+      "mean": 0.6411449340260936,
+      "std": 0.00755271847528082
+    },
+    "additive_baseline_mae": {
+      "mean": 0.07717861273347812,
+      "std": 0.001576030387183228
+    },
+    "mask_interaction_mae": {
+      "mean": 0.08350687781125181,
+      "std": 0.0020308103677075624
+    },
+    "mean_utterance_mae_improvement": {
+      "mean": -0.016787518974406182,
+      "std": 0.0009394562283737708
+    }
+  }
+}

@@ -1,0 +1,300 @@
+scripts/summarize_mosei_semantic.py:15:    "IRRELEVANT",
+scripts/summarize_mosei_semantic.py:16:    "NEUTRAL",
+scripts/summarize_mosei_semantic.py:17:    "SUPPORT",
+scripts/summarize_mosei_semantic.py:18:    "CONTRADICT"
+scripts/summarize_mosei_semantic.py:35:    "top_support_direction_consistency",
+scripts/summarize_mosei_semantic.py:36:    "top_contradict_direction_consistency",
+scripts/summarize_mosei_semantic.py:335:                "relevance_threshold"
+scripts/summarize_mosei_semantic.py:340:    "neutral": mean_std(
+scripts/summarize_mosei_semantic.py:345:                "neutral_threshold"
+scripts/summarize_mosei_semantic.py:355:                "relevance_threshold"
+scripts/summarize_mosei_semantic.py:357:            "neutral": summaries[
+scripts/summarize_mosei_semantic.py:360:                "neutral_threshold"
+scripts/summarize_mosei_semantic.py:416:test_support = [
+scripts/summarize_mosei_semantic.py:424:        "top_support_direction_consistency"
+scripts/summarize_mosei_semantic.py:429:test_contradict = [
+scripts/summarize_mosei_semantic.py:437:        "top_contradict_direction_consistency"
+scripts/summarize_mosei_semantic.py:563:        "mean_test_support_direction_consistency": (
+scripts/summarize_mosei_semantic.py:568:                        for x in test_support
+scripts/summarize_mosei_semantic.py:575:        "mean_test_contradict_direction_consistency": (
+scripts/summarize_mosei_semantic.py:580:                        for x in test_contradict
+scripts/audit_explanations_context_batch.py:129:    relevance_threshold,
+scripts/audit_explanations_context_batch.py:130:    neutral_threshold
+scripts/audit_explanations_context_batch.py:132:    if strength <= relevance_threshold:
+scripts/audit_explanations_context_batch.py:133:        return "IRRELEVANT"
+scripts/audit_explanations_context_batch.py:137:    ) <= neutral_threshold:
+scripts/audit_explanations_context_batch.py:138:        return "NEUTRAL"
+scripts/audit_explanations_context_batch.py:143:        return "NEUTRAL"
+scripts/audit_explanations_context_batch.py:150:        return "SUPPORT"
+scripts/audit_explanations_context_batch.py:152:    return "CONTRADICT"
+scripts/audit_explanations_context_batch.py:200:        "neutral": positive_quantile(
+scripts/audit_explanations_context_batch.py:267:        "neutral": positive_quantile(
+scripts/audit_explanations_context_batch.py:521:        "SUPPORT": 0,
+scripts/audit_explanations_context_batch.py:522:        "CONTRADICT": 0,
+scripts/audit_explanations_context_batch.py:523:        "NEUTRAL": 0,
+scripts/audit_explanations_context_batch.py:524:        "IRRELEVANT": 0
+scripts/audit_explanations_context_batch.py:527:        "SUPPORT": 0,
+scripts/audit_explanations_context_batch.py:528:        "CONTRADICT": 0,
+scripts/audit_explanations_context_batch.py:529:        "NEUTRAL": 0,
+scripts/audit_explanations_context_batch.py:530:        "IRRELEVANT": 0
+scripts/audit_explanations_context_batch.py:807:                        "neutral"
+scripts/audit_explanations_context_batch.py:897:                        "neutral"
+scripts/audit_explanations_context_batch.py:1090:    "TRAIN-DERIVED RELATION THRESHOLDS"
+scripts/train_utility_ranker_v3.py:600:        "neutral_f1": class_f1(
+scripts/train_utility_ranker_v3.py:1064:        "neutral_f1",
+scripts/summarize_mosei_crossfit.py:266:    status = "PARTIAL_CROSSFIT_SUPPORT"
+scripts/build_robust_evidence_cache.py:419:            support_norm = float(
+scripts/build_robust_evidence_cache.py:445:                    support_norm,
+scripts/build_robust_evidence_cache.py:940:            "train_support_norm",
+scripts/build_typed_concept_bank.py:609:                "support": int(
+scripts/evaluate_mosei_semantic_seed.py:41:    "IRRELEVANT",
+scripts/evaluate_mosei_semantic_seed.py:42:    "NEUTRAL",
+scripts/evaluate_mosei_semantic_seed.py:43:    "SUPPORT",
+scripts/evaluate_mosei_semantic_seed.py:44:    "CONTRADICT"
+scripts/evaluate_mosei_semantic_seed.py:159:    neutral = float(
+scripts/evaluate_mosei_semantic_seed.py:166:    return relevance, neutral
+scripts/evaluate_mosei_semantic_seed.py:173:    relevance_threshold,
+scripts/evaluate_mosei_semantic_seed.py:174:    neutral_threshold
+scripts/evaluate_mosei_semantic_seed.py:176:    if strength <= relevance_threshold:
+scripts/evaluate_mosei_semantic_seed.py:177:        return "IRRELEVANT"
+scripts/evaluate_mosei_semantic_seed.py:179:    if abs(valence) <= neutral_threshold:
+scripts/evaluate_mosei_semantic_seed.py:180:        return "NEUTRAL"
+scripts/evaluate_mosei_semantic_seed.py:187:        return "SUPPORT"
+scripts/evaluate_mosei_semantic_seed.py:189:    return "CONTRADICT"
+scripts/evaluate_mosei_semantic_seed.py:373:    support_direction = []
+scripts/evaluate_mosei_semantic_seed.py:374:    contradict_direction = []
+scripts/evaluate_mosei_semantic_seed.py:481:                if relation == "SUPPORT":
+scripts/evaluate_mosei_semantic_seed.py:482:                    support_direction.append(
+scripts/evaluate_mosei_semantic_seed.py:490:                elif relation == "CONTRADICT":
+scripts/evaluate_mosei_semantic_seed.py:491:                    contradict_direction.append(
+scripts/evaluate_mosei_semantic_seed.py:718:        "top_support_direction_consistency": mean(
+scripts/evaluate_mosei_semantic_seed.py:719:            support_direction
+scripts/evaluate_mosei_semantic_seed.py:721:        "top_support_count": len(
+scripts/evaluate_mosei_semantic_seed.py:722:            support_direction
+scripts/evaluate_mosei_semantic_seed.py:724:        "top_contradict_direction_consistency": mean(
+scripts/evaluate_mosei_semantic_seed.py:725:            contradict_direction
+scripts/evaluate_mosei_semantic_seed.py:727:        "top_contradict_count": len(
+scripts/evaluate_mosei_semantic_seed.py:728:            contradict_direction
+scripts/evaluate_mosei_semantic_seed.py:743:    relevance_threshold,
+scripts/evaluate_mosei_semantic_seed.py:744:    neutral_threshold,
+scripts/evaluate_mosei_semantic_seed.py:910:                relevance_threshold,
+scripts/evaluate_mosei_semantic_seed.py:911:                neutral_threshold
+scripts/evaluate_mosei_semantic_seed.py:920:            if relation != "IRRELEVANT":
+scripts/evaluate_mosei_semantic_seed.py:1359:    relevance_threshold, neutral_threshold = (
+scripts/evaluate_mosei_semantic_seed.py:1439:            relevance_threshold=(
+scripts/evaluate_mosei_semantic_seed.py:1440:                relevance_threshold
+scripts/evaluate_mosei_semantic_seed.py:1442:            neutral_threshold=(
+scripts/evaluate_mosei_semantic_seed.py:1443:                neutral_threshold
+scripts/evaluate_mosei_semantic_seed.py:1508:        "relevance_threshold": (
+scripts/evaluate_mosei_semantic_seed.py:1509:            relevance_threshold
+scripts/evaluate_mosei_semantic_seed.py:1511:        "neutral_threshold": (
+scripts/evaluate_mosei_semantic_seed.py:1512:            neutral_threshold
+scripts/final_crossfit_diagnosis.py:321:        "STRONG_CROSSFIT_SUPPORT"
+scripts/final_crossfit_diagnosis.py:329:        "MEMBER_LEVEL_SUPPORT_ENSEMBLE_UNSTABLE"
+scripts/final_crossfit_diagnosis.py:337:        "PARTIAL_CROSSFIT_SUPPORT"
+scripts/final_crossfit_diagnosis.py:342:        "CROSSFIT_NOT_SUPPORTED"
+scripts/run_relation_graph_block.py:18:REL_NAMES = {0: "IRRELEVANT", 1: "NEUTRAL", 2: "SUPPORT", 3: "CONTRADICT"}
+scripts/run_relation_graph_block.py:178:        neutral = (
+scripts/run_relation_graph_block.py:186:        nonneutral = (
+scripts/run_relation_graph_block.py:188:            & ~neutral
+scripts/run_relation_graph_block.py:197:        rel[neutral] = 1
+scripts/run_relation_graph_block.py:198:        rel[nonneutral & aligned] = 2
+scripts/run_relation_graph_block.py:199:        rel[nonneutral & ~aligned] = 3
+scripts/run_relation_graph_block.py:335:                    "neutral": 1,
+scripts/run_relation_graph_block.py:336:                    "support": 2,
+scripts/run_relation_graph_block.py:337:                    "contradict": 3
+scripts/run_relation_graph_block.py:1092:        "support_only": eval_model(
+scripts/run_relation_graph_block.py:1096:            "support"
+scripts/run_relation_graph_block.py:1098:        "contradict_only": eval_model(
+scripts/run_relation_graph_block.py:1102:            "contradict"
+scripts/run_relation_graph_block.py:1104:        "neutral_only": eval_model(
+scripts/run_relation_graph_block.py:1109:       "neutral"
+scripts/run_relation_graph_block.py:1207:        "neutral=",
+scripts/run_relation_graph_block.py:1295:                "relevance_threshold": rel_thr,
+scripts/run_relation_graph_block.py:1296:                "neutral_threshold": neu_thr,
+scripts/run_relation_graph_block.py:1419:        "support_only",
+scripts/run_relation_graph_block.py:1420:        "contradict_only",
+scripts/run_relation_graph_block.py:1421:        "neutral_only"
+scripts/build_evidence_feature_cache.py:476:                support_factor = (
+scripts/build_evidence_feature_cache.py:485:                    support_factor
+scripts/build_evidence_feature_cache.py:869:                    support_norm = min(
+scripts/build_evidence_feature_cache.py:886:                        support_norm,
+scripts/build_evidence_feature_cache.py:1258:                "train_support_norm",
+scripts/finalize_mosi_and_audit_transfer.py:316:        "SUPPORT/CONTRADICT/NEUTRAL/IRRELEVANT "
+scripts/build_counterfactual_evidence_cache.py:923:            support_norm = min(
+scripts/build_counterfactual_evidence_cache.py:947:                    support_norm
+scripts/build_counterfactual_evidence_cache.py:1308:            "train_support_norm",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:24:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:41:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:58:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:85:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:102:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:119:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:146:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:163:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:180:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:207:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:224:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:251:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:268:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:285:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:312:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:329:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:356:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:373:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:390:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:407:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:434:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:451:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:478:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:495:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:522:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:539:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:556:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:573:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:590:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:607:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:624:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:653:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:670:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:697:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:714:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:741:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:758:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:785:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:802:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:829:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:846:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:873:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:890:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:907:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:924:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:941:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:958:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:985:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:1002:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:1019:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:1036:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:1053:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:1080:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:1097:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:1114:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:1131:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:1158:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:1175:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:1192:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:1209:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:1226:          "relation": "NEUTRAL",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:1253:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:1270:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_valid.json:1287:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/summary.json:13:  "relevance_threshold": 0.16806916892528534,
+outputs/mosei_semantic_explanations/seed_1/summary.json:14:  "neutral_threshold": 0.37169840186834335,
+outputs/mosei_semantic_explanations/seed_1/summary.json:22:      "IRRELEVANT": 2663,
+outputs/mosei_semantic_explanations/seed_1/summary.json:23:      "NEUTRAL": 170,
+outputs/mosei_semantic_explanations/seed_1/summary.json:24:      "SUPPORT": 3228,
+outputs/mosei_semantic_explanations/seed_1/summary.json:25:      "CONTRADICT": 1878
+outputs/mosei_semantic_explanations/seed_1/summary.json:28:      "IRRELEVANT": 0.33543267414031996,
+outputs/mosei_semantic_explanations/seed_1/summary.json:29:      "NEUTRAL": 0.021413276231263382,
+outputs/mosei_semantic_explanations/seed_1/summary.json:30:      "SUPPORT": 0.4066003274971659,
+outputs/mosei_semantic_explanations/seed_1/summary.json:31:      "CONTRADICT": 0.23655372213125078
+outputs/mosei_semantic_explanations/seed_1/summary.json:48:      "top_support_direction_consistency": 0.9947201689545935,
+outputs/mosei_semantic_explanations/seed_1/summary.json:49:      "top_support_count": 947,
+outputs/mosei_semantic_explanations/seed_1/summary.json:50:      "top_contradict_direction_consistency": 0.9476082004555809,
+outputs/mosei_semantic_explanations/seed_1/summary.json:51:      "top_contradict_count": 439,
+outputs/mosei_semantic_explanations/seed_1/summary.json:62:      "IRRELEVANT": 6185,
+outputs/mosei_semantic_explanations/seed_1/summary.json:63:      "NEUTRAL": 409,
+outputs/mosei_semantic_explanations/seed_1/summary.json:64:      "SUPPORT": 8062,
+outputs/mosei_semantic_explanations/seed_1/summary.json:65:      "CONTRADICT": 4437
+outputs/mosei_semantic_explanations/seed_1/summary.json:68:      "IRRELEVANT": 0.32394071125543394,
+outputs/mosei_semantic_explanations/seed_1/summary.json:69:      "NEUTRAL": 0.021421463363536376,
+outputs/mosei_semantic_explanations/seed_1/summary.json:70:      "SUPPORT": 0.4222489917770911,
+outputs/mosei_semantic_explanations/seed_1/summary.json:71:      "CONTRADICT": 0.2323888336039386
+outputs/mosei_semantic_explanations/seed_1/summary.json:88:      "top_support_direction_consistency": 0.9925124792013311,
+outputs/mosei_semantic_explanations/seed_1/summary.json:89:      "top_support_count": 2404,
+outputs/mosei_semantic_explanations/seed_1/summary.json:90:      "top_contradict_direction_consistency": 0.9744114636642784,
+outputs/mosei_semantic_explanations/seed_1/summary.json:91:      "top_contradict_count": 977,
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:24:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:41:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:68:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:85:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:102:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:129:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:146:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:163:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:180:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:197:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:214:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:231:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:258:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:275:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:292:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:309:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:326:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:353:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:370:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:387:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:404:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:421:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:448:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:465:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:482:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:509:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:526:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:543:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:560:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:577:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:594:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:611:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:638:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:655:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:682:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:699:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:726:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:743:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:760:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:789:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:806:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:823:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:850:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:867:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:884:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:901:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:918:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:935:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:952:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:979:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:996:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1013:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1030:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1047:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1074:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1091:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1108:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1125:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1152:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1169:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1186:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1203:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1230:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1247:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1264:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1281:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1298:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1315:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1342:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1359:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1376:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1393:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1420:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1437:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1454:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1471:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1488:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1505:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1532:          "relation": "SUPPORT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1549:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1566:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1593:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1610:          "relation": "CONTRADICT",
+outputs/mosei_semantic_explanations/seed_1/cases_test.json:1627:          "relation": "SUPPORT",

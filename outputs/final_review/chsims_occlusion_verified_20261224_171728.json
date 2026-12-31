@@ -1,0 +1,160 @@
+{
+  "dataset": "CH-SIMS",
+  "baseline": "cached single-node mask occlusion",
+  "training": false,
+  "per_seed": {
+    "1": {
+      "metrics": {
+        "a_concordance": 0.7898043375766147,
+        "a_top1": 0.7698019801980198,
+        "q_concordance": 0.7873290900518622,
+        "q_top1": 0.7673267326732673,
+        "S_concordance": 0.7225011786892975,
+        "S_top1": 0.7004950495049505,
+        "occlusion_concordance": 0.7364450730787364,
+        "occlusion_top1": 0.6683168316831684,
+        "IG_concordance": 0.6157472890146157,
+        "IG_top1": 0.5445544554455446
+      },
+      "a_vs_occlusion": {
+        "concordance": {
+          "n": 202,
+          "mean_difference": 0.05335926449787836,
+          "ci95": [
+            0.012150813295615279,
+            0.09378948609146628
+          ]
+        },
+        "top1": {
+          "n": 202,
+          "mean_difference": 0.10148514851485149,
+          "ci95": [
+            0.04702970297029703,
+            0.15841584158415842
+          ]
+        }
+      },
+      "samples": 203,
+      "nodes": 546,
+      "total_test_samples": 457,
+      "max_nodes": 8,
+      "overlapping_node_samples": 0
+    },
+    "42": {
+      "metrics": {
+        "a_concordance": 0.7786297852474323,
+        "a_top1": 0.7647058823529411,
+        "q_concordance": 0.7761788048552754,
+        "q_top1": 0.7622549019607843,
+        "S_concordance": 0.7116596638655462,
+        "S_top1": 0.6911764705882353,
+        "occlusion_concordance": 0.7231792717086836,
+        "occlusion_top1": 0.6519607843137255,
+        "IG_concordance": 0.6141223155929039,
+        "IG_top1": 0.5490196078431373
+      },
+      "a_vs_occlusion": {
+        "concordance": {
+          "n": 204,
+          "mean_difference": 0.05545051353874884,
+          "ci95": [
+            0.012055030345471524,
+            0.10084179505135385
+          ]
+        },
+        "top1": {
+          "n": 204,
+          "mean_difference": 0.11274509803921569,
+          "ci95": [
+            0.05392156862745098,
+            0.1715686274509804
+          ]
+        }
+      },
+      "samples": 205,
+      "nodes": 551,
+      "total_test_samples": 457,
+      "max_nodes": 8,
+      "overlapping_node_samples": 0
+    },
+    "2026": {
+      "metrics": {
+        "a_concordance": 0.786008958038661,
+        "a_top1": 0.7698019801980198,
+        "q_concordance": 0.781058462989156,
+        "q_top1": 0.7648514851485149,
+        "S_concordance": 0.7082272512965583,
+        "S_top1": 0.6881188118811881,
+        "occlusion_concordance": 0.7409830268741161,
+        "occlusion_top1": 0.6782178217821783,
+        "IG_concordance": 0.6051862329090052,
+        "IG_top1": 0.5396039603960396
+      },
+      "a_vs_occlusion": {
+        "concordance": {
+          "n": 202,
+          "mean_difference": 0.045025931164545036,
+          "ci95": [
+            0.0015782649693540842,
+            0.08722300801508723
+          ]
+        },
+        "top1": {
+          "n": 202,
+          "mean_difference": 0.09158415841584158,
+          "ci95": [
+            0.03712871287128713,
+            0.14356435643564355
+          ]
+        }
+      },
+      "samples": 203,
+      "nodes": 542,
+      "total_test_samples": 457,
+      "max_nodes": 8,
+      "overlapping_node_samples": 0
+    }
+  },
+  "aggregate": {
+    "a_concordance": {
+      "mean": 0.7848143602875693,
+      "std": 0.005682248919186304
+    },
+    "a_top1": {
+      "mean": 0.768103280916327,
+      "std": 0.0029422334626728565
+    },
+    "q_concordance": {
+      "mean": 0.7815221192987646,
+      "std": 0.005589583872828642
+    },
+    "q_top1": {
+      "mean": 0.7648110399275222,
+      "std": 0.002536157241960265
+    },
+    "S_concordance": {
+      "mean": 0.714129364617134,
+      "std": 0.007450558177418179
+    },
+    "S_top1": {
+      "mean": 0.6932634439914579,
+      "std": 0.006446658663158533
+    },
+    "occlusion_concordance": {
+      "mean": 0.7335357905538453,
+      "std": 0.009251560306504722
+    },
+    "occlusion_top1": {
+      "mean": 0.6661651459263574,
+      "std": 0.013260102482710322
+    },
+    "IG_concordance": {
+      "mean": 0.6116852791721749,
+      "std": 0.005686680613805638
+    },
+    "IG_top1": {
+      "mean": 0.5443926745615738,
+      "std": 0.00470990806734303
+    }
+  }
+}

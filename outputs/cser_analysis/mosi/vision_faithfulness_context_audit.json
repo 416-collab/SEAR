@@ -1,0 +1,427 @@
+{
+  "text_thresholds": {
+    "relevance": 0.17969737201929092,
+    "neutral": 0.3589998558163643
+  },
+  "vision_thresholds": {
+    "relevance": 0.8880509734153748,
+    "neutral": 0.9183836579322815
+  },
+  "faithfulness": {
+    "samples": 229,
+    "mean_top_prediction_change": 0.0008689243606735005,
+    "mean_bottom_prediction_change": 0.000830092804921246,
+    "top_bottom_change_ratio": 1.046779775074859,
+    "fraction_top_gt_bottom": 0.5065502183406113,
+    "mean_top_removal_error_change": -1.962162456658209e-06,
+    "mean_bottom_removal_error_change": 1.4914760943583526e-05,
+    "fraction_top_removal_worsens": 0.47161572052401746,
+    "fraction_bottom_removal_worsens": 0.5152838427947598
+  },
+  "relation_counts": {
+    "text": {
+      "SUPPORT": 277,
+      "CONTRADICT": 95,
+      "NEUTRAL": 10,
+      "IRRELEVANT": 146
+    },
+    "vision": {
+      "SUPPORT": 0,
+      "CONTRADICT": 644,
+      "NEUTRAL": 107,
+      "IRRELEVANT": 161
+    }
+  },
+  "context_schema": {
+    "exists": true,
+    "top_level_keys": [
+      "dataset",
+      "representation",
+      "protocol",
+      "candidate_pool",
+      "splits",
+      "stats"
+    ],
+    "dataset": "mosi",
+    "representation": "frozen_b0_finetuned_bert_text_projection",
+    "protocol": "same_video_preceding_only",
+    "candidate_pool": {
+      "semantic_top": 3,
+      "recent_top": 2,
+      "maximum_candidates": 5
+    },
+    "stats": {
+      "train": {
+        "samples": 1284,
+        "samples_with_candidates": 1232,
+        "samples_without_candidates": 52,
+        "mean_candidate_count": 4.392523364485982,
+        "max_candidate_count": 5
+      },
+      "valid": {
+        "samples": 229,
+        "samples_with_candidates": 219,
+        "samples_without_candidates": 10,
+        "mean_candidate_count": 4.344978165938865,
+        "max_candidate_count": 5
+      },
+      "test": {
+        "samples": 686,
+        "samples_with_candidates": 655,
+        "samples_without_candidates": 31,
+        "mean_candidate_count": 4.322157434402333,
+        "max_candidate_count": 5
+      }
+    },
+    "splits_type": "dict",
+    "split_keys": [
+      "train",
+      "valid",
+      "test"
+    ],
+    "examples": {
+      "train": {
+        "type": "dict",
+        "length": 1284,
+        "first_keys": [
+          "03bSnISJMiM$_$11",
+          "03bSnISJMiM$_$10"
+        ],
+        "first_values": {
+          "03bSnISJMiM$_$11": [
+            {
+              "id": "03bSnISJMiM$_$5",
+              "index": 7,
+              "candidate_order": 1,
+              "source": "semantic",
+              "similarity": 0.933987021446228,
+              "distance": 6,
+              "semantic_rank": 1,
+              "recent_rank": 6
+            },
+            {
+              "id": "03bSnISJMiM$_$8",
+              "index": 12,
+              "candidate_order": 2,
+              "source": "semantic",
+              "similarity": 0.9257937669754028,
+              "distance": 3,
+              "semantic_rank": 2,
+              "recent_rank": 3
+            },
+            {
+              "id": "03bSnISJMiM$_$9",
+              "index": 11,
+              "candidate_order": 3,
+              "source": "semantic",
+              "similarity": 0.9188834428787231,
+              "distance": 2,
+              "semantic_rank": 3,
+              "recent_rank": 2
+            },
+            {
+              "id": "03bSnISJMiM$_$10",
+              "index": 1,
+              "candidate_order": 4,
+              "source": "recent",
+              "similarity": 0.8310950398445129,
+              "distance": 1,
+              "semantic_rank": 6,
+              "recent_rank": 1
+            },
+            {
+              "id": "03bSnISJMiM$_$7",
+              "index": 9,
+              "candidate_order": 5,
+              "source": "recent",
+              "similarity": 0.6251667141914368,
+              "distance": 4,
+              "semantic_rank": 8,
+              "recent_rank": 4
+            }
+          ],
+          "03bSnISJMiM$_$10": [
+            {
+              "id": "03bSnISJMiM$_$3",
+              "index": 5,
+              "candidate_order": 1,
+              "source": "semantic",
+              "similarity": 0.9628745317459106,
+              "distance": 7,
+              "semantic_rank": 1,
+              "recent_rank": 7
+            },
+            {
+              "id": "03bSnISJMiM$_$2",
+              "index": 6,
+              "candidate_order": 2,
+              "source": "semantic",
+              "similarity": 0.9321212768554688,
+              "distance": 8,
+              "semantic_rank": 2,
+              "recent_rank": 8
+            },
+            {
+              "id": "03bSnISJMiM$_$4",
+              "index": 8,
+              "candidate_order": 3,
+              "source": "semantic",
+              "similarity": 0.8605553507804871,
+              "distance": 6,
+              "semantic_rank": 3,
+              "recent_rank": 6
+            },
+            {
+              "id": "03bSnISJMiM$_$9",
+              "index": 11,
+              "candidate_order": 4,
+              "source": "recent",
+              "similarity": 0.7398490905761719,
+              "distance": 1,
+              "semantic_rank": 4,
+              "recent_rank": 1
+            },
+            {
+              "id": "03bSnISJMiM$_$8",
+              "index": 12,
+              "candidate_order": 5,
+              "source": "recent",
+              "similarity": 0.7009059190750122,
+              "distance": 2,
+              "semantic_rank": 6,
+              "recent_rank": 2
+            }
+          ]
+        }
+      },
+      "valid": {
+        "type": "dict",
+        "length": 229,
+        "first_keys": [
+          "WKA5OygbEKI$_$20",
+          "WKA5OygbEKI$_$21"
+        ],
+        "first_values": {
+          "WKA5OygbEKI$_$20": [
+            {
+              "id": "WKA5OygbEKI$_$4",
+              "index": 7,
+              "candidate_order": 1,
+              "source": "semantic",
+              "similarity": 0.963194727897644,
+              "distance": 16,
+              "semantic_rank": 1,
+              "recent_rank": 16
+            },
+            {
+              "id": "WKA5OygbEKI$_$9",
+              "index": 10,
+              "candidate_order": 2,
+              "source": "semantic",
+              "similarity": 0.9382719993591309,
+              "distance": 11,
+              "semantic_rank": 2,
+              "recent_rank": 11
+            },
+            {
+              "id": "WKA5OygbEKI$_$1",
+              "index": 3,
+              "candidate_order": 3,
+              "source": "semantic",
+              "similarity": 0.9380054473876953,
+              "distance": 19,
+              "semantic_rank": 3,
+              "recent_rank": 19
+            },
+            {
+              "id": "WKA5OygbEKI$_$19",
+              "index": 20,
+              "candidate_order": 4,
+              "source": "recent",
+              "similarity": 0.04846200346946716,
+              "distance": 1,
+              "semantic_rank": 19,
+              "recent_rank": 1
+            },
+            {
+              "id": "WKA5OygbEKI$_$18",
+              "index": 21,
+              "candidate_order": 5,
+              "source": "recent",
+              "similarity": 0.9179898500442505,
+              "distance": 2,
+              "semantic_rank": 7,
+              "recent_rank": 2
+            }
+          ],
+          "WKA5OygbEKI$_$21": [
+            {
+              "id": "WKA5OygbEKI$_$18",
+              "index": 21,
+              "candidate_order": 1,
+              "source": "semantic",
+              "similarity": 0.970865786075592,
+              "distance": 3,
+              "semantic_rank": 1,
+              "recent_rank": 3
+            },
+            {
+              "id": "WKA5OygbEKI$_$16",
+              "index": 19,
+              "candidate_order": 2,
+              "source": "semantic",
+              "similarity": 0.9658139944076538,
+              "distance": 5,
+              "semantic_rank": 2,
+              "recent_rank": 5
+            },
+            {
+              "id": "WKA5OygbEKI$_$7",
+              "index": 8,
+              "candidate_order": 3,
+              "source": "semantic",
+              "similarity": 0.9647616147994995,
+              "distance": 14,
+              "semantic_rank": 3,
+              "recent_rank": 14
+            },
+            {
+              "id": "WKA5OygbEKI$_$20",
+              "index": 0,
+              "candidate_order": 4,
+              "source": "recent",
+              "similarity": 0.9220395088195801,
+              "distance": 1,
+              "semantic_rank": 10,
+              "recent_rank": 1
+            },
+            {
+              "id": "WKA5OygbEKI$_$19",
+              "index": 20,
+              "candidate_order": 5,
+              "source": "recent",
+              "similarity": -0.11538835614919662,
+              "distance": 2,
+              "semantic_rank": 20,
+              "recent_rank": 2
+            }
+          ]
+        }
+      },
+      "test": {
+        "type": "dict",
+        "length": 686,
+        "first_keys": [
+          "c7UH_rxdZv4$_$24",
+          "c7UH_rxdZv4$_$25"
+        ],
+        "first_values": {
+          "c7UH_rxdZv4$_$24": [
+            {
+              "id": "c7UH_rxdZv4$_$15",
+              "index": 23,
+              "candidate_order": 1,
+              "source": "semantic",
+              "similarity": 0.9725842475891113,
+              "distance": 9,
+              "semantic_rank": 1,
+              "recent_rank": 9
+            },
+            {
+              "id": "c7UH_rxdZv4$_$5",
+              "index": 13,
+              "candidate_order": 2,
+              "source": "semantic",
+              "similarity": 0.9669646620750427,
+              "distance": 19,
+              "semantic_rank": 2,
+              "recent_rank": 19
+            },
+            {
+              "id": "c7UH_rxdZv4$_$18",
+              "index": 28,
+              "candidate_order": 3,
+              "source": "semantic",
+              "similarity": 0.9603990912437439,
+              "distance": 6,
+              "semantic_rank": 3,
+              "recent_rank": 6
+            },
+            {
+              "id": "c7UH_rxdZv4$_$23",
+              "index": 7,
+              "candidate_order": 4,
+              "source": "recent",
+              "similarity": 0.9279729127883911,
+              "distance": 1,
+              "semantic_rank": 9,
+              "recent_rank": 1
+            },
+            {
+              "id": "c7UH_rxdZv4$_$22",
+              "index": 6,
+              "candidate_order": 5,
+              "source": "recent",
+              "similarity": 0.8581870198249817,
+              "distance": 2,
+              "semantic_rank": 12,
+              "recent_rank": 2
+            }
+          ],
+          "c7UH_rxdZv4$_$25": [
+            {
+              "id": "c7UH_rxdZv4$_$11",
+              "index": 19,
+              "candidate_order": 1,
+              "source": "semantic",
+              "similarity": 0.9599568247795105,
+              "distance": 14,
+              "semantic_rank": 1,
+              "recent_rank": 14
+            },
+            {
+              "id": "c7UH_rxdZv4$_$8",
+              "index": 18,
+              "candidate_order": 2,
+              "source": "semantic",
+              "similarity": 0.9293949007987976,
+              "distance": 17,
+              "semantic_rank": 2,
+              "recent_rank": 17
+            },
+            {
+              "id": "c7UH_rxdZv4$_$13",
+              "index": 21,
+              "candidate_order": 3,
+              "source": "semantic",
+              "similarity": 0.9274387359619141,
+              "distance": 12,
+              "semantic_rank": 3,
+              "recent_rank": 12
+            },
+            {
+              "id": "c7UH_rxdZv4$_$24",
+              "index": 0,
+              "candidate_order": 4,
+              "source": "recent",
+              "similarity": 0.007769105024635792,
+              "distance": 1,
+              "semantic_rank": 22,
+              "recent_rank": 1
+            },
+            {
+              "id": "c7UH_rxdZv4$_$23",
+              "index": 7,
+              "candidate_order": 5,
+              "source": "recent",
+              "similarity": 0.05918087065219879,
+              "distance": 2,
+              "semantic_rank": 17,
+              "recent_rank": 2
+            }
+          ]
+        }
+      }
+    }
+  }
+}

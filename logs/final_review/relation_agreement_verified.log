@@ -1,0 +1,78 @@
+seed=1 relation nodes= 727
+seed=42 relation nodes= 727
+seed=2026 relation nodes= 727
+{
+  "dataset": "CH-SIMS",
+  "seeds": [
+    1,
+    42,
+    2026
+  ],
+  "common_relation_nodes": 727,
+  "exact_all_three_agreement": 0.8885832187070152,
+  "majority_at_least_two_of_three": 0.9958734525447043,
+  "pairwise_agreement": {
+    "1_vs_42": 0.9491059147180193,
+    "1_vs_2026": 0.9133425034387895,
+    "42_vs_2026": 0.9105914718019257
+  },
+  "mean_pairwise_agreement": 0.9243466299862448,
+  "fleiss_kappa": 0.8872560292091363,
+  "distributions": {
+    "1": {
+      "IRRELEVANT": {
+        "count": 256,
+        "fraction": 0.35213204951856947
+      },
+      "NEUTRAL": {
+        "count": 11,
+        "fraction": 0.015130674002751032
+      },
+      "SUPPORT": {
+        "count": 266,
+        "fraction": 0.3658872077028886
+      },
+      "CONTRADICT": {
+        "count": 194,
+        "fraction": 0.2668500687757909
+      }
+    },
+    "42": {
+      "IRRELEVANT": {
+        "count": 249,
+        "fraction": 0.3425034387895461
+      },
+      "NEUTRAL": {
+        "count": 11,
+        "fraction": 0.015130674002751032
+      },
+      "SUPPORT": {
+        "count": 266,
+        "fraction": 0.3658872077028886
+      },
+      "CONTRADICT": {
+        "count": 201,
+        "fraction": 0.2764786795048143
+      }
+    },
+    "2026": {
+      "IRRELEVANT": {
+        "count": 270,
+        "fraction": 0.3713892709766162
+      },
+      "NEUTRAL": {
+        "count": 11,
+        "fraction": 0.015130674002751032
+      },
+      "SUPPORT": {
+        "count": 256,
+        "fraction": 0.35213204951856947
+      },
+      "CONTRADICT": {
+        "count": 190,
+        "fraction": 0.2613480055020633
+      }
+    }
+  }
+}
+SAVED: /home/insuper/CSER-Net/outputs/final_review/chsims_verified_relation_agreement.json

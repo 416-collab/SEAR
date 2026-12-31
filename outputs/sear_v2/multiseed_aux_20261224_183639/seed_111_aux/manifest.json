@@ -1,0 +1,32 @@
+{
+  "config": {
+    "dataset": "CH-SIMS",
+    "seed": 111,
+    "epochs": 20,
+    "patience": 5,
+    "batch_size": 16,
+    "bert_lr": 2e-05,
+    "head_lr": 0.0001,
+    "weight_decay": 0.0001,
+    "dropout": 0.3,
+    "auxiliary_weight": 0.1,
+    "dataset_path": "/home/insuper/CSER_DATA/processed/CHSIMS/unaligned_39.pkl",
+    "bert_path": "/home/insuper/CSER_DATA/pretrained/bert-base-chinese",
+    "selection_metric": "validation MAE",
+    "test_evaluated": false,
+    "torch_version": "2.13.0+cu132"
+  },
+  "completed_epochs": 14,
+  "script_sha256": "57280d7399931e1b0113836371ef12c2a07aa0af08ac485533aadc0c52d6cdbe",
+  "base_model_source_sha256": "87f73eeb2d5fdf2db6d8f1b16659af4504922739241f0a4d4167ef2317643a89",
+  "files": [
+    "best_checkpoint.pt",
+    "config.json",
+    "last_checkpoint.pt",
+    "metrics.json",
+    "run.log",
+    "train_pair.py",
+    "training_log.csv",
+    "validation_predictions.csv"
+  ]
+}

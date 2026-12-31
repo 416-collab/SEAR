@@ -1,0 +1,85 @@
+===== DATA AND LABEL AUDIT =====
+train keys: ['audio', 'audio_lengths', 'classification_labels', 'classification_labels_A', 'classification_labels_T', 'classification_labels_V', 'id', 'raw_text', 'regression_labels', 'regression_labels_A', 'regression_labels_T', 'regression_labels_V', 'text', 'text_bert', 'vision', 'vision_lengths']
+classification_labels shape: (1368,) range: 0.0 2.0
+regression_labels shape: (1368,) range: -1.0 1.0
+classification_labels_T shape: (1368,) range: 0.0 2.0
+regression_labels_T shape: (1368,) range: -1.0 1.0
+classification_labels_A shape: (1368,) range: 0.0 2.0
+regression_labels_A shape: (1368,) range: -1.0 1.0
+classification_labels_V shape: (1368,) range: 0.0 2.0
+regression_labels_V shape: (1368,) range: -1.0 1.0
+valid keys: ['audio', 'audio_lengths', 'classification_labels', 'classification_labels_A', 'classification_labels_T', 'classification_labels_V', 'id', 'raw_text', 'regression_labels', 'regression_labels_A', 'regression_labels_T', 'regression_labels_V', 'text', 'text_bert', 'vision', 'vision_lengths']
+classification_labels shape: (456,) range: 0.0 2.0
+regression_labels shape: (456,) range: -1.0 1.0
+classification_labels_T shape: (456,) range: 0.0 2.0
+regression_labels_T shape: (456,) range: -1.0 1.0
+classification_labels_A shape: (456,) range: 0.0 2.0
+regression_labels_A shape: (456,) range: -1.0 1.0
+classification_labels_V shape: (456,) range: 0.0 2.0
+regression_labels_V shape: (456,) range: -1.0 1.0
+[OK] Modality-specific labels verified
+
+===== TRAINING audio_overall =====
+{"epoch": 1, "train_loss": 0.2605675692446748, "native_mae": 0.5612116540014221, "native_corr": 0.06643958041271968, "overall_mae": 0.6145392736877527, "overall_corr": 0.03958330811199178}
+[SAVED] Best checkpoint
+{"epoch": 2, "train_loss": 0.2317327735019706, "native_mae": 0.5404416703079876, "native_corr": 0.11703873863240671, "overall_mae": 0.5831061035656092, "overall_corr": 0.06839556724479835}
+[SAVED] Best checkpoint
+{"epoch": 3, "train_loss": 0.22218197096160977, "native_mae": 0.5367347611882315, "native_corr": 0.18631521455855704, "overall_mae": 0.5768091461392479, "overall_corr": 0.1396238897162782}
+[SAVED] Best checkpoint
+{"epoch": 4, "train_loss": 0.21097950140635172, "native_mae": 0.5491286985935611, "native_corr": 0.12095614157458387, "overall_mae": 0.6050944124397478, "overall_corr": 0.08857932092299885}
+{"epoch": 5, "train_loss": 0.20069179165433024, "native_mae": 0.5296070367391956, "native_corr": 0.19946716639502726, "overall_mae": 0.5717739696663461, "overall_corr": 0.16425403970419733}
+[SAVED] Best checkpoint
+{"epoch": 6, "train_loss": 0.1953097076443901, "native_mae": 0.5423590008806634, "native_corr": 0.13542080261469, "overall_mae": 0.5793701439948851, "overall_corr": 0.10712844597271186}
+{"epoch": 7, "train_loss": 0.18620214031802285, "native_mae": 0.5445154434020975, "native_corr": 0.1571509572175683, "overall_mae": 0.5796026252782005, "overall_corr": 0.11999860089738765}
+{"epoch": 8, "train_loss": 0.17982156949433667, "native_mae": 0.5514967989160173, "native_corr": 0.14625444179469219, "overall_mae": 0.6047761312424483, "overall_corr": 0.10792368363649299}
+{"epoch": 9, "train_loss": 0.16542954037064, "native_mae": 0.5544067097402978, "native_corr": 0.0883481277388226, "overall_mae": 0.6005033556404605, "overall_corr": 0.04311520729013339}
+{"epoch": 10, "train_loss": 0.1630965825061352, "native_mae": 0.5639628856606259, "native_corr": 0.1160933427959695, "overall_mae": 0.6102054003184956, "overall_corr": 0.09003430459756205}
+EARLY STOPPING
+
+===== TRAINING audio_native =====
+{"epoch": 1, "train_loss": 0.226477632832806, "native_mae": 0.5465585379371125, "native_corr": 0.07493188248913756, "overall_mae": 0.5940370868417647, "overall_corr": 0.05291666245784103}
+[SAVED] Best checkpoint
+{"epoch": 2, "train_loss": 0.1948437952158744, "native_mae": 0.5433095628967541, "native_corr": 0.0843599960799356, "overall_mae": 0.5896450342986275, "overall_corr": 0.032791299334599705}
+[SAVED] Best checkpoint
+{"epoch": 3, "train_loss": 0.18852429388210787, "native_mae": 0.5395706288369471, "native_corr": 0.12179793089890044, "overall_mae": 0.5808695105002507, "overall_corr": 0.07914267125194312}
+[SAVED] Best checkpoint
+{"epoch": 4, "train_loss": 0.17916001963336564, "native_mae": 0.537989397353509, "native_corr": 0.14780900573753764, "overall_mae": 0.5893606811990602, "overall_corr": 0.11012583577909184}
+[SAVED] Best checkpoint
+{"epoch": 5, "train_loss": 0.1675219599440781, "native_mae": 0.5318396547890938, "native_corr": 0.1602337699784232, "overall_mae": 0.580667575845789, "overall_corr": 0.11190062793647952}
+[SAVED] Best checkpoint
+{"epoch": 6, "train_loss": 0.15784690777460733, "native_mae": 0.5401679320309899, "native_corr": 0.1364614472071672, "overall_mae": 0.5906565389759316, "overall_corr": 0.0729798847208523}
+{"epoch": 7, "train_loss": 0.14814814707340554, "native_mae": 0.5418434242570871, "native_corr": 0.13917327917021605, "overall_mae": 0.5838328330336433, "overall_corr": 0.09511497509822703}
+{"epoch": 8, "train_loss": 0.14287092828611184, "native_mae": 0.5339071099123541, "native_corr": 0.16633516159039494, "overall_mae": 0.5786582306109107, "overall_corr": 0.12025968851898756}
+{"epoch": 9, "train_loss": 0.14163220756583744, "native_mae": 0.5508407890682289, "native_corr": 0.11676623632850479, "overall_mae": 0.5980178647707298, "overall_corr": 0.04841303511152016}
+{"epoch": 10, "train_loss": 0.135492030465812, "native_mae": 0.5495418445697349, "native_corr": 0.133765554918227, "overall_mae": 0.5919517312411284, "overall_corr": 0.08626258620564846}
+EARLY STOPPING
+
+===== TRAINING vision_overall =====
+{"epoch": 1, "train_loss": 0.2691185460453145, "native_mae": 0.6490037999557037, "native_corr": 0.06980686789687174, "overall_mae": 0.594519505309954, "overall_corr": 0.09328618805566882}
+[SAVED] Best checkpoint
+{"epoch": 2, "train_loss": 0.2427567782109244, "native_mae": 0.6436523449068007, "native_corr": 0.09169835921316719, "overall_mae": 0.5871824029048807, "overall_corr": 0.04754669525914636}
+[SAVED] Best checkpoint
+{"epoch": 3, "train_loss": 0.24448583349149827, "native_mae": 0.6592266192953837, "native_corr": 0.11368718526118121, "overall_mae": 0.5970625808756602, "overall_corr": 0.0797139115597883}
+{"epoch": 4, "train_loss": 0.2425296850371779, "native_mae": 0.6515918618983083, "native_corr": 0.042509626670847664, "overall_mae": 0.5958458449724212, "overall_corr": -0.0010809952619977804}
+{"epoch": 5, "train_loss": 0.24058955960106432, "native_mae": 0.6545559710316491, "native_corr": 0.11158509003348456, "overall_mae": 0.5940533560096172, "overall_corr": 0.07343158651042576}
+{"epoch": 6, "train_loss": 0.23937189448298068, "native_mae": 0.6488894363048306, "native_corr": 0.11249639053326572, "overall_mae": 0.5900687025369782, "overall_corr": 0.07501762024619195}
+{"epoch": 7, "train_loss": 0.2394400250319152, "native_mae": 0.6443791949565996, "native_corr": 0.11057548762339349, "overall_mae": 0.5865681760274527, "overall_corr": 0.07220966604455052}
+EARLY STOPPING
+
+===== TRAINING vision_native =====
+{"epoch": 1, "train_loss": 0.2834301881971415, "native_mae": 0.6422159143053648, "native_corr": 0.11417363471410638, "overall_mae": 0.5861550395033861, "overall_corr": 0.10227388014334722}
+[SAVED] Best checkpoint
+{"epoch": 2, "train_loss": 0.2608186771646578, "native_mae": 0.6503048342195127, "native_corr": 0.011496916118796559, "overall_mae": 0.5925628964854568, "overall_corr": 0.052011993180759615}
+{"epoch": 3, "train_loss": 0.2630208612185473, "native_mae": 0.6560871540650464, "native_corr": 0.12133221367726109, "overall_mae": 0.5943308741573179, "overall_corr": 0.09497095955418994}
+{"epoch": 4, "train_loss": 0.25996302137946525, "native_mae": 0.6542718321362739, "native_corr": 0.11150491599395283, "overall_mae": 0.6020408456720281, "overall_corr": 0.07282823901041939}
+{"epoch": 5, "train_loss": 0.2612923419440699, "native_mae": 0.6472825512224645, "native_corr": 0.11972042436269868, "overall_mae": 0.5884161323243589, "overall_corr": 0.08896341191006514}
+{"epoch": 6, "train_loss": 0.25682999585804184, "native_mae": 0.6461089692290938, "native_corr": 0.11982870950190075, "overall_mae": 0.5873149677522873, "overall_corr": 0.10021217411693531}
+EARLY STOPPING
+
+===== FINAL UNIMODAL RESULTS =====
+audio_overall {"best_epoch": 5, "native_validation": {"mae": 0.5296070367391956, "corr": 0.19946716639502726, "acc2": 0.631578947368421}, "overall_validation": {"mae": 0.5717739696663461, "corr": 0.16425403970419733, "acc2": 0.6447368421052632}, "test_evaluated": false, "native_median_baseline_mae": 0.546491265296936, "overall_median_baseline_mae": 0.5881578922271729}
+audio_native {"best_epoch": 5, "native_validation": {"mae": 0.5318396547890938, "corr": 0.1602337699784232, "acc2": 0.618421052631579}, "overall_validation": {"mae": 0.580667575845789, "corr": 0.11190062793647952, "acc2": 0.618421052631579}, "test_evaluated": false, "native_median_baseline_mae": 0.546491265296936, "overall_median_baseline_mae": 0.5881578922271729}
+vision_overall {"best_epoch": 2, "native_validation": {"mae": 0.6436523449068007, "corr": 0.09169835921316719, "acc2": 0.6491228070175439}, "overall_validation": {"mae": 0.5871824029048807, "corr": 0.04754669525914636, "acc2": 0.6951754385964912}, "test_evaluated": false, "native_median_baseline_mae": 0.6469298005104065, "overall_median_baseline_mae": 0.5881578922271729}
+vision_native {"best_epoch": 1, "native_validation": {"mae": 0.6422159143053648, "corr": 0.11417363471410638, "acc2": 0.6491228070175439}, "overall_validation": {"mae": 0.5861550395033861, "corr": 0.10227388014334722, "acc2": 0.6951754385964912}, "test_evaluated": false, "native_median_baseline_mae": 0.6469298005104065, "overall_median_baseline_mae": 0.5881578922271729}
+SAVED: /home/insuper/CSER-Net/outputs/sear_v2/unimodal_training_20261224_195111
+NO TEST-BASED MODEL SELECTION

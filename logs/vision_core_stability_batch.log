@@ -1,0 +1,114 @@
+========================================================================
+VISION CORE MULTI-INITIALIZATION VALIDATION
+========================================================================
+
+========================================================================
+MODE: vision_reference
+========================================================================
+vision_reference epoch=01 train=0.028321 val=0.651592 base=0.654665 corr=0.820777 acc2=0.875000 null=0.773 a=0.000 v=0.227 tc=0.000 delta=0.0332
+vision_reference epoch=02 train=0.018013 val=0.660908 base=0.654665 corr=0.820911 acc2=0.884259 null=0.563 a=0.000 v=0.437 tc=0.000 delta=0.1342
+vision_reference epoch=03 train=0.012733 val=0.667235 base=0.654665 corr=0.820241 acc2=0.875000 null=0.588 a=0.000 v=0.412 tc=0.000 delta=0.1376
+vision_reference epoch=04 train=0.011897 val=0.670033 base=0.654665 corr=0.820412 acc2=0.875000 null=0.559 a=0.000 v=0.441 tc=0.000 delta=0.1523
+vision_reference epoch=05 train=0.011705 val=0.667664 base=0.654665 corr=0.820700 acc2=0.875000 null=0.567 a=0.000 v=0.433 tc=0.000 delta=0.1443
+vision_reference epoch=06 train=0.011541 val=0.666748 base=0.654665 corr=0.820911 acc2=0.884259 null=0.558 a=0.000 v=0.442 tc=0.000 delta=0.1425
+vision_reference epoch=07 train=0.011340 val=0.668492 base=0.654665 corr=0.820991 acc2=0.884259 null=0.552 a=0.000 v=0.448 tc=0.000 delta=0.1514
+vision_reference epoch=08 train=0.011594 val=0.667112 base=0.654665 corr=0.820636 acc2=0.875000 null=0.569 a=0.000 v=0.431 tc=0.000 delta=0.1461
+vision_reference epoch=09 train=0.011015 val=0.670635 base=0.654665 corr=0.820669 acc2=0.875000 null=0.528 a=0.000 v=0.472 tc=0.000 delta=0.1538
+
+SEED RESULT: 1 MAE= 0.651592 GAIN= +0.003072 EPOCH= 1
+
+========================================================================
+MODE: vision_reference
+========================================================================
+vision_reference epoch=01 train=0.027365 val=0.651403 base=0.654665 corr=0.820780 acc2=0.879630 null=0.737 a=0.000 v=0.263 tc=0.000 delta=0.0572
+vision_reference epoch=02 train=0.015415 val=0.662016 base=0.654665 corr=0.820730 acc2=0.879630 null=0.574 a=0.000 v=0.426 tc=0.000 delta=0.1262
+vision_reference epoch=03 train=0.012134 val=0.666572 base=0.654665 corr=0.820249 acc2=0.870370 null=0.582 a=0.000 v=0.418 tc=0.000 delta=0.1357
+vision_reference epoch=04 train=0.011780 val=0.668920 base=0.654665 corr=0.820555 acc2=0.875000 null=0.555 a=0.000 v=0.445 tc=0.000 delta=0.1439
+vision_reference epoch=05 train=0.011595 val=0.666175 base=0.654665 corr=0.820958 acc2=0.884259 null=0.561 a=0.000 v=0.439 tc=0.000 delta=0.1392
+vision_reference epoch=06 train=0.011364 val=0.667061 base=0.654665 corr=0.820911 acc2=0.884259 null=0.556 a=0.000 v=0.444 tc=0.000 delta=0.1424
+vision_reference epoch=07 train=0.011130 val=0.675065 base=0.654665 corr=0.821168 acc2=0.879630 null=0.503 a=0.000 v=0.497 tc=0.000 delta=0.1736
+vision_reference epoch=08 train=0.011289 val=0.668328 base=0.654665 corr=0.821054 acc2=0.875000 null=0.542 a=0.000 v=0.458 tc=0.000 delta=0.1509
+vision_reference epoch=09 train=0.010637 val=0.664255 base=0.654665 corr=0.821278 acc2=0.879630 null=0.542 a=0.000 v=0.458 tc=0.000 delta=0.1318
+
+SEED RESULT: 12 MAE= 0.651403 GAIN= +0.003262 EPOCH= 1
+
+========================================================================
+MODE: vision_reference
+========================================================================
+vision_reference epoch=01 train=0.027649 val=0.651707 base=0.654665 corr=0.821040 acc2=0.875000 null=0.734 a=0.000 v=0.266 tc=0.000 delta=0.0632
+vision_reference epoch=02 train=0.016384 val=0.663285 base=0.654665 corr=0.820725 acc2=0.870370 null=0.562 a=0.000 v=0.438 tc=0.000 delta=0.1348
+vision_reference epoch=03 train=0.012245 val=0.670236 base=0.654665 corr=0.819792 acc2=0.875000 null=0.583 a=0.000 v=0.417 tc=0.000 delta=0.1467
+vision_reference epoch=04 train=0.011980 val=0.666213 base=0.654665 corr=0.820178 acc2=0.875000 null=0.610 a=0.000 v=0.390 tc=0.000 delta=0.1309
+vision_reference epoch=05 train=0.011515 val=0.667402 base=0.654665 corr=0.820673 acc2=0.875000 null=0.570 a=0.000 v=0.430 tc=0.000 delta=0.1343
+vision_reference epoch=06 train=0.011566 val=0.666376 base=0.654665 corr=0.820554 acc2=0.879630 null=0.585 a=0.000 v=0.415 tc=0.000 delta=0.1381
+vision_reference epoch=07 train=0.011416 val=0.667605 base=0.654665 corr=0.821012 acc2=0.884259 null=0.577 a=0.000 v=0.423 tc=0.000 delta=0.1501
+vision_reference epoch=08 train=0.011679 val=0.668093 base=0.654665 corr=0.820073 acc2=0.875000 null=0.615 a=0.000 v=0.385 tc=0.000 delta=0.1416
+vision_reference epoch=09 train=0.011546 val=0.671553 base=0.654665 corr=0.820931 acc2=0.884259 null=0.564 a=0.000 v=0.436 tc=0.000 delta=0.1612
+
+SEED RESULT: 42 MAE= 0.651707 GAIN= +0.002958 EPOCH= 1
+
+========================================================================
+MODE: vision_reference
+========================================================================
+vision_reference epoch=01 train=0.026892 val=0.652707 base=0.654665 corr=0.821122 acc2=0.879630 null=0.728 a=0.000 v=0.272 tc=0.000 delta=0.0745
+vision_reference epoch=02 train=0.016091 val=0.664532 base=0.654665 corr=0.820596 acc2=0.875000 null=0.612 a=0.000 v=0.388 tc=0.000 delta=0.1380
+vision_reference epoch=03 train=0.012227 val=0.666996 base=0.654665 corr=0.820469 acc2=0.875000 null=0.619 a=0.000 v=0.381 tc=0.000 delta=0.1391
+vision_reference epoch=04 train=0.011778 val=0.664886 base=0.654665 corr=0.820763 acc2=0.875000 null=0.621 a=0.000 v=0.379 tc=0.000 delta=0.1325
+vision_reference epoch=05 train=0.011716 val=0.663379 base=0.654665 corr=0.820842 acc2=0.875000 null=0.630 a=0.000 v=0.370 tc=0.000 delta=0.1151
+vision_reference epoch=06 train=0.011381 val=0.667866 base=0.654665 corr=0.820940 acc2=0.879630 null=0.594 a=0.000 v=0.406 tc=0.000 delta=0.1481
+vision_reference epoch=07 train=0.011317 val=0.672254 base=0.654665 corr=0.820880 acc2=0.875000 null=0.573 a=0.000 v=0.427 tc=0.000 delta=0.1646
+vision_reference epoch=08 train=0.011170 val=0.669674 base=0.654665 corr=0.821461 acc2=0.884259 null=0.570 a=0.000 v=0.430 tc=0.000 delta=0.1650
+vision_reference epoch=09 train=0.010766 val=0.666688 base=0.654665 corr=0.821767 acc2=0.884259 null=0.565 a=0.000 v=0.435 tc=0.000 delta=0.1567
+
+SEED RESULT: 111 MAE= 0.652707 GAIN= +0.001957 EPOCH= 1
+
+========================================================================
+MODE: vision_reference
+========================================================================
+vision_reference epoch=01 train=0.027448 val=0.650778 base=0.654665 corr=0.820811 acc2=0.879630 null=0.761 a=0.000 v=0.239 tc=0.000 delta=0.0546
+vision_reference epoch=02 train=0.015802 val=0.669214 base=0.654665 corr=0.820134 acc2=0.870370 null=0.590 a=0.000 v=0.410 tc=0.000 delta=0.1571
+vision_reference epoch=03 train=0.012377 val=0.665133 base=0.654665 corr=0.820348 acc2=0.879630 null=0.646 a=0.000 v=0.354 tc=0.000 delta=0.1308
+vision_reference epoch=04 train=0.011854 val=0.668458 base=0.654665 corr=0.820018 acc2=0.870370 null=0.631 a=0.000 v=0.369 tc=0.000 delta=0.1386
+vision_reference epoch=05 train=0.011462 val=0.669559 base=0.654665 corr=0.820375 acc2=0.875000 null=0.610 a=0.000 v=0.390 tc=0.000 delta=0.1467
+vision_reference epoch=06 train=0.011483 val=0.666305 base=0.654665 corr=0.820424 acc2=0.875000 null=0.630 a=0.000 v=0.370 tc=0.000 delta=0.1309
+vision_reference epoch=07 train=0.011172 val=0.668156 base=0.654665 corr=0.820157 acc2=0.870370 null=0.609 a=0.000 v=0.391 tc=0.000 delta=0.1294
+vision_reference epoch=08 train=0.010998 val=0.671087 base=0.654665 corr=0.820582 acc2=0.875000 null=0.592 a=0.000 v=0.408 tc=0.000 delta=0.1535
+vision_reference epoch=09 train=0.010957 val=0.668656 base=0.654665 corr=0.820726 acc2=0.875000 null=0.587 a=0.000 v=0.413 tc=0.000 delta=0.1431
+
+SEED RESULT: 2026 MAE= 0.650778 GAIN= +0.003887 EPOCH= 1
+
+========================================================================
+VISION CORE STABILITY DECISION
+========================================================================
+MEAN VAL MAE: 0.651638
+STD VAL MAE: 0.000697
+MEAN GAIN: +0.003027
+STD GAIN: 0.000697
+WINS VS B0: 5/5
+GAINS >= 0.001: 5/5
+STABLE CANDIDATE: True
+
+SELECTOR UTILITY ANALYSIS
+samples = 229
+mean_utility = 0.002958
+median_utility = 0.021996
+helpful_fraction = 0.532751
+vision_weight_utility_corr = -0.011358
+mean_vision_weight = 0.266117
+mean_weight_helpful = 0.265718
+mean_weight_harmful = 0.266572
+low_weight_mean_utility = 0.001901
+high_weight_mean_utility = 0.009997
+q25_vision_weight = 0.251295
+q75_vision_weight = 0.278860
+
+OUTPUT: outputs/cser_text_conditioned/mosi/vision_reference_stability.json
+
+========================================================================
+CONTEXT CANDIDATE SCHEMA
+========================================================================
+TOP LEVEL TYPE: dict
+TOP LEVEL KEYS: ['dataset', 'representation', 'protocol', 'candidate_pool', 'splits', 'stats']
+FIRST KEY: dataset
+FIRST VALUE:
+"mosi"

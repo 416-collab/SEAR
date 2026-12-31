@@ -1,0 +1,202 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5105.68it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+========================================================================
+SEMANTIC EXPLANATION SEED 2026 SPLIT VALID
+========================================================================
+{
+  "samples": 1871,
+  "samples_with_nodes": 1791,
+  "samples_with_relevant_evidence": 1723,
+  "total_nodes": 7939,
+  "relevant_nodes": 5352,
+  "relation_counts": {
+    "IRRELEVANT": 2587,
+    "NEUTRAL": 179,
+    "SUPPORT": 3244,
+    "CONTRADICT": 1929
+  },
+  "relation_fractions": {
+    "IRRELEVANT": 0.325859680060461,
+    "NEUTRAL": 0.02254692026703615,
+    "SUPPORT": 0.40861569467187303,
+    "CONTRADICT": 0.2429777050006298
+  },
+  "faithfulness": {
+    "samples": 1383,
+    "mean_top_prediction_change": 0.3300221839869854,
+    "mean_bottom_prediction_change": 0.08307884402360312,
+    "mean_random_prediction_change": 0.10500979613087161,
+    "top_bottom_change_ratio": 3.9723973998633397,
+    "top_random_change_ratio": 3.142775209015191,
+    "fraction_top_gt_bottom": 0.8655097613882863,
+    "fraction_top_gt_random": 0.8264642082429501,
+    "mean_top_removal_error_change": 0.08566984684568166,
+    "mean_bottom_removal_error_change": 0.000952009985052367,
+    "mean_random_removal_error_change": 0.01208030194278459,
+    "top_deletion_sign_agreement_with_v": 0.9732465654374548,
+    "bottom_deletion_sign_agreement_with_v": 0.7801879971077368,
+    "random_deletion_sign_agreement_with_v": 0.8561099060014461,
+    "top_support_direction_consistency": 0.9803921568627451,
+    "top_support_count": 969,
+    "top_contradict_direction_consistency": 0.9563106796116505,
+    "top_contradict_count": 412,
+    "random_distinct_from_bottom_fraction": 0.4396240057845264
+  }
+}
+
+========================================================================
+SEMANTIC EXPLANATION SEED 2026 SPLIT TEST
+========================================================================
+{
+  "samples": 4659,
+  "samples_with_nodes": 4483,
+  "samples_with_relevant_evidence": 4322,
+  "total_nodes": 19093,
+  "relevant_nodes": 13098,
+  "relation_counts": {
+    "IRRELEVANT": 5995,
+    "NEUTRAL": 439,
+    "SUPPORT": 8090,
+    "CONTRADICT": 4569
+  },
+  "relation_fractions": {
+    "IRRELEVANT": 0.31398942020635834,
+    "NEUTRAL": 0.02299271984496936,
+    "SUPPORT": 0.42371549782642853,
+    "CONTRADICT": 0.23930236212224376
+  },
+  "faithfulness": {
+    "samples": 3369,
+    "mean_top_prediction_change": 0.31980206144771284,
+    "mean_bottom_prediction_change": 0.08803357233415816,
+    "mean_random_prediction_change": 0.11251318245326161,
+    "top_bottom_change_ratio": 3.63272843489952,
+    "top_random_change_ratio": 2.8423519313189582,
+    "fraction_top_gt_bottom": 0.8492134164440487,
+    "fraction_top_gt_random": 0.8043929949539923,
+    "mean_top_removal_error_change": 0.0886321160202842,
+    "mean_bottom_removal_error_change": 0.0113451763092985,
+    "mean_random_removal_error_change": 0.016152529710083845,
+    "top_deletion_sign_agreement_with_v": 0.972989017512615,
+    "bottom_deletion_sign_agreement_with_v": 0.8141881864054615,
+    "random_deletion_sign_agreement_with_v": 0.8601959038290294,
+    "top_support_direction_consistency": 0.987845766974015,
+    "top_support_count": 2386,
+    "top_contradict_direction_consistency": 0.9378185524974516,
+    "top_contradict_count": 981,
+    "random_distinct_from_bottom_fraction": 0.44672009498367465
+  }
+}
+
+========================================================================
+SEED SEMANTIC SUMMARY
+========================================================================
+{
+  "dataset": "mosei",
+  "seed": 2026,
+  "protocol": "robust_semantic_evidence_plus_independent_phrase_deletion",
+  "relation_semantics": "operational_model_conditioned_not_human_ground_truth",
+  "faithfulness_perturbation": "physical_phrase_deletion",
+  "training_perturbations": [
+    "mask",
+    "unk",
+    "attention_drop"
+  ],
+  "threshold_source": "train_only_25th_percentiles",
+  "relevance_threshold": 0.1504102125763893,
+  "neutral_threshold": 0.35460151731967926,
+  "validation": {
+    "samples": 1871,
+    "samples_with_nodes": 1791,
+    "samples_with_relevant_evidence": 1723,
+    "total_nodes": 7939,
+    "relevant_nodes": 5352,
+    "relation_counts": {
+      "IRRELEVANT": 2587,
+      "NEUTRAL": 179,
+      "SUPPORT": 3244,
+      "CONTRADICT": 1929
+    },
+    "relation_fractions": {
+      "IRRELEVANT": 0.325859680060461,
+      "NEUTRAL": 0.02254692026703615,
+      "SUPPORT": 0.40861569467187303,
+      "CONTRADICT": 0.2429777050006298
+    },
+    "faithfulness": {
+      "samples": 1383,
+      "mean_top_prediction_change": 0.3300221839869854,
+      "mean_bottom_prediction_change": 0.08307884402360312,
+      "mean_random_prediction_change": 0.10500979613087161,
+      "top_bottom_change_ratio": 3.9723973998633397,
+      "top_random_change_ratio": 3.142775209015191,
+      "fraction_top_gt_bottom": 0.8655097613882863,
+      "fraction_top_gt_random": 0.8264642082429501,
+      "mean_top_removal_error_change": 0.08566984684568166,
+      "mean_bottom_removal_error_change": 0.000952009985052367,
+      "mean_random_removal_error_change": 0.01208030194278459,
+      "top_deletion_sign_agreement_with_v": 0.9732465654374548,
+      "bottom_deletion_sign_agreement_with_v": 0.7801879971077368,
+      "random_deletion_sign_agreement_with_v": 0.8561099060014461,
+      "top_support_direction_consistency": 0.9803921568627451,
+      "top_support_count": 969,
+      "top_contradict_direction_consistency": 0.9563106796116505,
+      "top_contradict_count": 412,
+      "random_distinct_from_bottom_fraction": 0.4396240057845264
+    }
+  },
+  "test": {
+    "samples": 4659,
+    "samples_with_nodes": 4483,
+    "samples_with_relevant_evidence": 4322,
+    "total_nodes": 19093,
+    "relevant_nodes": 13098,
+    "relation_counts": {
+      "IRRELEVANT": 5995,
+      "NEUTRAL": 439,
+      "SUPPORT": 8090,
+      "CONTRADICT": 4569
+    },
+    "relation_fractions": {
+      "IRRELEVANT": 0.31398942020635834,
+      "NEUTRAL": 0.02299271984496936,
+      "SUPPORT": 0.42371549782642853,
+      "CONTRADICT": 0.23930236212224376
+    },
+    "faithfulness": {
+      "samples": 3369,
+      "mean_top_prediction_change": 0.31980206144771284,
+      "mean_bottom_prediction_change": 0.08803357233415816,
+      "mean_random_prediction_change": 0.11251318245326161,
+      "top_bottom_change_ratio": 3.63272843489952,
+      "top_random_change_ratio": 2.8423519313189582,
+      "fraction_top_gt_bottom": 0.8492134164440487,
+      "fraction_top_gt_random": 0.8043929949539923,
+      "mean_top_removal_error_change": 0.0886321160202842,
+      "mean_bottom_removal_error_change": 0.0113451763092985,
+      "mean_random_removal_error_change": 0.016152529710083845,
+      "top_deletion_sign_agreement_with_v": 0.972989017512615,
+      "bottom_deletion_sign_agreement_with_v": 0.8141881864054615,
+      "random_deletion_sign_agreement_with_v": 0.8601959038290294,
+      "top_support_direction_consistency": 0.987845766974015,
+      "top_support_count": 2386,
+      "top_contradict_direction_consistency": 0.9378185524974516,
+      "top_contradict_count": 981,
+      "random_distinct_from_bottom_fraction": 0.44672009498367465
+    }
+  }
+}
+OUTPUT: /home/insuper/CSER-Net/outputs/mosei_semantic_explanations/seed_2026

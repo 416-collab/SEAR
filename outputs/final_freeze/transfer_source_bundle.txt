@@ -1,0 +1,8260 @@
+===== mmsa_pickle.py =====
+import pickle
+from pathlib import Path
+
+import numpy as np
+import torch
+from torch.utils.data import Dataset
+
+
+class MMSAPickleDataset(Dataset):
+    def __init__(self, path, split):
+        self.path = Path(path)
+        self.split = split
+
+        with self.path.open("rb") as f:
+            obj = pickle.load(f)
+
+        d = obj[split]
+
+        self.ids = [str(x) for x in d["id"]]
+        self.raw_text = d["raw_text"]
+        self.text = np.asarray(d["text"], dtype=np.float32)
+        self.text_bert = np.asarray(d["text_bert"], dtype=np.int64)
+        self.audio = np.asarray(d["audio"], dtype=np.float32)
+        self.vision = np.asarray(d["vision"], dtype=np.float32)
+        self.labels = np.asarray(
+            d["regression_labels"],
+            dtype=np.float32
+        ).reshape(-1)
+
+        self.audio_lengths = d.get("audio_lengths")
+        self.vision_lengths = d.get("vision_lengths")
+
+        if self.audio_lengths is None:
+            self.audio_lengths = [self.audio.shape[1]] * len(self.ids)
+
+        if self.vision_lengths is None:
+            self.vision_lengths = [self.vision.shape[1]] * len(self.ids)
+
+        self.audio_lengths = np.asarray(
+            self.audio_lengths,
+            dtype=np.int64
+        )
+
+        self.vision_lengths = np.asarray(
+            self.vision_lengths,
+            dtype=np.int64
+        )
+
+        self.text_lengths = np.asarray(
+            self.text_bert[:, 1, :].sum(axis=1),
+            dtype=np.int64
+        )
+
+        self.text_lengths = np.clip(
+            self.text_lengths,
+            1,
+            self.text_bert.shape[-1]
+        )
+
+        self.audio_lengths = np.clip(
+            self.audio_lengths,
+            1,
+            self.audio.shape[1]
+        )
+
+        self.vision_lengths = np.clip(
+            self.vision_lengths,
+            1,
+            self.vision.shape[1]
+        )
+
+    def __len__(self):
+        return len(self.ids)
+
+    def __getitem__(self, idx):
+        return {
+            "id": self.ids[idx],
+            "text": torch.from_numpy(self.text[idx]),
+            "text_bert": torch.from_numpy(self.text_bert[idx]),
+            "audio": torch.from_numpy(self.audio[idx]),
+            "vision": torch.from_numpy(self.vision[idx]),
+            "text_length": torch.tensor(
+                self.text_lengths[idx],
+                dtype=torch.long
+            ),
+            "audio_length": torch.tensor(
+                self.audio_lengths[idx],
+                dtype=torch.long
+            ),
+            "vision_length": torch.tensor(
+                self.vision_lengths[idx],
+                dtype=torch.long
+            ),
+            "label": torch.tensor(
+                self.labels[idx],
+                dtype=torch.float32
+            ),
+        }
+
+===== bert_tav_regression.py =====
+import torch
+import torch.nn as nn
+from torch.nn.utils.rnn import pack_padded_sequence
+from transformers import AutoModel
+
+
+class SequenceEncoder(nn.Module):
+    def __init__(
+        self,
+        input_dim,
+        hidden_dim,
+        out_dim,
+        dropout
+    ):
+        super().__init__()
+
+        self.rnn = nn.LSTM(
+            input_dim,
+            hidden_dim,
+            num_layers=1,
+            batch_first=True,
+            bidirectional=True
+        )
+
+        self.out = nn.Sequential(
+            nn.Linear(hidden_dim * 2, out_dim),
+            nn.LayerNorm(out_dim),
+            nn.GELU(),
+            nn.Dropout(dropout)
+        )
+
+    def forward(self, x, lengths):
+        lengths = lengths.clamp(
+            min=1,
+            max=x.size(1)
+        )
+
+        packed = pack_padded_sequence(
+            x,
+            lengths.cpu(),
+            batch_first=True,
+            enforce_sorted=False
+        )
+
+        _, (h, _) = self.rnn(packed)
+
+        h = torch.cat(
+            [h[-2], h[-1]],
+            dim=-1
+        )
+
+        return self.out(h)
+
+
+class BertTAVRegression(nn.Module):
+    def __init__(
+        self,
+        bert_path,
+        audio_dim,
+        vision_dim,
+        av_hidden=64,
+        av_out=128,
+        text_out=256,
+        fusion_dim=256,
+        dropout=0.3
+    ):
+        super().__init__()
+
+        self.bert = AutoModel.from_pretrained(
+            bert_path,
+            local_files_only=True
+        )
+
+        self.text_proj = nn.Sequential(
+            nn.Linear(768, text_out),
+            nn.LayerNorm(text_out),
+            nn.GELU(),
+            nn.Dropout(dropout)
+        )
+
+        self.audio_encoder = SequenceEncoder(
+            audio_dim,
+            av_hidden,
+            av_out,
+            dropout
+        )
+
+        self.vision_encoder = SequenceEncoder(
+            vision_dim,
+            av_hidden,
+            av_out,
+            dropout
+        )
+
+        self.text_head = nn.Sequential(
+            nn.Linear(text_out, 128),
+            nn.GELU(),
+            nn.Dropout(dropout),
+            nn.Linear(128, 1)
+        )
+
+        self.fusion = nn.Sequential(
+            nn.Linear(
+                text_out + av_out + av_out,
+                fusion_dim
+            ),
+            nn.LayerNorm(fusion_dim),
+            nn.GELU(),
+            nn.Dropout(dropout),
+            nn.Linear(fusion_dim, 128),
+            nn.GELU(),
+            nn.Dropout(dropout),
+            nn.Linear(128, 1)
+        )
+
+        self.delta_scale = nn.Parameter(
+            torch.tensor(0.1)
+        )
+
+    def forward(
+        self,
+        text_bert,
+        audio,
+        vision,
+        audio_lengths,
+        vision_lengths
+    ):
+        input_ids = text_bert[:, 0, :].long()
+        attention_mask = text_bert[:, 1, :].long()
+        token_type_ids = text_bert[:, 2, :].long()
+
+        bert_out = self.bert(
+            input_ids=input_ids,
+            attention_mask=attention_mask,
+            token_type_ids=token_type_ids
+        )
+
+        ht = self.text_proj(
+            bert_out.last_hidden_state[:, 0, :]
+        )
+
+        ha = self.audio_encoder(
+            audio,
+            audio_lengths
+        )
+
+        hv = self.vision_encoder(
+            vision,
+            vision_lengths
+        )
+
+        text_score = self.text_head(
+            ht
+        ).squeeze(-1)
+
+        delta = self.fusion(
+            torch.cat(
+                [ht, ha, hv],
+                dim=-1
+            )
+        ).squeeze(-1)
+
+        return text_score + self.delta_scale * delta
+
+===== train_bert_baseline.py =====
+import argparse
+import json
+import random
+import sys
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn as nn
+from torch.utils.data import DataLoader
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from data.loaders.mmsa_pickle import MMSAPickleDataset
+from metrics.sentiment import sentiment_metrics
+from models.bert_tav_regression import BertTAVRegression
+
+
+DATASETS = {
+    "mosi": {
+        "path": "/home/insuper/CSER_DATA/processed/MOSI/unaligned_50.pkl",
+        "range": (-3.0, 3.0)
+    },
+    "mosei": {
+        "path": "/home/insuper/CSER_DATA/processed/MOSEI/unaligned_50.pkl",
+        "range": (-3.0, 3.0)
+    }
+}
+
+
+def seed_everything(seed):
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+
+
+def predict(model, loader, device, clip_range):
+    model.eval()
+
+    ids = []
+    labels = []
+    preds = []
+
+    lo, hi = clip_range
+
+    with torch.no_grad():
+        for batch in loader:
+            text_bert = batch["text_bert"].to(
+                device,
+                non_blocking=True
+            )
+
+            audio = batch["audio"].to(
+                device,
+                non_blocking=True
+            )
+
+            vision = batch["vision"].to(
+                device,
+                non_blocking=True
+            )
+
+            audio_lengths = batch["audio_length"].to(
+                device,
+                non_blocking=True
+            )
+
+            vision_lengths = batch["vision_length"].to(
+                device,
+                non_blocking=True
+            )
+
+            y = batch["label"].to(
+                device,
+                non_blocking=True
+            )
+
+            pred = model(
+                text_bert,
+                audio,
+                vision,
+                audio_lengths,
+                vision_lengths
+            )
+
+            pred = pred.clamp(lo, hi)
+
+            ids.extend(batch["id"])
+            labels.extend(
+                y.cpu().numpy().tolist()
+            )
+            preds.extend(
+                pred.cpu().numpy().tolist()
+            )
+
+    return (
+        ids,
+        np.asarray(labels),
+        np.asarray(preds)
+    )
+
+
+def main():
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument(
+        "--dataset",
+        choices=DATASETS.keys(),
+        required=True
+    )
+
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=42
+    )
+
+    parser.add_argument(
+        "--gpu",
+        type=int,
+        default=0
+    )
+
+    parser.add_argument(
+        "--batch-size",
+        type=int,
+        default=16
+    )
+
+    parser.add_argument(
+        "--epochs",
+        type=int,
+        default=20
+    )
+
+    parser.add_argument(
+        "--patience",
+        type=int,
+        default=5
+    )
+
+    parser.add_argument(
+        "--bert-lr",
+        type=float,
+        default=2e-5
+    )
+
+    parser.add_argument(
+        "--head-lr",
+        type=float,
+        default=1e-4
+    )
+
+    parser.add_argument(
+        "--weight-decay",
+        type=float,
+        default=1e-4
+    )
+
+    parser.add_argument(
+        "--dropout",
+        type=float,
+        default=0.3
+    )
+
+    parser.add_argument(
+        "--num-workers",
+        type=int,
+        default=4
+    )
+
+    args = parser.parse_args()
+
+    seed_everything(args.seed)
+
+    cfg = DATASETS[args.dataset]
+
+    device = torch.device(
+        f"cuda:{args.gpu}"
+        if torch.cuda.is_available()
+        else "cpu"
+    )
+
+    train_ds = MMSAPickleDataset(
+        cfg["path"],
+        "train"
+    )
+
+    valid_ds = MMSAPickleDataset(
+        cfg["path"],
+        "valid"
+    )
+
+    test_ds = MMSAPickleDataset(
+        cfg["path"],
+        "test"
+    )
+
+    train_loader = DataLoader(
+        train_ds,
+        batch_size=args.batch_size,
+        shuffle=True,
+        num_workers=args.num_workers,
+        pin_memory=True
+    )
+
+    valid_loader = DataLoader(
+        valid_ds,
+        batch_size=args.batch_size,
+        shuffle=False,
+        num_workers=args.num_workers,
+        pin_memory=True
+    )
+
+    test_loader = DataLoader(
+        test_ds,
+        batch_size=args.batch_size,
+        shuffle=False,
+        num_workers=args.num_workers,
+        pin_memory=True
+    )
+
+    model = BertTAVRegression(
+        bert_path="/home/insuper/CSER_DATA/pretrained/bert-base-uncased",
+        audio_dim=train_ds.audio.shape[-1],
+        vision_dim=train_ds.vision.shape[-1],
+        dropout=args.dropout
+    ).to(device)
+
+    bert_params = list(
+        model.bert.parameters()
+    )
+
+    bert_ids = {
+        id(p)
+        for p in bert_params
+    }
+
+    head_params = [
+        p
+        for p in model.parameters()
+        if id(p) not in bert_ids
+    ]
+
+    optimizer = torch.optim.AdamW(
+        [
+            {
+                "params": bert_params,
+                "lr": args.bert_lr
+            },
+            {
+                "params": head_params,
+                "lr": args.head_lr
+            }
+        ],
+        weight_decay=args.weight_decay
+    )
+
+    criterion = nn.SmoothL1Loss()
+
+    out_dir = (
+        ROOT
+        / "outputs"
+        / "baseline_bert"
+        / args.dataset
+        / f"seed_{args.seed}"
+    )
+
+    out_dir.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    best_val_mae = float("inf")
+    best_epoch = -1
+    patience_counter = 0
+
+    for epoch in range(
+        1,
+        args.epochs + 1
+    ):
+        model.train()
+
+        total_loss = 0.0
+        total_count = 0
+
+        for batch in train_loader:
+            text_bert = batch["text_bert"].to(
+                device,
+                non_blocking=True
+            )
+
+            audio = batch["audio"].to(
+                device,
+                non_blocking=True
+            )
+
+            vision = batch["vision"].to(
+                device,
+                non_blocking=True
+            )
+
+            audio_lengths = batch["audio_length"].to(
+                device,
+                non_blocking=True
+            )
+
+            vision_lengths = batch["vision_length"].to(
+                device,
+                non_blocking=True
+            )
+
+            y = batch["label"].to(
+                device,
+                non_blocking=True
+            )
+
+            optimizer.zero_grad(
+                set_to_none=True
+            )
+
+            pred = model(
+                text_bert,
+                audio,
+                vision,
+                audio_lengths,
+                vision_lengths
+            )
+
+            loss = criterion(
+                pred,
+                y
+            )
+
+            loss.backward()
+
+            torch.nn.utils.clip_grad_norm_(
+                model.parameters(),
+                1.0
+            )
+
+            optimizer.step()
+
+            total_loss += (
+                loss.item()
+                * y.size(0)
+            )
+
+            total_count += y.size(0)
+
+        train_loss = (
+            total_loss
+            / total_count
+        )
+
+        _, val_y, val_pred = predict(
+            model,
+            valid_loader,
+            device,
+            cfg["range"]
+        )
+
+        val_metrics = sentiment_metrics(
+            val_y,
+            val_pred
+        )
+
+        print(
+            f"epoch={epoch:03d} "
+            f"train_loss={train_loss:.6f} "
+            f"val_mae={val_metrics['mae']:.6f} "
+            f"val_corr={val_metrics['corr']:.6f} "
+            f"val_acc2={val_metrics['acc2_nonzero']:.6f}"
+        )
+
+        if val_metrics["mae"] < best_val_mae:
+            best_val_mae = val_metrics["mae"]
+            best_epoch = epoch
+            patience_counter = 0
+
+            torch.save(
+                {
+                    "model": model.state_dict(),
+                    "args": vars(args),
+                    "best_epoch": best_epoch,
+                    "best_val_mae": best_val_mae
+                },
+                out_dir / "checkpoint.pt"
+            )
+        else:
+            patience_counter += 1
+
+        if patience_counter >= args.patience:
+            break
+
+    checkpoint = torch.load(
+        out_dir / "checkpoint.pt",
+        map_location=device,
+        weights_only=False
+    )
+
+    model.load_state_dict(
+        checkpoint["model"]
+    )
+
+    valid_ids, valid_y, valid_pred = predict(
+        model,
+        valid_loader,
+        device,
+        cfg["range"]
+    )
+
+    test_ids, test_y, test_pred = predict(
+        model,
+        test_loader,
+        device,
+        cfg["range"]
+    )
+
+    valid_metrics = sentiment_metrics(
+        valid_y,
+        valid_pred
+    )
+
+    test_metrics = sentiment_metrics(
+        test_y,
+        test_pred
+    )
+
+    result = {
+        "dataset": args.dataset,
+        "seed": args.seed,
+        "best_epoch": checkpoint["best_epoch"],
+        "best_val_mae": checkpoint["best_val_mae"],
+        "validation": valid_metrics,
+        "test": test_metrics,
+        "training": vars(args)
+    }
+
+    with (
+        out_dir / "metrics.json"
+    ).open("w") as f:
+        json.dump(
+            result,
+            f,
+            indent=2
+        )
+
+    with (
+        out_dir / "predictions.csv"
+    ).open("w") as f:
+        f.write(
+            "id,label,prediction\n"
+        )
+
+        for sid, y, p in zip(
+            test_ids,
+            test_y,
+            test_pred
+        ):
+            f.write(
+                f"{sid},{y:.8f},{p:.8f}\n"
+            )
+
+    print()
+    print(
+        "BEST EPOCH:",
+        checkpoint["best_epoch"]
+    )
+
+    print(
+        "VALIDATION:",
+        json.dumps(
+            valid_metrics,
+            indent=2
+        )
+    )
+
+    print(
+        "TEST:",
+        json.dumps(
+            test_metrics,
+            indent=2
+        )
+    )
+
+    print(
+        "DELTA SCALE:",
+        float(
+            model.delta_scale.detach().cpu()
+        )
+    )
+
+    print(
+        "OUTPUT:",
+        out_dir
+    )
+
+
+if __name__ == "__main__":
+    main()
+
+===== build_dynamic_evidence_nodes.py =====
+import json
+import pickle
+import re
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import numpy as np
+import spacy
+
+
+DATA_PATH = "/home/insuper/CSER_DATA/processed/MOSI/unaligned_50.pkl"
+OUT_PATH = Path("data/evidence/mosi_dynamic_evidence.json")
+
+GENERIC_NOUNS = {
+    "thing", "things", "something", "anything", "everything",
+    "nothing", "one", "ones", "way", "fact", "lot",
+    "person", "people", "guy", "guys", "time"
+}
+
+STRUCTURAL_ADJECTIVES = {
+    "new", "old", "first", "last", "same", "different",
+    "whole", "little", "few", "many", "much", "big",
+    "small", "other", "next", "previous"
+}
+
+EVALUATIVE_VERBS = {
+    "like", "love", "hate", "dislike", "enjoy", "prefer",
+    "recommend", "appreciate", "disappoint", "bore",
+    "annoy", "impress", "surprise", "amaze",
+    "entertain", "suck"
+}
+
+
+def clean_text(value):
+    if isinstance(value, bytes):
+        return value.decode(
+            "utf-8",
+            errors="ignore"
+        )
+
+    return str(value)
+
+
+def normalize(text):
+    text = text.lower().strip()
+    text = re.sub(
+        r"[^a-z0-9'\-\s]",
+        " ",
+        text
+    )
+    text = re.sub(
+        r"\s+",
+        " ",
+        text
+    )
+
+    return text.strip()
+
+
+def valid_word(token):
+    lemma = normalize(
+        token.lemma_
+    )
+
+    if not lemma:
+        return False
+
+    if token.is_stop:
+        return False
+
+    if not any(
+        char.isalpha()
+        for char in lemma
+    ):
+        return False
+
+    return True
+
+
+def content_nodes(doc):
+    output = []
+
+    for chunk in doc.noun_chunks:
+        head = chunk.root
+
+        if head.pos_ not in {
+            "NOUN",
+            "PROPN"
+        }:
+            continue
+
+        head_lemma = normalize(
+            head.lemma_
+        )
+
+        if (
+            not valid_word(head)
+            or head_lemma in GENERIC_NOUNS
+        ):
+            continue
+
+        selected = []
+
+        for token in chunk:
+            if token.i > head.i:
+                continue
+
+            if (
+                token == head
+                and valid_word(token)
+            ):
+                selected.append(
+                    token
+                )
+
+            elif (
+                token.dep_ == "compound"
+                and token.pos_
+                in {
+                    "NOUN",
+                    "PROPN"
+                }
+                and valid_word(token)
+            ):
+                selected.append(
+                    token
+                )
+
+        if not selected:
+            continue
+
+        selected = sorted(
+            selected,
+            key=lambda token: token.i
+        )
+
+        canonical = normalize(
+            " ".join(
+                token.lemma_
+                for token in selected
+            )
+        )
+
+        if not canonical:
+            continue
+
+        start = min(
+            token.idx
+            for token in selected
+        )
+
+        end = max(
+            token.idx
+            + len(token.text)
+            for token in selected
+        )
+
+        output.append(
+            {
+                "type": "content",
+                "canonical": canonical,
+                "surface": doc.text[
+                    start:end
+                ],
+                "start": int(start),
+                "end": int(end),
+                "head": head_lemma,
+                "dependency": head.dep_
+            }
+        )
+
+    return output
+
+
+def appraisal_nodes(doc):
+    output = []
+
+    for token in doc:
+        is_adjective = (
+            token.pos_ == "ADJ"
+            and valid_word(token)
+            and normalize(
+                token.lemma_
+            )
+            not in STRUCTURAL_ADJECTIVES
+        )
+
+        is_evaluative_verb = (
+            token.pos_ == "VERB"
+            and normalize(
+                token.lemma_
+            )
+            in EVALUATIVE_VERBS
+        )
+
+        if not (
+            is_adjective
+            or is_evaluative_verb
+        ):
+            continue
+
+        modifiers = []
+
+        for child in token.children:
+            if child.dep_ == "neg":
+                modifiers.append(
+                    child
+                )
+
+            elif (
+                child.dep_ == "advmod"
+                and normalize(
+                    child.lemma_
+                )
+                in {
+                    "very", "really", "extremely",
+                    "totally", "absolutely",
+                    "quite", "pretty", "so"
+                }
+            ):
+                modifiers.append(
+                    child
+                )
+
+        selected = sorted(
+            modifiers
+            + [
+                token
+            ],
+            key=lambda x: x.i
+        )
+
+        negated = any(
+            child.dep_ == "neg"
+            for child in modifiers
+        )
+
+        base = normalize(
+            token.lemma_
+        )
+
+        canonical = (
+            f"not {base}"
+            if negated
+            else base
+        )
+
+        start = min(
+            child.idx
+            for child in selected
+        )
+
+        end = max(
+            child.idx
+            + len(child.text)
+            for child in selected
+        )
+
+        output.append(
+            {
+                "type": "appraisal",
+                "canonical": canonical,
+                "surface": doc.text[
+                    start:end
+                ],
+                "start": int(start),
+                "end": int(end),
+                "head": base,
+                "dependency": token.dep_,
+                "negated": bool(
+                    negated
+                )
+            }
+        )
+
+    return output
+
+
+def deduplicate(nodes):
+    unique = {}
+
+    for node in nodes:
+        key = (
+            node["type"],
+            node["canonical"],
+            node["start"],
+            node["end"]
+        )
+
+        unique[
+            key
+        ] = node
+
+    return sorted(
+        unique.values(),
+        key=lambda x: (
+            x["start"],
+            x["end"],
+            x["type"]
+        )
+    )
+
+
+def extract_split(
+    texts,
+    nlp
+):
+    output = []
+
+    for text, doc in zip(
+        texts,
+        nlp.pipe(
+            texts,
+            batch_size=128
+        )
+    ):
+        nodes = (
+            content_nodes(
+                doc
+            )
+            + appraisal_nodes(
+                doc
+            )
+        )
+
+        output.append(
+            {
+                "text": text,
+                "nodes": deduplicate(
+                    nodes
+                )
+            }
+        )
+
+    return output
+
+
+def main():
+    with open(
+        DATA_PATH,
+        "rb"
+    ) as f:
+        data = pickle.load(
+            f
+        )
+
+    nlp = spacy.load(
+        "en_core_web_sm",
+        disable=[
+            "ner"
+        ]
+    )
+
+    result = {
+        "dataset": "mosi",
+        "protocol": "dynamic_open_vocabulary_semantic_evidence",
+        "splits": {}
+    }
+
+    train_frequency = Counter()
+    train_sentiments = defaultdict(
+        list
+    )
+
+    for split in [
+        "train",
+        "valid",
+        "test"
+    ]:
+        texts = [
+            clean_text(
+                value
+            )
+            for value in data[
+                split
+            ][
+                "raw_text"
+            ]
+        ]
+
+        extracted = extract_split(
+            texts,
+            nlp
+        )
+
+        ids = [
+            str(value)
+            for value in data[
+                split
+            ][
+                "id"
+            ]
+        ]
+
+        split_output = []
+
+        for index, item in enumerate(
+            extracted
+        ):
+            sample = {
+                "id": ids[
+                    index
+                ],
+                "text": item[
+                    "text"
+                ],
+                "nodes": item[
+                    "nodes"
+                ]
+            }
+
+            split_output.append(
+                sample
+            )
+
+            if split == "train":
+                y = float(
+                    np.asarray(
+                        data[
+                            "train"
+                        ][
+                            "regression_labels"
+                        ][
+                            index
+                        ]
+                    ).reshape(
+                        -1
+                    )[0]
+                )
+
+                seen = set()
+
+                for node in item[
+                    "nodes"
+                ]:
+                    key = (
+                        node[
+                            "type"
+                        ],
+                        node[
+                            "canonical"
+                        ]
+                    )
+
+                    train_sentiments[
+                        key
+                    ].append(
+                        y
+                    )
+
+                    if key not in seen:
+                        train_frequency[
+                            key
+                        ] += 1
+
+                        seen.add(
+                            key
+                        )
+
+        result[
+            "splits"
+        ][split] = split_output
+
+    priors = {}
+
+    for key, values in train_sentiments.items():
+        node_type, canonical = key
+
+        prior_key = (
+            node_type
+            + "::"
+            + canonical
+        )
+
+        values = np.asarray(
+            values,
+            dtype=float
+        )
+
+        priors[
+            prior_key
+        ] = {
+            "type": node_type,
+            "canonical": canonical,
+            "train_document_frequency": int(
+                train_frequency[
+                    key
+                ]
+            ),
+            "train_occurrences": int(
+                len(
+                    values
+                )
+            ),
+            "mean_train_sentiment": float(
+                values.mean()
+            ),
+            "std_train_sentiment": float(
+                values.std()
+            ),
+            "reliability_prior": float(
+                min(
+                    1.0,
+                    np.log1p(
+                        len(
+                            values
+                        )
+                    )
+                    / np.log(
+                        10.0
+                    )
+                )
+            )
+        }
+
+    result[
+        "train_concept_priors"
+    ] = priors
+
+    stats = {}
+
+    for split in [
+        "train",
+        "valid",
+        "test"
+    ]:
+        samples = result[
+            "splits"
+        ][split]
+
+        counts = np.asarray(
+            [
+                len(
+                    sample[
+                        "nodes"
+                    ]
+                )
+                for sample in samples
+            ],
+            dtype=float
+        )
+
+        content_count = sum(
+            1
+            for sample in samples
+            for node in sample[
+                "nodes"
+            ]
+            if node[
+                "type"
+            ] == "content"
+        )
+
+        appraisal_count = sum(
+            1
+            for sample in samples
+            for node in sample[
+                "nodes"
+            ]
+            if node[
+                "type"
+            ] == "appraisal"
+        )
+
+        stats[
+            split
+        ] = {
+            "samples": len(
+                samples
+            ),
+            "samples_with_evidence": int(
+                np.sum(
+                    counts > 0
+                )
+            ),
+            "mean_nodes_per_sample": float(
+                counts.mean()
+            ),
+            "maximum_nodes_per_sample": int(
+                counts.max()
+            ),
+            "content_nodes": int(
+                content_count
+            ),
+            "appraisal_nodes": int(
+                appraisal_count
+            )
+        }
+
+    result[
+        "stats"
+    ] = stats
+
+    OUT_PATH.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    with OUT_PATH.open(
+        "w"
+    ) as f:
+        json.dump(
+            result,
+            f,
+            indent=2
+        )
+
+    print(
+        json.dumps(
+            stats,
+            indent=2
+        )
+    )
+
+    print(
+        "TRAIN CONCEPT PRIORS:",
+        len(
+            priors
+        )
+    )
+
+    print()
+
+    shown = 0
+
+    for sample in result[
+        "splits"
+    ][
+        "train"
+    ]:
+        if len(
+            sample[
+                "nodes"
+            ]
+        ) >= 3:
+            print(
+                sample[
+                    "id"
+                ],
+                "|",
+                sample[
+                    "text"
+                ]
+            )
+
+            for node in sample[
+                "nodes"
+            ]:
+                print(
+                    " ",
+                    node[
+                        "type"
+                    ],
+                    "|",
+                    node[
+                        "surface"
+                    ],
+                    "->",
+                    node[
+                        "canonical"
+                    ]
+                )
+
+            print()
+
+            shown += 1
+
+            if shown >= 8:
+                break
+
+    print(
+        "OUTPUT:",
+        OUT_PATH
+    )
+
+
+if __name__ == "__main__":
+    main()
+
+===== build_counterfactual_evidence_cache.py =====
+import json
+import math
+import pickle
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+import spacy
+import torch
+import torch.nn.functional as F
+from transformers import AutoTokenizer
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from data.loaders.mmsa_pickle import MMSAPickleDataset
+from models.bert_tav_regression import BertTAVRegression
+
+
+DATA_PATH = "/home/insuper/CSER_DATA/processed/MOSI/unaligned_50.pkl"
+BERT_PATH = "/home/insuper/CSER_DATA/pretrained/bert-base-uncased"
+B0_PATH = "outputs/baseline_bert/mosi/seed_42/checkpoint.pt"
+
+OUT_PATH = Path(
+    "data/evidence/mosi_counterfactual_evidence.pt"
+)
+
+AUDIT_PATH = Path(
+    "data/evidence/mosi_counterfactual_evidence_audit.json"
+)
+
+
+GENERIC_NOUNS = {
+    "thing", "things", "something", "anything",
+    "everything", "nothing", "one", "ones",
+    "way", "fact", "lot", "person", "people",
+    "guy", "guys", "reason"
+}
+
+
+ARTIFACTS = {
+    "im", "ive", "id", "ill", "hes", "shes",
+    "weve", "youve", "theyve", "youre",
+    "theyre", "were", "werent", "isnt",
+    "wasnt", "dont", "doesnt", "didnt",
+    "cant", "wont", "wouldnt", "couldnt",
+    "shouldnt", "thats", "theres", "therere",
+    "gonna", "wanna", "gotta", "coz", "cuz",
+    "huh", "uh", "um"
+}
+
+
+STRUCTURAL_ADJECTIVES = {
+    "new", "old", "first", "last", "same",
+    "different", "whole", "little", "few",
+    "many", "much", "big", "small", "other",
+    "next", "previous"
+}
+
+
+EVALUATIVE_VERBS = {
+    "like", "love", "hate", "dislike",
+    "enjoy", "prefer", "recommend",
+    "appreciate", "disappoint", "bore",
+    "annoy", "impress", "surprise",
+    "amaze", "entertain", "suck"
+}
+
+
+INTENSIFIERS = {
+    "very", "really", "extremely",
+    "totally", "absolutely",
+    "quite", "pretty", "so"
+}
+
+
+def clean_text(value):
+    if isinstance(value, bytes):
+        return value.decode(
+            "utf-8",
+            errors="ignore"
+        )
+
+    return str(value)
+
+
+def normalize(text):
+    text = text.lower().strip()
+
+    text = re.sub(
+        r"[^a-z0-9'\-\s]",
+        " ",
+        text
+    )
+
+    text = re.sub(
+        r"\s+",
+        " ",
+        text
+    )
+
+    return text.strip()
+
+
+def valid_lemma(token):
+    lemma = normalize(
+        token.lemma_
+    )
+
+    if not lemma:
+        return False
+
+    if lemma in ARTIFACTS:
+        return False
+
+    if token.is_stop:
+        return False
+
+    if not any(
+        char.isalpha()
+        for char in lemma
+    ):
+        return False
+
+    return True
+
+
+def extract_content(doc):
+    nodes = []
+
+    for chunk in doc.noun_chunks:
+        head = chunk.root
+
+        if head.pos_ not in {
+            "NOUN",
+            "PROPN"
+        }:
+            continue
+
+        head_lemma = normalize(
+            head.lemma_
+        )
+
+        if (
+            not valid_lemma(head)
+            or head_lemma
+            in GENERIC_NOUNS
+        ):
+            continue
+
+        selected = []
+
+        for token in chunk:
+            if token.i > head.i:
+                continue
+
+            if token == head:
+                selected.append(
+                    token
+                )
+
+            elif (
+                token.dep_ == "compound"
+                and token.pos_
+                in {
+                    "NOUN",
+                    "PROPN"
+                }
+                and valid_lemma(
+                    token
+                )
+            ):
+                selected.append(
+                    token
+                )
+
+        if not selected:
+            continue
+
+        selected = sorted(
+            selected,
+            key=lambda token: token.i
+        )
+
+        lemmas = [
+            normalize(
+                token.lemma_
+            )
+            for token in selected
+        ]
+
+        if any(
+            lemma in ARTIFACTS
+            for lemma in lemmas
+        ):
+            continue
+
+        if len(
+            lemmas
+        ) > 4:
+            continue
+
+        if (
+            len(
+                set(
+                    lemmas
+                )
+            )
+            < len(
+                lemmas
+            )
+            / 2.0
+        ):
+            continue
+
+        canonical = normalize(
+            " ".join(
+                lemmas
+            )
+        )
+
+        if not canonical:
+            continue
+
+        start = min(
+            token.idx
+            for token in selected
+        )
+
+        end = max(
+            token.idx
+            + len(
+                token.text
+            )
+            for token in selected
+        )
+
+        nodes.append(
+            {
+                "type": "content",
+                "canonical": canonical,
+                "surface": doc.text[
+                    start:end
+                ],
+                "start": int(
+                    start
+                ),
+                "end": int(
+                    end
+                )
+            }
+        )
+
+    return nodes
+
+
+def extract_appraisal(doc):
+    nodes = []
+
+    for token in doc:
+        lemma = normalize(
+            token.lemma_
+        )
+
+        adjective = (
+            token.pos_ == "ADJ"
+            and valid_lemma(
+                token
+            )
+            and lemma
+            not in STRUCTURAL_ADJECTIVES
+        )
+
+        evaluation_verb = (
+            token.pos_ == "VERB"
+            and lemma
+            in EVALUATIVE_VERBS
+        )
+
+        if not (
+            adjective
+            or evaluation_verb
+        ):
+            continue
+
+        modifiers = []
+
+        negated = False
+
+        for child in token.children:
+            child_lemma = normalize(
+                child.lemma_
+            )
+
+            if child.dep_ == "neg":
+                modifiers.append(
+                    child
+                )
+
+                negated = True
+
+            elif (
+                child.dep_ == "advmod"
+                and child_lemma
+                in INTENSIFIERS
+            ):
+                modifiers.append(
+                    child
+                )
+
+        selected = sorted(
+            modifiers
+            + [
+                token
+            ],
+            key=lambda item: item.i
+        )
+
+        canonical = (
+            f"not {lemma}"
+            if negated
+            else lemma
+        )
+
+        start = min(
+            item.idx
+            for item in selected
+        )
+
+        end = max(
+            item.idx
+            + len(
+                item.text
+            )
+            for item in selected
+        )
+
+        nodes.append(
+            {
+                "type": "appraisal",
+                "canonical": canonical,
+                "surface": doc.text[
+                    start:end
+                ],
+                "start": int(
+                    start
+                ),
+                "end": int(
+                    end
+                ),
+                "negated": bool(
+                    negated
+                )
+            }
+        )
+
+    return nodes
+
+
+def extract_nodes(
+    text,
+    nlp
+):
+    doc = nlp(
+        text
+    )
+
+    nodes = (
+        extract_content(
+            doc
+        )
+        + extract_appraisal(
+            doc
+        )
+    )
+
+    unique = {}
+
+    for node in nodes:
+        key = (
+            node[
+                "type"
+            ],
+            node[
+                "canonical"
+            ],
+            node[
+                "start"
+            ],
+            node[
+                "end"
+            ]
+        )
+
+        unique[
+            key
+        ] = node
+
+    return sorted(
+        unique.values(),
+        key=lambda node: (
+            node[
+                "start"
+            ],
+            node[
+                "end"
+            ],
+            node[
+                "type"
+            ]
+        )
+    )
+
+
+def build_train_frequency(
+    train_texts,
+    nlp
+):
+    frequency = Counter()
+
+    extracted = []
+
+    for text in train_texts:
+        nodes = extract_nodes(
+            text,
+            nlp
+        )
+
+        extracted.append(
+            nodes
+        )
+
+        seen = set()
+
+        for node in nodes:
+            key = (
+                node[
+                    "type"
+                ],
+                node[
+                    "canonical"
+                ]
+            )
+
+            if key in seen:
+                continue
+
+            seen.add(
+                key
+            )
+
+            frequency[
+                key
+            ] += 1
+
+    return extracted, frequency
+
+
+def load_b0(
+    dataset,
+    device
+):
+    model = BertTAVRegression(
+        bert_path=BERT_PATH,
+        audio_dim=dataset.audio.shape[
+            -1
+        ],
+        vision_dim=dataset.vision.shape[
+            -1
+        ],
+        dropout=0.3
+    ).to(
+        device
+    )
+
+    checkpoint = torch.load(
+        B0_PATH,
+        map_location=device,
+        weights_only=False
+    )
+
+    model.load_state_dict(
+        checkpoint[
+            "model"
+        ]
+    )
+
+    model.eval()
+
+    return model
+
+
+def tokenize_exact(
+    tokenizer,
+    text,
+    sequence_length
+):
+    encoded = tokenizer(
+        text,
+        padding="max_length",
+        truncation=True,
+        max_length=sequence_length,
+        return_offsets_mapping=True,
+        return_tensors="pt"
+    )
+
+    offsets = encoded[
+        "offset_mapping"
+    ][
+        0
+    ].numpy()
+
+    token_type_ids = encoded.get(
+        "token_type_ids"
+    )
+
+    if token_type_ids is None:
+        token_type_ids = torch.zeros_like(
+            encoded[
+                "input_ids"
+            ]
+        )
+
+    text_bert = torch.stack(
+        [
+            encoded[
+                "input_ids"
+            ][0],
+            encoded[
+                "attention_mask"
+            ][0],
+            token_type_ids[
+                0
+            ]
+        ],
+        dim=0
+    )
+
+    return (
+        text_bert,
+        offsets
+    )
+
+
+def node_token_indices(
+    node,
+    offsets
+):
+    indices = []
+
+    for index, (
+        start,
+        end
+    ) in enumerate(
+        offsets
+    ):
+        if (
+            start == 0
+            and end == 0
+        ):
+            continue
+
+        if (
+            end
+            > node[
+                "start"
+            ]
+            and start
+            < node[
+                "end"
+            ]
+        ):
+            indices.append(
+                index
+            )
+
+    return indices
+
+
+def encode_original_tokens(
+    model,
+    text_bert,
+    device
+):
+    x = text_bert.unsqueeze(
+        0
+    ).to(
+        device
+    )
+
+    input_ids = x[
+        :,
+        0,
+        :
+    ].long()
+
+    attention_mask = x[
+        :,
+        1,
+        :
+    ].long()
+
+    token_type_ids = x[
+        :,
+        2,
+        :
+    ].long()
+
+    with torch.no_grad():
+        hidden = model.bert(
+            input_ids=input_ids,
+            attention_mask=attention_mask,
+            token_type_ids=token_type_ids
+        ).last_hidden_state
+
+        projected = model.text_proj(
+            hidden
+        )
+
+        target = model.text_proj(
+            hidden[
+                :,
+                0,
+                :
+            ]
+        )
+
+    return (
+        projected[
+            0
+        ],
+        target[
+            0
+        ]
+    )
+
+
+def predict_variants(
+    model,
+    item,
+    variants,
+    device
+):
+    count = variants.shape[
+        0
+    ]
+
+    audio = item[
+        "audio"
+    ].unsqueeze(
+        0
+    ).repeat(
+        count,
+        1,
+        1
+    ).to(
+        device
+    )
+
+    vision = item[
+        "vision"
+    ].unsqueeze(
+        0
+    ).repeat(
+        count,
+        1,
+        1
+    ).to(
+        device
+    )
+
+    audio_length = item[
+        "audio_length"
+    ].reshape(
+        1
+    ).repeat(
+        count
+    ).to(
+        device
+    )
+
+    vision_length = item[
+        "vision_length"
+    ].reshape(
+        1
+    ).repeat(
+        count
+    ).to(
+        device
+    )
+
+    with torch.no_grad():
+        prediction = model(
+            variants.to(
+                device
+            ),
+            audio,
+            vision,
+            audio_length,
+            vision_length
+        )
+
+    return prediction.cpu()
+
+
+def process_split(
+    split,
+    texts,
+    pre_extracted,
+    train_frequency,
+    tokenizer,
+    model,
+    device
+):
+    dataset = MMSAPickleDataset(
+        DATA_PATH,
+        split
+    )
+
+    output = []
+
+    exact_matches = 0
+    mismatches = 0
+    unaligned_nodes = 0
+    total_nodes = 0
+
+    effects = []
+    abs_effects = []
+
+    mask_id = tokenizer.mask_token_id
+
+    for index in range(
+        len(dataset)
+    ):
+        item = dataset[
+            index
+        ]
+
+        text = texts[
+            index
+        ]
+
+        if pre_extracted is None:
+            nodes = extract_nodes(
+                text,
+                NLP
+            )
+        else:
+            nodes = pre_extracted[
+                index
+            ]
+
+        stored = item[
+            "text_bert"
+        ].long()
+
+        sequence_length = stored.shape[
+            -1
+        ]
+
+        local, offsets = tokenize_exact(
+            tokenizer,
+            text,
+            sequence_length
+        )
+
+        tokenization_match = bool(
+            torch.equal(
+                stored.cpu(),
+                local.long()
+            )
+        )
+
+        if tokenization_match:
+            exact_matches += 1
+        else:
+            mismatches += 1
+
+        usable = []
+
+        for node in nodes:
+            total_nodes += 1
+
+            token_indices = node_token_indices(
+                node,
+                offsets
+            )
+
+            token_indices = [
+                token_index
+                for token_index
+                in token_indices
+                if (
+                    token_index > 0
+                    and stored[
+                        1,
+                        token_index
+                    ].item()
+                    > 0
+                )
+            ]
+
+            if not token_indices:
+                unaligned_nodes += 1
+                continue
+
+            usable.append(
+                (
+                    node,
+                    token_indices
+                )
+            )
+
+        projected_tokens, target_embedding = (
+            encode_original_tokens(
+                model,
+                stored,
+                device
+            )
+        )
+
+        variants = [
+            stored.clone()
+        ]
+
+        for node, token_indices in usable:
+            masked = stored.clone()
+
+            masked[
+                0,
+                token_indices
+            ] = int(
+                mask_id
+            )
+
+            variants.append(
+                masked
+            )
+
+        variants = torch.stack(
+            variants
+        )
+
+        predictions = predict_variants(
+            model,
+            item,
+            variants,
+            device
+        )
+
+        base_prediction = float(
+            predictions[
+                0
+            ]
+        )
+
+        metadata = []
+        span_embeddings = []
+        scalar_features = []
+        type_ids = []
+
+        for local_index, (
+            node,
+            token_indices
+        ) in enumerate(
+            usable,
+            start=1
+        ):
+            masked_prediction = float(
+                predictions[
+                    local_index
+                ]
+            )
+
+            effect = (
+                base_prediction
+                - masked_prediction
+            )
+
+            abs_effect = abs(
+                effect
+            )
+
+            effects.append(
+                effect
+            )
+
+            abs_effects.append(
+                abs_effect
+            )
+
+            span = projected_tokens[
+                token_indices,
+                :
+            ].mean(
+                dim=0
+            )
+
+            span = F.normalize(
+                span,
+                p=2,
+                dim=0
+            ).cpu()
+
+            key = (
+                node[
+                    "type"
+                ],
+                node[
+                    "canonical"
+                ]
+            )
+
+            frequency = int(
+                train_frequency.get(
+                    key,
+                    0
+                )
+            )
+
+            support_norm = min(
+                1.0,
+                math.log1p(
+                    frequency
+                )
+                / math.log(
+                    11.0
+                )
+            )
+
+            seen_train = (
+                1.0
+                if frequency > 0
+                else 0.0
+            )
+
+            scalar = [
+                float(
+                    effect
+                ),
+                float(
+                    abs_effect
+                ),
+                float(
+                    support_norm
+                ),
+                float(
+                    seen_train
+                )
+            ]
+
+            metadata.append(
+                {
+                    "type": node[
+                        "type"
+                    ],
+                    "canonical": node[
+                        "canonical"
+                    ],
+                    "surface": node[
+                        "surface"
+                    ],
+                    "start": int(
+                        node[
+                            "start"
+                        ]
+                    ),
+                    "end": int(
+                        node[
+                            "end"
+                        ]
+                    ),
+                    "token_indices": [
+                        int(x)
+                        for x in token_indices
+                    ],
+                    "base_prediction": (
+                        base_prediction
+                    ),
+                    "masked_prediction": (
+                        masked_prediction
+                    ),
+                    "counterfactual_effect": (
+                        float(
+                            effect
+                        )
+                    ),
+                    "absolute_effect": float(
+                        abs_effect
+                    ),
+                    "train_document_frequency": (
+                        frequency
+                    )
+                }
+            )
+
+            span_embeddings.append(
+                span
+            )
+
+            scalar_features.append(
+                scalar
+            )
+
+            type_ids.append(
+                0
+                if node[
+                    "type"
+                ] == "content"
+                else 1
+            )
+
+        if span_embeddings:
+            span_tensor = torch.stack(
+                span_embeddings
+            ).to(
+                torch.float16
+            )
+
+            scalar_tensor = torch.tensor(
+                scalar_features,
+                dtype=torch.float32
+            )
+
+            type_tensor = torch.tensor(
+                type_ids,
+                dtype=torch.long
+            )
+        else:
+            span_tensor = torch.empty(
+                0,
+                256,
+                dtype=torch.float16
+            )
+
+            scalar_tensor = torch.empty(
+                0,
+                4,
+                dtype=torch.float32
+            )
+
+            type_tensor = torch.empty(
+                0,
+                dtype=torch.long
+            )
+
+        output.append(
+            {
+                "id": item[
+                    "id"
+                ],
+                "target_embedding": (
+                    target_embedding
+                    .cpu()
+                    .to(
+                        torch.float16
+                    )
+                ),
+                "span_embeddings": span_tensor,
+                "scalar_features": scalar_tensor,
+                "type_ids": type_tensor,
+                "metadata": metadata
+            }
+        )
+
+    effect_array = np.asarray(
+        effects,
+        dtype=float
+    )
+
+    abs_array = np.asarray(
+        abs_effects,
+        dtype=float
+    )
+
+    node_counts = np.asarray(
+        [
+            len(
+                item[
+                    "metadata"
+                ]
+            )
+            for item in output
+        ],
+        dtype=float
+    )
+
+    stats = {
+        "samples": len(
+            output
+        ),
+        "exact_tokenization_matches": (
+            exact_matches
+        ),
+        "tokenization_mismatches": (
+            mismatches
+        ),
+        "exact_match_fraction": float(
+            exact_matches
+            / len(
+                output
+            )
+        ),
+        "candidate_nodes": int(
+            total_nodes
+        ),
+        "unaligned_nodes": int(
+            unaligned_nodes
+        ),
+        "final_nodes": int(
+            node_counts.sum()
+        ),
+        "samples_with_evidence": int(
+            np.sum(
+                node_counts > 0
+            )
+        ),
+        "sample_coverage": float(
+            np.mean(
+                node_counts > 0
+            )
+        ),
+        "mean_nodes_per_sample": float(
+            node_counts.mean()
+        ),
+        "mean_effect": float(
+            effect_array.mean()
+            if len(
+                effect_array
+            )
+            else 0.0
+        ),
+        "mean_absolute_effect": float(
+            abs_array.mean()
+            if len(
+                abs_array
+            )
+            else 0.0
+        ),
+        "median_absolute_effect": float(
+            np.median(
+                abs_array
+            )
+            if len(
+                abs_array
+            )
+            else 0.0
+        ),
+        "fraction_abs_effect_gt_001": float(
+            np.mean(
+                abs_array > 0.01
+            )
+            if len(
+                abs_array
+            )
+            else 0.0
+        ),
+        "fraction_abs_effect_gt_005": float(
+            np.mean(
+                abs_array > 0.05
+            )
+            if len(
+                abs_array
+            )
+            else 0.0
+        ),
+        "fraction_abs_effect_gt_010": float(
+            np.mean(
+                abs_array > 0.10
+            )
+            if len(
+                abs_array
+            )
+            else 0.0
+        )
+    }
+
+    return output, stats
+
+
+with open(
+    DATA_PATH,
+    "rb"
+) as f:
+    RAW_DATA = pickle.load(
+        f
+    )
+
+
+NLP = spacy.load(
+    "en_core_web_sm",
+    disable=[
+        "ner"
+    ]
+)
+
+
+train_texts = [
+    clean_text(
+        value
+    )
+    for value in RAW_DATA[
+        "train"
+    ][
+        "raw_text"
+    ]
+]
+
+
+train_nodes, train_frequency = (
+    build_train_frequency(
+        train_texts,
+        NLP
+    )
+)
+
+
+device = torch.device(
+    "cuda:0"
+    if torch.cuda.is_available()
+    else "cpu"
+)
+
+
+train_dataset = MMSAPickleDataset(
+    DATA_PATH,
+    "train"
+)
+
+
+model = load_b0(
+    train_dataset,
+    device
+)
+
+
+tokenizer = AutoTokenizer.from_pretrained(
+    BERT_PATH,
+    local_files_only=True,
+    use_fast=True
+)
+
+
+splits = {}
+stats = {}
+
+
+for split in [
+    "train",
+    "valid",
+    "test"
+]:
+    texts = [
+        clean_text(
+            value
+        )
+        for value in RAW_DATA[
+            split
+        ][
+            "raw_text"
+        ]
+    ]
+
+    pre_extracted = (
+        train_nodes
+        if split == "train"
+        else None
+    )
+
+    split_output, split_stats = (
+        process_split(
+            split,
+            texts,
+            pre_extracted,
+            train_frequency,
+            tokenizer,
+            model,
+            device
+        )
+    )
+
+    splits[
+        split
+    ] = split_output
+
+    stats[
+        split
+    ] = split_stats
+
+
+OUT_PATH.parent.mkdir(
+    parents=True,
+    exist_ok=True
+)
+
+
+torch.save(
+    {
+        "protocol": (
+            "strict_dynamic_spans_plus_b0_counterfactual_masking"
+        ),
+        "span_embedding_dim": 256,
+        "scalar_feature_order": [
+            "counterfactual_effect",
+            "absolute_effect",
+            "train_support_norm",
+            "seen_in_train"
+        ],
+        "type_mapping": {
+            "content": 0,
+            "appraisal": 1
+        },
+        "splits": splits
+    },
+    OUT_PATH
+)
+
+
+examples = []
+
+
+for sample in splits[
+    "train"
+]:
+    if len(
+        sample[
+            "metadata"
+        ]
+    ) < 2:
+        continue
+
+    nodes = sorted(
+        sample[
+            "metadata"
+        ],
+        key=lambda node: node[
+            "absolute_effect"
+        ],
+        reverse=True
+    )
+
+    examples.append(
+        {
+            "id": sample[
+                "id"
+            ],
+            "nodes": nodes[
+                :5
+            ]
+        }
+    )
+
+    if len(
+        examples
+    ) >= 10:
+        break
+
+
+audit = {
+    "stats": stats,
+    "examples": examples
+}
+
+
+with AUDIT_PATH.open(
+    "w"
+) as f:
+    json.dump(
+        audit,
+        f,
+        indent=2
+    )
+
+
+print(
+    json.dumps(
+        stats,
+        indent=2
+    )
+)
+
+
+print()
+print(
+    "TOP COUNTERFACTUAL EXAMPLES"
+)
+
+
+for sample in examples:
+    print()
+    print(
+        sample[
+            "id"
+        ]
+    )
+
+    for node in sample[
+        "nodes"
+    ]:
+        print(
+            " ",
+            node[
+                "type"
+            ],
+            "|",
+            node[
+                "surface"
+            ],
+            "->",
+            node[
+                "canonical"
+            ],
+            "| effect=",
+            f"{node['counterfactual_effect']:.4f}",
+            "| abs=",
+            f"{node['absolute_effect']:.4f}"
+        )
+
+
+print()
+print(
+    "FEATURE CACHE:",
+    OUT_PATH
+)
+
+print(
+    "AUDIT:",
+    AUDIT_PATH
+)
+
+===== build_robust_evidence_cache.py =====
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+import torch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from data.loaders.mmsa_pickle import MMSAPickleDataset
+from models.bert_tav_regression import BertTAVRegression
+
+
+DATA_PATH = "/home/insuper/CSER_DATA/processed/MOSI/unaligned_50.pkl"
+INPUT_PATH = "data/evidence/mosi_counterfactual_evidence.pt"
+BERT_PATH = "/home/insuper/CSER_DATA/pretrained/bert-base-uncased"
+B0_PATH = "outputs/baseline_bert/mosi/seed_42/checkpoint.pt"
+
+OUTPUT_PATH = Path(
+    "data/evidence/mosi_robust_evidence.pt"
+)
+
+AUDIT_PATH = Path(
+    "data/evidence/mosi_robust_evidence_audit.json"
+)
+
+
+def load_b0(
+    dataset,
+    device
+):
+    model = BertTAVRegression(
+        bert_path=BERT_PATH,
+        audio_dim=dataset.audio.shape[-1],
+        vision_dim=dataset.vision.shape[-1],
+        dropout=0.3
+    ).to(
+        device
+    )
+
+    checkpoint = torch.load(
+        B0_PATH,
+        map_location=device,
+        weights_only=False
+    )
+
+    model.load_state_dict(
+        checkpoint["model"]
+    )
+
+    model.eval()
+
+    return model
+
+
+def predict_variants(
+    model,
+    item,
+    variants,
+    device
+):
+    count = variants.shape[0]
+
+    audio = item[
+        "audio"
+    ].unsqueeze(
+        0
+    ).repeat(
+        count,
+        1,
+        1
+    ).to(
+        device
+    )
+
+    vision = item[
+        "vision"
+    ].unsqueeze(
+        0
+    ).repeat(
+        count,
+        1,
+        1
+    ).to(
+        device
+    )
+
+    audio_length = item[
+        "audio_length"
+    ].reshape(
+        1
+    ).repeat(
+        count
+    ).to(
+        device
+    )
+
+    vision_length = item[
+        "vision_length"
+    ].reshape(
+        1
+    ).repeat(
+        count
+    ).to(
+        device
+    )
+
+    with torch.no_grad():
+        prediction = model(
+            variants.to(
+                device
+            ),
+            audio,
+            vision,
+            audio_length,
+            vision_length
+        )
+
+    return prediction.detach().cpu()
+
+
+def reliability_from_effects(
+    effects
+):
+    effects = np.asarray(
+        effects,
+        dtype=float
+    )
+
+    active = np.abs(
+        effects
+    ) >= 0.01
+
+    coverage = float(
+        np.mean(
+            active
+        )
+    )
+
+    if not np.any(
+        active
+    ):
+        return 0.0
+
+    active_effects = effects[
+        active
+    ]
+
+    signs = np.sign(
+        active_effects
+    )
+
+    sign_agreement = float(
+        abs(
+            signs.mean()
+        )
+    )
+
+    center = float(
+        np.median(
+            effects
+        )
+    )
+
+    magnitude = float(
+        np.median(
+            np.abs(
+                effects
+            )
+        )
+    )
+
+    dispersion = float(
+        np.median(
+            np.abs(
+                effects
+                - center
+            )
+        )
+    )
+
+    stability = math.exp(
+        -dispersion
+        / (
+            magnitude
+            + 0.05
+        )
+    )
+
+    reliability = (
+        coverage
+        * sign_agreement
+        * stability
+    )
+
+    return float(
+        np.clip(
+            reliability,
+            0.0,
+            1.0
+        )
+    )
+
+
+def process_split(
+    split,
+    cached_samples,
+    model,
+    tokenizer,
+    device
+):
+    dataset = MMSAPickleDataset(
+        DATA_PATH,
+        split
+    )
+
+    output = []
+
+    robust_abs_values = []
+    reliability_values = []
+
+    for index, cached in enumerate(
+        cached_samples
+    ):
+        item = dataset[
+            index
+        ]
+
+        nodes = cached[
+            "metadata"
+        ]
+
+        stored = item[
+            "text_bert"
+        ].long()
+
+        variants = []
+
+        for node in nodes:
+            token_indices = node[
+                "token_indices"
+            ]
+
+            unk = stored.clone()
+
+            unk[
+                0,
+                token_indices
+            ] = int(
+                tokenizer.unk_token_id
+            )
+
+            drop = stored.clone()
+
+            drop[
+                0,
+                token_indices
+            ] = int(
+                tokenizer.pad_token_id
+            )
+
+            drop[
+                1,
+                token_indices
+            ] = 0
+
+            variants.append(
+                unk
+            )
+
+            variants.append(
+                drop
+            )
+
+        if variants:
+            variants = torch.stack(
+                variants
+            )
+
+            predictions = predict_variants(
+                model,
+                item,
+                variants,
+                device
+            )
+        else:
+            predictions = torch.empty(
+                0
+            )
+
+        metadata = []
+        scalar_features = []
+
+        for node_index, node in enumerate(
+            nodes
+        ):
+            base_prediction = float(
+                node[
+                    "base_prediction"
+                ]
+            )
+
+            mask_prediction = float(
+                node[
+                    "masked_prediction"
+                ]
+            )
+
+            unk_prediction = float(
+                predictions[
+                    node_index * 2
+                ]
+            )
+
+            drop_prediction = float(
+                predictions[
+                    node_index * 2 + 1
+                ]
+            )
+
+            mask_effect = (
+                base_prediction
+                - mask_prediction
+            )
+
+            unk_effect = (
+                base_prediction
+                - unk_prediction
+            )
+
+            drop_effect = (
+                base_prediction
+                - drop_prediction
+            )
+
+            effects = np.asarray(
+                [
+                    mask_effect,
+                    unk_effect,
+                    drop_effect
+                ],
+                dtype=float
+            )
+
+            robust_effect = float(
+                np.median(
+                    effects
+                )
+            )
+
+            robust_absolute_effect = float(
+                np.median(
+                    np.abs(
+                        effects
+                    )
+                )
+            )
+
+            reliability = (
+                reliability_from_effects(
+                    effects
+                )
+            )
+
+            robust_abs_values.append(
+                robust_absolute_effect
+            )
+
+            reliability_values.append(
+                reliability
+            )
+
+            new_node = dict(
+                node
+            )
+
+            new_node[
+                "mask_effect"
+            ] = float(
+                mask_effect
+            )
+
+            new_node[
+                "unk_effect"
+            ] = float(
+                unk_effect
+            )
+
+            new_node[
+                "drop_effect"
+            ] = float(
+                drop_effect
+            )
+
+            new_node[
+                "robust_effect"
+            ] = robust_effect
+
+            new_node[
+                "robust_absolute_effect"
+            ] = robust_absolute_effect
+
+            new_node[
+                "perturbation_reliability"
+            ] = reliability
+
+            metadata.append(
+                new_node
+            )
+
+            old_scalar = cached[
+                "scalar_features"
+            ][
+                node_index
+            ].float()
+
+            support_norm = float(
+                old_scalar[
+                    2
+                ]
+            )
+
+            seen_train = float(
+                old_scalar[
+                    3
+                ]
+            )
+
+            scalar_features.append(
+                [
+                    float(
+                        mask_effect
+                    ),
+                    float(
+                        unk_effect
+                    ),
+                    float(
+                        drop_effect
+                    ),
+                    robust_effect,
+                    robust_absolute_effect,
+                    reliability,
+                    support_norm,
+                    seen_train
+                ]
+            )
+
+        if scalar_features:
+            scalar_tensor = torch.tensor(
+                scalar_features,
+                dtype=torch.float32
+            )
+        else:
+            scalar_tensor = torch.empty(
+                0,
+                8,
+                dtype=torch.float32
+            )
+
+        output.append(
+            {
+                "id": cached[
+                    "id"
+                ],
+                "target_embedding": cached[
+                    "target_embedding"
+                ],
+                "span_embeddings": cached[
+                    "span_embeddings"
+                ],
+                "scalar_features": scalar_tensor,
+                "type_ids": cached[
+                    "type_ids"
+                ],
+                "metadata": metadata
+            }
+        )
+
+    robust_abs_values = np.asarray(
+        robust_abs_values,
+        dtype=float
+    )
+
+    reliability_values = np.asarray(
+        reliability_values,
+        dtype=float
+    )
+
+    return (
+        output,
+        robust_abs_values,
+        reliability_values
+    )
+
+
+def add_qvr(
+    samples,
+    tau
+):
+    q_values = []
+    v_values = []
+    r_values = []
+
+    for sample in samples:
+        scalars = sample[
+            "scalar_features"
+        ]
+
+        if scalars.shape[
+            0
+        ] == 0:
+            sample[
+                "q"
+            ] = torch.empty(
+                0,
+                dtype=torch.float32
+            )
+
+            sample[
+                "v"
+            ] = torch.empty(
+                0,
+                dtype=torch.float32
+            )
+
+            sample[
+                "r"
+            ] = torch.empty(
+                0,
+                dtype=torch.float32
+            )
+
+            continue
+
+        robust_effect = scalars[
+            :,
+            3
+        ]
+
+        robust_abs = scalars[
+            :,
+            4
+        ]
+
+        reliability = scalars[
+            :,
+            5
+        ]
+
+        q = (
+            1.0
+            - torch.exp(
+                -robust_abs
+                / tau
+            )
+        )
+
+        v = torch.tanh(
+            robust_effect
+            / tau
+        )
+
+        r = reliability.clamp(
+            0.0,
+            1.0
+        )
+
+        sample[
+            "q"
+        ] = q
+
+        sample[
+            "v"
+        ] = v
+
+        sample[
+            "r"
+        ] = r
+
+        for index, node in enumerate(
+            sample[
+                "metadata"
+            ]
+        ):
+            node[
+                "relevance_q"
+            ] = float(
+                q[
+                    index
+                ]
+            )
+
+            node[
+                "valence_v"
+            ] = float(
+                v[
+                    index
+                ]
+            )
+
+            node[
+                "reliability_r"
+            ] = float(
+                r[
+                    index
+                ]
+            )
+
+            node[
+                "evidence_strength"
+            ] = float(
+                q[
+                    index
+                ]
+                * r[
+                    index
+                ]
+            )
+
+            node[
+                "signed_contribution"
+            ] = float(
+                q[
+                    index
+                ]
+                * r[
+                    index
+                ]
+                * v[
+                    index
+                ]
+            )
+
+        q_values.extend(
+            q.tolist()
+        )
+
+        v_values.extend(
+            v.tolist()
+        )
+
+        r_values.extend(
+            r.tolist()
+        )
+
+    return {
+        "mean_q": float(
+            np.mean(
+                q_values
+            )
+            if q_values
+            else 0.0
+        ),
+        "mean_abs_v": float(
+            np.mean(
+                np.abs(
+                    v_values
+                )
+            )
+            if v_values
+            else 0.0
+        ),
+        "mean_r": float(
+            np.mean(
+                r_values
+            )
+            if r_values
+            else 0.0
+        ),
+        "median_r": float(
+            np.median(
+                r_values
+            )
+            if r_values
+            else 0.0
+        ),
+        "fraction_r_ge_050": float(
+            np.mean(
+                np.asarray(
+                    r_values
+                )
+                >= 0.50
+            )
+            if r_values
+            else 0.0
+        ),
+        "fraction_r_ge_075": float(
+            np.mean(
+                np.asarray(
+                    r_values
+                )
+                >= 0.75
+            )
+            if r_values
+            else 0.0
+        )
+    }
+
+
+def make_stats(
+    robust_abs,
+    reliability,
+    qvr
+):
+    return {
+        "nodes": int(
+            len(
+                robust_abs
+            )
+        ),
+        "mean_robust_absolute_effect": float(
+            robust_abs.mean()
+            if len(
+                robust_abs
+            )
+            else 0.0
+        ),
+        "median_robust_absolute_effect": float(
+            np.median(
+                robust_abs
+            )
+            if len(
+                robust_abs
+            )
+            else 0.0
+        ),
+        "mean_perturbation_reliability": float(
+            reliability.mean()
+            if len(
+                reliability
+            )
+            else 0.0
+        ),
+        "median_perturbation_reliability": float(
+            np.median(
+                reliability
+            )
+            if len(
+                reliability
+            )
+            else 0.0
+        ),
+        **qvr
+    }
+
+
+def collect_examples(
+    samples,
+    reverse
+):
+    rows = []
+
+    for sample in samples:
+        for node in sample[
+            "metadata"
+        ]:
+            rows.append(
+                {
+                    "id": sample[
+                        "id"
+                    ],
+                    **node
+                }
+            )
+
+    rows = sorted(
+        rows,
+        key=lambda x: x[
+            "reliability_r"
+        ],
+        reverse=reverse
+    )
+
+    return rows[
+        :15
+    ]
+
+
+device = torch.device(
+    "cuda:0"
+    if torch.cuda.is_available()
+    else "cpu"
+)
+
+
+cache = torch.load(
+    INPUT_PATH,
+    map_location="cpu",
+    weights_only=False
+)
+
+
+train_dataset = MMSAPickleDataset(
+    DATA_PATH,
+    "train"
+)
+
+
+model = load_b0(
+    train_dataset,
+    device
+)
+
+
+from transformers import AutoTokenizer
+
+
+tokenizer = AutoTokenizer.from_pretrained(
+    BERT_PATH,
+    local_files_only=True,
+    use_fast=True
+)
+
+
+processed = {}
+raw_statistics = {}
+
+
+for split in [
+    "train",
+    "valid",
+    "test"
+]:
+    (
+        processed[
+            split
+        ],
+        robust_abs,
+        reliability
+    ) = process_split(
+        split,
+        cache[
+            "splits"
+        ][
+            split
+        ],
+        model,
+        tokenizer,
+        device
+    )
+
+    raw_statistics[
+        split
+    ] = {
+        "robust_abs": robust_abs,
+        "reliability": reliability
+    }
+
+
+train_abs = raw_statistics[
+    "train"
+][
+    "robust_abs"
+]
+
+
+tau = float(
+    np.median(
+        train_abs
+    )
+)
+
+
+tau = max(
+    tau,
+    0.05
+)
+
+
+stats = {}
+
+
+for split in [
+    "train",
+    "valid",
+    "test"
+]:
+    qvr = add_qvr(
+        processed[
+            split
+        ],
+        tau
+    )
+
+    stats[
+        split
+    ] = make_stats(
+        raw_statistics[
+            split
+        ][
+            "robust_abs"
+        ],
+        raw_statistics[
+            split
+        ][
+            "reliability"
+        ],
+        qvr
+    )
+
+
+OUTPUT_PATH.parent.mkdir(
+    parents=True,
+    exist_ok=True
+)
+
+
+torch.save(
+    {
+        "protocol": (
+            "three_perturbation_consensus_evidence"
+        ),
+        "perturbations": [
+            "mask",
+            "unk",
+            "attention_drop"
+        ],
+        "tau_source": (
+            "train_median_robust_absolute_effect"
+        ),
+        "tau": tau,
+        "q_definition": (
+            "1-exp(-robust_abs/tau)"
+        ),
+        "v_definition": (
+            "tanh(robust_effect/tau)"
+        ),
+        "r_definition": (
+            "perturbation_sign_magnitude_stability"
+        ),
+        "scalar_feature_order": [
+            "mask_effect",
+            "unk_effect",
+            "drop_effect",
+            "robust_effect",
+            "robust_absolute_effect",
+            "perturbation_reliability",
+            "train_support_norm",
+            "seen_in_train"
+        ],
+        "splits": processed
+    },
+    OUTPUT_PATH
+)
+
+
+high_reliability = collect_examples(
+    processed[
+        "train"
+    ],
+    True
+)
+
+
+low_reliability = collect_examples(
+    processed[
+        "train"
+    ],
+    False
+)
+
+
+audit = {
+    "tau": tau,
+    "stats": stats,
+    "high_reliability_examples": (
+        high_reliability
+    ),
+    "low_reliability_examples": (
+        low_reliability
+    )
+}
+
+
+with AUDIT_PATH.open(
+    "w"
+) as f:
+    json.dump(
+        audit,
+        f,
+        indent=2
+    )
+
+
+print(
+    "TRAIN-ONLY TAU:",
+    f"{tau:.6f}"
+)
+
+
+print()
+
+
+print(
+    json.dumps(
+        stats,
+        indent=2
+    )
+)
+
+
+print()
+print(
+    "HIGH RELIABILITY"
+)
+
+
+for node in high_reliability[
+    :10
+]:
+    print(
+        node[
+            "id"
+        ],
+        "|",
+        node[
+            "surface"
+        ],
+        "->",
+        node[
+            "canonical"
+        ],
+        "| mask=",
+        f"{node['mask_effect']:.3f}",
+        "unk=",
+        f"{node['unk_effect']:.3f}",
+        "drop=",
+        f"{node['drop_effect']:.3f}",
+        "| q=",
+        f"{node['relevance_q']:.3f}",
+        "v=",
+        f"{node['valence_v']:.3f}",
+        "r=",
+        f"{node['reliability_r']:.3f}"
+    )
+
+
+print()
+print(
+    "LOW RELIABILITY"
+)
+
+
+for node in low_reliability[
+    :10
+]:
+    print(
+        node[
+            "id"
+        ],
+        "|",
+        node[
+            "surface"
+        ],
+        "->",
+        node[
+            "canonical"
+        ],
+        "| mask=",
+        f"{node['mask_effect']:.3f}",
+        "unk=",
+        f"{node['unk_effect']:.3f}",
+        "drop=",
+        f"{node['drop_effect']:.3f}",
+        "| q=",
+        f"{node['relevance_q']:.3f}",
+        "v=",
+        f"{node['valence_v']:.3f}",
+        "r=",
+        f"{node['reliability_r']:.3f}"
+    )
+
+
+print()
+print(
+    "OUTPUT:",
+    OUTPUT_PATH
+)
+
+print(
+    "AUDIT:",
+    AUDIT_PATH
+)
+
+===== build_av_evidence_cache.py =====
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+from torch.nn.utils.rnn import pad_sequence
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from data.loaders.mmsa_pickle import MMSAPickleDataset
+from models.bert_tav_regression import BertTAVRegression
+
+
+DATA_PATH = "/home/insuper/CSER_DATA/processed/MOSI/unaligned_50.pkl"
+BERT_PATH = "/home/insuper/CSER_DATA/pretrained/bert-base-uncased"
+B0_PATH = "outputs/baseline_bert/mosi/seed_42/checkpoint.pt"
+
+OUT_PATH = Path(
+    "data/evidence/mosi_av_evidence.pt"
+)
+
+AUDIT_PATH = Path(
+    "data/evidence/mosi_av_evidence_audit.json"
+)
+
+NUM_SEGMENTS = 4
+
+
+def load_b0(dataset, device):
+    model = BertTAVRegression(
+        bert_path=BERT_PATH,
+        audio_dim=dataset.audio.shape[-1],
+        vision_dim=dataset.vision.shape[-1],
+        dropout=0.3
+    ).to(device)
+
+    checkpoint = torch.load(
+        B0_PATH,
+        map_location=device,
+        weights_only=False
+    )
+
+    model.load_state_dict(
+        checkpoint["model"]
+    )
+
+    model.eval()
+
+    return model
+
+
+def encode_text(model, text_bert, device):
+    x = text_bert.unsqueeze(0).to(device)
+
+    input_ids = x[:, 0, :].long()
+    attention_mask = x[:, 1, :].long()
+    token_type_ids = x[:, 2, :].long()
+
+    with torch.no_grad():
+        output = model.bert(
+            input_ids=input_ids,
+            attention_mask=attention_mask,
+            token_type_ids=token_type_ids
+        )
+
+        ht = model.text_proj(
+            output.last_hidden_state[:, 0, :]
+        )
+
+        text_score = model.text_head(
+            ht
+        ).squeeze(-1)
+
+    return ht, text_score
+
+
+def encode_audio(model, audio, lengths, device):
+    with torch.no_grad():
+        return model.audio_encoder(
+            audio.to(device),
+            lengths.to(device)
+        )
+
+
+def encode_vision(model, vision, lengths, device):
+    with torch.no_grad():
+        return model.vision_encoder(
+            vision.to(device),
+            lengths.to(device)
+        )
+
+
+def predict_latent(
+    model,
+    ht,
+    text_score,
+    ha,
+    hv
+):
+    n = ha.shape[0]
+
+    ht_batch = ht.expand(
+        n,
+        -1
+    )
+
+    text_batch = text_score.expand(
+        n
+    )
+
+    with torch.no_grad():
+        delta = model.fusion(
+            torch.cat(
+                [
+                    ht_batch,
+                    ha,
+                    hv
+                ],
+                dim=-1
+            )
+        ).squeeze(-1)
+
+        prediction = (
+            text_batch
+            + model.delta_scale
+            * delta
+        )
+
+    return prediction
+
+
+def make_segments(length, k):
+    boundaries = np.linspace(
+        0,
+        length,
+        k + 1
+    ).astype(int)
+
+    segments = []
+
+    for index in range(k):
+        start = int(
+            boundaries[index]
+        )
+
+        end = int(
+            boundaries[index + 1]
+        )
+
+        if end <= start:
+            continue
+
+        segments.append(
+            (
+                index,
+                start,
+                end
+            )
+        )
+
+    return segments
+
+
+def neighbor_replacement(
+    x,
+    length,
+    start,
+    end
+):
+    segment_length = (
+        end - start
+    )
+
+    neighbors = []
+
+    left_start = max(
+        0,
+        start - segment_length
+    )
+
+    if start > left_start:
+        neighbors.append(
+            x[
+                left_start:start
+            ]
+        )
+
+    right_end = min(
+        length,
+        end + segment_length
+    )
+
+    if right_end > end:
+        neighbors.append(
+            x[
+                end:right_end
+            ]
+        )
+
+    if neighbors:
+        source = torch.cat(
+            neighbors,
+            dim=0
+        )
+    else:
+        source = x[
+            :length
+        ]
+
+    return source.mean(
+        dim=0
+    )
+
+
+def make_perturbations(
+    x,
+    length,
+    segments
+):
+    variants = []
+    mapping = []
+
+    global_mean = x[
+        :length
+    ].mean(
+        dim=0
+    )
+
+    for segment_index, start, end in segments:
+        zero = x.clone()
+
+        zero[
+            start:end
+        ] = 0.0
+
+        variants.append(
+            zero
+        )
+
+        mapping.append(
+            (
+                segment_index,
+                "zero"
+            )
+        )
+
+        mean = x.clone()
+
+        mean[
+            start:end
+        ] = global_mean
+
+        variants.append(
+            mean
+        )
+
+        mapping.append(
+            (
+                segment_index,
+                "mean"
+            )
+        )
+
+        neighbor_value = (
+            neighbor_replacement(
+                x,
+                length,
+                start,
+                end
+            )
+        )
+
+        neighbor = x.clone()
+
+        neighbor[
+            start:end
+        ] = neighbor_value
+
+        variants.append(
+            neighbor
+        )
+
+        mapping.append(
+            (
+                segment_index,
+                "neighbor"
+            )
+        )
+
+    return (
+        torch.stack(
+            variants
+        ),
+        mapping
+    )
+
+
+def encode_segments(
+    encoder,
+    x,
+    segments,
+    device
+):
+    pieces = []
+
+    lengths = []
+
+    for _, start, end in segments:
+        piece = x[
+            start:end
+        ]
+
+        pieces.append(
+            piece
+        )
+
+        lengths.append(
+            end - start
+        )
+
+    padded = pad_sequence(
+        pieces,
+        batch_first=True
+    )
+
+    length_tensor = torch.tensor(
+        lengths,
+        dtype=torch.long
+    )
+
+    with torch.no_grad():
+        encoded = encoder(
+            padded.to(device),
+            length_tensor.to(device)
+        )
+
+    return encoded.detach().cpu()
+
+
+def reliability(effects):
+    x = np.asarray(
+        effects,
+        dtype=float
+    )
+
+    active = np.abs(
+        x
+    ) >= 0.005
+
+    coverage = float(
+        np.mean(
+            active
+        )
+    )
+
+    if not np.any(
+        active
+    ):
+        return 0.0
+
+    active_values = x[
+        active
+    ]
+
+    signs = np.sign(
+        active_values
+    )
+
+    sign_agreement = float(
+        abs(
+            signs.mean()
+        )
+    )
+
+    center = float(
+        np.median(
+            x
+        )
+    )
+
+    magnitude = float(
+        np.median(
+            np.abs(
+                x
+            )
+        )
+    )
+
+    dispersion = float(
+        np.median(
+            np.abs(
+                x - center
+            )
+        )
+    )
+
+    stability = math.exp(
+        -dispersion
+        / (
+            magnitude
+            + 0.02
+        )
+    )
+
+    score = (
+        coverage
+        * sign_agreement
+        * stability
+    )
+
+    return float(
+        np.clip(
+            score,
+            0.0,
+            1.0
+        )
+    )
+
+
+def build_nodes(
+    modality,
+    segments,
+    embeddings,
+    effects
+):
+    nodes = []
+
+    for position, (
+        segment_index,
+        start,
+        end
+    ) in enumerate(
+        segments
+    ):
+        values = effects[
+            segment_index
+        ]
+
+        perturbation_effects = [
+            values[
+                "zero"
+            ],
+            values[
+                "mean"
+            ],
+            values[
+                "neighbor"
+            ]
+        ]
+
+        robust_effect = float(
+            np.median(
+                perturbation_effects
+            )
+        )
+
+        robust_abs = float(
+            np.median(
+                np.abs(
+                    perturbation_effects
+                )
+            )
+        )
+
+        r = reliability(
+            perturbation_effects
+        )
+
+        nodes.append(
+            {
+                "modality": modality,
+                "segment_index": int(
+                    segment_index
+                ),
+                "start": int(
+                    start
+                ),
+                "end": int(
+                    end
+                ),
+                "zero_effect": float(
+                    values[
+                        "zero"
+                    ]
+                ),
+                "mean_effect": float(
+                    values[
+                        "mean"
+                    ]
+                ),
+                "neighbor_effect": float(
+                    values[
+                        "neighbor"
+                    ]
+                ),
+                "robust_effect": (
+                    robust_effect
+                ),
+                "robust_absolute_effect": (
+                    robust_abs
+                ),
+                "reliability": r,
+                "embedding": embeddings[
+                    position
+                ].to(
+                    torch.float16
+                )
+            }
+        )
+
+    return nodes
+
+
+def process_split(
+    split,
+    model,
+    device
+):
+    dataset = MMSAPickleDataset(
+        DATA_PATH,
+        split
+    )
+
+    samples = []
+
+    for index in range(
+        len(
+            dataset
+        )
+    ):
+        item = dataset[
+            index
+        ]
+
+        audio = item[
+            "audio"
+        ].float()
+
+        vision = item[
+            "vision"
+        ].float()
+
+        audio_length = int(
+            item[
+                "audio_length"
+            ]
+        )
+
+        vision_length = int(
+            item[
+                "vision_length"
+            ]
+        )
+
+        ht, text_score = encode_text(
+            model,
+            item[
+                "text_bert"
+            ],
+            device
+        )
+
+        ha = encode_audio(
+            model,
+            audio.unsqueeze(
+                0
+            ),
+            torch.tensor(
+                [
+                    audio_length
+                ]
+            ),
+            device
+        )
+
+        hv = encode_vision(
+            model,
+            vision.unsqueeze(
+                0
+            ),
+            torch.tensor(
+                [
+                    vision_length
+                ]
+            ),
+            device
+        )
+
+        base_prediction = float(
+            predict_latent(
+                model,
+                ht,
+                text_score,
+                ha,
+                hv
+            )[0].cpu()
+        )
+
+        audio_segments = make_segments(
+            audio_length,
+            NUM_SEGMENTS
+        )
+
+        vision_segments = make_segments(
+            vision_length,
+            NUM_SEGMENTS
+        )
+
+        audio_variants, audio_mapping = (
+            make_perturbations(
+                audio,
+                audio_length,
+                audio_segments
+            )
+        )
+
+        vision_variants, vision_mapping = (
+            make_perturbations(
+                vision,
+                vision_length,
+                vision_segments
+            )
+        )
+
+        audio_lengths = torch.full(
+            (
+                audio_variants.shape[0],
+            ),
+            audio_length,
+            dtype=torch.long
+        )
+
+        vision_lengths = torch.full(
+            (
+                vision_variants.shape[0],
+            ),
+            vision_length,
+            dtype=torch.long
+        )
+
+        audio_latents = encode_audio(
+            model,
+            audio_variants,
+            audio_lengths,
+            device
+        )
+
+        vision_latents = encode_vision(
+            model,
+            vision_variants,
+            vision_lengths,
+            device
+        )
+
+        hv_audio = hv.expand(
+            audio_latents.shape[0],
+            -1
+        )
+
+        ha_vision = ha.expand(
+            vision_latents.shape[0],
+            -1
+        )
+
+        audio_predictions = predict_latent(
+            model,
+            ht,
+            text_score,
+            audio_latents,
+            hv_audio
+        ).cpu()
+
+        vision_predictions = predict_latent(
+            model,
+            ht,
+            text_score,
+            ha_vision,
+            vision_latents
+        ).cpu()
+
+        audio_effects = {
+            segment_index: {}
+            for segment_index, _, _
+            in audio_segments
+        }
+
+        for prediction, mapping in zip(
+            audio_predictions,
+            audio_mapping
+        ):
+            segment_index, name = mapping
+
+            audio_effects[
+                segment_index
+            ][
+                name
+            ] = (
+                base_prediction
+                - float(
+                    prediction
+                )
+            )
+
+        vision_effects = {
+            segment_index: {}
+            for segment_index, _, _
+            in vision_segments
+        }
+
+        for prediction, mapping in zip(
+            vision_predictions,
+            vision_mapping
+        ):
+            segment_index, name = mapping
+
+            vision_effects[
+                segment_index
+            ][
+                name
+            ] = (
+                base_prediction
+                - float(
+                    prediction
+                )
+            )
+
+        audio_embeddings = encode_segments(
+            model.audio_encoder,
+            audio,
+            audio_segments,
+            device
+        )
+
+        vision_embeddings = encode_segments(
+            model.vision_encoder,
+            vision,
+            vision_segments,
+            device
+        )
+
+        audio_nodes = build_nodes(
+            "audio",
+            audio_segments,
+            audio_embeddings,
+            audio_effects
+        )
+
+        vision_nodes = build_nodes(
+            "vision",
+            vision_segments,
+            vision_embeddings,
+            vision_effects
+        )
+
+        for node in audio_nodes:
+            node[
+                "start_fraction"
+            ] = (
+                node[
+                    "start"
+                ]
+                / audio_length
+            )
+
+            node[
+                "end_fraction"
+            ] = (
+                node[
+                    "end"
+                ]
+                / audio_length
+            )
+
+        for node in vision_nodes:
+            node[
+                "start_fraction"
+            ] = (
+                node[
+                    "start"
+                ]
+                / vision_length
+            )
+
+            node[
+                "end_fraction"
+            ] = (
+                node[
+                    "end"
+                ]
+                / vision_length
+            )
+
+        samples.append(
+            {
+                "id": item[
+                    "id"
+                ],
+                "base_prediction": (
+                    base_prediction
+                ),
+                "audio_nodes": (
+                    audio_nodes
+                ),
+                "vision_nodes": (
+                    vision_nodes
+                )
+            }
+        )
+
+    return samples
+
+
+def collect_modality(
+    samples,
+    modality
+):
+    key = (
+        modality
+        + "_nodes"
+    )
+
+    return [
+        node
+        for sample in samples
+        for node in sample[
+            key
+        ]
+    ]
+
+
+def train_tau(
+    samples,
+    modality
+):
+    nodes = collect_modality(
+        samples,
+        modality
+    )
+
+    values = np.asarray(
+        [
+            node[
+                "robust_absolute_effect"
+            ]
+            for node in nodes
+        ],
+        dtype=float
+    )
+
+    tau = float(
+        np.median(
+            values
+        )
+    )
+
+    return max(
+        tau,
+        0.005
+    )
+
+
+def add_qvr(
+    samples,
+    modality,
+    tau
+):
+    key = (
+        modality
+        + "_nodes"
+    )
+
+    for sample in samples:
+        for node in sample[
+            key
+        ]:
+            robust_abs = node[
+                "robust_absolute_effect"
+            ]
+
+            robust_effect = node[
+                "robust_effect"
+            ]
+
+            q = (
+                1.0
+                - math.exp(
+                    -robust_abs
+                    / tau
+                )
+            )
+
+            v = math.tanh(
+                robust_effect
+                / tau
+            )
+
+            r = node[
+                "reliability"
+            ]
+
+            node[
+                "q"
+            ] = float(
+                q
+            )
+
+            node[
+                "v"
+            ] = float(
+                v
+            )
+
+            node[
+                "r"
+            ] = float(
+                r
+            )
+
+            node[
+                "evidence_strength"
+            ] = float(
+                q * r
+            )
+
+            node[
+                "signed_contribution"
+            ] = float(
+                q
+                * r
+                * v
+            )
+
+
+def modality_stats(
+    samples,
+    modality
+):
+    nodes = collect_modality(
+        samples,
+        modality
+    )
+
+    robust_abs = np.asarray(
+        [
+            node[
+                "robust_absolute_effect"
+            ]
+            for node in nodes
+        ],
+        dtype=float
+    )
+
+    reliability_values = np.asarray(
+        [
+            node[
+                "r"
+            ]
+            for node in nodes
+        ],
+        dtype=float
+    )
+
+    q_values = np.asarray(
+        [
+            node[
+                "q"
+            ]
+            for node in nodes
+        ],
+        dtype=float
+    )
+
+    v_values = np.asarray(
+        [
+            node[
+                "v"
+            ]
+            for node in nodes
+        ],
+        dtype=float
+    )
+
+    return {
+        "nodes": int(
+            len(
+                nodes
+            )
+        ),
+        "mean_robust_absolute_effect": float(
+            robust_abs.mean()
+        ),
+        "median_robust_absolute_effect": float(
+            np.median(
+                robust_abs
+            )
+        ),
+        "mean_r": float(
+            reliability_values.mean()
+        ),
+        "median_r": float(
+            np.median(
+                reliability_values
+            )
+        ),
+        "fraction_r_ge_050": float(
+            np.mean(
+                reliability_values
+                >= 0.50
+            )
+        ),
+        "fraction_r_ge_075": float(
+            np.mean(
+                reliability_values
+                >= 0.75
+            )
+        ),
+        "mean_q": float(
+            q_values.mean()
+        ),
+        "mean_abs_v": float(
+            np.abs(
+                v_values
+            ).mean()
+        )
+    }
+
+
+def serializable_node(node):
+    result = dict(
+        node
+    )
+
+    result.pop(
+        "embedding",
+        None
+    )
+
+    return result
+
+
+def strongest_examples(
+    samples,
+    modality,
+    n=10
+):
+    key = (
+        modality
+        + "_nodes"
+    )
+
+    rows = []
+
+    for sample in samples:
+        for node in sample[
+            key
+        ]:
+            rows.append(
+                {
+                    "id": sample[
+                        "id"
+                    ],
+                    **serializable_node(
+                        node
+                    )
+                }
+            )
+
+    rows = sorted(
+        rows,
+        key=lambda item: (
+            item[
+                "evidence_strength"
+            ]
+        ),
+        reverse=True
+    )
+
+    return rows[
+        :n
+    ]
+
+
+device = torch.device(
+    "cuda:0"
+    if torch.cuda.is_available()
+    else "cpu"
+)
+
+
+train_dataset = MMSAPickleDataset(
+    DATA_PATH,
+    "train"
+)
+
+
+model = load_b0(
+    train_dataset,
+    device
+)
+
+
+splits = {}
+
+
+for split in [
+    "train",
+    "valid",
+    "test"
+]:
+    print(
+        "PROCESSING:",
+        split
+    )
+
+    splits[
+        split
+    ] = process_split(
+        split,
+        model,
+        device
+    )
+
+
+audio_tau = train_tau(
+    splits[
+        "train"
+    ],
+    "audio"
+)
+
+
+vision_tau = train_tau(
+    splits[
+        "train"
+    ],
+    "vision"
+)
+
+
+for split in [
+    "train",
+    "valid",
+    "test"
+]:
+    add_qvr(
+        splits[
+            split
+        ],
+        "audio",
+        audio_tau
+    )
+
+    add_qvr(
+        splits[
+            split
+        ],
+        "vision",
+        vision_tau
+    )
+
+
+stats = {}
+
+
+for split in [
+    "train",
+    "valid",
+    "test"
+]:
+    stats[
+        split
+    ] = {
+        "audio": modality_stats(
+            splits[
+                split
+            ],
+            "audio"
+        ),
+        "vision": modality_stats(
+            splits[
+                split
+            ],
+            "vision"
+        )
+    }
+
+
+OUT_PATH.parent.mkdir(
+    parents=True,
+    exist_ok=True
+)
+
+
+torch.save(
+    {
+        "protocol": (
+            "four_quartile_av_segments_three_perturbation_consensus"
+        ),
+        "num_segments": NUM_SEGMENTS,
+        "perturbations": [
+            "zero",
+            "utterance_mean",
+            "neighbor_mean"
+        ],
+        "audio_tau": (
+            audio_tau
+        ),
+        "vision_tau": (
+            vision_tau
+        ),
+        "splits": splits
+    },
+    OUT_PATH
+)
+
+
+audit = {
+    "audio_tau": audio_tau,
+    "vision_tau": vision_tau,
+    "stats": stats,
+    "strongest_audio_examples": (
+        strongest_examples(
+            splits[
+                "train"
+            ],
+            "audio"
+        )
+    ),
+    "strongest_vision_examples": (
+        strongest_examples(
+            splits[
+                "train"
+            ],
+            "vision"
+        )
+    )
+}
+
+
+with AUDIT_PATH.open(
+    "w"
+) as f:
+    json.dump(
+        audit,
+        f,
+        indent=2
+    )
+
+
+print()
+print(
+    "TRAIN AUDIO TAU:",
+    f"{audio_tau:.6f}"
+)
+
+print(
+    "TRAIN VISION TAU:",
+    f"{vision_tau:.6f}"
+)
+
+print()
+
+print(
+    json.dumps(
+        stats,
+        indent=2
+    )
+)
+
+print()
+print(
+    "STRONGEST AUDIO"
+)
+
+for row in audit[
+    "strongest_audio_examples"
+]:
+    print(
+        row[
+            "id"
+        ],
+        "| segment=",
+        row[
+            "segment_index"
+        ],
+        "| effect=",
+        f"{row['robust_effect']:.4f}",
+        "| q=",
+        f"{row['q']:.3f}",
+        "v=",
+        f"{row['v']:.3f}",
+        "r=",
+        f"{row['r']:.3f}"
+    )
+
+print()
+print(
+    "STRONGEST VISION"
+)
+
+for row in audit[
+    "strongest_vision_examples"
+]:
+    print(
+        row[
+            "id"
+        ],
+        "| segment=",
+        row[
+            "segment_index"
+        ],
+        "| effect=",
+        f"{row['robust_effect']:.4f}",
+        "| q=",
+        f"{row['q']:.3f}",
+        "v=",
+        f"{row['v']:.3f}",
+        "r=",
+        f"{row['r']:.3f}"
+    )
+
+print()
+print(
+    "OUTPUT:",
+    OUT_PATH
+)
+
+print(
+    "AUDIT:",
+    AUDIT_PATH
+)
+
+===== train_cser_core.py =====
+import argparse
+import json
+import math
+import pickle
+import random
+import sys
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn as nn
+from torch.utils.data import Dataset, DataLoader
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from models.cser_core import CSERCore
+
+
+DATA_PATH = "/home/insuper/CSER_DATA/processed/MOSI/unaligned_50.pkl"
+
+TEXT_CACHE = (
+    "data/evidence/mosi_robust_evidence.pt"
+)
+
+AV_CACHE = (
+    "data/evidence/mosi_av_evidence.pt"
+)
+
+
+def seed_everything(seed):
+    random.seed(
+        seed
+    )
+
+    np.random.seed(
+        seed
+    )
+
+    torch.manual_seed(
+        seed
+    )
+
+    torch.cuda.manual_seed_all(
+        seed
+    )
+
+
+class CSEREvidenceDataset(Dataset):
+    def __init__(
+        self,
+        split
+    ):
+        super().__init__()
+
+        self.split = split
+
+        with open(
+            DATA_PATH,
+            "rb"
+        ) as f:
+            raw = pickle.load(
+                f
+            )[
+                split
+            ]
+
+        text_cache = torch.load(
+            TEXT_CACHE,
+            map_location="cpu",
+            weights_only=False
+        )[
+            "splits"
+        ][
+            split
+        ]
+
+        av_cache = torch.load(
+            AV_CACHE,
+            map_location="cpu",
+            weights_only=False
+        )[
+            "splits"
+        ][
+            split
+        ]
+
+        if not (
+            len(
+                raw[
+                    "id"
+                ]
+            )
+            == len(
+                text_cache
+            )
+            == len(
+                av_cache
+            )
+        ):
+            raise RuntimeError(
+                "Split length mismatch"
+            )
+
+        self.labels = np.asarray(
+            raw[
+                "regression_labels"
+            ]
+        ).reshape(
+            -1
+        ).astype(
+            np.float32
+        )
+
+        self.text = text_cache
+        self.av = av_cache
+
+        for index in range(
+            len(
+                self.labels
+            )
+        ):
+            text_id = str(
+                self.text[
+                    index
+                ][
+                    "id"
+                ]
+            )
+
+            av_id = str(
+                self.av[
+                    index
+                ][
+                    "id"
+                ]
+            )
+
+            raw_id = str(
+                raw[
+                    "id"
+                ][
+                    index
+                ]
+            )
+
+            if not (
+                text_id
+                == av_id
+                == raw_id
+            ):
+                raise RuntimeError(
+                    f"ID mismatch at {split} {index}: "
+                    f"{raw_id} {text_id} {av_id}"
+                )
+
+        self.text_dim = int(
+            self.text[
+                0
+            ][
+                "target_embedding"
+            ].shape[
+                -1
+            ]
+        )
+
+        self.audio_dim = None
+        self.vision_dim = None
+
+        for sample in self.av:
+            if (
+                self.audio_dim is None
+                and sample[
+                    "audio_nodes"
+                ]
+            ):
+                self.audio_dim = int(
+                    sample[
+                        "audio_nodes"
+                    ][0][
+                        "embedding"
+                    ].shape[
+                        -1
+                    ]
+                )
+
+            if (
+                self.vision_dim is None
+                and sample[
+                    "vision_nodes"
+                ]
+            ):
+                self.vision_dim = int(
+                    sample[
+                        "vision_nodes"
+                    ][0][
+                        "embedding"
+                    ].shape[
+                        -1
+                    ]
+                )
+
+            if (
+                self.audio_dim
+                is not None
+                and self.vision_dim
+                is not None
+            ):
+                break
+
+        if (
+            self.audio_dim is None
+            or self.vision_dim is None
+        ):
+            raise RuntimeError(
+                "Unable to infer A/V dimensions"
+            )
+
+    def __len__(self):
+        return len(
+            self.labels
+        )
+
+    def __getitem__(
+        self,
+        index
+    ):
+        text = self.text[
+            index
+        ]
+
+        av = self.av[
+            index
+        ]
+
+        q = text[
+            "q"
+        ].float()
+
+        v = text[
+            "v"
+        ].float()
+
+        r = text[
+            "r"
+        ].float()
+
+        if q.numel() > 0:
+            qvr = torch.stack(
+                [
+                    q,
+                    v,
+                    r
+                ],
+                dim=-1
+            )
+        else:
+            qvr = torch.empty(
+                0,
+                3,
+                dtype=torch.float32
+            )
+
+        audio_embeddings = []
+
+        audio_positions = []
+
+        for node in av[
+            "audio_nodes"
+        ]:
+            audio_embeddings.append(
+                node[
+                    "embedding"
+                ].float()
+            )
+
+            audio_positions.append(
+                [
+                    float(
+                        node[
+                            "start_fraction"
+                        ]
+                    ),
+                    float(
+                        node[
+                            "end_fraction"
+                        ]
+                    )
+                ]
+            )
+
+        vision_embeddings = []
+
+        vision_positions = []
+
+        for node in av[
+            "vision_nodes"
+        ]:
+            vision_embeddings.append(
+                node[
+                    "embedding"
+                ].float()
+            )
+
+            vision_positions.append(
+                [
+                    float(
+                        node[
+                            "start_fraction"
+                        ]
+                    ),
+                    float(
+                        node[
+                            "end_fraction"
+                        ]
+                    )
+                ]
+            )
+
+        return {
+            "id": text[
+                "id"
+            ],
+            "label": torch.tensor(
+                self.labels[
+                    index
+                ],
+                dtype=torch.float32
+            ),
+            "base_prediction": torch.tensor(
+                float(
+                    av[
+                        "base_prediction"
+                    ]
+                ),
+                dtype=torch.float32
+            ),
+            "target_embedding": text[
+                "target_embedding"
+            ].float(),
+            "text_embeddings": text[
+                "span_embeddings"
+            ].float(),
+            "text_qvr": qvr,
+            "text_type_ids": text[
+                "type_ids"
+            ].long(),
+            "audio_embeddings": (
+                torch.stack(
+                    audio_embeddings
+                )
+                if audio_embeddings
+                else torch.empty(
+                    0,
+                    self.audio_dim
+                )
+            ),
+            "audio_positions": (
+                torch.tensor(
+                    audio_positions,
+                    dtype=torch.float32
+                )
+                if audio_positions
+                else torch.empty(
+                    0,
+                    2,
+                    dtype=torch.float32
+                )
+            ),
+            "vision_embeddings": (
+                torch.stack(
+                    vision_embeddings
+                )
+                if vision_embeddings
+                else torch.empty(
+                    0,
+                    self.vision_dim
+                )
+            ),
+            "vision_positions": (
+                torch.tensor(
+                    vision_positions,
+                    dtype=torch.float32
+                )
+                if vision_positions
+                else torch.empty(
+                    0,
+                    2,
+                    dtype=torch.float32
+                )
+            )
+        }
+
+
+def pad_tensor_list(
+    tensors,
+    feature_dim,
+    dtype
+):
+    batch_size = len(
+        tensors
+    )
+
+    max_nodes = max(
+        [
+            tensor.shape[0]
+            for tensor in tensors
+        ]
+        + [
+            1
+        ]
+    )
+
+    output = torch.zeros(
+        batch_size,
+        max_nodes,
+        feature_dim,
+        dtype=dtype
+    )
+
+    mask = torch.zeros(
+        batch_size,
+        max_nodes,
+        dtype=torch.bool
+    )
+
+    for index, tensor in enumerate(
+        tensors
+    ):
+        count = tensor.shape[
+            0
+        ]
+
+        if count == 0:
+            continue
+
+        output[
+            index,
+            :count
+        ] = tensor.to(
+            dtype
+        )
+
+        mask[
+            index,
+            :count
+        ] = True
+
+    return output, mask
+
+
+def make_collate(
+    text_dim,
+    audio_dim,
+    vision_dim
+):
+    def collate(
+        batch
+    ):
+        target_embedding = torch.stack(
+            [
+                item[
+                    "target_embedding"
+                ]
+                for item in batch
+            ]
+        )
+
+        labels = torch.stack(
+            [
+                item[
+                    "label"
+                ]
+                for item in batch
+            ]
+        )
+
+        base_prediction = torch.stack(
+            [
+                item[
+                    "base_prediction"
+                ]
+                for item in batch
+            ]
+        )
+
+        (
+            text_embeddings,
+            text_mask
+        ) = pad_tensor_list(
+            [
+                item[
+                    "text_embeddings"
+                ]
+                for item in batch
+            ],
+            text_dim,
+            torch.float32
+        )
+
+        text_qvr, _ = (
+            pad_tensor_list(
+                [
+                    item[
+                        "text_qvr"
+                    ]
+                    for item in batch
+                ],
+                3,
+                torch.float32
+            )
+        )
+
+        max_text = text_embeddings.shape[
+            1
+        ]
+
+        text_type_ids = torch.zeros(
+            len(
+                batch
+            ),
+            max_text,
+            dtype=torch.long
+        )
+
+        for index, item in enumerate(
+            batch
+        ):
+            count = item[
+                "text_type_ids"
+            ].shape[
+                0
+            ]
+
+            if count > 0:
+                text_type_ids[
+                    index,
+                    :count
+                ] = item[
+                    "text_type_ids"
+                ]
+
+        (
+            audio_embeddings,
+            audio_mask
+        ) = pad_tensor_list(
+            [
+                item[
+                    "audio_embeddings"
+                ]
+                for item in batch
+            ],
+            audio_dim,
+            torch.float32
+        )
+
+        audio_positions, _ = (
+            pad_tensor_list(
+                [
+                    item[
+                        "audio_positions"
+                    ]
+                    for item in batch
+                ],
+                2,
+                torch.float32
+            )
+        )
+
+        (
+            vision_embeddings,
+            vision_mask
+        ) = pad_tensor_list(
+            [
+                item[
+                    "vision_embeddings"
+                ]
+                for item in batch
+            ],
+            vision_dim,
+            torch.float32
+        )
+
+        vision_positions, _ = (
+            pad_tensor_list(
+                [
+                    item[
+                        "vision_positions"
+                    ]
+                    for item in batch
+                ],
+                2,
+                torch.float32
+            )
+        )
+
+        return {
+            "ids": [
+                item[
+                    "id"
+                ]
+                for item in batch
+            ],
+            "label": labels,
+            "base_prediction": (
+                base_prediction
+            ),
+            "target_embedding": (
+                target_embedding
+            ),
+            "text_embeddings": (
+                text_embeddings
+            ),
+            "text_qvr": (
+                text_qvr
+            ),
+            "text_type_ids": (
+                text_type_ids
+            ),
+            "text_mask": (
+                text_mask
+            ),
+            "audio_embeddings": (
+                audio_embeddings
+            ),
+            "audio_positions": (
+                audio_positions
+            ),
+            "audio_mask": (
+                audio_mask
+            ),
+            "vision_embeddings": (
+                vision_embeddings
+            ),
+            "vision_positions": (
+                vision_positions
+            ),
+            "vision_mask": (
+                vision_mask
+            )
+        }
+
+    return collate
+
+
+def move_batch(
+    batch,
+    device
+):
+    return {
+        key: (
+            value.to(
+                device
+            )
+            if torch.is_tensor(
+                value
+            )
+            else value
+        )
+        for key, value
+        in batch.items()
+    }
+
+
+def metrics(
+    prediction,
+    label
+):
+    prediction = np.asarray(
+        prediction
+    )
+
+    label = np.asarray(
+        label
+    )
+
+    mae = float(
+        np.mean(
+            np.abs(
+                prediction
+                - label
+            )
+        )
+    )
+
+    if (
+        np.std(
+            prediction
+        ) > 0
+        and np.std(
+            label
+        ) > 0
+    ):
+        corr = float(
+            np.corrcoef(
+                prediction,
+                label
+            )[0, 1]
+        )
+    else:
+        corr = 0.0
+
+    nonzero = (
+        label != 0
+    )
+
+    if np.any(
+        nonzero
+    ):
+        acc2 = float(
+            np.mean(
+                (
+                    prediction[
+                        nonzero
+                    ]
+                    > 0
+                )
+                == (
+                    label[
+                        nonzero
+                    ]
+                    > 0
+                )
+            )
+        )
+    else:
+        acc2 = 0.0
+
+    return {
+        "mae": mae,
+        "corr": corr,
+        "acc2_nonzero": acc2
+    }
+
+
+def run_epoch(
+    model,
+    loader,
+    device,
+    optimizer=None
+):
+    training = (
+        optimizer is not None
+    )
+
+    if training:
+        model.train()
+    else:
+        model.eval()
+
+    predictions = []
+    labels = []
+    bases = []
+
+    total_loss = 0.0
+    total_count = 0
+
+    audio_gates = []
+    vision_gates = []
+    text_gates = []
+    corrections = []
+
+    criterion = nn.SmoothL1Loss(
+        reduction="mean"
+    )
+
+    for batch in loader:
+        batch = move_batch(
+            batch,
+            device
+        )
+
+        if training:
+            optimizer.zero_grad(
+                set_to_none=True
+            )
+
+        with torch.set_grad_enabled(
+            training
+        ):
+            output = model(
+                base_prediction=batch[
+                    "base_prediction"
+                ],
+                target_embedding=batch[
+                    "target_embedding"
+                ],
+                text_embeddings=batch[
+                    "text_embeddings"
+                ],
+                text_qvr=batch[
+                    "text_qvr"
+                ],
+                text_type_ids=batch[
+                    "text_type_ids"
+                ],
+                text_mask=batch[
+                    "text_mask"
+                ],
+                audio_embeddings=batch[
+                    "audio_embeddings"
+                ],
+                audio_positions=batch[
+                    "audio_positions"
+                ],
+                audio_mask=batch[
+                    "audio_mask"
+                ],
+                vision_embeddings=batch[
+                    "vision_embeddings"
+                ],
+                vision_positions=batch[
+                    "vision_positions"
+                ],
+                vision_mask=batch[
+                    "vision_mask"
+                ]
+            )
+
+            loss = criterion(
+                output[
+                    "prediction"
+                ],
+                batch[
+                    "label"
+                ]
+            )
+
+            if training:
+                loss.backward()
+
+                torch.nn.utils.clip_grad_norm_(
+                    model.parameters(),
+                    1.0
+                )
+
+                optimizer.step()
+
+        batch_size = batch[
+            "label"
+        ].shape[
+            0
+        ]
+
+        total_loss += float(
+            loss
+        ) * batch_size
+
+        total_count += batch_size
+
+        predictions.extend(
+            output[
+                "prediction"
+            ].detach().cpu().tolist()
+        )
+
+        labels.extend(
+            batch[
+                "label"
+            ].detach().cpu().tolist()
+        )
+
+        bases.extend(
+            batch[
+                "base_prediction"
+            ].detach().cpu().tolist()
+        )
+
+        corrections.extend(
+            output[
+                "correction"
+            ].detach().abs().cpu().tolist()
+        )
+
+        final_layer = output[
+            "layers"
+        ][
+            -1
+        ]
+
+        audio_gates.extend(
+            final_layer[
+                "audio_gate"
+            ].detach().cpu().tolist()
+        )
+
+        vision_gates.extend(
+            final_layer[
+                "vision_gate"
+            ].detach().cpu().tolist()
+        )
+
+        text_gates.extend(
+            final_layer[
+                "text_gate"
+            ].detach().cpu().tolist()
+        )
+
+    result = metrics(
+        predictions,
+        labels
+    )
+
+    base_result = metrics(
+        bases,
+        labels
+    )
+
+    result[
+        "loss"
+    ] = (
+        total_loss
+        / total_count
+    )
+
+    result[
+        "base_mae"
+    ] = base_result[
+        "mae"
+    ]
+
+    result[
+        "base_corr"
+    ] = base_result[
+        "corr"
+    ]
+
+    result[
+        "base_acc2_nonzero"
+    ] = base_result[
+        "acc2_nonzero"
+    ]
+
+    result[
+        "mean_abs_raw_correction"
+    ] = float(
+        np.mean(
+            corrections
+        )
+    )
+
+    result[
+        "mean_text_gate"
+    ] = float(
+        np.mean(
+            text_gates
+        )
+    )
+
+    result[
+        "mean_audio_gate"
+    ] = float(
+        np.mean(
+            audio_gates
+        )
+    )
+
+    result[
+        "mean_vision_gate"
+    ] = float(
+        np.mean(
+            vision_gates
+        )
+    )
+
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument(
+        "--gpu",
+        type=int,
+        default=0
+    )
+
+    parser.add_argument(
+        "--batch-size",
+        type=int,
+        default=32
+    )
+
+    parser.add_argument(
+        "--epochs",
+        type=int,
+        default=40
+    )
+
+    parser.add_argument(
+        "--patience",
+        type=int,
+        default=8
+    )
+
+    parser.add_argument(
+        "--lr",
+        type=float,
+        default=1e-4
+    )
+
+    parser.add_argument(
+        "--weight-decay",
+        type=float,
+        default=1e-4
+    )
+
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=42
+    )
+
+    args = parser.parse_args()
+
+    seed_everything(
+        args.seed
+    )
+
+    device = torch.device(
+        f"cuda:{args.gpu}"
+    )
+
+    train_dataset = (
+        CSEREvidenceDataset(
+            "train"
+        )
+    )
+
+    valid_dataset = (
+        CSEREvidenceDataset(
+            "valid"
+        )
+    )
+
+    test_dataset = (
+        CSEREvidenceDataset(
+            "test"
+        )
+    )
+
+    print(
+        "DIMS:",
+        "text=",
+        train_dataset.text_dim,
+        "audio=",
+        train_dataset.audio_dim,
+        "vision=",
+        train_dataset.vision_dim
+    )
+
+    collate = make_collate(
+        train_dataset.text_dim,
+        train_dataset.audio_dim,
+        train_dataset.vision_dim
+    )
+
+    train_loader = DataLoader(
+        train_dataset,
+        batch_size=args.batch_size,
+        shuffle=True,
+        num_workers=0,
+        collate_fn=collate
+    )
+
+    valid_loader = DataLoader(
+        valid_dataset,
+        batch_size=args.batch_size,
+        shuffle=False,
+        num_workers=0,
+        collate_fn=collate
+    )
+
+    test_loader = DataLoader(
+        test_dataset,
+        batch_size=args.batch_size,
+        shuffle=False,
+        num_workers=0,
+        collate_fn=collate
+    )
+
+    model = CSERCore(
+        text_dim=train_dataset.text_dim,
+        audio_dim=train_dataset.audio_dim,
+        vision_dim=train_dataset.vision_dim,
+        hidden_dim=256,
+        dropout=0.2
+    ).to(
+        device
+    )
+
+    optimizer = torch.optim.AdamW(
+        model.parameters(),
+        lr=args.lr,
+        weight_decay=args.weight_decay
+    )
+
+    output_dir = Path(
+        "outputs/cser_core/mosi/seed_42"
+    )
+
+    output_dir.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    best_mae = math.inf
+    best_epoch = 0
+    patience_count = 0
+
+    for epoch in range(
+        1,
+        args.epochs + 1
+    ):
+        train_result = run_epoch(
+            model,
+            train_loader,
+            device,
+            optimizer
+        )
+
+        with torch.no_grad():
+            valid_result = run_epoch(
+                model,
+                valid_loader,
+                device
+            )
+
+        print(
+            f"epoch={epoch:02d} "
+            f"train_loss={train_result['loss']:.6f} "
+            f"val_mae={valid_result['mae']:.6f} "
+            f"base_mae={valid_result['base_mae']:.6f} "
+            f"corr={valid_result['corr']:.6f} "
+            f"acc2={valid_result['acc2_nonzero']:.6f} "
+            f"tg={valid_result['mean_text_gate']:.4f} "
+            f"ag={valid_result['mean_audio_gate']:.4f} "
+            f"vg={valid_result['mean_vision_gate']:.4f} "
+            f"scale={float(model.correction_scale.detach()):.5f}"
+        )
+
+        if (
+            valid_result[
+                "mae"
+            ]
+            < best_mae
+        ):
+            best_mae = valid_result[
+                "mae"
+            ]
+
+            best_epoch = epoch
+            patience_count = 0
+
+            torch.save(
+                {
+                    "model": model.state_dict(),
+                    "epoch": epoch,
+                    "validation": valid_result
+                },
+                output_dir
+                / "checkpoint.pt"
+            )
+        else:
+            patience_count += 1
+
+        if (
+            patience_count
+            >= args.patience
+        ):
+            break
+
+    checkpoint = torch.load(
+        output_dir
+        / "checkpoint.pt",
+        map_location=device,
+        weights_only=False
+    )
+
+    model.load_state_dict(
+        checkpoint[
+            "model"
+        ]
+    )
+
+    with torch.no_grad():
+        validation = run_epoch(
+            model,
+            valid_loader,
+            device
+        )
+
+        test = run_epoch(
+            model,
+            test_loader,
+            device
+        )
+
+    summary = {
+        "best_epoch": best_epoch,
+        "validation": validation,
+        "test": test,
+        "correction_scale": float(
+            model.correction_scale.detach()
+        )
+    }
+
+    with (
+        output_dir
+        / "summary.json"
+    ).open(
+        "w"
+    ) as f:
+        json.dump(
+            summary,
+            f,
+            indent=2
+        )
+
+    print()
+    print(
+        json.dumps(
+            summary,
+            indent=2
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()
+
+===== train_text_conditioned_nonverbal_suite.py =====
+import argparse
+import json
+import math
+import random
+import sys
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn as nn
+from torch.utils.data import DataLoader
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from models.cser_text_conditioned_nonverbal import (
+    CSERTextConditionedNonverbal
+)
+
+from scripts.train_cser_core import (
+    CSEREvidenceDataset,
+    make_collate,
+    move_batch,
+    metrics
+)
+
+
+def seed_everything(seed):
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+
+
+def apply_mode(
+    batch,
+    mode
+):
+    text_mask = batch[
+        "text_mask"
+    ].clone()
+
+    audio_mask = batch[
+        "audio_mask"
+    ].clone()
+
+    vision_mask = batch[
+        "vision_mask"
+    ].clone()
+
+    condition_text = True
+
+    if mode == "vision_reference":
+        text_mask[:] = False
+        audio_mask[:] = False
+        condition_text = False
+
+    elif mode == "text_conditioned_vision":
+        audio_mask[:] = False
+        condition_text = True
+
+    elif mode == "text_conditioned_av":
+        condition_text = True
+
+    elif mode == "text_conditioner_only":
+        audio_mask[:] = False
+        vision_mask[:] = False
+        condition_text = True
+
+    elif mode == "no_evidence":
+        text_mask[:] = False
+        audio_mask[:] = False
+        vision_mask[:] = False
+        condition_text = False
+
+    else:
+        raise ValueError(
+            mode
+        )
+
+    return (
+        text_mask,
+        audio_mask,
+        vision_mask,
+        condition_text
+    )
+
+
+def forward_mode(
+    model,
+    batch,
+    mode
+):
+    (
+        text_mask,
+        audio_mask,
+        vision_mask,
+        condition_text
+    ) = apply_mode(
+        batch,
+        mode
+    )
+
+    return model(
+        base_prediction=batch[
+            "base_prediction"
+        ],
+        target_embedding=batch[
+            "target_embedding"
+        ],
+        text_embeddings=batch[
+            "text_embeddings"
+        ],
+        text_qvr=batch[
+            "text_qvr"
+        ],
+        text_type_ids=batch[
+            "text_type_ids"
+        ],
+        text_mask=text_mask,
+        audio_embeddings=batch[
+            "audio_embeddings"
+        ],
+        audio_positions=batch[
+            "audio_positions"
+        ],
+        audio_mask=audio_mask,
+        vision_embeddings=batch[
+            "vision_embeddings"
+        ],
+        vision_positions=batch[
+            "vision_positions"
+        ],
+        vision_mask=vision_mask,
+        condition_text=condition_text
+    )
+
+
+def evaluate(
+    model,
+    loader,
+    device,
+    mode
+):
+    model.eval()
+
+    predictions = []
+    labels = []
+    bases = []
+    corrections = []
+
+    modality_weights = []
+    condition_gates = []
+
+    with torch.no_grad():
+        for batch in loader:
+            batch = move_batch(
+                batch,
+                device
+            )
+
+            output = forward_mode(
+                model,
+                batch,
+                mode
+            )
+
+            predictions.extend(
+                output[
+                    "prediction"
+                ].cpu().tolist()
+            )
+
+            labels.extend(
+                batch[
+                    "label"
+                ].cpu().tolist()
+            )
+
+            bases.extend(
+                batch[
+                    "base_prediction"
+                ].cpu().tolist()
+            )
+
+            corrections.extend(
+                output[
+                    "correction"
+                ].abs().cpu().tolist()
+            )
+
+            modality_weights.append(
+                output[
+                    "modality_weights"
+                ].cpu()
+            )
+
+            condition_gates.extend(
+                output[
+                    "text"
+                ][
+                    "gate"
+                ].cpu().tolist()
+            )
+
+    result = metrics(
+        predictions,
+        labels
+    )
+
+    base_result = metrics(
+        bases,
+        labels
+    )
+
+    weights = torch.cat(
+        modality_weights,
+        dim=0
+    ).numpy()
+
+    result[
+        "base_mae"
+    ] = base_result[
+        "mae"
+    ]
+
+    result[
+        "base_corr"
+    ] = base_result[
+        "corr"
+    ]
+
+    result[
+        "base_acc2_nonzero"
+    ] = base_result[
+        "acc2_nonzero"
+    ]
+
+    result[
+        "mean_abs_correction"
+    ] = float(
+        np.mean(
+            corrections
+        )
+    )
+
+    result[
+        "mean_null_weight"
+    ] = float(
+        weights[
+            :,
+            0
+        ].mean()
+    )
+
+    result[
+        "mean_audio_weight"
+    ] = float(
+        weights[
+            :,
+            1
+        ].mean()
+    )
+
+    result[
+        "mean_vision_weight"
+    ] = float(
+        weights[
+            :,
+            2
+        ].mean()
+    )
+
+    result[
+        "mean_text_condition_gate"
+    ] = float(
+        np.mean(
+            condition_gates
+        )
+    )
+
+    return result
+
+
+def train_epoch(
+    model,
+    loader,
+    device,
+    optimizer,
+    mode
+):
+    model.train()
+
+    criterion = nn.SmoothL1Loss()
+
+    total_loss = 0.0
+    total_count = 0
+
+    for batch in loader:
+        batch = move_batch(
+            batch,
+            device
+        )
+
+        optimizer.zero_grad(
+            set_to_none=True
+        )
+
+        output = forward_mode(
+            model,
+            batch,
+            mode
+        )
+
+        loss = criterion(
+            output[
+                "prediction"
+            ],
+            batch[
+                "label"
+            ]
+        )
+
+        loss.backward()
+
+        torch.nn.utils.clip_grad_norm_(
+            model.parameters(),
+            1.0
+        )
+
+        optimizer.step()
+
+        count = batch[
+            "label"
+        ].shape[
+            0
+        ]
+
+        total_loss += (
+            loss.detach().item()
+            * count
+        )
+
+        total_count += count
+
+    return (
+        total_loss
+        / total_count
+    )
+
+
+def make_model(
+    dataset,
+    device
+):
+    return CSERTextConditionedNonverbal(
+        text_dim=dataset.text_dim,
+        audio_dim=dataset.audio_dim,
+        vision_dim=dataset.vision_dim,
+        hidden_dim=128,
+        dropout=0.2
+    ).to(
+        device
+    )
+
+
+def make_train_loader(
+    dataset,
+    collate,
+    batch_size,
+    seed
+):
+    generator = torch.Generator()
+
+    generator.manual_seed(
+        seed
+    )
+
+    return DataLoader(
+        dataset,
+        batch_size=batch_size,
+        shuffle=True,
+        num_workers=0,
+        collate_fn=collate,
+        generator=generator
+    )
+
+
+def hard_tests(
+    model,
+    loader,
+    device
+):
+    model.eval()
+
+    batch = next(
+        iter(
+            loader
+        )
+    )
+
+    batch = move_batch(
+        batch,
+        device
+    )
+
+    with torch.no_grad():
+        null_output = forward_mode(
+            model,
+            batch,
+            "no_evidence"
+        )
+
+        conditioner_output = forward_mode(
+            model,
+            batch,
+            "text_conditioner_only"
+        )
+
+        null_difference = float(
+            (
+                null_output[
+                    "prediction"
+                ]
+                - batch[
+                    "base_prediction"
+                ]
+            )
+            .abs()
+            .max()
+            .cpu()
+        )
+
+        conditioner_difference = float(
+            (
+                conditioner_output[
+                    "prediction"
+                ]
+                - batch[
+                    "base_prediction"
+                ]
+            )
+            .abs()
+            .max()
+            .cpu()
+        )
+
+        changed = dict(
+            batch
+        )
+
+        changed[
+            "target_embedding"
+        ] = torch.randn_like(
+            batch[
+                "target_embedding"
+            ]
+        )
+
+        changed_output = forward_mode(
+            model,
+            changed,
+            "no_evidence"
+        )
+
+        shortcut_difference = float(
+            (
+                changed_output[
+                    "prediction"
+                ]
+                - batch[
+                    "base_prediction"
+                ]
+            )
+            .abs()
+            .max()
+            .cpu()
+        )
+
+    passed = (
+        null_difference <= 1e-7
+        and conditioner_difference <= 1e-7
+        and shortcut_difference <= 1e-7
+    )
+
+    print(
+        "HARD INVARIANCE TESTS"
+    )
+
+    print(
+        "no_evidence_diff=",
+        f"{null_difference:.12f}"
+    )
+
+    print(
+        "text_conditioner_only_diff=",
+        f"{conditioner_difference:.12f}"
+    )
+
+    print(
+        "target_shortcut_diff=",
+        f"{shortcut_difference:.12f}"
+    )
+
+    print(
+        "PASSED=",
+        passed
+    )
+
+    if not passed:
+        raise RuntimeError(
+            "Invariance test failed"
+        )
+
+
+def train_mode(
+    mode,
+    train_dataset,
+    valid_loader,
+    collate,
+    device,
+    args
+):
+    seed_everything(
+        args.seed
+    )
+
+    train_loader = make_train_loader(
+        train_dataset,
+        collate,
+        args.batch_size,
+        args.seed
+    )
+
+    model = make_model(
+        train_dataset,
+        device
+    )
+
+    optimizer = torch.optim.AdamW(
+        model.parameters(),
+        lr=args.lr,
+        weight_decay=args.weight_decay
+    )
+
+    output_dir = Path(
+        f"outputs/cser_text_conditioned/mosi/{mode}/seed_{args.seed}"
+    )
+
+    output_dir.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    best_mae = math.inf
+    best_epoch = 0
+    patience_count = 0
+
+    print()
+    print(
+        "=" * 72
+    )
+
+    print(
+        "MODE:",
+        mode
+    )
+
+    print(
+        "=" * 72
+    )
+
+    for epoch in range(
+        1,
+        args.epochs + 1
+    ):
+        train_loss = train_epoch(
+            model,
+            train_loader,
+            device,
+            optimizer,
+            mode
+        )
+
+        validation = evaluate(
+            model,
+            valid_loader,
+            device,
+            mode
+        )
+
+        print(
+            f"{mode} "
+            f"epoch={epoch:02d} "
+            f"train={train_loss:.6f} "
+            f"val={validation['mae']:.6f} "
+            f"base={validation['base_mae']:.6f} "
+            f"corr={validation['corr']:.6f} "
+            f"acc2={validation['acc2_nonzero']:.6f} "
+            f"null={validation['mean_null_weight']:.3f} "
+            f"a={validation['mean_audio_weight']:.3f} "
+            f"v={validation['mean_vision_weight']:.3f} "
+            f"tc={validation['mean_text_condition_gate']:.3f} "
+            f"delta={validation['mean_abs_correction']:.4f}"
+        )
+
+        if (
+            validation[
+                "mae"
+            ]
+            < best_mae
+            - 1e-6
+        ):
+            best_mae = validation[
+                "mae"
+            ]
+
+            best_epoch = epoch
+
+            patience_count = 0
+
+            torch.save(
+                {
+                    "model": model.state_dict(),
+                    "mode": mode,
+                    "epoch": epoch,
+                    "validation": validation
+                },
+                output_dir
+                / "checkpoint.pt"
+            )
+        else:
+            patience_count += 1
+
+        if (
+            patience_count
+            >= args.patience
+        ):
+            break
+
+    checkpoint = torch.load(
+        output_dir
+        / "checkpoint.pt",
+        map_location=device,
+        weights_only=False
+    )
+
+    model.load_state_dict(
+        checkpoint[
+            "model"
+        ]
+    )
+
+    validation = evaluate(
+        model,
+        valid_loader,
+        device,
+        mode
+    )
+
+    return {
+        "mode": mode,
+        "best_epoch": best_epoch,
+        "validation": validation,
+        "checkpoint": str(
+            output_dir
+            / "checkpoint.pt"
+        )
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument(
+        "--gpu",
+        type=int,
+        default=0
+    )
+
+    parser.add_argument(
+        "--batch-size",
+        type=int,
+        default=32
+    )
+
+    parser.add_argument(
+        "--epochs",
+        type=int,
+        default=40
+    )
+
+    parser.add_argument(
+        "--patience",
+        type=int,
+        default=8
+    )
+
+    parser.add_argument(
+        "--lr",
+        type=float,
+        default=1e-4
+    )
+
+    parser.add_argument(
+        "--weight-decay",
+        type=float,
+        default=1e-4
+    )
+
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=42
+    )
+
+    args = parser.parse_args()
+
+    seed_everything(
+        args.seed
+    )
+
+    device = torch.device(
+        f"cuda:{args.gpu}"
+    )
+
+    train_dataset = CSEREvidenceDataset(
+        "train"
+    )
+
+    valid_dataset = CSEREvidenceDataset(
+        "valid"
+    )
+
+    collate = make_collate(
+        train_dataset.text_dim,
+        train_dataset.audio_dim,
+        train_dataset.vision_dim
+    )
+
+    valid_loader = DataLoader(
+        valid_dataset,
+        batch_size=args.batch_size,
+        shuffle=False,
+        num_workers=0,
+        collate_fn=collate
+    )
+
+    test_model = make_model(
+        train_dataset,
+        device
+    )
+
+    hard_tests(
+        test_model,
+        valid_loader,
+        device
+    )
+
+    modes = [
+        "vision_reference",
+        "text_conditioned_vision",
+        "text_conditioned_av"
+    ]
+
+    summaries = {}
+
+    for mode in modes:
+        summaries[
+            mode
+        ] = train_mode(
+            mode,
+            train_dataset,
+            valid_loader,
+            collate,
+            device,
+            args
+        )
+
+    base_mae = summaries[
+        "vision_reference"
+    ][
+        "validation"
+    ][
+        "base_mae"
+    ]
+
+    vision_mae = summaries[
+        "vision_reference"
+    ][
+        "validation"
+    ][
+        "mae"
+    ]
+
+    conditioned_vision_mae = summaries[
+        "text_conditioned_vision"
+    ][
+        "validation"
+    ][
+        "mae"
+    ]
+
+    conditioned_av_mae = summaries[
+        "text_conditioned_av"
+    ][
+        "validation"
+    ][
+        "mae"
+    ]
+
+    semantic_conditioning_gain = (
+        vision_mae
+        - conditioned_vision_mae
+    )
+
+    audio_after_semantic_gain = (
+        conditioned_vision_mae
+        - conditioned_av_mae
+    )
+
+    best_mode = min(
+        modes,
+        key=lambda mode: summaries[
+            mode
+        ][
+            "validation"
+        ][
+            "mae"
+        ]
+    )
+
+    best_mae = summaries[
+        best_mode
+    ][
+        "validation"
+    ][
+        "mae"
+    ]
+
+    result = {
+        "seed": args.seed,
+        "test_evaluated": False,
+        "base_validation_mae": base_mae,
+        "vision_reference_mae": vision_mae,
+        "text_conditioned_vision_mae": conditioned_vision_mae,
+        "text_conditioned_av_mae": conditioned_av_mae,
+        "semantic_conditioning_gain_over_vision": semantic_conditioning_gain,
+        "audio_gain_after_semantic_conditioning": audio_after_semantic_gain,
+        "best_mode": best_mode,
+        "best_validation_mae": best_mae,
+        "best_gain_over_b0": base_mae - best_mae,
+        "modes": summaries
+    }
+
+    output_path = Path(
+        f"outputs/cser_text_conditioned/mosi/suite_seed_{args.seed}.json"
+    )
+
+    output_path.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    with output_path.open(
+        "w"
+    ) as f:
+        json.dump(
+            result,
+            f,
+            indent=2
+        )
+
+    print()
+    print(
+        "=" * 72
+    )
+
+    print(
+        "TEXT-CONDITIONED NONVERBAL DECISION"
+    )
+
+    print(
+        "=" * 72
+    )
+
+    print(
+        "B0 VAL:",
+        f"{base_mae:.6f}"
+    )
+
+    print(
+        "VISION REFERENCE:",
+        f"{vision_mae:.6f}",
+        "GAIN VS B0=",
+        f"{base_mae - vision_mae:+.6f}"
+    )
+
+    print(
+        "TEXT -> VISION:",
+        f"{conditioned_vision_mae:.6f}",
+        "GAIN VS VISION=",
+        f"{semantic_conditioning_gain:+.6f}",
+        "GAIN VS B0=",
+        f"{base_mae - conditioned_vision_mae:+.6f}"
+    )
+
+    print(
+        "TEXT -> AUDIO+VISION:",
+        f"{conditioned_av_mae:.6f}",
+        "AUDIO ADDITIONAL GAIN=",
+        f"{audio_after_semantic_gain:+.6f}",
+        "GAIN VS B0=",
+        f"{base_mae - conditioned_av_mae:+.6f}"
+    )
+
+    print(
+        "BEST MODE:",
+        best_mode
+    )
+
+    print(
+        "BEST VAL:",
+        f"{best_mae:.6f}"
+    )
+
+    print(
+        "BEST GAIN VS B0:",
+        f"{base_mae - best_mae:+.6f}"
+    )
+
+    print(
+        "TEST EVALUATED:",
+        False
+    )
+
+    print()
+    print(
+        "OUTPUT:",
+        output_path
+    )
+
+
+if __name__ == "__main__":
+    main()
+
+===== cser_text_conditioned_nonverbal.py =====
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+
+def masked_softmax(scores, mask):
+    scores = scores.masked_fill(
+        ~mask,
+        -1e4
+    )
+
+    weights = torch.softmax(
+        scores,
+        dim=-1
+    )
+
+    weights = (
+        weights
+        * mask.float()
+    )
+
+    denominator = weights.sum(
+        dim=-1,
+        keepdim=True
+    ).clamp(
+        min=1e-8
+    )
+
+    return (
+        weights
+        / denominator
+    )
+
+
+class SemanticTextConditioner(nn.Module):
+    def __init__(
+        self,
+        hidden_dim,
+        dropout
+    ):
+        super().__init__()
+
+        interaction_dim = (
+            hidden_dim * 3
+        )
+
+        self.attention = nn.Sequential(
+            nn.Linear(
+                interaction_dim,
+                hidden_dim
+            ),
+            nn.GELU(),
+            nn.Dropout(
+                dropout
+            ),
+            nn.Linear(
+                hidden_dim,
+                1
+            )
+        )
+
+        self.update = nn.Sequential(
+            nn.Linear(
+                hidden_dim * 4,
+                hidden_dim
+            ),
+            nn.GELU(),
+            nn.Dropout(
+                dropout
+            ),
+            nn.Linear(
+                hidden_dim,
+                hidden_dim
+            )
+        )
+
+        self.gate = nn.Sequential(
+            nn.Linear(
+                hidden_dim * 4,
+                hidden_dim
+            ),
+            nn.GELU(),
+            nn.Dropout(
+                dropout
+            ),
+            nn.Linear(
+                hidden_dim,
+                1
+            ),
+            nn.Sigmoid()
+        )
+
+    def forward(
+        self,
+        query,
+        nodes,
+        qvr,
+        mask,
+        enabled=True
+    ):
+        expanded_query = query.unsqueeze(
+            1
+        ).expand(
+            -1,
+            nodes.shape[1],
+            -1
+        )
+
+        interaction = torch.cat(
+            [
+                nodes,
+                nodes * expanded_query,
+                torch.abs(
+                    nodes
+                    - expanded_query
+                )
+            ],
+            dim=-1
+        )
+
+        attention = masked_softmax(
+            self.attention(
+                interaction
+            ).squeeze(
+                -1
+            ),
+            mask
+        )
+
+        q = qvr[
+            :,
+            :,
+            0
+        ].clamp(
+            0.0,
+            1.0
+        )
+
+        r = qvr[
+            :,
+            :,
+            2
+        ].clamp(
+            0.0,
+            1.0
+        )
+
+        strength = (
+            q
+            * r
+            * mask.float()
+        )
+
+        weights = (
+            attention
+            * strength
+        )
+
+        denominator = weights.sum(
+            dim=1,
+            keepdim=True
+        ).clamp(
+            min=1e-8
+        )
+
+        summary = (
+            (
+                weights.unsqueeze(
+                    -1
+                )
+                * nodes
+            )
+            .sum(
+                dim=1
+            )
+            / denominator
+        )
+
+        presence = (
+            (
+                mask
+                & (
+                    strength > 0
+                )
+            )
+            .any(
+                dim=1
+            )
+            .float()
+        )
+
+        summary = (
+            summary
+            * presence.unsqueeze(
+                -1
+            )
+        )
+
+        fusion_input = torch.cat(
+            [
+                query,
+                summary,
+                query * summary,
+                torch.abs(
+                    query
+                    - summary
+                )
+            ],
+            dim=-1
+        )
+
+        gate = self.gate(
+            fusion_input
+        ).squeeze(
+            -1
+        )
+
+        gate = (
+            gate
+            * presence
+        )
+
+        if not enabled:
+            gate = torch.zeros_like(
+                gate
+            )
+
+        update = self.update(
+            fusion_input
+        )
+
+        conditioned_query = (
+            query
+            + gate.unsqueeze(
+                -1
+            )
+            * update
+        )
+
+        return {
+            "query": conditioned_query,
+            "summary": summary,
+            "gate": gate,
+            "presence": presence,
+            "attention": attention
+        }
+
+
+class NonverbalEvidenceBranch(nn.Module):
+    def __init__(
+        self,
+        hidden_dim,
+        dropout
+    ):
+        super().__init__()
+
+        interaction_dim = (
+            hidden_dim * 3
+        )
+
+        self.attention = nn.Sequential(
+            nn.Linear(
+                interaction_dim,
+                hidden_dim
+            ),
+            nn.GELU(),
+            nn.Dropout(
+                dropout
+            ),
+            nn.Linear(
+                hidden_dim,
+                1
+            )
+        )
+
+        self.reliability = nn.Sequential(
+            nn.Linear(
+                interaction_dim,
+                hidden_dim
+            ),
+            nn.GELU(),
+            nn.Dropout(
+                dropout
+            ),
+            nn.Linear(
+                hidden_dim,
+                1
+            ),
+            nn.Sigmoid()
+        )
+
+        self.polarity = nn.Sequential(
+            nn.Linear(
+                interaction_dim,
+                hidden_dim
+            ),
+            nn.GELU(),
+            nn.Dropout(
+                dropout
+            ),
+            nn.Linear(
+                hidden_dim,
+                1
+            ),
+            nn.Tanh()
+        )
+
+        self.magnitude = nn.Sequential(
+            nn.Linear(
+                interaction_dim,
+                hidden_dim
+            ),
+            nn.GELU(),
+            nn.Dropout(
+                dropout
+            ),
+            nn.Linear(
+                hidden_dim,
+                1
+            )
+        )
+
+    def forward(
+        self,
+        query,
+        nodes,
+        mask
+    ):
+        expanded_query = query.unsqueeze(
+            1
+        ).expand(
+            -1,
+            nodes.shape[1],
+            -1
+        )
+
+        interaction = torch.cat(
+            [
+                nodes,
+                nodes * expanded_query,
+                torch.abs(
+                    nodes
+                    - expanded_query
+                )
+            ],
+            dim=-1
+        )
+
+        attention = masked_softmax(
+            self.attention(
+                interaction
+            ).squeeze(
+                -1
+            ),
+            mask
+        )
+
+        reliability = (
+            self.reliability(
+                interaction
+            ).squeeze(
+                -1
+            )
+            * mask.float()
+        )
+
+        polarity = (
+            self.polarity(
+                interaction
+            ).squeeze(
+                -1
+            )
+            * mask.float()
+        )
+
+        magnitude = (
+            F.softplus(
+                self.magnitude(
+                    interaction
+                ).squeeze(
+                    -1
+                )
+            )
+            * mask.float()
+        )
+
+        contribution = (
+            attention
+            * reliability
+            * polarity
+            * magnitude
+        )
+
+        presence = mask.any(
+            dim=1
+        ).float()
+
+        delta = (
+            contribution.sum(
+                dim=1
+            )
+            * presence
+        )
+
+        summary_weight = (
+            attention
+            * reliability
+        )
+
+        denominator = summary_weight.sum(
+            dim=1,
+            keepdim=True
+        ).clamp(
+            min=1e-8
+        )
+
+        summary = (
+            (
+                summary_weight.unsqueeze(
+                    -1
+                )
+                * nodes
+            )
+            .sum(
+                dim=1
+            )
+            / denominator
+        )
+
+        summary = (
+            summary
+            * presence.unsqueeze(
+                -1
+            )
+        )
+
+        return {
+            "delta": delta,
+            "summary": summary,
+            "presence": presence,
+            "attention": attention,
+            "reliability": reliability,
+            "polarity": polarity,
+            "contribution": contribution
+        }
+
+
+class ModalitySelector(nn.Module):
+    def __init__(
+        self,
+        hidden_dim,
+        dropout
+    ):
+        super().__init__()
+
+        self.network = nn.Sequential(
+            nn.Linear(
+                hidden_dim * 4,
+                hidden_dim
+            ),
+            nn.GELU(),
+            nn.Dropout(
+                dropout
+            ),
+            nn.Linear(
+                hidden_dim,
+                1
+            )
+        )
+
+        nn.init.zeros_(
+            self.network[
+                -1
+            ].weight
+        )
+
+        nn.init.constant_(
+            self.network[
+                -1
+            ].bias,
+            -1.5
+        )
+
+    def forward(
+        self,
+        query,
+        summary
+    ):
+        x = torch.cat(
+            [
+                query,
+                summary,
+                query * summary,
+                torch.abs(
+                    query
+                    - summary
+                )
+            ],
+            dim=-1
+        )
+
+        return self.network(
+            x
+        ).squeeze(
+            -1
+        )
+
+
+class CSERTextConditionedNonverbal(nn.Module):
+    def __init__(
+        self,
+        text_dim,
+        audio_dim,
+        vision_dim,
+        hidden_dim=128,
+        dropout=0.2
+    ):
+        super().__init__()
+
+        self.target_projection = nn.Sequential(
+            nn.Linear(
+                text_dim,
+                hidden_dim,
+                bias=False
+            ),
+            nn.LayerNorm(
+                hidden_dim
+            )
+        )
+
+        self.type_embedding = nn.Embedding(
+            2,
+            8
+        )
+
+        self.text_projection = nn.Sequential(
+            nn.Linear(
+                text_dim + 3 + 8,
+                hidden_dim
+            ),
+            nn.GELU(),
+            nn.LayerNorm(
+                hidden_dim
+            )
+        )
+
+        self.audio_projection = nn.Sequential(
+            nn.Linear(
+                audio_dim + 2,
+                hidden_dim
+            ),
+            nn.GELU(),
+            nn.LayerNorm(
+                hidden_dim
+            )
+        )
+
+        self.vision_projection = nn.Sequential(
+            nn.Linear(
+                vision_dim + 2,
+                hidden_dim
+            ),
+            nn.GELU(),
+            nn.LayerNorm(
+                hidden_dim
+            )
+        )
+
+        self.text_conditioner = (
+            SemanticTextConditioner(
+                hidden_dim,
+                dropout
+            )
+        )
+
+        self.audio_branch = (
+            NonverbalEvidenceBranch(
+                hidden_dim,
+                dropout
+            )
+        )
+
+        self.vision_branch = (
+            NonverbalEvidenceBranch(
+                hidden_dim,
+                dropout
+            )
+        )
+
+        self.audio_selector = ModalitySelector(
+            hidden_dim,
+            dropout
+        )
+
+        self.vision_selector = ModalitySelector(
+            hidden_dim,
+            dropout
+        )
+
+        self.correction_scale = nn.Parameter(
+            torch.tensor(
+                0.05
+            )
+        )
+
+    def forward(
+        self,
+        base_prediction,
+        target_embedding,
+        text_embeddings,
+        text_qvr,
+        text_type_ids,
+        text_mask,
+        audio_embeddings,
+        audio_positions,
+        audio_mask,
+        vision_embeddings,
+        vision_positions,
+        vision_mask,
+        condition_text=True
+    ):
+        target_query = self.target_projection(
+            target_embedding
+        )
+
+        text_nodes = self.text_projection(
+            torch.cat(
+                [
+                    text_embeddings,
+                    text_qvr,
+                    self.type_embedding(
+                        text_type_ids
+                    )
+                ],
+                dim=-1
+            )
+        )
+
+        text_output = self.text_conditioner(
+            target_query,
+            text_nodes,
+            text_qvr,
+            text_mask,
+            enabled=condition_text
+        )
+
+        query = text_output[
+            "query"
+        ]
+
+        audio_nodes = self.audio_projection(
+            torch.cat(
+                [
+                    audio_embeddings,
+                    audio_positions
+                ],
+                dim=-1
+            )
+        )
+
+        vision_nodes = self.vision_projection(
+            torch.cat(
+                [
+                    vision_embeddings,
+                    vision_positions
+                ],
+                dim=-1
+            )
+        )
+
+        audio_output = self.audio_branch(
+            query,
+            audio_nodes,
+            audio_mask
+        )
+
+        vision_output = self.vision_branch(
+            query,
+            vision_nodes,
+            vision_mask
+        )
+
+        audio_logit = self.audio_selector(
+            query,
+            audio_output[
+                "summary"
+            ]
+        )
+
+        vision_logit = self.vision_selector(
+            query,
+            vision_output[
+                "summary"
+            ]
+        )
+
+        negative = torch.full_like(
+            audio_logit,
+            -1e4
+        )
+
+        audio_logit = torch.where(
+            audio_output[
+                "presence"
+            ] > 0,
+            audio_logit,
+            negative
+        )
+
+        vision_logit = torch.where(
+            vision_output[
+                "presence"
+            ] > 0,
+            vision_logit,
+            negative
+        )
+
+        null_logit = torch.zeros_like(
+            audio_logit
+        )
+
+        modality_logits = torch.stack(
+            [
+                null_logit,
+                audio_logit,
+                vision_logit
+            ],
+            dim=-1
+        )
+
+        modality_weights = torch.softmax(
+            modality_logits,
+            dim=-1
+        )
+
+        raw_delta = (
+            modality_weights[
+                :,
+                1
+            ]
+            * audio_output[
+                "delta"
+            ]
+            + modality_weights[
+                :,
+                2
+            ]
+            * vision_output[
+                "delta"
+            ]
+        )
+
+        correction = (
+            self.correction_scale
+            * raw_delta
+        )
+
+        prediction = (
+            base_prediction
+            + correction
+        )
+
+        return {
+            "prediction": prediction,
+            "base_prediction": base_prediction,
+            "correction": correction,
+            "raw_delta": raw_delta,
+            "correction_scale": self.correction_scale,
+            "modality_weights": modality_weights,
+            "text": text_output,
+            "audio": audio_output,
+            "vision": vision_output
+        }

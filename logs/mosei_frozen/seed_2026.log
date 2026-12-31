@@ -1,0 +1,445 @@
+====================================================
+MOSEI FROZEN PIPELINE SEED 2026 GPU 1
+====================================================
+GENERIC EVIDENCE STAGE
+dataset= mosei
+seed= 2026
+stage= counterfactual
+physical_gpu= 1
+b0= /home/insuper/CSER-Net/outputs/baseline_bert/mosei/seed_2026/checkpoint.pt
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4640.62it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+{
+  "train": {
+    "samples": 16326,
+    "exact_tokenization_matches": 16326,
+    "tokenization_mismatches": 0,
+    "exact_match_fraction": 1.0,
+    "candidate_nodes": 68138,
+    "unaligned_nodes": 3388,
+    "final_nodes": 64750,
+    "samples_with_evidence": 15589,
+    "sample_coverage": 0.954857282861693,
+    "mean_nodes_per_sample": 3.9660663971579075,
+    "mean_effect": -0.00865741445342327,
+    "mean_absolute_effect": 0.1429307755002272,
+    "median_absolute_effect": 0.06942655146121979,
+    "fraction_abs_effect_gt_001": 0.9138223938223938,
+    "fraction_abs_effect_gt_005": 0.6107181467181467,
+    "fraction_abs_effect_gt_010": 0.37468725868725866
+  },
+  "valid": {
+    "samples": 1871,
+    "exact_tokenization_matches": 1871,
+    "tokenization_mismatches": 0,
+    "exact_match_fraction": 1.0,
+    "candidate_nodes": 8341,
+    "unaligned_nodes": 402,
+    "final_nodes": 7939,
+    "samples_with_evidence": 1791,
+    "sample_coverage": 0.9572421165152325,
+    "mean_nodes_per_sample": 4.243185462319615,
+    "mean_effect": -0.004294681629628911,
+    "mean_absolute_effect": 0.13552065799001048,
+    "median_absolute_effect": 0.06464776396751404,
+    "fraction_abs_effect_gt_001": 0.9127094092454969,
+    "fraction_abs_effect_gt_005": 0.5906285426376118,
+    "fraction_abs_effect_gt_010": 0.3552084645421338
+  },
+  "test": {
+    "samples": 4659,
+    "exact_tokenization_matches": 4659,
+    "tokenization_mismatches": 0,
+    "exact_match_fraction": 1.0,
+    "candidate_nodes": 20132,
+    "unaligned_nodes": 1039,
+    "final_nodes": 19093,
+    "samples_with_evidence": 4483,
+    "sample_coverage": 0.9622236531444516,
+    "mean_nodes_per_sample": 4.098089718823782,
+    "mean_effect": -0.00578222629614028,
+    "mean_absolute_effect": 0.1411275787242475,
+    "median_absolute_effect": 0.0693051815032959,
+    "fraction_abs_effect_gt_001": 0.9113287592311319,
+    "fraction_abs_effect_gt_005": 0.6076572565861834,
+    "fraction_abs_effect_gt_010": 0.37767768292044207
+  }
+}
+
+TOP COUNTERFACTUAL EXAMPLES
+
+-3g5yACwYnA$_$10
+  appraisal | able -> able | effect= 0.2172 | abs= 0.2172
+  content | abrasions -> abrasion | effect= 0.0654 | abs= 0.0654
+  content | Key -> key | effect= -0.0644 | abs= 0.0644
+  appraisal | outdoor -> outdoor | effect= 0.0356 | abs= 0.0356
+  content | markets -> market | effect= -0.0349 | abs= 0.0349
+
+-3g5yACwYnA$_$13
+  appraisal | able -> able | effect= 0.6536 | abs= 0.6536
+  content | table -> table | effect= -0.0524 | abs= 0.0524
+  content | solutions -> solution | effect= 0.0353 | abs= 0.0353
+  content | answers -> answer | effect= 0.0119 | abs= 0.0119
+
+-3g5yACwYnA$_$3
+  content | expertise -> expertise | effect= -0.1870 | abs= 0.1870
+  appraisal | technical -> technical | effect= -0.1108 | abs= 0.1108
+  appraisal | technical -> technical | effect= -0.0819 | abs= 0.0819
+  content | operation -> operation | effect= -0.0477 | abs= 0.0477
+  content | adhesives -> adhesive | effect= 0.0277 | abs= 0.0277
+
+-3g5yACwYnA$_$2
+  appraisal | technical -> technical | effect= -0.1436 | abs= 0.1436
+  content | Key Polymer -> key polymer | effect= 0.1193 | abs= 0.1193
+  content | aspect -> aspect | effect= 0.1075 | abs= 0.1075
+  content | operation -> operation | effect= -0.0394 | abs= 0.0394
+
+-3g5yACwYnA$_$4
+  appraisal | long -> long | effect= -0.1630 | abs= 0.1630
+  content | markets -> market | effect= -0.1289 | abs= 0.1289
+  content | aspects -> aspect | effect= -0.0781 | abs= 0.0781
+  content | types -> type | effect= -0.0778 | abs= 0.0778
+  content | equipment -> equipment | effect= -0.0722 | abs= 0.0722
+
+-3g5yACwYnA$_$9
+  content | opportunities -> opportunity | effect= 0.2620 | abs= 0.2620
+  content | products -> product | effect= -0.0285 | abs= 0.0285
+  content | years -> year | effect= 0.0085 | abs= 0.0085
+  appraisal | high -> high | effect= 0.0040 | abs= 0.0040
+
+-3nNcZdcdvU$_$0
+  content | Dr. Erma Jean Sims -> dr erma jean sims | effect= 0.0771 | abs= 0.0771
+  content | Introduction Speaker -> introduction speaker | effect= 0.0704 | abs= 0.0704
+  content | Education -> education | effect= 0.0393 | abs= 0.0393
+  content | Dr. Erma Jean Sims -> dr erma jean sims | effect= 0.0318 | abs= 0.0318
+  content | Sonoma State University -> sonoma state university | effect= 0.0302 | abs= 0.0302
+
+-3nNcZdcdvU$_$2
+  appraisal | legal -> legal | effect= -0.1582 | abs= 0.1582
+  content | obligations -> obligation | effect= -0.1418 | abs= 0.1418
+  content | teachers -> teacher | effect= -0.1069 | abs= 0.1069
+  appraisal | educational -> educational | effect= -0.0721 | abs= 0.0721
+  appraisal | important -> important | effect= -0.0526 | abs= 0.0526
+
+-3nNcZdcdvU$_$5
+  content | school district -> school district | effect= -0.1237 | abs= 0.1237
+  content | Noncompliance -> noncompliance | effect= -0.1175 | abs= 0.1175
+  content | liability -> liability | effect= 0.1005 | abs= 0.1005
+  appraisal | legal -> legal | effect= 0.0885 | abs= 0.0885
+
+-HwX2H8Z4hY$_$1
+  content | mediocrity -> mediocrity | effect= 0.1707 | abs= 0.1707
+  content | tide -> tide | effect= 0.0939 | abs= 0.0939
+  content | report -> report | effect= 0.0311 | abs= 0.0311
+  content | Risk -> risk | effect= -0.0225 | abs= 0.0225
+  content | Nation -> nation | effect= -0.0133 | abs= 0.0133
+
+FEATURE CACHE: /home/insuper/CSER-Net/data/evidence/mosei/seed_2026/counterfactual.pt
+AUDIT: /home/insuper/CSER-Net/data/evidence/mosei/seed_2026/counterfactual_audit.json
+GENERIC EVIDENCE STAGE
+dataset= mosei
+seed= 2026
+stage= robust
+physical_gpu= 1
+b0= /home/insuper/CSER-Net/outputs/baseline_bert/mosei/seed_2026/checkpoint.pt
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6418.73it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+TRAIN-ONLY TAU: 0.060609
+
+{
+  "train": {
+    "nodes": 64750,
+    "mean_robust_absolute_effect": 0.13395837158873825,
+    "median_robust_absolute_effect": 0.060609206557273865,
+    "mean_perturbation_reliability": 0.5972502707886116,
+    "median_perturbation_reliability": 0.6660544651560675,
+    "mean_q": 0.6188398074615876,
+    "mean_abs_v": 0.6416626855340597,
+    "mean_r": 0.5972502708039229,
+    "median_r": 0.6660544872283936,
+    "fraction_r_ge_050": 0.6106254826254827,
+    "fraction_r_ge_075": 0.45504247104247103
+  },
+  "valid": {
+    "nodes": 7939,
+    "mean_robust_absolute_effect": 0.12815291482089705,
+    "median_robust_absolute_effect": 0.05983540415763855,
+    "mean_perturbation_reliability": 0.5691156457373854,
+    "median_perturbation_reliability": 0.6092498786330584,
+    "mean_q": 0.6180612677169817,
+    "mean_abs_v": 0.6346513245988,
+    "mean_r": 0.569115645605388,
+    "median_r": 0.6092498898506165,
+    "fraction_r_ge_050": 0.5666960574379645,
+    "fraction_r_ge_075": 0.41604736112860563
+  },
+  "test": {
+    "nodes": 19093,
+    "mean_robust_absolute_effect": 0.13355757882166658,
+    "median_robust_absolute_effect": 0.06226225197315216,
+    "mean_perturbation_reliability": 0.5824651961986611,
+    "median_perturbation_reliability": 0.6389818175217967,
+    "mean_q": 0.6275290928054041,
+    "mean_abs_v": 0.6453528564636953,
+    "mean_r": 0.5824651962241476,
+    "median_r": 0.638981819152832,
+    "fraction_r_ge_050": 0.5877022992719845,
+    "fraction_r_ge_075": 0.4396899387209972
+  }
+}
+
+HIGH RELIABILITY
+30763$_$15 | baby talk -> baby talk | mask= -0.166 unk= -0.257 drop= -0.166 | q= 0.935 v= -0.992 r= 1.000
+f6S2XNPIiFk$_$2 | grateful -> grateful | mask= 1.200 unk= 1.018 drop= 1.018 | q= 1.000 v= 1.000 r= 1.000
+jFNgOznarMo$_$9 | poverty -> poverty | mask= -0.370 unk= -0.313 drop= -0.370 | q= 0.998 v= -1.000 r= 1.000
+kcIGTPHEsNo$_$26 | so devoted -> devoted | mask= 0.318 unk= 0.200 drop= 0.200 | q= 0.963 v= 0.997 r= 1.000
+208416$_$2 | movie -> movie | mask= 0.960 unk= 0.862 drop= 0.960 | q= 1.000 v= 1.000 r= 1.000
+130448$_$2 | uhh -> uhh | mask= 0.060 unk= 0.018 drop= 0.018 | q= 0.255 v= 0.286 r= 1.000
+CLkTjujFVKU$_$4 | amazing -> amazing | mask= 1.113 unk= 1.019 drop= 1.113 | q= 1.000 v= 1.000 r= 1.000
+21137$_$9 | So, I definitely recommend -> recommend | mask= 2.108 unk= 1.996 drop= 2.108 | q= 1.000 v= 1.000 r= 1.000
+-vxjVxOeScU$_$7 | information -> information | mask= -0.227 unk= -0.233 drop= -0.234 | q= 0.979 v= -0.999 r= 1.000
+4Q95Lg3Icho$_$19 | honest -> honest | mask= -0.015 unk= -0.011 drop= -0.011 | q= 0.172 v= -0.187 r= 1.000
+
+LOW RELIABILITY
+-3g5yACwYnA$_$10 | abrasions -> abrasion | mask= 0.065 unk= 0.007 drop= -0.022 | q= 0.303 v= 0.111 r= 0.000
+-3g5yACwYnA$_$10 | markets -> market | mask= -0.035 unk= -0.001 drop= 0.021 | q= 0.292 v= -0.010 r= 0.000
+-3g5yACwYnA$_$3 | huge -> huge | mask= -0.006 unk= -0.020 drop= 0.022 | q= 0.285 v= -0.093 r= 0.000
+-3g5yACwYnA$_$9 | high -> high | mask= 0.004 unk= -0.032 drop= 0.037 | q= 0.406 v= 0.066 r= 0.000
+-3nNcZdcdvU$_$0 | Introduction Speaker -> introduction speaker | mask= 0.070 unk= -0.070 drop= -0.003 | q= 0.684 v= -0.043 r= 0.000
+-3nNcZdcdvU$_$0 | member -> member | mask= 0.026 unk= -0.011 drop= 0.009 | q= 0.164 v= 0.155 r= 0.000
+-3nNcZdcdvU$_$0 | faculty -> faculty | mask= 0.020 unk= -0.052 drop= -0.008 | q= 0.283 v= -0.130 r= 0.000
+-3nNcZdcdvU$_$2 | setting -> setting | mask= -0.048 unk= 0.010 drop= 0.030 | q= 0.395 v= 0.156 r= 0.000
+-HwX2H8Z4hY$_$1 | report -> report | mask= 0.031 unk= -0.039 drop= 0.008 | q= 0.402 v= 0.129 r= 0.000
+-NFrJFQijFE$_$8 | water vapor -> water vapor | mask= -0.005 unk= -0.009 drop= -0.008 | q= 0.117 v= -0.124 r= 0.000
+
+OUTPUT: /home/insuper/CSER-Net/data/evidence/mosei/seed_2026/robust.pt
+AUDIT: /home/insuper/CSER-Net/data/evidence/mosei/seed_2026/robust_audit.json
+GENERIC EVIDENCE STAGE
+dataset= mosei
+seed= 2026
+stage= av
+physical_gpu= 1
+b0= /home/insuper/CSER-Net/outputs/baseline_bert/mosei/seed_2026/checkpoint.pt
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4622.96it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /home/insuper/CSER_DATA/pretrained/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+PROCESSING: train
+PROCESSING: valid
+PROCESSING: test
+
+TRAIN AUDIO TAU: 0.005000
+TRAIN VISION TAU: 0.005000
+
+{
+  "train": {
+    "audio": {
+      "nodes": 65302,
+      "mean_robust_absolute_effect": 0.0023546201721106634,
+      "median_robust_absolute_effect": 0.0009336359798908234,
+      "mean_r": 0.22184719637997433,
+      "median_r": 0.30629428598471276,
+      "fraction_r_ge_050": 0.10517288903862056,
+      "fraction_r_ge_075": 0.05284677345257419,
+      "mean_q": 0.2651012024394965,
+      "mean_abs_v": 0.28204510043258696
+    },
+    "vision": {
+      "nodes": 63115,
+      "mean_robust_absolute_effect": 0.011218477151257993,
+      "median_robust_absolute_effect": 0.0021352767944335938,
+      "mean_r": 0.26832984895385203,
+      "median_r": 0.0,
+      "fraction_r_ge_050": 0.23582349679157094,
+      "fraction_r_ge_075": 0.14955240434128178,
+      "mean_q": 0.44135634197137646,
+      "mean_abs_v": 0.44210559288658063
+    }
+  },
+  "valid": {
+    "audio": {
+      "nodes": 7484,
+      "mean_robust_absolute_effect": 0.002406897729900847,
+      "median_robust_absolute_effect": 0.000966191291809082,
+      "mean_r": 0.22501080263313508,
+      "median_r": 0.3073034846577131,
+      "fraction_r_ge_050": 0.10983431320149653,
+      "fraction_r_ge_075": 0.05451630144307857,
+      "mean_q": 0.26949526572221744,
+      "mean_abs_v": 0.287796986931518
+    },
+    "vision": {
+      "nodes": 7330,
+      "mean_robust_absolute_effect": 0.01155859119351572,
+      "median_robust_absolute_effect": 0.0020526349544525146,
+      "mean_r": 0.2682854657155453,
+      "median_r": 0.0,
+      "fraction_r_ge_050": 0.2379263301500682,
+      "fraction_r_ge_075": 0.15361527967257846,
+      "mean_q": 0.4393240066375731,
+      "mean_abs_v": 0.44063539154109665
+    }
+  },
+  "test": {
+    "audio": {
+      "nodes": 18636,
+      "mean_robust_absolute_effect": 0.002444385034730808,
+      "median_robust_absolute_effect": 0.0009879767894744873,
+      "mean_r": 0.22621694839987116,
+      "median_r": 0.31018338516876,
+      "fraction_r_ge_050": 0.1084996780424984,
+      "fraction_r_ge_075": 0.05500107319167203,
+      "mean_q": 0.27240357864753845,
+      "mean_abs_v": 0.29049491967254404
+    },
+    "vision": {
+      "nodes": 17932,
+      "mean_robust_absolute_effect": 0.011994856969251778,
+      "median_robust_absolute_effect": 0.002249673008918762,
+      "mean_r": 0.27329036899864556,
+      "median_r": 0.0,
+      "fraction_r_ge_050": 0.2425830916796788,
+      "fraction_r_ge_075": 0.15424938657149231,
+      "mean_q": 0.4494035272890869,
+      "mean_abs_v": 0.4494340712723075
+    }
+  }
+}
+
+STRONGEST AUDIO
+hSgKOKK3L8M$_$0 | segment= 0 | effect= 0.0391 | q= 1.000 v= 1.000 r= 1.000
+VAr7gJydnys$_$0 | segment= 0 | effect= 0.0351 | q= 0.999 v= 1.000 r= 0.999
+oPvUDLhTrjI$_$15 | segment= 3 | effect= 0.0482 | q= 1.000 v= 1.000 r= 0.998
+BLFUj7_uy_0$_$3 | segment= 3 | effect= -0.0318 | q= 0.998 v= -1.000 r= 1.000
+4AQC7_uCuEE$_$0 | segment= 1 | effect= -0.0306 | q= 0.998 v= -1.000 r= 1.000
+sC1NvtirijU$_$8 | segment= 1 | effect= -0.0387 | q= 1.000 v= -1.000 r= 0.998
+MFrwi-RibUk$_$6 | segment= 2 | effect= -0.0315 | q= 0.998 v= -1.000 r= 0.999
+VA6lVHlj5d0$_$3 | segment= 2 | effect= -0.0346 | q= 0.999 v= -1.000 r= 0.998
+wHQYmMZzyJY$_$24 | segment= 1 | effect= 0.0311 | q= 0.998 v= 1.000 r= 0.999
+7UlSX-syPeo$_$12 | segment= 3 | effect= -0.0350 | q= 0.999 v= -1.000 r= 0.998
+
+STRONGEST VISION
+TBCjKGYBNIo$_$1 | segment= 0 | effect= 0.1583 | q= 1.000 v= 1.000 r= 1.000
+JF-5nlUNx_g$_$21 | segment= 3 | effect= 0.1244 | q= 1.000 v= 1.000 r= 1.000
+239572$_$0 | segment= 3 | effect= 0.1543 | q= 1.000 v= 1.000 r= 1.000
+97095$_$7 | segment= 3 | effect= 0.1648 | q= 1.000 v= 1.000 r= 1.000
+I5cS_TlV5B8$_$9 | segment= 3 | effect= 0.0934 | q= 1.000 v= 1.000 r= 1.000
+39lcRCFvV-s$_$30 | segment= 3 | effect= 0.0620 | q= 1.000 v= 1.000 r= 1.000
+UK_IXtJ2BqI$_$17 | segment= 3 | effect= 0.2353 | q= 1.000 v= 1.000 r= 1.000
+WZVfvgTeFPo$_$3 | segment= 3 | effect= 0.0565 | q= 1.000 v= 1.000 r= 1.000
+6G8JJ69aN6o$_$4 | segment= 3 | effect= 0.1812 | q= 1.000 v= 1.000 r= 1.000
+0OC3wf9x3zQ$_$16 | segment= 0 | effect= 0.2158 | q= 1.000 v= 1.000 r= 1.000
+
+OUTPUT: /home/insuper/CSER-Net/data/evidence/mosei/seed_2026/av.pt
+AUDIT: /home/insuper/CSER-Net/data/evidence/mosei/seed_2026/av_audit.json
+HARD INVARIANCE TESTS
+no_evidence_diff= 0.000000000000
+text_conditioner_only_diff= 0.000000000000
+target_shortcut_diff= 0.000000000000
+PASSED= True
+epoch=01 train=0.071889 val=0.519003 base=0.515519 gain=-0.003484 vw=0.2820 delta=0.04896
+epoch=02 train=0.069437 val=0.513782 base=0.515519 gain=+0.001738 vw=0.3194 delta=0.06509
+epoch=03 train=0.068206 val=0.518510 base=0.515519 gain=-0.002991 vw=0.3475 delta=0.07654
+epoch=04 train=0.067170 val=0.523378 base=0.515519 gain=-0.007859 vw=0.4032 delta=0.10562
+epoch=05 train=0.066047 val=0.516734 base=0.515519 gain=-0.001215 vw=0.4400 delta=0.10077
+epoch=06 train=0.065195 val=0.518217 base=0.515519 gain=-0.002698 vw=0.4004 delta=0.08986
+epoch=07 train=0.064163 val=0.522983 base=0.515519 gain=-0.007464 vw=0.4480 delta=0.10727
+epoch=08 train=0.062958 val=0.519073 base=0.515519 gain=-0.003553 vw=0.4499 delta=0.09760
+epoch=09 train=0.061700 val=0.524193 base=0.515519 gain=-0.008674 vw=0.4995 delta=0.12815
+epoch=10 train=0.060557 val=0.524549 base=0.515519 gain=-0.009030 vw=0.5096 delta=0.11668
+BASE CACHE INTEGRITY
+validation_mae_diff= 0.000000073784
+test_mae_diff= 0.000000036109
+PASSED= True
+
+FROZEN VISION TRANSFER RESULT
+{
+  "protocol": "frozen_mosi_null_gated_selective_vision_transfer",
+  "architecture_selected_on_this_dataset": false,
+  "dataset": "mosei",
+  "seed": 2026,
+  "best_epoch": 2,
+  "validation": {
+    "vision": {
+      "mae": 0.5137816187439069,
+      "corr": 0.7555820893154014,
+      "acc2_nonzero": 0.8504867872044506,
+      "f1_nonzero": 0.8508468425828847,
+      "acc2_all": 0.8097274184927846,
+      "f1_all": 0.8165414371582207,
+      "acc7": 0.5505077498663816
+    },
+    "base": {
+      "mae": 0.5155191412354849,
+      "corr": 0.7528081839248807,
+      "acc2_nonzero": 0.8511821974965229,
+      "f1_nonzero": 0.8506201410263311,
+      "acc2_all": 0.8198824158204169,
+      "f1_all": 0.8248201687407836,
+      "acc7": 0.5456974879743453
+    },
+    "selection_mae": 0.5137816187439069,
+    "mean_vision_weight": 0.3194312440527116,
+    "mean_abs_correction": 0.06509408002631767
+  },
+  "test": {
+    "vision": {
+      "mae": 0.5294716218780278,
+      "corr": 0.7703070568643974,
+      "acc2_nonzero": 0.85663181067694,
+      "f1_nonzero": 0.856599120183335,
+      "acc2_all": 0.8126207340631036,
+      "f1_all": 0.8181290284408373,
+      "acc7": 0.5486155827430779
+    },
+    "base": {
+      "mae": 0.5331397132564637,
+      "corr": 0.765868464541408,
+      "acc2_nonzero": 0.8522289488167308,
+      "f1_nonzero": 0.8518688129411546,
+      "acc2_all": 0.8158403090792016,
+      "f1_all": 0.8205512889997636,
+      "acc7": 0.5481863060742649
+    },
+    "selection_mae": 0.5294716218780278,
+    "mean_vision_weight": 0.31797328725038204,
+    "mean_abs_correction": 0.06412406650023393
+  },
+  "validation_gain_mae": 0.0017375224915779919,
+  "test_gain_mae": 0.0036680913784359337
+}
+OUTPUT: /home/insuper/CSER-Net/outputs/cser_frozen_vision/mosei/seed_2026

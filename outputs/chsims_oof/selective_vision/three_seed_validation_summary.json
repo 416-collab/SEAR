@@ -1,0 +1,63 @@
+{
+  "dataset": "chsims",
+  "stage": "clean_oof_selective_vision",
+  "seeds": [
+    1,
+    42,
+    2026
+  ],
+  "test_touched": false,
+  "predeclared_retention_rule": {
+    "mean_validation_mae_gain_at_least": 0.001,
+    "minimum_winning_seeds": "2_of_3",
+    "exact_null_invariance_required": true
+  },
+  "per_seed": {
+    "1": {
+      "best_epoch": 23,
+      "base_mae": 0.41419812851164717,
+      "vision_mae": 0.39280708656613633,
+      "mae_gain": 0.021391041945510836,
+      "corr": 0.6408175293757973,
+      "acc2_nonzero": 0.8087855297157622,
+      "mean_abs_correction": 0.13985388308197463,
+      "mean_vision_weight": 0.9281125524257515,
+      "correction_scale": 0.1677989661693573,
+      "null_diff": 0.0
+    },
+    "42": {
+      "best_epoch": 20,
+      "base_mae": 0.41419812851164717,
+      "vision_mae": 0.3982326580914097,
+      "mae_gain": 0.015965470420237493,
+      "corr": 0.6323331697758161,
+      "acc2_nonzero": 0.7932816537467701,
+      "mean_abs_correction": 0.1341168149964161,
+      "mean_vision_weight": 0.9726613645927915,
+      "correction_scale": 0.15850339829921722,
+      "null_diff": 0.0
+    },
+    "2026": {
+      "best_epoch": 36,
+      "base_mae": 0.41419812851164717,
+      "vision_mae": 0.39297201557967226,
+      "mae_gain": 0.021226112931974905,
+      "corr": 0.6429196247908586,
+      "acc2_nonzero": 0.8062015503875969,
+      "mean_abs_correction": 0.19000343597658406,
+      "mean_vision_weight": 0.9744435668514374,
+      "correction_scale": 0.22246427834033966,
+      "null_diff": 0.0
+    }
+  },
+  "aggregate": {
+    "base_mae": 0.41419812851164717,
+    "vision_mae_mean": 0.3946705867457394,
+    "vision_mae_std": 0.003085946305205308,
+    "mae_gain_mean": 0.019527541765907746,
+    "mae_gain_std": 0.003085946305205308,
+    "winning_seeds": 3,
+    "null_invariance_pass": true
+  },
+  "decision": "RETAIN_SELECTIVE_VISION"
+}

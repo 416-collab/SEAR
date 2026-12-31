@@ -1,0 +1,58 @@
+HARD INVARIANCE TESTS
+no_evidence_diff= 0.000000000000
+text_conditioner_only_diff= 0.000000000000
+target_shortcut_diff= 0.000000000000
+PASSED= True
+
+========================================================================
+MODE: vision_reference
+========================================================================
+vision_reference epoch=01 train=0.027649 val=0.651707 base=0.654665 corr=0.821040 acc2=0.875000 null=0.734 a=0.000 v=0.266 tc=0.000 delta=0.0632
+vision_reference epoch=02 train=0.016384 val=0.663285 base=0.654665 corr=0.820725 acc2=0.870370 null=0.562 a=0.000 v=0.438 tc=0.000 delta=0.1348
+vision_reference epoch=03 train=0.012245 val=0.670236 base=0.654665 corr=0.819792 acc2=0.875000 null=0.583 a=0.000 v=0.417 tc=0.000 delta=0.1467
+vision_reference epoch=04 train=0.011980 val=0.666213 base=0.654665 corr=0.820178 acc2=0.875000 null=0.610 a=0.000 v=0.390 tc=0.000 delta=0.1309
+vision_reference epoch=05 train=0.011515 val=0.667402 base=0.654665 corr=0.820673 acc2=0.875000 null=0.570 a=0.000 v=0.430 tc=0.000 delta=0.1343
+vision_reference epoch=06 train=0.011566 val=0.666376 base=0.654665 corr=0.820554 acc2=0.879630 null=0.585 a=0.000 v=0.415 tc=0.000 delta=0.1381
+vision_reference epoch=07 train=0.011416 val=0.667605 base=0.654665 corr=0.821012 acc2=0.884259 null=0.577 a=0.000 v=0.423 tc=0.000 delta=0.1501
+vision_reference epoch=08 train=0.011679 val=0.668093 base=0.654665 corr=0.820073 acc2=0.875000 null=0.615 a=0.000 v=0.385 tc=0.000 delta=0.1416
+vision_reference epoch=09 train=0.011546 val=0.671553 base=0.654665 corr=0.820931 acc2=0.884259 null=0.564 a=0.000 v=0.436 tc=0.000 delta=0.1612
+
+========================================================================
+MODE: text_conditioned_vision
+========================================================================
+text_conditioned_vision epoch=01 train=0.027294 val=0.653625 base=0.654665 corr=0.821269 acc2=0.879630 null=0.708 a=0.000 v=0.292 tc=0.889 delta=0.0902
+text_conditioned_vision epoch=02 train=0.015480 val=0.667056 base=0.654665 corr=0.820248 acc2=0.870370 null=0.623 a=0.000 v=0.377 tc=0.744 delta=0.1411
+text_conditioned_vision epoch=03 train=0.012752 val=0.666956 base=0.654665 corr=0.820480 acc2=0.875000 null=0.620 a=0.000 v=0.380 tc=0.676 delta=0.1417
+text_conditioned_vision epoch=04 train=0.012272 val=0.665360 base=0.654665 corr=0.820596 acc2=0.875000 null=0.621 a=0.000 v=0.379 tc=0.634 delta=0.1361
+text_conditioned_vision epoch=05 train=0.011743 val=0.667918 base=0.654665 corr=0.820214 acc2=0.875000 null=0.595 a=0.000 v=0.405 tc=0.693 delta=0.1302
+text_conditioned_vision epoch=06 train=0.011639 val=0.666579 base=0.654665 corr=0.820241 acc2=0.879630 null=0.605 a=0.000 v=0.395 tc=0.715 delta=0.1408
+text_conditioned_vision epoch=07 train=0.011224 val=0.666703 base=0.654665 corr=0.821101 acc2=0.884259 null=0.581 a=0.000 v=0.419 tc=0.683 delta=0.1540
+text_conditioned_vision epoch=08 train=0.011356 val=0.666615 base=0.654665 corr=0.819953 acc2=0.879630 null=0.622 a=0.000 v=0.378 tc=0.722 delta=0.1381
+text_conditioned_vision epoch=09 train=0.011102 val=0.670144 base=0.654665 corr=0.820498 acc2=0.884259 null=0.576 a=0.000 v=0.424 tc=0.735 delta=0.1540
+
+========================================================================
+MODE: text_conditioned_av
+========================================================================
+text_conditioned_av epoch=01 train=0.026153 val=0.652603 base=0.654665 corr=0.821644 acc2=0.879630 null=0.576 a=0.205 v=0.219 tc=0.895 delta=0.1084
+text_conditioned_av epoch=02 train=0.014299 val=0.665334 base=0.654665 corr=0.820952 acc2=0.875000 null=0.496 a=0.274 v=0.230 tc=0.866 delta=0.1411
+text_conditioned_av epoch=03 train=0.012564 val=0.666072 base=0.654665 corr=0.820861 acc2=0.875000 null=0.497 a=0.289 v=0.214 tc=0.817 delta=0.1368
+text_conditioned_av epoch=04 train=0.012171 val=0.665435 base=0.654665 corr=0.820606 acc2=0.875000 null=0.503 a=0.301 v=0.196 tc=0.788 delta=0.1380
+text_conditioned_av epoch=05 train=0.011790 val=0.665975 base=0.654665 corr=0.820472 acc2=0.875000 null=0.490 a=0.315 v=0.195 tc=0.851 delta=0.1265
+text_conditioned_av epoch=06 train=0.011580 val=0.665529 base=0.654665 corr=0.820450 acc2=0.879630 null=0.499 a=0.300 v=0.200 tc=0.844 delta=0.1321
+text_conditioned_av epoch=07 train=0.011262 val=0.667927 base=0.654665 corr=0.820981 acc2=0.884259 null=0.475 a=0.346 v=0.179 tc=0.795 delta=0.1566
+text_conditioned_av epoch=08 train=0.011249 val=0.666863 base=0.654665 corr=0.820119 acc2=0.879630 null=0.509 a=0.303 v=0.188 tc=0.719 delta=0.1357
+text_conditioned_av epoch=09 train=0.010915 val=0.670175 base=0.654665 corr=0.820340 acc2=0.879630 null=0.469 a=0.333 v=0.198 tc=0.787 delta=0.1477
+
+========================================================================
+TEXT-CONDITIONED NONVERBAL DECISION
+========================================================================
+B0 VAL: 0.654665
+VISION REFERENCE: 0.651707 GAIN VS B0= +0.002958
+TEXT -> VISION: 0.653625 GAIN VS VISION= -0.001918 GAIN VS B0= +0.001039
+TEXT -> AUDIO+VISION: 0.652603 AUDIO ADDITIONAL GAIN= +0.001022 GAIN VS B0= +0.002062
+BEST MODE: vision_reference
+BEST VAL: 0.651707
+BEST GAIN VS B0: +0.002958
+TEST EVALUATED: False
+
+OUTPUT: outputs/cser_text_conditioned/mosi/suite_seed_42.json

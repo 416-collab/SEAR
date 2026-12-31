@@ -1,0 +1,48 @@
+{
+  "status": "MOSI_ARCHITECTURE_SEARCH_FROZEN",
+  "predictive_core": "Frozen B0 + null-gated selective vision residual",
+  "b0_validation_mae": 0.654665,
+  "vision_validation_mean_mae": 0.6516375532479526,
+  "vision_validation_mean_gain": 0.0030272585726201394,
+  "vision_validation_wins": 5,
+  "context_predictive_path": false,
+  "context_reason": {
+    "mean_gain": -2.6336875154446087e-05,
+    "wins": 0
+  },
+  "relation_graph_predictive_path": false,
+  "relation_graph_reason": {
+    "mean_gain": 0.00017646901727030873,
+    "wins": 3,
+    "meaningful_wins": 0
+  },
+  "semantic_explanation_layer": "Robust dynamic text q/v/r + SUPPORT/CONTRADICT/NEUTRAL/IRRELEVANT relation graph",
+  "vision_node_relation_labels": false,
+  "graph_faithfulness_by_seed": [
+    {
+      "seed": 1,
+      "samples": 107,
+      "ratio": 3.183246248845578,
+      "top_gt_bottom": 0.897196261682243,
+      "top_error_change": -0.00024019608221878514,
+      "bottom_error_change": -0.00011282230544591618
+    },
+    {
+      "seed": 42,
+      "samples": 107,
+      "ratio": 3.137670620152262,
+      "top_gt_bottom": 0.9065420560747663,
+      "top_error_change": -0.0002582858830133331,
+      "bottom_error_change": -0.0001403868598776443
+    },
+    {
+      "seed": 2026,
+      "samples": 107,
+      "ratio": 3.5563525425722333,
+      "top_gt_bottom": 0.897196261682243,
+      "top_error_change": -0.00024916447490175194,
+      "bottom_error_change": -6.565637016129271e-05
+    }
+  ],
+  "test_used_for_future_architecture_selection": false
+}

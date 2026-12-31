@@ -1,0 +1,11 @@
+{
+  "status": "COMPLETE",
+  "jobs": 27,
+  "protocol_sha256": "f72f77b6b6c0116c594645388ccd167ff0f9b323ace7f62c5ec709fb39c651aa",
+  "executables": {
+    "full_runner.py": "d93a8032c6bc9e6f80ed2d6772e1b394590920ae8ff976af2e78cfb5f555a277",
+    "statistics_core.py": "6c28b6b2a00d42b2b99044fee353e36956a6c7a007d169c0fcc6cd1b3d4047f3",
+    "launch.sh": "851321f7a911359526f4d96a38e1557406de2ae3516f9f2dcce35fdf49be7127"
+  },
+  "training": false
+}

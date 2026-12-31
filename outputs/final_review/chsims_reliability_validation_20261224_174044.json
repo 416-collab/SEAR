@@ -1,0 +1,368 @@
+{
+  "dataset": "CH-SIMS",
+  "threshold_source": "training nodes",
+  "evaluation": "expanded test cohort",
+  "training": false,
+  "per_seed": {
+    "1": {
+      "total_nodes": 584,
+      "valid_direction_nodes": 548,
+      "excluded_direction_nodes": 36,
+      "train_a_thresholds": [
+        0.007567241787910457,
+        0.05951574941476183
+      ],
+      "overall": {
+        "n": 548,
+        "agreement": 0.843065693430657
+      },
+      "conditional_reliability": {
+        "low_a": {
+          "r_threshold": 0.0,
+          "low_r": {
+            "n": 13,
+            "agreement": 0.8461538461538461
+          },
+          "high_r": {
+            "n": 17,
+            "agreement": 0.7647058823529411
+          }
+        },
+        "medium_a": {
+          "r_threshold": 0.6308416128158569,
+          "low_r": {
+            "n": 126,
+            "agreement": 0.6428571428571429
+          },
+          "high_r": {
+            "n": 101,
+            "agreement": 0.8514851485148515
+          }
+        },
+        "high_a": {
+          "r_threshold": 0.9127136170864105,
+          "low_r": {
+            "n": 147,
+            "agreement": 0.8843537414965986
+          },
+          "high_r": {
+            "n": 144,
+            "agreement": 0.9791666666666666
+          }
+        }
+      },
+      "risk_coverage": {
+        "1.0": {
+          "rank_by_a": {
+            "retained": 548,
+            "coverage": 1.0,
+            "agreement": 0.843065693430657,
+            "risk": 0.15693430656934304
+          },
+          "rank_by_r": {
+            "retained": 548,
+            "coverage": 1.0,
+            "agreement": 0.843065693430657,
+            "risk": 0.15693430656934304
+          }
+        },
+        "0.8": {
+          "rank_by_a": {
+            "retained": 438,
+            "coverage": 0.7992700729927007,
+            "agreement": 0.8858447488584474,
+            "risk": 0.11415525114155256
+          },
+          "rank_by_r": {
+            "retained": 438,
+            "coverage": 0.7992700729927007,
+            "agreement": 0.8949771689497716,
+            "risk": 0.10502283105022836
+          }
+        },
+        "0.6": {
+          "rank_by_a": {
+            "retained": 329,
+            "coverage": 0.6003649635036497,
+            "agreement": 0.9148936170212766,
+            "risk": 0.08510638297872342
+          },
+          "rank_by_r": {
+            "retained": 329,
+            "coverage": 0.6003649635036497,
+            "agreement": 0.939209726443769,
+            "risk": 0.06079027355623101
+          }
+        },
+        "0.4": {
+          "rank_by_a": {
+            "retained": 219,
+            "coverage": 0.39963503649635035,
+            "agreement": 0.954337899543379,
+            "risk": 0.045662100456621
+          },
+          "rank_by_r": {
+            "retained": 219,
+            "coverage": 0.39963503649635035,
+            "agreement": 0.954337899543379,
+            "risk": 0.045662100456621
+          }
+        },
+        "0.2": {
+          "rank_by_a": {
+            "retained": 110,
+            "coverage": 0.20072992700729927,
+            "agreement": 0.9727272727272728,
+            "risk": 0.027272727272727226
+          },
+          "rank_by_r": {
+            "retained": 110,
+            "coverage": 0.20072992700729927,
+            "agreement": 0.9636363636363636,
+            "risk": 0.036363636363636376
+          }
+        }
+      }
+    },
+    "42": {
+      "total_nodes": 584,
+      "valid_direction_nodes": 553,
+      "excluded_direction_nodes": 31,
+      "train_a_thresholds": [
+        0.007335777084032691,
+        0.06405940900246299
+      ],
+      "overall": {
+        "n": 553,
+        "agreement": 0.840867992766727
+      },
+      "conditional_reliability": {
+        "low_a": {
+          "r_threshold": 0.0,
+          "low_r": {
+            "n": 10,
+            "agreement": 0.8
+          },
+          "high_r": {
+            "n": 20,
+            "agreement": 0.75
+          }
+        },
+        "medium_a": {
+          "r_threshold": 0.608479380607605,
+          "low_r": {
+            "n": 124,
+            "agreement": 0.6290322580645161
+          },
+          "high_r": {
+            "n": 117,
+            "agreement": 0.8290598290598291
+          }
+        },
+        "high_a": {
+          "r_threshold": 0.9152463674545288,
+          "low_r": {
+            "n": 141,
+            "agreement": 0.9078014184397163
+          },
+          "high_r": {
+            "n": 141,
+            "agreement": 0.9858156028368794
+          }
+        }
+      },
+      "risk_coverage": {
+        "1.0": {
+          "rank_by_a": {
+            "retained": 553,
+            "coverage": 1.0,
+            "agreement": 0.840867992766727,
+            "risk": 0.15913200723327303
+          },
+          "rank_by_r": {
+            "retained": 553,
+            "coverage": 1.0,
+            "agreement": 0.840867992766727,
+            "risk": 0.15913200723327303
+          }
+        },
+        "0.8": {
+          "rank_by_a": {
+            "retained": 442,
+            "coverage": 0.7992766726943942,
+            "agreement": 0.8800904977375565,
+            "risk": 0.11990950226244346
+          },
+          "rank_by_r": {
+            "retained": 442,
+            "coverage": 0.7992766726943942,
+            "agreement": 0.8981900452488688,
+            "risk": 0.1018099547511312
+          }
+        },
+        "0.6": {
+          "rank_by_a": {
+            "retained": 332,
+            "coverage": 0.6003616636528029,
+            "agreement": 0.9186746987951807,
+            "risk": 0.08132530120481929
+          },
+          "rank_by_r": {
+            "retained": 332,
+            "coverage": 0.6003616636528029,
+            "agreement": 0.9397590361445783,
+            "risk": 0.06024096385542166
+          }
+        },
+        "0.4": {
+          "rank_by_a": {
+            "retained": 221,
+            "coverage": 0.3996383363471971,
+            "agreement": 0.9547511312217195,
+            "risk": 0.04524886877828049
+          },
+          "rank_by_r": {
+            "retained": 221,
+            "coverage": 0.3996383363471971,
+            "agreement": 0.9547511312217195,
+            "risk": 0.04524886877828049
+          }
+        },
+        "0.2": {
+          "rank_by_a": {
+            "retained": 111,
+            "coverage": 0.2007233273056058,
+            "agreement": 0.972972972972973,
+            "risk": 0.027027027027026973
+          },
+          "rank_by_r": {
+            "retained": 111,
+            "coverage": 0.2007233273056058,
+            "agreement": 0.963963963963964,
+            "risk": 0.036036036036036
+          }
+        }
+      }
+    },
+    "2026": {
+      "total_nodes": 584,
+      "valid_direction_nodes": 534,
+      "excluded_direction_nodes": 50,
+      "train_a_thresholds": [
+        0.003517270088195798,
+        0.056122377514839165
+      ],
+      "overall": {
+        "n": 534,
+        "agreement": 0.8389513108614233
+      },
+      "conditional_reliability": {
+        "low_a": {
+          "r_threshold": 0.0,
+          "low_r": {
+            "n": 8,
+            "agreement": 0.875
+          },
+          "high_r": {
+            "n": 4,
+            "agreement": 1.0
+          }
+        },
+        "medium_a": {
+          "r_threshold": 0.5540884733200073,
+          "low_r": {
+            "n": 125,
+            "agreement": 0.632
+          },
+          "high_r": {
+            "n": 108,
+            "agreement": 0.8425925925925926
+          }
+        },
+        "high_a": {
+          "r_threshold": 0.9115646481513977,
+          "low_r": {
+            "n": 150,
+            "agreement": 0.88
+          },
+          "high_r": {
+            "n": 139,
+            "agreement": 0.9712230215827338
+          }
+        }
+      },
+      "risk_coverage": {
+        "1.0": {
+          "rank_by_a": {
+            "retained": 534,
+            "coverage": 1.0,
+            "agreement": 0.8389513108614233,
+            "risk": 0.16104868913857673
+          },
+          "rank_by_r": {
+            "retained": 534,
+            "coverage": 1.0,
+            "agreement": 0.8389513108614233,
+            "risk": 0.16104868913857673
+          }
+        },
+        "0.8": {
+          "rank_by_a": {
+            "retained": 427,
+            "coverage": 0.799625468164794,
+            "agreement": 0.8852459016393442,
+            "risk": 0.11475409836065575
+          },
+          "rank_by_r": {
+            "retained": 427,
+            "coverage": 0.799625468164794,
+            "agreement": 0.8899297423887588,
+            "risk": 0.11007025761124123
+          }
+        },
+        "0.6": {
+          "rank_by_a": {
+            "retained": 320,
+            "coverage": 0.599250936329588,
+            "agreement": 0.909375,
+            "risk": 0.09062499999999996
+          },
+          "rank_by_r": {
+            "retained": 320,
+            "coverage": 0.599250936329588,
+            "agreement": 0.9375,
+            "risk": 0.0625
+          }
+        },
+        "0.4": {
+          "rank_by_a": {
+            "retained": 214,
+            "coverage": 0.40074906367041196,
+            "agreement": 0.9532710280373832,
+            "risk": 0.04672897196261683
+          },
+          "rank_by_r": {
+            "retained": 214,
+            "coverage": 0.40074906367041196,
+            "agreement": 0.9532710280373832,
+            "risk": 0.04672897196261683
+          }
+        },
+        "0.2": {
+          "rank_by_a": {
+            "retained": 107,
+            "coverage": 0.20037453183520598,
+            "agreement": 0.9719626168224299,
+            "risk": 0.028037383177570097
+          },
+          "rank_by_r": {
+            "retained": 107,
+            "coverage": 0.20037453183520598,
+            "agreement": 0.9813084112149533,
+            "risk": 0.01869158878504673
+          }
+        }
+      }
+    }
+  }
+}

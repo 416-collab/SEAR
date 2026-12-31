@@ -1,0 +1,4 @@
+direction agreement(mu, deletion) inside each q tercile, split by r (below/above median); mean over 3 seeds
+  q low : r_low n=133 agree=0.673 | r_high n=41 agree=0.903
+  q mid : r_low n=90 agree=0.736 | r_high n=92 agree=0.924
+  q high: r_low n=41 agree=0.919 | r_high n=140 agree=0.979

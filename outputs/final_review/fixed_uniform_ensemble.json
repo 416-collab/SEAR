@@ -1,0 +1,52 @@
+{
+  "protocol": "fixed uniform arithmetic mean; no fitted ensemble weights; no model selection",
+  "status": "post-hoc exploratory ensemble; does not replace frozen primary single-model protocol",
+  "mosi": {
+    "samples": 686,
+    "seeds": [
+      1,
+      12,
+      42,
+      111,
+      2026
+    ],
+    "metrics": {
+      "MAE": 0.6945924470816326,
+      "Corr": 0.8036021944835913,
+      "Acc2_nonzero": 0.8445121951219512,
+      "F1_nonzero": 0.8442715387189413
+    }
+  },
+  "mosei": {
+    "samples": 4659,
+    "seeds": [
+      1,
+      12,
+      42,
+      111,
+      2026
+    ],
+    "metrics": {
+      "MAE": 0.5145851162601417,
+      "Corr": 0.7876997903791895,
+      "Acc2_nonzero": 0.8632361034672538,
+      "F1_nonzero": 0.8623374995468546
+    }
+  },
+  "chsims": {
+    "samples": 457,
+    "residual_seeds": [
+      1,
+      42,
+      2026
+    ],
+    "metrics": {
+      "MAE": 0.4057722279460956,
+      "Corr": 0.631568501269092,
+      "Acc2": 0.7943107221006565,
+      "F1": 0.7965530731679201,
+      "Acc3": 0.6564551422319475,
+      "Acc5": 0.4179431072210066
+    }
+  }
+}

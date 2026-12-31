@@ -1,0 +1,138 @@
+CH-SIMS FINAL TOKENIZER / RAW-TEXT ALIGNMENT AUDIT
+{
+  "protocol": "bert_base_chinese_with_lowercase_latin_normalization",
+  "normalization": "raw_text.lower()",
+  "splits": {
+    "train": {
+      "samples": 1368,
+      "exact_matches": 1367,
+      "exact_match_fraction": 0.9992690058479532,
+      "documented_source_mismatches": 1,
+      "unresolved_mismatches": 0,
+      "accounted_fraction": 1.0
+    },
+    "valid": {
+      "samples": 456,
+      "exact_matches": 456,
+      "exact_match_fraction": 1.0,
+      "documented_source_mismatches": 0,
+      "unresolved_mismatches": 0,
+      "accounted_fraction": 1.0
+    },
+    "test": {
+      "samples": 457,
+      "exact_matches": 457,
+      "exact_match_fraction": 1.0,
+      "documented_source_mismatches": 0,
+      "unresolved_mismatches": 0,
+      "accounted_fraction": 1.0
+    }
+  },
+  "source_mismatch_samples": [
+    {
+      "split": "train",
+      "index": 208,
+      "id": "video_0043$_$0007",
+      "raw_text": "今年没有预算出专辑，得看明年，今年好好拍戏，如果达到一定kpi明年才能出专辑",
+      "matched_source_text": "今年没有预算出专辑，得看明年，今年好好拍戏，如果达到一定kpi明年才能出专",
+      "unmatched_suffix": "辑",
+      "stored_tokens": [
+        "[CLS]",
+        "今",
+        "年",
+        "没",
+        "有",
+        "预",
+        "算",
+        "出",
+        "专",
+        "辑",
+        "，",
+        "得",
+        "看",
+        "明",
+        "年",
+        "，",
+        "今",
+        "年",
+        "好",
+        "好",
+        "拍",
+        "戏",
+        "，",
+        "如",
+        "果",
+        "达",
+        "到",
+        "一",
+        "定",
+        "kpi",
+        "明",
+        "年",
+        "才",
+        "能",
+        "出",
+        "专",
+        "[SEP]"
+      ],
+      "raw_retokenized_tokens": [
+        "[CLS]",
+        "今",
+        "年",
+        "没",
+        "有",
+        "预",
+        "算",
+        "出",
+        "专",
+        "辑",
+        "，",
+        "得",
+        "看",
+        "明",
+        "年",
+        "，",
+        "今",
+        "年",
+        "好",
+        "好",
+        "拍",
+        "戏",
+        "，",
+        "如",
+        "果",
+        "达",
+        "到",
+        "一",
+        "定",
+        "kpi",
+        "明",
+        "年",
+        "才",
+        "能",
+        "出",
+        "专",
+        "辑",
+        "[SEP]"
+      ],
+      "classification": "raw_text_stored_text_bert_suffix_inconsistency"
+    }
+  ],
+  "global": {
+    "samples": 2281,
+    "exact_matches": 2280,
+    "exact_match_fraction": 0.9995615957913196,
+    "documented_source_mismatches": 1,
+    "unresolved_mismatches": 0,
+    "accounted_samples": 2281,
+    "accounted_fraction": 1.0
+  },
+  "decision": "PASS_WITH_ONE_DOCUMENTED_SOURCE_TEXT_TOKEN_MISMATCH"
+}
+
+OUTPUT: outputs/chsims_transfer/final_tokenizer_alignment_audit.json
+
+PASS:
+2280 samples reproduce exactly after lowercasing.
+1 sample is fully explained by a one-character raw-text/stored-text_bert source inconsistency.
+No unresolved tokenizer mismatch remains.

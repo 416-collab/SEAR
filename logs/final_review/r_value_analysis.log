@@ -1,0 +1,12 @@
+== by r tercile (low/mid/high), averaged over 3 seeds
+  low  n/seed=174  dir_agree(mu,deletion)=0.674  dir_agree(IG,deletion)=0.571  mean|deletion change|=0.058
+  mid  n/seed=181  dir_agree(mu,deletion)=0.878  dir_agree(IG,deletion)=0.698  mean|deletion change|=0.127
+  high n/seed=182  dir_agree(mu,deletion)=0.969  dir_agree(IG,deletion)=0.693  mean|deletion change|=0.208
+== by q tercile (low/mid/high), averaged over 3 seeds
+  low  n/seed=174  dir_agree(mu,deletion)=0.727  dir_agree(IG,deletion)=0.566  mean|deletion change|=0.035
+  mid  n/seed=182  dir_agree(mu,deletion)=0.831  dir_agree(IG,deletion)=0.600  mean|deletion change|=0.082
+  high n/seed=181  dir_agree(mu,deletion)=0.965  dir_agree(IG,deletion)=0.796  mean|deletion change|=0.276
+== by S tercile (low/mid/high), averaged over 3 seeds
+  low  n/seed=174  dir_agree(mu,deletion)=0.649  dir_agree(IG,deletion)=0.587  mean|deletion change|=0.051
+  mid  n/seed=181  dir_agree(mu,deletion)=0.900  dir_agree(IG,deletion)=0.622  mean|deletion change|=0.090
+  high n/seed=182  dir_agree(mu,deletion)=0.971  dir_agree(IG,deletion)=0.753  mean|deletion change|=0.251

@@ -1,0 +1,49 @@
+===== FROZEN MODEL REVIEW =====
+PINNED COMMIT: PASS
+EXACT FILES: 6
+LINE ENDINGS ONLY: 67
+TOTAL VERIFIED: 73
+ACTUAL CONTENT CHANGES: 0
+PINNED REPOSITORY: PASS
+ORIGINAL A/V FUNCTIONS: VERIFIED
+A/V FUNCTION HASH: 5c4aec1c2f74a1545f8e2b1a6abfb53af7d596ad8d85d7e964b1899f60c37f7a
+Traceback (most recent call last):
+  File "/home/insuper/CSER-Net/outputs/cross_arch_audit/validation_smoke_20261227_230927/smoke.py", line 133, in <module>
+    classes = {
+  File "/home/insuper/CSER-Net/outputs/cross_arch_audit/validation_smoke_20261227_230927/smoke.py", line 134, in <dictcomp>
+    name: R["load_classes"](name)[0]
+  File "/home/insuper/CSER-Net/cross_arch_review_v2/train_review_verified.py", line 207, in load_classes
+    module = importlib.import_module(
+  File "/home/insuper/miniconda3/envs/cser/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 992, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 992, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 992, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/__init__.py", line 2, in <module>
+    from .run import MMSA_run, MMSA_test, SUPPORTED_DATASETS, SUPPORTED_MODELS
+  File "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/run.py", line 18, in <module>
+    from .models import AMIO
+  File "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/models/__init__.py", line 1, in <module>
+    from .AMIO import AMIO
+  File "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/models/AMIO.py", line 7, in <module>
+    from .singleTask import *
+  File "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/models/singleTask/__init__.py", line 13, in <module>
+    from .CENET import CENET
+  File "/home/insuper/CSER_DATA/authoritative/MMSA/src/MMSA/models/singleTask/CENET.py", line 11, in <module>
+    from pytorch_transformers import BertConfig
+ModuleNotFoundError: No module named 'pytorch_transformers'

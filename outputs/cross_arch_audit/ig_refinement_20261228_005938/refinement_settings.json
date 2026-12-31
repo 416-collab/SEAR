@@ -1,0 +1,18 @@
+{
+  "orders": [
+    64,
+    128,
+    256,
+    512
+  ],
+  "rules": {
+    "completeness_atol": 0.001,
+    "completeness_rtol": 0.05,
+    "node_stability_atol": 0.0001,
+    "node_stability_rtol": 0.05
+  },
+  "integration": "gauss_legendre_alpha_u_squared",
+  "source_sha256": "455f8e6d0f113d964d0b669842918e0fbf90e651e45fa360d88cce81fcc7f6ba",
+  "split": "valid",
+  "test_evaluated": false
+}

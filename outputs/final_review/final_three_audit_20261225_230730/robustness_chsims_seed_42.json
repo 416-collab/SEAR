@@ -1,0 +1,166 @@
+{
+  "dataset": "chsims",
+  "seed": 42,
+  "train_nodes": 2177,
+  "cached_test_nodes": 727,
+  "matched_deletion_nodes": 584,
+  "direction_evaluable_nodes": 553,
+  "total_test_utterances": 457,
+  "utterances_with_matched_nodes": 221,
+  "ranking_utterances": 221,
+  "ranking_coverage": 0.48358862144420134,
+  "threshold_sensitivity": {
+    "epsilon_001": {
+      "nonzero_r_fraction": 0.898972602739726,
+      "mean_r": 0.6477088844058905,
+      "risk_coverage": {
+        "1": {
+          "n": 553,
+          "direction_agreement": 0.840867992766727,
+          "risk": 0.15913200723327303
+        },
+        "0.8": {
+          "n": 443,
+          "direction_agreement": 0.8961625282167043,
+          "risk": 0.10383747178329572
+        },
+        "0.6": {
+          "n": 332,
+          "direction_agreement": 0.9397590361445783,
+          "risk": 0.06024096385542166
+        },
+        "0.4": {
+          "n": 222,
+          "direction_agreement": 0.954954954954955,
+          "risk": 0.04504504504504503
+        },
+        "0.2": {
+          "n": 111,
+          "direction_agreement": 0.963963963963964,
+          "risk": 0.036036036036036
+        }
+      },
+      "conditional_direction": {
+        "low_a": {
+          "train_r_median": 0.0,
+          "low_r": {
+            "n": 10,
+            "agreement": 0.8
+          },
+          "high_r": {
+            "n": 20,
+            "agreement": 0.75
+          }
+        },
+        "medium_a": {
+          "train_r_median": 0.6084793723069442,
+          "low_r": {
+            "n": 124,
+            "agreement": 0.6290322580645161
+          },
+          "high_r": {
+            "n": 117,
+            "agreement": 0.8290598290598291
+          }
+        },
+        "high_a": {
+          "train_r_median": 0.9152463842874283,
+          "low_r": {
+            "n": 141,
+            "agreement": 0.9078014184397163
+          },
+          "high_r": {
+            "n": 141,
+            "agreement": 0.9858156028368794
+          }
+        }
+      }
+    },
+    "epsilon_005": {
+      "nonzero_r_fraction": 0.7157534246575342,
+      "mean_r": 0.47164032877470835,
+      "risk_coverage": {
+        "1": {
+          "n": 553,
+          "direction_agreement": 0.840867992766727,
+          "risk": 0.15913200723327303
+        },
+        "0.8": {
+          "n": 443,
+          "direction_agreement": 0.8600451467268623,
+          "risk": 0.13995485327313772
+        },
+        "0.6": {
+          "n": 332,
+          "direction_agreement": 0.9457831325301205,
+          "risk": 0.054216867469879526
+        },
+        "0.4": {
+          "n": 222,
+          "direction_agreement": 0.972972972972973,
+          "risk": 0.027027027027026973
+        },
+        "0.2": {
+          "n": 111,
+          "direction_agreement": 0.972972972972973,
+          "risk": 0.027027027027026973
+        }
+      },
+      "conditional_direction": {
+        "low_a": {
+          "train_r_median": 0.0,
+          "low_r": {
+            "n": 28,
+            "agreement": 0.75
+          },
+          "high_r": {
+            "n": 2,
+            "agreement": 1.0
+          }
+        },
+        "medium_a": {
+          "train_r_median": 0.0,
+          "low_r": {
+            "n": 103,
+            "agreement": 0.7184466019417476
+          },
+          "high_r": {
+            "n": 138,
+            "agreement": 0.7318840579710145
+          }
+        },
+        "high_a": {
+          "train_r_median": 0.9022805073296398,
+          "low_r": {
+            "n": 139,
+            "agreement": 0.9064748201438849
+          },
+          "high_r": {
+            "n": 143,
+            "agreement": 0.986013986013986
+          }
+        }
+      }
+    }
+  },
+  "tau_sanity_check": {
+    "0.5": {
+      "tau": 0.014363229274749756,
+      "ranking_groups": 221,
+      "q_rank_changes_due_to_numerics": 7,
+      "primary_a_changed": false
+    },
+    "1.0": {
+      "tau": 0.02872645854949951,
+      "ranking_groups": 221,
+      "q_rank_changes_due_to_numerics": 1,
+      "primary_a_changed": false
+    },
+    "2.0": {
+      "tau": 0.05745291709899902,
+      "ranking_groups": 221,
+      "q_rank_changes_due_to_numerics": 0,
+      "primary_a_changed": false
+    }
+  }
+}

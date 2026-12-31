@@ -1,0 +1,21 @@
+[
+  "outputs/final_review/final_three_audit_20261225_230730/top2_mask_interaction_seed_42.json",
+  "outputs/final_review/final_three_audit_20261225_230730/mosei_top2_mask_interaction.json",
+  "outputs/final_review/final_three_audit_20261225_230730/top2_mask_interaction_seed_2026.json",
+  "outputs/final_review/final_three_audit_20261225_230730/top2_mask_interaction_seed_111.json",
+  "outputs/final_review/final_three_audit_20261225_230730/top2_mask_interaction_seed_1.json",
+  "outputs/final_review/final_three_audit_20261225_230730/modality_audit.json",
+  "outputs/final_review/final_three_audit_20261225_230730/top2_mask_interaction_seed_12.json",
+  "outputs/final_review/chsims_interactions_20261224_174449/interactions_seed_1.jsonl",
+  "outputs/final_review/chsims_interactions_20261224_174449/interactions_seed_2026.jsonl",
+  "outputs/final_review/chsims_interactions_20261224_174449/run.log",
+  "outputs/final_review/chsims_interactions_20261224_174449/interactions_seed_42.jsonl",
+  "outputs/final_review/chsims_interactions_20261224_174449/interaction_summary.json",
+  "outputs/final_review/chsims_interactions_20261224_174449/run_interactions.py",
+  "outputs/final_review/chsims_modality_20261224_174736/run.log",
+  "outputs/final_review/chsims_modality_20261224_174736/modality_seed_1.jsonl",
+  "outputs/final_review/chsims_modality_20261224_174736/modality_seed_42.jsonl",
+  "outputs/final_review/chsims_modality_20261224_174736/run_modality.py",
+  "outputs/final_review/chsims_modality_20261224_174736/modality_seed_2026.jsonl",
+  "outputs/final_review/chsims_modality_20261224_174736/modality_summary.json"
+]

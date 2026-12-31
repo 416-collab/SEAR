@@ -1,0 +1,97 @@
+seed=2026 epoch=001 train_loss=0.148507 val_base=0.414198 val_vision=0.419213 gain=-0.005014
+seed=2026 epoch=002 train_loss=0.146649 val_base=0.414198 val_vision=0.419000 gain=-0.004802
+seed=2026 epoch=003 train_loss=0.144523 val_base=0.414198 val_vision=0.419817 gain=-0.005619
+seed=2026 epoch=004 train_loss=0.142779 val_base=0.414198 val_vision=0.414595 gain=-0.000397
+seed=2026 epoch=005 train_loss=0.141194 val_base=0.414198 val_vision=0.413204 gain=+0.000994
+seed=2026 epoch=006 train_loss=0.139277 val_base=0.414198 val_vision=0.409702 gain=+0.004496
+seed=2026 epoch=007 train_loss=0.138284 val_base=0.414198 val_vision=0.412401 gain=+0.001797
+seed=2026 epoch=008 train_loss=0.136330 val_base=0.414198 val_vision=0.408450 gain=+0.005748
+seed=2026 epoch=009 train_loss=0.134618 val_base=0.414198 val_vision=0.410621 gain=+0.003577
+seed=2026 epoch=010 train_loss=0.133302 val_base=0.414198 val_vision=0.407106 gain=+0.007092
+seed=2026 epoch=011 train_loss=0.132642 val_base=0.414198 val_vision=0.408236 gain=+0.005962
+seed=2026 epoch=012 train_loss=0.132113 val_base=0.414198 val_vision=0.404312 gain=+0.009886
+seed=2026 epoch=013 train_loss=0.130984 val_base=0.414198 val_vision=0.405908 gain=+0.008290
+seed=2026 epoch=014 train_loss=0.128087 val_base=0.414198 val_vision=0.404672 gain=+0.009526
+seed=2026 epoch=015 train_loss=0.126398 val_base=0.414198 val_vision=0.408596 gain=+0.005602
+seed=2026 epoch=016 train_loss=0.126648 val_base=0.414198 val_vision=0.406399 gain=+0.007799
+seed=2026 epoch=017 train_loss=0.123330 val_base=0.414198 val_vision=0.403523 gain=+0.010675
+seed=2026 epoch=018 train_loss=0.122593 val_base=0.414198 val_vision=0.406582 gain=+0.007616
+seed=2026 epoch=019 train_loss=0.122182 val_base=0.414198 val_vision=0.409500 gain=+0.004698
+seed=2026 epoch=020 train_loss=0.118150 val_base=0.414198 val_vision=0.401871 gain=+0.012328
+seed=2026 epoch=021 train_loss=0.119398 val_base=0.414198 val_vision=0.405669 gain=+0.008529
+seed=2026 epoch=022 train_loss=0.117157 val_base=0.414198 val_vision=0.407405 gain=+0.006793
+seed=2026 epoch=023 train_loss=0.115277 val_base=0.414198 val_vision=0.401661 gain=+0.012537
+seed=2026 epoch=024 train_loss=0.114426 val_base=0.414198 val_vision=0.404178 gain=+0.010020
+seed=2026 epoch=025 train_loss=0.115508 val_base=0.414198 val_vision=0.398205 gain=+0.015994
+seed=2026 epoch=026 train_loss=0.116785 val_base=0.414198 val_vision=0.400559 gain=+0.013639
+seed=2026 epoch=027 train_loss=0.117569 val_base=0.414198 val_vision=0.399675 gain=+0.014523
+seed=2026 epoch=028 train_loss=0.114982 val_base=0.414198 val_vision=0.413736 gain=+0.000462
+seed=2026 epoch=029 train_loss=0.113137 val_base=0.414198 val_vision=0.406744 gain=+0.007455
+seed=2026 epoch=030 train_loss=0.109876 val_base=0.414198 val_vision=0.406103 gain=+0.008095
+seed=2026 epoch=031 train_loss=0.108582 val_base=0.414198 val_vision=0.396241 gain=+0.017957
+seed=2026 epoch=032 train_loss=0.108554 val_base=0.414198 val_vision=0.401316 gain=+0.012882
+seed=2026 epoch=033 train_loss=0.111142 val_base=0.414198 val_vision=0.402499 gain=+0.011699
+seed=2026 epoch=034 train_loss=0.106299 val_base=0.414198 val_vision=0.396695 gain=+0.017503
+seed=2026 epoch=035 train_loss=0.104822 val_base=0.414198 val_vision=0.395579 gain=+0.018620
+seed=2026 epoch=036 train_loss=0.102137 val_base=0.414198 val_vision=0.392972 gain=+0.021226
+seed=2026 epoch=037 train_loss=0.101637 val_base=0.414198 val_vision=0.405543 gain=+0.008655
+seed=2026 epoch=038 train_loss=0.099747 val_base=0.414198 val_vision=0.402759 gain=+0.011439
+seed=2026 epoch=039 train_loss=0.099369 val_base=0.414198 val_vision=0.406450 gain=+0.007749
+seed=2026 epoch=040 train_loss=0.099124 val_base=0.414198 val_vision=0.412505 gain=+0.001694
+seed=2026 epoch=041 train_loss=0.096540 val_base=0.414198 val_vision=0.403016 gain=+0.011182
+seed=2026 epoch=042 train_loss=0.097455 val_base=0.414198 val_vision=0.408845 gain=+0.005353
+seed=2026 epoch=043 train_loss=0.095727 val_base=0.414198 val_vision=0.402736 gain=+0.011462
+seed=2026 epoch=044 train_loss=0.094442 val_base=0.414198 val_vision=0.412629 gain=+0.001570
+seed=2026 epoch=045 train_loss=0.095436 val_base=0.414198 val_vision=0.409897 gain=+0.004301
+seed=2026 epoch=046 train_loss=0.093748 val_base=0.414198 val_vision=0.402031 gain=+0.012167
+seed=2026 epoch=047 train_loss=0.093707 val_base=0.414198 val_vision=0.410559 gain=+0.003639
+seed=2026 epoch=048 train_loss=0.092492 val_base=0.414198 val_vision=0.404526 gain=+0.009672
+
+CH-SIMS OOF SELECTIVE VISION RESULT
+{
+  "dataset": "chsims",
+  "seed": 2026,
+  "protocol": "clean_oof_selective_vision_validation_only",
+  "test_touched": false,
+  "best_epoch": 36,
+  "null_invariance": {
+    "before_training_max_abs_diff": 0.0,
+    "after_training_max_abs_diff": 0.0
+  },
+  "train_oof": {
+    "mae": 0.31659004816578495,
+    "corr": 0.7633216681815393,
+    "acc2_nonzero": 0.8415159345391904,
+    "base_mae": 0.41374108457171266,
+    "base_corr": 0.6160335345167511,
+    "base_acc2_nonzero": 0.7950043066322137,
+    "mae_gain": 0.0971510364059277,
+    "mean_abs_correction": 0.1960301010550631,
+    "mean_vision_weight": 0.9744233709669231,
+    "mean_null_weight": 0.025576630358840984
+  },
+  "validation": {
+    "mae": 0.39297201557967226,
+    "corr": 0.6429196247908586,
+    "acc2_nonzero": 0.8062015503875969,
+    "base_mae": 0.41419812851164717,
+    "base_corr": 0.6037099853855036,
+    "base_acc2_nonzero": 0.7855297157622739,
+    "mae_gain": 0.021226112931974905,
+    "mean_abs_correction": 0.19000343597658406,
+    "mean_vision_weight": 0.9744435668514374,
+    "mean_null_weight": 0.025556435313071373
+  },
+  "correction_scale": 0.22246427834033966,
+  "training": {
+    "seed": 2026,
+    "gpu": 0,
+    "epochs": 100,
+    "patience": 12,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001
+  }
+}
+
+IMPORTANT: TEST SPLIT WAS NOT LOADED

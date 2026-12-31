@@ -1,0 +1,70 @@
+TRAIN-ONLY TAU: 0.106059
+
+{
+  "train": {
+    "nodes": 2796,
+    "mean_robust_absolute_effect": 0.33214983780560575,
+    "median_robust_absolute_effect": 0.10605877637863159,
+    "mean_perturbation_reliability": 0.7070453954704659,
+    "median_perturbation_reliability": 0.8491449224282404,
+    "mean_q": 0.6191548188996417,
+    "mean_abs_v": 0.655192188384047,
+    "mean_r": 0.707045395372273,
+    "median_r": 0.8491449058055878,
+    "fraction_r_ge_050": 0.755722460658083,
+    "fraction_r_ge_075": 0.6301859799713877
+  },
+  "valid": {
+    "nodes": 528,
+    "mean_robust_absolute_effect": 0.4190922685313236,
+    "median_robust_absolute_effect": 0.15746670216321945,
+    "mean_perturbation_reliability": 0.6705625940924701,
+    "median_perturbation_reliability": 0.8255804196015943,
+    "mean_q": 0.7028699337758801,
+    "mean_abs_v": 0.7175018944360063,
+    "mean_r": 0.6705625928571504,
+    "median_r": 0.8255804181098938,
+    "fraction_r_ge_050": 0.7007575757575758,
+    "fraction_r_ge_075": 0.5890151515151515
+  },
+  "test": {
+    "nodes": 1687,
+    "mean_robust_absolute_effect": 0.34442098755897343,
+    "median_robust_absolute_effect": 0.12870240211486816,
+    "mean_perturbation_reliability": 0.6461524494675631,
+    "median_perturbation_reliability": 0.7886593565704052,
+    "mean_q": 0.6584829323801968,
+    "mean_abs_v": 0.6817659040979905,
+    "mean_r": 0.646152449404091,
+    "median_r": 0.7886593341827393,
+    "fraction_r_ge_050": 0.6662714878482513,
+    "fraction_r_ge_075": 0.5417901600474214
+  }
+}
+
+HIGH RELIABILITY
+Dg_0XKD0Mf4$_$7 | DRY DIALOGUE -> dry dialogue | mask= -2.999 unk= -2.488 drop= -2.998 | q= 1.000 v= -1.000 r= 1.000
+LSi-o-IrDMs$_$10 | NIL -> nil | mask= -1.592 unk= -2.304 drop= -2.304 | q= 1.000 v= -1.000 r= 1.000
+9qR7uwkblbs$_$16 | LIKE MM MALE SOUNDING VOICE -> like mm voice | mask= 0.193 unk= 0.510 drop= 0.510 | q= 0.992 v= 1.000 r= 1.000
+2iD-tVS8NPw$_$7 | MOVIES -> movie | mask= 0.117 unk= 0.117 drop= 0.055 | q= 0.667 v= 0.800 r= 1.000
+HEsqda8_d0Q$_$31 | DVD -> dvd | mask= 0.113 unk= 0.113 drop= 0.020 | q= 0.657 v= 0.789 r= 1.000
+Dg_0XKD0Mf4$_$7 | MOVIE -> movie | mask= -0.099 unk= -0.099 drop= -0.112 | q= 0.607 v= -0.732 r= 0.999
+BioHAh1qJAQ$_$12 | CHARACTERS -> character | mask= 0.366 unk= 0.299 drop= 0.366 | q= 0.968 v= 0.998 r= 0.999
+OtBXNcAL_lE$_$3 | MONEY -> money | mask= 0.183 unk= 0.183 drop= 0.185 | q= 0.821 v= 0.938 r= 0.999
+9J25DZhivz8$_$1 | ADORABLE -> adorable | mask= 2.438 unk= 2.602 drop= 2.437 | q= 1.000 v= 1.000 r= 0.999
+Qr1Ca94K55A$_$6 | HYSTERICAL -> hysterical | mask= 0.128 unk= 0.128 drop= 0.120 | q= 0.701 v= 0.836 r= 0.999
+
+LOW RELIABILITY
+0h-zjBukYpk$_$17 | CHARACTER -> character | mask= -0.079 unk= 0.047 drop= -0.002 | q= 0.358 v= -0.018 r= 0.000
+0h-zjBukYpk$_$19 | PERFORMANCES -> performance | mask= -0.001 unk= -0.106 drop= 0.016 | q= 0.144 v= -0.005 r= 0.000
+0h-zjBukYpk$_$18 | LIKE -> like | mask= -0.091 unk= -0.005 drop= 0.049 | q= 0.370 v= -0.051 r= 0.000
+1DmNV9C1hbY$_$12 | MIXTING -> mixting | mask= -0.456 unk= 0.034 drop= -0.010 | q= 0.272 v= -0.092 r= 0.000
+1iG0909rllw$_$26 | LOTS -> lots | mask= -0.055 unk= 0.041 drop= -0.006 | q= 0.320 v= -0.052 r= 0.000
+1iG0909rllw$_$21 | KRISTEN -> kristen | mask= -0.107 unk= 0.000 drop= 0.066 | q= 0.463 v= 0.004 r= 0.000
+1iG0909rllw$_$21 | TACTIC -> tactic | mask= -0.094 unk= 0.006 drop= 0.017 | q= 0.146 v= 0.061 r= 0.000
+1iG0909rllw$_$22 | ROB PATTINSON -> rob pattinson | mask= -0.545 unk= 0.025 drop= -0.009 | q= 0.213 v= -0.088 r= 0.000
+1iG0909rllw$_$3 | TWILIGHT -> twilight | mask= 0.007 unk= -0.007 drop= 0.001 | q= 0.062 v= 0.009 r= 0.000
+1iG0909rllw$_$7 | COMPASS -> compass | mask= 0.002 unk= 0.021 drop= -0.013 | q= 0.116 v= 0.016 r= 0.000
+
+OUTPUT: data/evidence/mosi_robust_evidence.pt
+AUDIT: data/evidence/mosi_robust_evidence_audit.json

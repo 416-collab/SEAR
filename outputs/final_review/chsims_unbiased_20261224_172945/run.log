@@ -1,0 +1,44 @@
+DEVICE: cuda:0
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4100.57it/s]
+
+======================================================================
+FINAL-PREDICTOR IG SEED: 1
+======================================================================
+seed=1 samples=50
+seed=1 samples=100
+seed=1 samples=150
+seed=1 samples=200
+seed=1 reused=203 new=18 total=221
+
+======================================================================
+FINAL-PREDICTOR IG SEED: 42
+======================================================================
+seed=42 samples=50
+seed=42 samples=100
+seed=42 samples=150
+seed=42 samples=200
+seed=42 reused=205 new=16 total=221
+
+======================================================================
+FINAL-PREDICTOR IG SEED: 2026
+======================================================================
+seed=2026 samples=50
+seed=2026 samples=100
+seed=2026 samples=150
+seed=2026 samples=200
+seed=2026 reused=203 new=18 total=221
+
+======================================================================
+FINAL AGGREGATE
+======================================================================
+S          concordance=0.710+-0.007 top1=0.687+-0.007
+q          concordance=0.772+-0.006 top1=0.755+-0.003
+eff        concordance=0.775+-0.006 top1=0.758+-0.003
+r          concordance=0.659+-0.007 top1=0.604+-0.009
+len        concordance=0.521+-0.005 top1=0.438+-0.006
+fp_ig_abs  concordance=0.604+-0.004 top1=0.536+-0.004
+rand       concordance=0.482+-0.017 top1=0.414+-0.029
+FP-IG direction agreement: 0.653+-0.005
+
+SAVED: /home/insuper/CSER-Net/outputs/final_review/chsims_unbiased_20261224_172945/final_predictor_ig_summary.json
+NO TRAINING OR MODEL SELECTION WAS PERFORMED.

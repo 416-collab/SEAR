@@ -1,0 +1,11 @@
+{
+  "seed": 42,
+  "modality": "audio",
+  "target": "native",
+  "batch_size": 32,
+  "max_epochs": 40,
+  "patience": 5,
+  "learning_rate": 0.001,
+  "selection_metric": "native_validation_mae",
+  "test_evaluated": false
+}

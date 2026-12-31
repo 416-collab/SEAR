@@ -1,0 +1,1017 @@
+{
+  "stats": {
+    "dataset": "chsims",
+    "split": "train",
+    "design_scope": "train_only_candidate_design_audit",
+    "samples": 1368,
+    "alignment_counts": {
+      "exact": 1367,
+      "documented_source_suffix_mismatch": 1
+    },
+    "candidate_nodes_before_alignment": 2187,
+    "final_aligned_nodes": 2177,
+    "unaligned_nodes": 10,
+    "samples_with_evidence": 1105,
+    "sample_coverage": 0.8077485380116959,
+    "mean_nodes_per_sample": 1.5913742690058479,
+    "median_nodes_per_sample": 1.0,
+    "max_nodes_per_sample": 7,
+    "type_counts": {
+      "appraisal": 417,
+      "content": 1760
+    },
+    "top_pos_tags": [
+      [
+        "n",
+        1256
+      ],
+      [
+        "a",
+        243
+      ],
+      [
+        "nr",
+        154
+      ],
+      [
+        "v",
+        95
+      ],
+      [
+        "n+n",
+        86
+      ],
+      [
+        "vn",
+        58
+      ],
+      [
+        "ns",
+        54
+      ],
+      [
+        "phrase",
+        32
+      ],
+      [
+        "ad",
+        32
+      ],
+      [
+        "nr+n",
+        21
+      ],
+      [
+        "nz",
+        20
+      ],
+      [
+        "ng",
+        15
+      ],
+      [
+        "n+vn",
+        12
+      ],
+      [
+        "ns+n",
+        11
+      ],
+      [
+        "an",
+        10
+      ],
+      [
+        "n+n+n",
+        9
+      ],
+      [
+        "nrt",
+        9
+      ],
+      [
+        "n+nr",
+        8
+      ],
+      [
+        "eng",
+        8
+      ],
+      [
+        "n+ng",
+        4
+      ]
+    ]
+  },
+  "examples": [
+    {
+      "id": "video_0001$_$0016",
+      "raw_text": "我爸想自杀骗保，追求莫妮卡是我爸活下去的唯一希望",
+      "model_text": "我爸想自杀骗保，追求莫妮卡是我爸活下去的唯一希望",
+      "alignment": "exact",
+      "removed_suffix": "",
+      "nodes": [
+        {
+          "type": "content",
+          "canonical": "爸",
+          "surface": "爸",
+          "start": 1,
+          "end": 2,
+          "head_word": "爸",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            2
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "莫妮卡",
+          "surface": "莫妮卡",
+          "start": 10,
+          "end": 13,
+          "head_word": "莫妮卡",
+          "pos": "nr",
+          "modifiers": [],
+          "token_indices": [
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "爸",
+          "surface": "爸",
+          "start": 15,
+          "end": 16,
+          "head_word": "爸",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            16
+          ]
+        },
+        {
+          "type": "appraisal",
+          "canonical": "希望",
+          "surface": "希望",
+          "start": 22,
+          "end": 24,
+          "head_word": "希望",
+          "pos": "v",
+          "modifiers": [],
+          "token_indices": [
+            23,
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video_0027$_$0044",
+      "raw_text": "大夫求求你，我就这一个女儿了",
+      "model_text": "大夫求求你，我就这一个女儿了",
+      "alignment": "exact",
+      "removed_suffix": "",
+      "nodes": [
+        {
+          "type": "content",
+          "canonical": "大夫",
+          "surface": "大夫",
+          "start": 0,
+          "end": 2,
+          "head_word": "大夫",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "appraisal",
+          "canonical": "求求",
+          "surface": "求求",
+          "start": 2,
+          "end": 4,
+          "head_word": "求求",
+          "pos": "v",
+          "modifiers": [],
+          "token_indices": [
+            3,
+            4
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "女儿",
+          "surface": "女儿",
+          "start": 11,
+          "end": 13,
+          "head_word": "女儿",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            12,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video_0016$_$0010",
+      "raw_text": "自己挣的钱，你好意思吗夏洛，从毕业到现在，你挣过一分钱吗",
+      "model_text": "自己挣的钱，你好意思吗夏洛，从毕业到现在，你挣过一分钱吗",
+      "alignment": "exact",
+      "removed_suffix": "",
+      "nodes": [
+        {
+          "type": "content",
+          "canonical": "钱",
+          "surface": "钱",
+          "start": 4,
+          "end": 5,
+          "head_word": "钱",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            5
+          ]
+        },
+        {
+          "type": "appraisal",
+          "canonical": "好意思",
+          "surface": "好意思",
+          "start": 7,
+          "end": 10,
+          "head_word": "好意思",
+          "pos": "phrase",
+          "modifiers": [],
+          "token_indices": [
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "夏洛",
+          "surface": "夏洛",
+          "start": 11,
+          "end": 13,
+          "head_word": "夏洛",
+          "pos": "nr",
+          "modifiers": [],
+          "token_indices": [
+            12,
+            13
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "毕业",
+          "surface": "毕业",
+          "start": 15,
+          "end": 17,
+          "head_word": "毕业",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            16,
+            17
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "一分钱",
+          "surface": "一分钱",
+          "start": 24,
+          "end": 27,
+          "head_word": "一分钱",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            25,
+            26,
+            27
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video_0045$_$0063",
+      "raw_text": "黄小山，小山哥就是那个认真说话的人",
+      "model_text": "黄小山，小山哥就是那个认真说话的人",
+      "alignment": "exact",
+      "removed_suffix": "",
+      "nodes": [
+        {
+          "type": "content",
+          "canonical": "小山",
+          "surface": "小山",
+          "start": 1,
+          "end": 3,
+          "head_word": "小山",
+          "pos": "nr",
+          "modifiers": [],
+          "token_indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "小山哥",
+          "surface": "小山哥",
+          "start": 4,
+          "end": 7,
+          "head_word": "哥",
+          "pos": "nr+n",
+          "modifiers": [],
+          "token_indices": [
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "type": "appraisal",
+          "canonical": "认真",
+          "surface": "认真",
+          "start": 11,
+          "end": 13,
+          "head_word": "认真",
+          "pos": "ad",
+          "modifiers": [],
+          "token_indices": [
+            12,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video_0057$_$0021",
+      "raw_text": "你这人真的很奇怪啊，你的车停到这里了吗，凭什么说这个车位是你的",
+      "model_text": "你这人真的很奇怪啊，你的车停到这里了吗，凭什么说这个车位是你的",
+      "alignment": "exact",
+      "removed_suffix": "",
+      "nodes": [
+        {
+          "type": "appraisal",
+          "canonical": "真的很奇怪",
+          "surface": "真的很奇怪",
+          "start": 3,
+          "end": 8,
+          "head_word": "奇怪",
+          "pos": "v",
+          "modifiers": [
+            "真的",
+            "很"
+          ],
+          "token_indices": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "车",
+          "surface": "车",
+          "start": 12,
+          "end": 13,
+          "head_word": "车",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            13
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "车位",
+          "surface": "车位",
+          "start": 26,
+          "end": 28,
+          "head_word": "车位",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            27,
+            28
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video_0054$_$0013",
+      "raw_text": "自己有能力可以驾驭更好的角色更好的剧本",
+      "model_text": "自己有能力可以驾驭更好的角色更好的剧本",
+      "alignment": "exact",
+      "removed_suffix": "",
+      "nodes": [
+        {
+          "type": "content",
+          "canonical": "能力",
+          "surface": "能力",
+          "start": 3,
+          "end": 5,
+          "head_word": "能力",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "角色",
+          "surface": "角色",
+          "start": 12,
+          "end": 14,
+          "head_word": "角色",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            13,
+            14
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "剧本",
+          "surface": "剧本",
+          "start": 17,
+          "end": 19,
+          "head_word": "剧本",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            18,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video_0025$_$0047",
+      "raw_text": "这个杀手思维缜密，现场没有任何多余痕迹，绝不会是随机杀人。",
+      "model_text": "这个杀手思维缜密，现场没有任何多余痕迹，绝不会是随机杀人。",
+      "alignment": "exact",
+      "removed_suffix": "",
+      "nodes": [
+        {
+          "type": "content",
+          "canonical": "思维",
+          "surface": "思维",
+          "start": 4,
+          "end": 6,
+          "head_word": "思维",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            5,
+            6
+          ]
+        },
+        {
+          "type": "appraisal",
+          "canonical": "缜密",
+          "surface": "缜密",
+          "start": 6,
+          "end": 8,
+          "head_word": "缜密",
+          "pos": "a",
+          "modifiers": [],
+          "token_indices": [
+            7,
+            8
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "现场",
+          "surface": "现场",
+          "start": 9,
+          "end": 11,
+          "head_word": "现场",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            10,
+            11
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "痕迹",
+          "surface": "痕迹",
+          "start": 17,
+          "end": 19,
+          "head_word": "痕迹",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            18,
+            19
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "杀人",
+          "surface": "杀人",
+          "start": 26,
+          "end": 28,
+          "head_word": "杀人",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            27,
+            28
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video_0032$_$0014",
+      "raw_text": "洪先生，我是你的粉丝，特别喜欢你的戏，但是我在网上搜过你，你已经结婚了",
+      "model_text": "洪先生，我是你的粉丝，特别喜欢你的戏，但是我在网上搜过你，你已经结婚了",
+      "alignment": "exact",
+      "removed_suffix": "",
+      "nodes": [
+        {
+          "type": "content",
+          "canonical": "先生",
+          "surface": "先生",
+          "start": 1,
+          "end": 3,
+          "head_word": "先生",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "粉丝",
+          "surface": "粉丝",
+          "start": 8,
+          "end": 10,
+          "head_word": "粉丝",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            9,
+            10
+          ]
+        },
+        {
+          "type": "appraisal",
+          "canonical": "特别喜欢",
+          "surface": "特别喜欢",
+          "start": 11,
+          "end": 15,
+          "head_word": "喜欢",
+          "pos": "v",
+          "modifiers": [
+            "特别"
+          ],
+          "token_indices": [
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "戏",
+          "surface": "戏",
+          "start": 17,
+          "end": 18,
+          "head_word": "戏",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video_0031$_$0005",
+      "raw_text": "那你就当我视频吗就好了，我叫文泰，这个叫朱月，你这匹叫什么？",
+      "model_text": "那你就当我视频吗就好了，我叫文泰，这个叫朱月，你这匹叫什么？",
+      "alignment": "exact",
+      "removed_suffix": "",
+      "nodes": [
+        {
+          "type": "content",
+          "canonical": "视频",
+          "surface": "视频",
+          "start": 5,
+          "end": 7,
+          "head_word": "视频",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "type": "appraisal",
+          "canonical": "好",
+          "surface": "好",
+          "start": 9,
+          "end": 10,
+          "head_word": "好",
+          "pos": "a",
+          "modifiers": [],
+          "token_indices": [
+            10
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "文泰",
+          "surface": "文泰",
+          "start": 14,
+          "end": 16,
+          "head_word": "文泰",
+          "pos": "nz",
+          "modifiers": [],
+          "token_indices": [
+            15,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video_0056$_$0075",
+      "raw_text": "西游记吗，我要个授权书比西天取经还难",
+      "model_text": "西游记吗，我要个授权书比西天取经还难",
+      "alignment": "exact",
+      "removed_suffix": "",
+      "nodes": [
+        {
+          "type": "content",
+          "canonical": "西游记",
+          "surface": "西游记",
+          "start": 0,
+          "end": 3,
+          "head_word": "西游记",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "授权书",
+          "surface": "授权书",
+          "start": 8,
+          "end": 11,
+          "head_word": "授权书",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "type": "appraisal",
+          "canonical": "难",
+          "surface": "难",
+          "start": 17,
+          "end": 18,
+          "head_word": "难",
+          "pos": "a",
+          "modifiers": [],
+          "token_indices": [
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video_0016$_$0006",
+      "raw_text": "你看，我都不知道你结婚我就穿成这样就来了，实在是不好意思，恭喜恭喜啊，恭喜啊伯父",
+      "model_text": "你看，我都不知道你结婚我就穿成这样就来了，实在是不好意思，恭喜恭喜啊，恭喜啊伯父",
+      "alignment": "exact",
+      "removed_suffix": "",
+      "nodes": [
+        {
+          "type": "appraisal",
+          "canonical": "不好意思",
+          "surface": "不好意思",
+          "start": 24,
+          "end": 28,
+          "head_word": "不好意思",
+          "pos": "phrase",
+          "modifiers": [],
+          "token_indices": [
+            25,
+            26,
+            27,
+            28
+          ]
+        },
+        {
+          "type": "appraisal",
+          "canonical": "恭喜",
+          "surface": "恭喜",
+          "start": 29,
+          "end": 31,
+          "head_word": "恭喜",
+          "pos": "a",
+          "modifiers": [],
+          "token_indices": [
+            30,
+            31
+          ]
+        },
+        {
+          "type": "appraisal",
+          "canonical": "恭喜",
+          "surface": "恭喜",
+          "start": 31,
+          "end": 33,
+          "head_word": "恭喜",
+          "pos": "a",
+          "modifiers": [],
+          "token_indices": [
+            32,
+            33
+          ]
+        },
+        {
+          "type": "appraisal",
+          "canonical": "恭喜",
+          "surface": "恭喜",
+          "start": 35,
+          "end": 37,
+          "head_word": "恭喜",
+          "pos": "a",
+          "modifiers": [],
+          "token_indices": [
+            36,
+            37
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video_0029$_$0021",
+      "raw_text": "你好你好，你见过这个小孩吗？带个红色帽子，穿一个深蓝色马甲，这么高，他是我儿子，叫姜淼。",
+      "model_text": "你好你好，你见过这个小孩吗？带个红色帽子，穿一个深蓝色马甲，这么高，他是我儿子，叫姜淼。",
+      "alignment": "exact",
+      "removed_suffix": "",
+      "nodes": [
+        {
+          "type": "content",
+          "canonical": "小孩",
+          "surface": "小孩",
+          "start": 10,
+          "end": 12,
+          "head_word": "小孩",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            11,
+            12
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "红色帽子",
+          "surface": "红色帽子",
+          "start": 16,
+          "end": 20,
+          "head_word": "帽子",
+          "pos": "n+n",
+          "modifiers": [],
+          "token_indices": [
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "深蓝色马甲",
+          "surface": "深蓝色马甲",
+          "start": 24,
+          "end": 29,
+          "head_word": "马甲",
+          "pos": "n+nr",
+          "modifiers": [],
+          "token_indices": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video_0010$_$0035",
+      "raw_text": "季胜利的儿子绝不允许进慢班。",
+      "model_text": "季胜利的儿子绝不允许进慢班。",
+      "alignment": "exact",
+      "removed_suffix": "",
+      "nodes": [
+        {
+          "type": "content",
+          "canonical": "季胜利",
+          "surface": "季胜利",
+          "start": 0,
+          "end": 3,
+          "head_word": "胜利",
+          "pos": "n+vn",
+          "modifiers": [],
+          "token_indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "儿子",
+          "surface": "儿子",
+          "start": 4,
+          "end": 6,
+          "head_word": "儿子",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            5,
+            6
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "慢班",
+          "surface": "慢班",
+          "start": 11,
+          "end": 13,
+          "head_word": "慢班",
+          "pos": "nz",
+          "modifiers": [],
+          "token_indices": [
+            12,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video_0006$_$0009",
+      "raw_text": "以后有哥的肉吃，绝对有你的汤喝",
+      "model_text": "以后有哥的肉吃，绝对有你的汤喝",
+      "alignment": "exact",
+      "removed_suffix": "",
+      "nodes": [
+        {
+          "type": "content",
+          "canonical": "哥",
+          "surface": "哥",
+          "start": 3,
+          "end": 4,
+          "head_word": "哥",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            4
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "肉",
+          "surface": "肉",
+          "start": 5,
+          "end": 6,
+          "head_word": "肉",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            6
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "汤",
+          "surface": "汤",
+          "start": 13,
+          "end": 14,
+          "head_word": "汤",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video_0034$_$0012",
+      "raw_text": "这不是奇葩，这是奇迹。等我们南极婚礼业务展开，到时候一批批新郎官戴着领带来南极呢。",
+      "model_text": "这不是奇葩，这是奇迹。等我们南极婚礼业务展开，到时候一批批新郎官戴着领带来南极呢。",
+      "alignment": "exact",
+      "removed_suffix": "",
+      "nodes": [
+        {
+          "type": "content",
+          "canonical": "奇葩",
+          "surface": "奇葩",
+          "start": 3,
+          "end": 5,
+          "head_word": "奇葩",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "奇迹",
+          "surface": "奇迹",
+          "start": 8,
+          "end": 10,
+          "head_word": "奇迹",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            9,
+            10
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "南极婚礼业务",
+          "surface": "南极婚礼业务",
+          "start": 14,
+          "end": 20,
+          "head_word": "业务",
+          "pos": "ns+n+n",
+          "modifiers": [],
+          "token_indices": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "新郎官",
+          "surface": "新郎官",
+          "start": 29,
+          "end": 32,
+          "head_word": "新郎官",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            30,
+            31,
+            32
+          ]
+        },
+        {
+          "type": "content",
+          "canonical": "领",
+          "surface": "领",
+          "start": 34,
+          "end": 35,
+          "head_word": "领",
+          "pos": "n",
+          "modifiers": [],
+          "token_indices": [
+            35
+          ]
+        }
+      ]
+    }
+  ]
+}
