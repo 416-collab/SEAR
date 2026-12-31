@@ -1,33 +1,42 @@
-# CSER-Net
+﻿# SEAR
 
-Context-Conditioned Semantic Evidence Reasoning for Interpretable Multimodal Sentiment Analysis.
+## Environment
 
-## Primary datasets
+| Component | Specification |
+|---|---|
+| Operating System | Linux |
+| Python | 3.10.20 |
+| CUDA | 13.2 |
+| GPU | NVIDIA GeForce RTX 5090 D v2 |
+| GPU Memory | 24 GB per GPU |
+| Environment Manager | Conda |
 
-- CMU-MOSI
-- CMU-MOSEI
-- CH-SIMS (original version)
+## Dependencies
 
-## Core research pipeline
+| Package | Version |
+|---|---|
+| PyTorch | 2.13.0 |
+| Transformers | 5.19.0 |
+| NumPy | 2.2.6 |
+| SciPy | 1.15.3 |
+| Scikit-learn | 1.7.2 |
+| Pandas | 2.3.3 |
+| Matplotlib | 3.10.9 |
+| spaCy | 3.8.16 |
+| Jieba | 0.42.1 |
+| Hugging Face Hub | 1.33.0 |
+| Tokenizers | 0.23.2 |
+| PyYAML | 6.0.3 |
+| tqdm | 4.70.1 |
 
-Multimodal sequence encoding
--> preceding-context retrieval
--> context validity estimation
--> semantic concept grounding
--> multimodal evidence extraction
--> evidence reliability and valence
--> sparse semantic evidence graph
--> relation-aware reasoning
--> continuous sentiment prediction
--> interpretable explanation
+## Dataset Sources
 
-## Reproducibility principles
+| Dataset | Language | Feature File | Source |
+|---|---|---|---|
+| CH-SIMS | Chinese | unaligned_39.pkl | [MMSA](https://github.com/thuiar/MMSA) |
+| CMU-MOSI | English | unaligned_50.pkl | [MMSA](https://github.com/thuiar/MMSA) |
+| CMU-MOSEI | English | unaligned_50.pkl | [MMSA](https://github.com/thuiar/MMSA) |
 
-- Official dataset splits only
-- Continuous regression as the primary task
-- No future-context leakage
-- Train-only semantic concept discovery
-- Five independent random seeds for final results
-- Mean ± standard deviation
-- Automatic result aggregation
-- Reproduced and reported baseline values kept separate
+Original CMU-MOSI and CMU-MOSEI datasets: [CMU Multimodal SDK](https://github.com/CMU-MultiComp-Lab/CMU-MultimodalSDK).
+
+Datasets should be obtained from their respective sources in accordance with their original access and licensing conditions.
